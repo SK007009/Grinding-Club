@@ -1,0 +1,67 @@
+import type { Paper } from "../types";
+import { SAMPLE_PAPER } from "./pyq";
+import { getLocalPaper } from "./localPapers";
+import { mapHostedPaper, type HostedPaperJson } from "./hostedPapers";
+
+/**
+ * Test registry. Bundled sample papers resolve locally; imported PDF tests
+ * resolve from the localStorage pointer written by `registerLocalPaper`;
+ * hosted PYQ papers are fetched once from `/papers/*.json`.
+ */
+export const FEATURED_PAPER = {
+  paperId: "jee-main-2026-04-02-shift-1",
+  title: "JEE Main 2026 - 2nd April Shift 1 (Actual Paper)",
+  jsonUrl: "/papers/jee_main_2026_02apr_shift1.json",
+  durationMinutes: 180,
+  questionCount: 75,
+  maxMarks: 300,
+  sections: [
+    "Mathematics (Section A)",
+    "Mathematics (Section B)",
+    "Physics (Section A)",
+    "Physics (Section B)",
+    "Chemistry (Section A)",
+    "Chemistry (Section B)",
+  ],
+} as const;
+
+const hostedCache = new Map<string, Paper>();
+
+/** Synchronous registry: bundled sample + PDF imports only. */
+export function getPaperById(testId: string | undefined): Paper | null {
+  if (!testId) return null;
+  if (testId === SAMPLE_PAPER.paperId || testId === "sample") return SAMPLE_PAPER;
+  return getLocalPaper(testId);
+}
+
+/**
+ * Resolves any test id: synchronous local papers first, then the hosted
+ * actual paper fetched from `/papers/` and mapped into the runner schema.
+ */
+export async function loadPaperById(
+  testId: string | undefined,
+): Promise<Paper | null> {
+  if (!testId) return null;
+
+  const local = getPaperById(testId);
+  if (local) return local;
+
+  if (testId !== FEATURED_PAPER.paperId) return null;
+
+  const cached = hostedCache.get(testId);
+  if (cached) return cached;
+
+  const response = await fetch(FEATURED_PAPER.jsonUrl, {
+    // Static JSON: long-lived browser cache, cheap revisits.
+    cache: "force-cache",
+  });
+  if (!response.ok) {
+    throw new Error(`Paper failed to load: ${response.status}`);
+  }
+
+  const paper = mapHostedPaper(
+    (await response.json()) as HostedPaperJson,
+  );
+  hostedCache.set(testId, paper);
+  return paper;
+}

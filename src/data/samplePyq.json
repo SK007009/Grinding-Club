@@ -1,0 +1,86 @@
+{
+  "paperId": "jee-main-2024-s1-sample",
+  "title": "JEE Main 2024 (Session 1) — Sample PYQ Set",
+  "durationMinutes": 180,
+  "marking": { "correct": 4, "incorrect": -1, "unattempted": 0 },
+  "questions": [
+    {
+      "id": "PHY-2024-S1-01",
+      "subject": "Physics",
+      "type": "single",
+      "chapter": "Kinematics",
+      "difficulty": "Easy",
+      "question": "A ball is thrown vertically upwards from the ground with an initial speed $u = 20\\,\\mathrm{m\\,s^{-1}}$. Taking $g = 10\\,\\mathrm{m\\,s^{-2}}$ and neglecting air resistance, the total time for which the ball remains in the air is",
+      "options": [
+        { "id": "A", "text": "$2\\,\\mathrm{s}$" },
+        { "id": "B", "text": "$3\\,\\mathrm{s}$" },
+        { "id": "C", "text": "$4\\,\\mathrm{s}$" },
+        { "id": "D", "text": "$6\\,\\mathrm{s}$" }
+      ],
+      "correctAnswer": "C",
+      "solution": "Time of flight for a projectile returning to its launch level is $$T = \\frac{2u}{g} = \\frac{2 \\times 20}{10} = 4\\,\\mathrm{s}.$$"
+    },
+    {
+      "id": "PHY-2024-S1-02",
+      "subject": "Physics",
+      "type": "numerical",
+      "chapter": "Wave Optics",
+      "difficulty": "Medium",
+      "question": "In Young's double slit experiment, the separation between the slits is $0.5\\,\\mathrm{mm}$ and the screen is kept $1\\,\\mathrm{m}$ away from the slits. If light of wavelength $500\\,\\mathrm{nm}$ is used, the fringe width obtained on the screen is $x\\ \\mathrm{mm}$. The value of $x$ is ______.",
+      "correctAnswer": "1",
+      "solution": "Fringe width is $$\\beta = \\frac{\\lambda D}{d} = \\frac{500 \\times 10^{-9} \\times 1}{0.5 \\times 10^{-3}} = 1.0 \\times 10^{-3}\\,\\mathrm{m} = 1\\,\\mathrm{mm}.$$"
+    },
+    {
+      "id": "CHE-2024-S1-03",
+      "subject": "Chemistry",
+      "type": "single",
+      "chapter": "Chemical Bonding and Molecular Structure",
+      "difficulty": "Easy",
+      "question": "According to VSEPR theory, the hybridisation of the central xenon atom in $\\mathrm{XeF_4}$ is",
+      "options": [
+        { "id": "A", "text": "$\\mathrm{sp^3}$" },
+        { "id": "B", "text": "$\\mathrm{sp^3d}$" },
+        { "id": "C", "text": "$\\mathrm{sp^3d^2}$" },
+        { "id": "D", "text": "$\\mathrm{sp^3d^3}$" }
+      ],
+      "correctAnswer": "C",
+      "solution": "$\\mathrm{XeF_4}$ has four bond pairs and two lone pairs on Xe, i.e. six electron domains, giving an octahedral electron geometry with a square planar shape and $\\mathrm{sp^3d^2}$ hybridisation."
+    },
+    {
+      "id": "CHE-2024-S1-04",
+      "subject": "Chemistry",
+      "type": "numerical",
+      "chapter": "Ionic Equilibrium",
+      "difficulty": "Easy",
+      "question": "The pH of an aqueous solution of $0.01\\,\\mathrm{M}\\ \\mathrm{NaOH}$ at $298\\,\\mathrm{K}$ is ______. (Assume complete dissociation and $K_w = 1 \\times 10^{-14}$.)",
+      "correctAnswer": "12",
+      "solution": "For a strong base, $$[\\mathrm{OH^-}] = 0.01 = 10^{-2}\\,\\mathrm{M} \\quad\\Rightarrow\\quad \\mathrm{pOH} = 2,$$ so $$\\mathrm{pH} = 14 - 2 = 12.$$"
+    },
+    {
+      "id": "MAT-2024-S1-05",
+      "subject": "Mathematics",
+      "type": "single",
+      "chapter": "Definite Integrals",
+      "difficulty": "Medium",
+      "question": "The value of $\\displaystyle\\int_0^{\\pi/2} \\sin^2 x\\,dx$ is",
+      "options": [
+        { "id": "A", "text": "$\\dfrac{\\pi}{8}$" },
+        { "id": "B", "text": "$\\dfrac{\\pi}{4}$" },
+        { "id": "C", "text": "$\\dfrac{\\pi}{2}$" },
+        { "id": "D", "text": "$\\pi$" }
+      ],
+      "correctAnswer": "B",
+      "solution": "Using $\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$, $$\\int_0^{\\pi/2} \\sin^2 x\\,dx = \\frac{1}{2}\\left[x - \\frac{\\sin 2x}{2}\\right]_0^{\\pi/2} = \\frac{\\pi}{4}.$$"
+    },
+    {
+      "id": "MAT-2024-S1-06",
+      "subject": "Mathematics",
+      "type": "numerical",
+      "chapter": "Quadratic Equations",
+      "difficulty": "Medium",
+      "question": "The number of real roots of the equation $x^2 - 5|x| + 6 = 0$ is ______.",
+      "correctAnswer": "4",
+      "solution": "Put $t = |x| \\ge 0$: $$t^2 - 5t + 6 = 0 \\;\\Rightarrow\\; (t-2)(t-3) = 0 \\;\\Rightarrow\\; t = 2 \\text{ or } t = 3.$$ Each gives two real values $x = \\pm 2$ and $x = \\pm 3$, so there are $4$ real roots."
+    }
+  ]
+}

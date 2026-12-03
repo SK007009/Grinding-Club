@@ -1,0 +1,2001 @@
+{
+  "examId": "jee-main-2026-04-02-shift-1",
+  "title": "JEE Main 2026 - 2nd April Shift 1 (Actual Paper)",
+  "exam": "JEE Main",
+  "year": 2026,
+  "date": "2026-04-02",
+  "shift": 1,
+  "durationMinutes": 180,
+  "totalQuestions": 75,
+  "maxMarks": 300,
+  "markingScheme": {
+    "mcq": {
+      "correct": 4,
+      "incorrect": -1,
+      "unattempted": 0
+    },
+    "numerical": {
+      "correct": 4,
+      "incorrect": -1,
+      "unattempted": 0
+    }
+  },
+  "sections": [
+    {
+      "id": "maths-a",
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "questionCount": 20
+    },
+    {
+      "id": "maths-b",
+      "subject": "Mathematics",
+      "section": "Section B",
+      "type": "numerical",
+      "questionCount": 5
+    },
+    {
+      "id": "physics-a",
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "questionCount": 20
+    },
+    {
+      "id": "physics-b",
+      "subject": "Physics",
+      "section": "Section B",
+      "type": "numerical",
+      "questionCount": 5
+    },
+    {
+      "id": "chemistry-a",
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "questionCount": 20
+    },
+    {
+      "id": "chemistry-b",
+      "subject": "Chemistry",
+      "section": "Section B",
+      "type": "numerical",
+      "questionCount": 5
+    }
+  ],
+  "questions": [
+    {
+      "id": "jm_2026_04_02_s1_q01",
+      "questionNumber": 1,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $\\alpha, \\alpha + 2$, $\\alpha \\in \\mathbb{Z}$, be the roots of the quadratic equation $x(x+2) + (x+1)(x+3) + (x+2)(x+4) + \\dots + (x+n-1)(x+n+1) = 4n$ for some $n \\in \\mathbb{N}$. Then $n + \\alpha$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q02",
+      "questionNumber": 2,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $x$ and $y$ be real numbers such that $50\\left(\\frac{2x}{1+3i} - \\frac{y}{1-2i}\\right) = 31 + 17i$, where $i = \\sqrt{-1}$. Then the value of $10(x - 3y)$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "31"
+        },
+        {
+          "id": "C",
+          "text": "35"
+        },
+        {
+          "id": "D",
+          "text": "75"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q03",
+      "questionNumber": 3,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $\\alpha, \\beta \\in \\mathbb{R}$ be such that the system of linear equations $x + 2y + z = 5$, $2x + y + \\alpha z = 5$, $8x + 4y + \\beta z = 18$ has no solution. Then $\\frac{\\beta}{\\alpha}$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "-4"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "-8"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q04",
+      "questionNumber": 4,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $A = \\begin{bmatrix} 1 & 2 \\\\ 1 & \\alpha \\end{bmatrix}$ and $B = \\begin{bmatrix} 3 & 3 \\\\ \\beta & 2 \\end{bmatrix}$. If $A^2 - 4A + I = O$ and $B^2 - 5B - 6I = O$, then among the two statements:\n(S1): $[(B-A)(B+A)]^T = \\begin{bmatrix} 13 & 15 \\\\ 7 & 10 \\end{bmatrix}$\nand\n(S2): $\\det(\\operatorname{adj}(A+B)) = -5$,",
+      "options": [
+        {
+          "id": "A",
+          "text": "only (S1) is correct"
+        },
+        {
+          "id": "B",
+          "text": "only (S2) is correct"
+        },
+        {
+          "id": "C",
+          "text": "both (S1) and (S2) are correct"
+        },
+        {
+          "id": "D",
+          "text": "both (S1) and (S2) are wrong"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q05",
+      "questionNumber": 5,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $A$ be the set of first $101$ terms of an A.P., whose first term is $1$ and the common difference is $5$, and let $B$ be the set of first $71$ terms of an A.P., whose first term is $9$ and the common difference is $7$. Then the number of elements in $A \\cap B$, which are divisible by $3$, is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q06",
+      "questionNumber": 6,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The number of seven-digit numbers, that can be formed using the digits $1, 2, 3, 5$ and $7$ such that each digit is used at least once, is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "15400"
+        },
+        {
+          "id": "B",
+          "text": "17800"
+        },
+        {
+          "id": "C",
+          "text": "16800"
+        },
+        {
+          "id": "D",
+          "text": "29400"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q07",
+      "questionNumber": 7,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The number of elements in the set $S = \\left\\{(r, k) : k \\in \\mathbb{Z} \\text{ and } {}^{36}C_{r+1} = \\frac{6\\left({}^{35}C_r\\right)}{k^2 - 3}\\right\\}$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q08",
+      "questionNumber": 8,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "If the mean of the data:\n| Class | 5-10 | 10-15 | 15-20 | 20-25 | 25-30 | 30-35 |\n|---|---|---|---|---|---|---|\n| Frequency | 2 | $k$ | 28 | 54 | $k+1$ | 5 |\nis $21$, then $k$ is one of the roots of the equation:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2x^2 - 23x - 10 = 0$"
+        },
+        {
+          "id": "B",
+          "text": "$4x^2 - 35x + 24 = 0$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^2 - 19x - 10 = 0$"
+        },
+        {
+          "id": "D",
+          "text": "$2x^2 - 35x + 98 = 0$"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q09",
+      "questionNumber": 9,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let the mid-points of the sides of a triangle $ABC$ be $\\left(\\frac{5}{2}, 7\\right)$, $\\left(\\frac{5}{2}, 3\\right)$ and $(4, 5)$. If its incentre is $(h, k)$, then $3h + k$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "13"
+        },
+        {
+          "id": "D",
+          "text": "14"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q10",
+      "questionNumber": 10,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let an ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, $a < b$, pass through the point $(4, 3)$ and have eccentricity $\\frac{\\sqrt{5}}{3}$. Then the length of its latus rectum is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{4\\sqrt{5}}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$2\\sqrt{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{7\\sqrt{5}}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{8\\sqrt{5}}{3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q11",
+      "questionNumber": 11,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "If $\\sin\\left(\\frac{\\pi}{18}\\right)\\sin\\left(\\frac{5\\pi}{18}\\right)\\sin\\left(\\frac{7\\pi}{18}\\right) = K$, then the value of $\\sin\\left(\\frac{10K\\pi}{3}\\right)$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{\\sqrt{3}+1}{2\\sqrt{2}}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{\\sqrt{3}-1}{\\sqrt{2}}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{\\sqrt{3}}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{2}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q12",
+      "questionNumber": 12,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $S = \\{x \\in [-\\pi, \\pi] : \\sin x(\\sin x + \\cos x) = a, a \\in \\mathbb{Z}\\}$. Then $n(S)$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "7"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q13",
+      "questionNumber": 13,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "If the point of intersection of the lines $\\frac{x+1}{3} = \\frac{y+a}{5} = \\frac{z+b+1}{7}$ and $\\frac{x-2}{1} = \\frac{y-b}{4} = \\frac{z-2a}{7}$ lies on the $xy$-plane, then the value of $a + b$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "7"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q14",
+      "questionNumber": 14,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "If $\\vec{a}$ and $\\vec{b}$ are two vectors such that $|\\vec{a}| = 2$ and $|\\vec{b}| = 3$, then the maximum value of $3|3\\vec{a} + 2\\vec{b}| + 4|3\\vec{a} - 2\\vec{b}|$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "36"
+        },
+        {
+          "id": "C",
+          "text": "60"
+        },
+        {
+          "id": "D",
+          "text": "72"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q15",
+      "questionNumber": 15,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let a line $L$ passing through the point $(1, 1, 1)$ be perpendicular to both the vectors $2\\hat{i} + 2\\hat{j} + \\hat{k}$ and $\\hat{i} + 2\\hat{j} + 2\\hat{k}$. If $P(a, b, c)$ is the foot of perpendicular from the origin on the line $L$, then the value of $34(a + b + c)$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "50"
+        },
+        {
+          "id": "B",
+          "text": "80"
+        },
+        {
+          "id": "C",
+          "text": "100"
+        },
+        {
+          "id": "D",
+          "text": "120"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q16",
+      "questionNumber": 16,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "If $\\lim_{x \\to 2} \\frac{\\sin(x^3 - 5x^2 + ax + b)}{(\\sqrt{x-1} - 1)\\log_e(x-1)} = m$, then $a + b + m$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q17",
+      "questionNumber": 17,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "If the curve $y = f(x)$ passes through the point $(1, e)$ and satisfies the differential equation $dy = y(2 + \\log_e x)\\,dx$, $x > 0$, then $f(e)$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$e^e$"
+        },
+        {
+          "id": "B",
+          "text": "$e^{e^2}$"
+        },
+        {
+          "id": "C",
+          "text": "$e^{2e}$"
+        },
+        {
+          "id": "D",
+          "text": "$e^{2^e}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q18",
+      "questionNumber": 18,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The number of critical points of the function $f(x) = \\begin{cases} \\left|\\frac{\\sin x}{x}\\right|, & x \neq 0 \\\\ 1, & x = 0 \\end{cases}$ in the interval $(-2\\pi, 2\\pi)$ is equal to:",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q19",
+      "questionNumber": 19,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $[\\cdot]$ denote the greatest integer function. Then the value of $\\int_0^3 \\left(\\frac{e^x + e^{-x}}{[x]!}\\right) dx$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$e^2 + e^3 - \\frac{1}{e^2} - \\frac{1}{e^3}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{2}\\left(e^2 + e^3 - \\frac{1}{e^2} - \\frac{1}{e^3}\\right)$"
+        },
+        {
+          "id": "C",
+          "text": "$e^2 + e^3 - \\frac{1}{2e^2} - \\frac{1}{2e^3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{2}(e^2 + e^3) - \\frac{1}{e^2} - \\frac{1}{e^3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q20",
+      "questionNumber": 20,
+      "subject": "Mathematics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Let $y = y(x)$ be the solution curve of the differential equation $(1 + \\sin x)\\frac{dy}{dx} + (y + 1)\\cos x = 0$, $y(0) = 0$. If the curve $y = y(x)$ passes through the point $\\left(\\alpha, -\\frac{1}{2}\\right)$, then a value of $\\alpha$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{\\pi}{6}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{\\pi}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{\\pi}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{\\pi}{2}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q21",
+      "questionNumber": 21,
+      "subject": "Mathematics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "If the domain of the function $f(x) = \\sqrt{\\log_{0.6}\\left(\\left|\\frac{2x-5}{x^2-4}\\right|\\right)}$ is $(-\\infty, a] \\cup \\{b\\} \\cup [c, d) \\cup (e, \\infty)$, then the value of $a + b + c + d + e$ is ____.",
+      "options": null,
+      "correctAnswer": "4",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q22",
+      "questionNumber": 22,
+      "subject": "Mathematics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "If $\\sum_{k=1}^n a_k = 6n^3$, then $\\sum_{k=1}^6 \\left(\\frac{a_{k+1} - a_k}{36}\\right)^2$ is equal to ____.",
+      "options": null,
+      "correctAnswer": "91",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q23",
+      "questionNumber": 23,
+      "subject": "Mathematics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "Let $a, b, c \\in \\{1, 2, 3, 4\\}$. If the probability that $ax^2 + 2\\sqrt{2}bx + c > 0$ for all $x \\in \\mathbb{R}$ is $\\frac{m}{n}$, $\\gcd(m, n) = 1$, then $m + n$ is equal to ____.",
+      "options": null,
+      "correctAnswer": "81",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q24",
+      "questionNumber": 24,
+      "subject": "Mathematics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "Let a circle $C$ have its centre in the first quadrant, intersect the coordinate axes at exactly three points and cut off equal intercepts from the coordinate axes. If the length of the chord of $C$ on the line $x + y = 1$ is $\\sqrt{14}$, then the square of the radius of $C$ is ____.",
+      "options": null,
+      "correctAnswer": "8",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q25",
+      "questionNumber": 25,
+      "subject": "Mathematics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "If $\\alpha = \\int_0^{2\\sqrt{3}} \\log_2(x^2 + 4)\\,dx + \\int_2^4 \\sqrt{2^x - 4}\\,dx$, then $\\alpha^2$ is equal to ____.",
+      "options": null,
+      "correctAnswer": "192",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q26",
+      "questionNumber": 26,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The dimensional formula of $\\frac{1}{2}\\epsilon_0 E^2$ ($\\epsilon_0 =$ permittivity of vacuum and $E =$ electric field) is $M^a L^b T^c$. The value of $2a - b + c =$ ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q27",
+      "questionNumber": 27,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The diameter of a wire measured by a screw gauge of least count $0.001\\text{ cm}$ is $0.08\\text{ cm}$. The length measured by a scale of least count $0.1\\text{ cm}$ is $150\\text{ cm}$. When a weight of $100\\text{ N}$ is applied to the wire, the extension in length is $0.5\\text{ cm}$, measured by a micrometer of least count $0.001\\text{ cm}$. The error in the measured Young's modulus is $\\alpha \\times 10^9\\text{ N/m}^2$. The value of $\\alpha$ is ____. (Ignore the contribution of the load to Young's modulus error calculation)",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.3"
+        },
+        {
+          "id": "B",
+          "text": "1.65"
+        },
+        {
+          "id": "C",
+          "text": "0.13"
+        },
+        {
+          "id": "D",
+          "text": "0.25"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q28",
+      "questionNumber": 28,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The velocity of a particle is given as $\\vec{v} = -x\\hat{i} + 2y\\hat{j} - z\\hat{k}\\text{ m/s}$. The magnitude of acceleration at point $(1, 2, 4)$ is ____ $\\text{m/s}^2$.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{6}$"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{33}$"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q29",
+      "questionNumber": 29,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The position of an object having mass $0.1\\text{ kg}$ as a function of time $t$ is given as $\\vec{r} = (10t^2\\hat{i} + 5t^3\\hat{j})\\text{ m}$. At $t = 1\\text{ s}$, which of the following statements are correct?\nA. The linear momentum $\\vec{p} = (2\\hat{i} + 1.5\\hat{j})\\text{ kg}\\cdot\\text{m/s}$.\nB. The force acting on the object $\\vec{F} = (2\\hat{i} + 3\\hat{j})\\text{ N}$.\nC. The angular momentum of the object about its origin $\\vec{L} = 15\\hat{k}\\text{ J}\\cdot\\text{s}$.\nD. The torque acting on the object about its origin $\\vec{\\tau} = 20\\hat{k}\\text{ N}\\cdot\\text{m}$.\nChoose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A, B and C only"
+        },
+        {
+          "id": "B",
+          "text": "B, C and D only"
+        },
+        {
+          "id": "C",
+          "text": "A, C and D only"
+        },
+        {
+          "id": "D",
+          "text": "A, B and D only"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q30",
+      "questionNumber": 30,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "A planet ($P_1$) is moving around a star of mass $2M$ in an orbit of radius $R$. Another planet ($P_2$) is moving around another star of mass $4M$ in an orbit of radius $2R$. Ratio of time periods of revolution of $P_2$ and $P_1$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{4}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q31",
+      "questionNumber": 31,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "A particle is rotating in a circular path and at any instant its motion can be described as $\\theta = \\frac{5t^4}{40} - \\frac{t^3}{3}$. The angular acceleration of the particle after $10\\text{ seconds}$ is ____ $\\text{rad/s}^2$.",
+      "options": [
+        {
+          "id": "A",
+          "text": "150"
+        },
+        {
+          "id": "B",
+          "text": "120"
+        },
+        {
+          "id": "C",
+          "text": "130"
+        },
+        {
+          "id": "D",
+          "text": "170"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q32",
+      "questionNumber": 32,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "A parallel plate air capacitor has a capacitance $C$. When it is half filled (thickness $d/2$ in series with air gap $d/2$) as shown in figure with a dielectric constant $K = 5$, the percentage increase in the capacitance is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "33.34"
+        },
+        {
+          "id": "B",
+          "text": "66.67"
+        },
+        {
+          "id": "C",
+          "text": "200"
+        },
+        {
+          "id": "D",
+          "text": "400"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/phy_q32.png",
+      "sourcePdfPage": "Physics PDF Page 2"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q33",
+      "questionNumber": 33,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Heat is supplied to a diatomic gas at constant pressure. Then the ratio of $\\Delta Q : \\Delta U : \\Delta W$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2 : 3 : 5$"
+        },
+        {
+          "id": "B",
+          "text": "$5 : 3 : 2$"
+        },
+        {
+          "id": "C",
+          "text": "$2 : 5 : 7$"
+        },
+        {
+          "id": "D",
+          "text": "$7 : 5 : 2$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q34",
+      "questionNumber": 34,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Two charged conducting spheres $S_1$ and $S_2$ of radii $8\\text{ cm}$ and $18\\text{ cm}$ are connected to each other by a wire. After equilibrium is established, the electric fields on $S_1$ and $S_2$ spheres are $E_{S_1}$ and $E_{S_2}$ respectively. The value of $\\frac{E_{S_1}}{E_{S_2}}$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4}{9}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{9}{4}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q35",
+      "questionNumber": 35,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The equation of a plane progressive wave is given as $y = 5\\cos\\pi\\left(200t - \\frac{x}{150}\\right)$ where $x$ and $y$ are in cm and $t$ is in second. The velocity of the wave is ____ $\\text{m/s}$.",
+      "options": [
+        {
+          "id": "A",
+          "text": "120"
+        },
+        {
+          "id": "B",
+          "text": "150"
+        },
+        {
+          "id": "C",
+          "text": "200"
+        },
+        {
+          "id": "D",
+          "text": "300"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q36",
+      "questionNumber": 36,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Two short electric dipoles $A$ and $B$ having dipole moments $p_1$ and $p_2$ respectively are placed with their axes mutually perpendicular as shown in the figure. The resultant electric field at a point $X$ is making an angle of $60^\\circ$ with the line joining points $O$ and $X$. The ratio of the dipole moments $p_2 / p_1$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{\\sqrt{3}}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$2\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{\\sqrt{3}}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/phy_q36.png",
+      "sourcePdfPage": "Physics PDF Page 3"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q37",
+      "questionNumber": 37,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "For the given circuit (shown in part (A)), the time dependent input voltage $v_{\\text{in}}(t)$ and corresponding output $v_0(t)$ are shown in part (B) and part (C), respectively. Identify the components that are used in the circuit between points $X$ and $Y$.",
+      "options": [
+        {
+          "id": "A",
+          "text": "[Diagram Option A]",
+          "diagramRef": "/diagrams/2026-04-02-s1/phy_q37_optA.png"
+        },
+        {
+          "id": "B",
+          "text": "[Diagram Option B]",
+          "diagramRef": "/diagrams/2026-04-02-s1/phy_q37_optB.png"
+        },
+        {
+          "id": "C",
+          "text": "[Diagram Option C]",
+          "diagramRef": "/diagrams/2026-04-02-s1/phy_q37_optC.png"
+        },
+        {
+          "id": "D",
+          "text": "[Diagram Option D]",
+          "diagramRef": "/diagrams/2026-04-02-s1/phy_q37_optD.png"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": true,
+      "optionsHaveDiagrams": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/phy_q37.png",
+      "sourcePdfPage": "Physics PDF Page 3"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q38",
+      "questionNumber": 38,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "When a coil is placed in a time dependent magnetic field, the power dissipated in it is $P$. The number of turns, area of the coil and radius of the coil wire are $N$, $A$ and $r$ respectively. For a second coil, number of turns, area of the coil and radius of the coil wire are $2N$, $2A$ and $3r$ respectively. When the first coil is replaced with the second coil, the power dissipated in it is $\\sqrt{2}\\alpha P$. The value of $\\alpha$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "36"
+        },
+        {
+          "id": "B",
+          "text": "$128\\sqrt{2}$"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "64"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q39",
+      "questionNumber": 39,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Two identical long current carrying wires are bent into the shapes shown in the following figures. If the magnitudes of magnetic fields at the centres $P$ and $Q$ of the semicircular arcs are $B_1$ and $B_2$ respectively, then the ratio $\\frac{B_1}{B_2}$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{2+\\pi}{1+\\pi}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1+\\pi}{1-\\pi}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2+\\pi}{1-\\pi}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1+\\pi}{2-\\pi}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/phy_q39.png",
+      "sourcePdfPage": "Physics PDF Page 3"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q40",
+      "questionNumber": 40,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "For a thin symmetric prism made of glass (refractive index $1.5$), the ratio of incident angle and minimum deviation will be ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3 : 4$"
+        },
+        {
+          "id": "B",
+          "text": "$3 : 2$"
+        },
+        {
+          "id": "C",
+          "text": "$2 : 1$"
+        },
+        {
+          "id": "D",
+          "text": "$1 : 2$"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q41",
+      "questionNumber": 41,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Refer to the figure given below. $\\mu_1$ and $\\mu_2$ are refractive indices of air and lens material ($\\mu_1 = 1$, $\\mu_2 = 1.54$, object height $= 2\\text{ cm}$, $|u| = 40\\text{ cm}$, $|R| = 20\\text{ cm}$). The height of image will be ____ cm.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "0.5"
+        },
+        {
+          "id": "C",
+          "text": "1.2"
+        },
+        {
+          "id": "D",
+          "text": "0.25"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/phy_q41.png",
+      "sourcePdfPage": "Physics PDF Page 4"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q42",
+      "questionNumber": 42,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "For a certain metal, when monochromatic light of wavelength $\\lambda$ is incident, the stopping potential for photoelectrons is $3V_0$. When the same metal is illuminated by light of wavelength $2\\lambda$, then the stopping potential becomes $V_0$. The threshold wavelength for photoelectric emission for the given metal is $\\alpha\\lambda$. The value of $\\alpha$ is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q43",
+      "questionNumber": 43,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "An electromagnetic wave travelling in $x$-direction is described by field equation $E_y = 300\\sin\\omega\\left(t - \\frac{x}{c}\\right)$. If an electron is restricted to move in $y$-direction only with speed of $1.5 \\times 10^6\\text{ m/s}$, then the ratio of maximum electric and magnetic forces acting on the electron is ____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "200"
+        },
+        {
+          "id": "B",
+          "text": "150"
+        },
+        {
+          "id": "C",
+          "text": "400"
+        },
+        {
+          "id": "D",
+          "text": "300"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q44",
+      "questionNumber": 44,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Angular momentum of an electron in a hydrogen atom is $\\frac{3h}{\\pi}$, then the energy of the electron is ____ eV.",
+      "options": [
+        {
+          "id": "A",
+          "text": "-1.51"
+        },
+        {
+          "id": "B",
+          "text": "-0.85"
+        },
+        {
+          "id": "C",
+          "text": "-0.38"
+        },
+        {
+          "id": "D",
+          "text": "-0.28"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q45",
+      "questionNumber": 45,
+      "subject": "Physics",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "A liquid drop of diameter $2\\text{ mm}$ breaks into $512$ droplets. The change in surface energy is $\\alpha \\times 10^{-6}\\text{ J}$. The value of $\\alpha$ is ____. (Take surface tension of liquid $= 0.08\\text{ N/m}$)",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q46",
+      "questionNumber": 46,
+      "subject": "Physics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "In single slit diffraction pattern, the wavelength of light used is $628\\text{ nm}$ and slit width is $0.2\\text{ mm}$. The angular width of central maximum is $\\alpha \\times 10^{-2}$ degrees. The value of $\\alpha$ is ____.",
+      "options": null,
+      "correctAnswer": "36",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q47",
+      "questionNumber": 47,
+      "subject": "Physics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "A vessel contains $0.15\\text{ m}^3$ of a gas at pressure $8\\text{ bar}$ and temperature $140^\\circ\\text{C}$ with $C_p = 3R$ and $C_v = 2R$. It is expanded adiabatically till pressure falls to $1\\text{ bar}$. The work done during this process is ____ kJ. ($R$ is gas constant)",
+      "options": null,
+      "correctAnswer": "120",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q48",
+      "questionNumber": 48,
+      "subject": "Physics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "A $1\\ \\mu\\text{C}$ charge is moving with velocity $\\vec{v} = (\\hat{i} - 2\\hat{j} + 3\\hat{k})\\text{ m/s}$ in a region of magnetic field $\\vec{B} = (2\\hat{i} + 3\\hat{j} - 5\\hat{k})\\text{ T}$. The magnitude of force acting on it is $\\sqrt{\\alpha} \\times 10^{-6}\\text{ N}$. The value of $\\alpha$ is ____.",
+      "options": null,
+      "correctAnswer": "171",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q49",
+      "questionNumber": 49,
+      "subject": "Physics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "A uniform wire of length $l$ and weight $w$ is suspended from the roof with a weight of $W$ at the other end. The stress in the wire at $\\frac{l}{3}$ distance from the top is $\\left(\\frac{W}{A} + \\frac{2}{\\gamma}\\frac{w}{A}\\right)$, where $A$ is the cross sectional area of the wire. The value of $\\gamma$ is ____.",
+      "options": null,
+      "correctAnswer": "3",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q50",
+      "questionNumber": 50,
+      "subject": "Physics",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "A tub is filled with water and a wooden cube $10\\text{ cm} \\times 10\\text{ cm} \\times 10\\text{ cm}$ is placed in the water. The wooden cube is found to float on the water with a part of it submerged in water. When a metal coin is placed on the wooden cube, the submerged part is increased by $3.87\\text{ cm}$. The mass of the metal coin is ____ gram. (Take water density as $1\\text{ g/cm}^3$ and density of wood as $0.4\\text{ g/cm}^3$)",
+      "options": null,
+      "correctAnswer": "387",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q51",
+      "questionNumber": 51,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The mass of iron converted into $\\text{Fe}_3\\text{O}_4$ by the action of $18\\text{ g}$ of steam is: (Given: Molar mass of $\\text{H}$, $\\text{O}$ and $\\text{Fe}$ are $1$, $16$ and $56\\text{ g mol}^{-1}$ respectively. Assume iron is present in excess)",
+      "options": [
+        {
+          "id": "A",
+          "text": "2.1 g"
+        },
+        {
+          "id": "B",
+          "text": "4.2 g"
+        },
+        {
+          "id": "C",
+          "text": "21 g"
+        },
+        {
+          "id": "D",
+          "text": "42 g"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q52",
+      "questionNumber": 52,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "What is the energy (in $\\text{J atom}^{-1}$) required for the following process?\n$\\text{Li}^{2+}(g) \\to \\text{Li}^{3+}(g) + e^-$\n(Take the ionization energy for the $\\text{H}$ atom in the ground state as $2.18 \\times 10^{-18}\\text{ J atom}^{-1}$)",
+      "options": [
+        {
+          "id": "A",
+          "text": "$8.72 \\times 10^{-18}$"
+        },
+        {
+          "id": "B",
+          "text": "$1.962 \\times 10^{-18}$"
+        },
+        {
+          "id": "C",
+          "text": "$1.962 \\times 10^{-17}$"
+        },
+        {
+          "id": "D",
+          "text": "$6.54 \\times 10^{-17}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q53",
+      "questionNumber": 53,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Given below are two statements:\nStatement (I): The correct sequence of bond lengths in the following species is: $\\text{O}_2^+ < \\text{O}_2 < \\text{O}_2^- < \\text{O}_2^{2-}$.\nStatement (II): The correct sequence of number of unpaired electrons in the following species is: $\\text{O}_2 > \\text{O}_2^+ > \\text{O}_2^- > \\text{O}_2^{2-}$.\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both Statement I and Statement II are true"
+        },
+        {
+          "id": "B",
+          "text": "Both Statement I and Statement II are false"
+        },
+        {
+          "id": "C",
+          "text": "Statement I is true but Statement II is false"
+        },
+        {
+          "id": "D",
+          "text": "Statement I is false but Statement II is true"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q54",
+      "questionNumber": 54,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Consider the following data:\n(i) $2\\text{Al}(s) + 6\\text{HCl}(aq) \\to \\text{Al}_2\\text{Cl}_6(aq) + 3\\text{H}_2(g) + 1200\\text{ kJ/mol}$\n(ii) $\\text{H}_2(g) + \\text{Cl}_2(g) \\to 2\\text{HCl}(g) + 164\\text{ kJ/mol}$\n(iii) $\\text{HCl}(g) + aq \\to \\text{HCl}(aq) + 83\\text{ kJ/mol}$\n(iv) $\\text{Al}_2\\text{Cl}_6(s) + aq \\to \\text{Al}_2\\text{Cl}_6(aq) + 663\\text{ kJ/mol}$\nThe enthalpy of formation of anhydrous solid $\\text{Al}_2\\text{Cl}_6$ is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-648\\text{ kJ mol}^{-1}$"
+        },
+        {
+          "id": "B",
+          "text": "$-1350\\text{ kJ mol}^{-1}$"
+        },
+        {
+          "id": "C",
+          "text": "$-2002\\text{ kJ mol}^{-1}$"
+        },
+        {
+          "id": "D",
+          "text": "$-1527\\text{ kJ mol}^{-1}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q55",
+      "questionNumber": 55,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "$19.5\\text{ g}$ of fluoro acetic acid (molar mass $= 78\\text{ g mol}^{-1}$) is dissolved in $500\\text{ g}$ of water at $298\\text{ K}$. The depression in the freezing point of water was $1^\\circ\\text{C}$. What is $K_a$ of fluoro acetic acid? (For water, $K_f = 1.86\\text{ K kg mol}^{-1}$. Assume molarity and molality to have same values.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "$10^{-6}$"
+        },
+        {
+          "id": "B",
+          "text": "$4 \\times 10^{-4}$"
+        },
+        {
+          "id": "C",
+          "text": "$3 \\times 10^{-5}$"
+        },
+        {
+          "id": "D",
+          "text": "$3 \\times 10^{-3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q56",
+      "questionNumber": 56,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "The solubility product constants of $\\text{Ag}_2\\text{CrO}_4$ and $\\text{AgBr}$ are $32x$ and $4y$ respectively at $298\\text{ K}$. The value of $\\left(\\frac{\\text{molarity of }\\text{Ag}_2\\text{CrO}_4}{\\text{molarity of }\\text{AgBr}}\\right)$ can be expressed as:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{2\\sqrt[3]{x}}{y}$"
+        },
+        {
+          "id": "B",
+          "text": "$2\\sqrt{\\frac{x}{y}}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{\\frac{x}{y}}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{\\sqrt[3]{x}}{\\sqrt{y}}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q57",
+      "questionNumber": 57,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "An electrochemical cell is constructed using half cells in the direction of spontaneous change:\n$\\text{Fe(OH)}_2(s) + 2e^- \\to \\text{Fe}(s) + 2\\text{OH}^-(aq)$, $E^\\circ = -0.88\\text{ V}$\nand\n$\\text{AgBr}(s) + e^- \\to \\text{Ag}(s) + \\text{Br}^-(aq)$, $E^\\circ = +0.07\\text{ V}$.\nWhich of the following options is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Overall reaction: $\\text{Fe}(s) + 2\\text{OH}^-(aq) + 2\\text{AgBr}(s) \\to \\text{Fe(OH)}_2(s) + 2\\text{Ag}(s) + 2\\text{Br}^-(aq)$"
+        },
+        {
+          "id": "B",
+          "text": "$E^\\circ_{\\text{cell}} = -0.95\\text{ V}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\text{Fe}$ is reduced in the electrochemical cell"
+        },
+        {
+          "id": "D",
+          "text": "$E^\\circ_{\\text{cell}}$ is an extensive property"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q58",
+      "questionNumber": 58,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "$t_{100\\%}$ is the time required for $100\\%$ completion of a reaction while $t_{1/2}$ is the time required for $50\\%$ of the reaction to be completed. Which of the following options correctly represents the relation between $t_{100\\%}$ and $t_{1/2}$ for zero and first order reactions respectively?",
+      "options": [
+        {
+          "id": "A",
+          "text": "$t_{100\\%} = (t_{1/2})^2$ and $t_{100\\%} = (t_{1/2})^{-\\infty}$"
+        },
+        {
+          "id": "B",
+          "text": "$t_{100\\%} = 2t_{1/2}$ and $t_{100\\%} = (t_{1/2})^\\infty$"
+        },
+        {
+          "id": "C",
+          "text": "$t_{100\\%} = 2t_{1/2}$ and $t_{100\\%} = (2t_{1/2})^2$"
+        },
+        {
+          "id": "D",
+          "text": "$t_{100\\%} = (t_{1/2})^\\infty$ and $t_{100\\%} = 2t_{1/2}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q59",
+      "questionNumber": 59,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Given below are two statements:\nStatement (I): The first ionisation enthalpy of the elements $\\text{Na}, \\text{Mg}, \\text{Cl}$ and $\\text{Ar}$ follows the order $\\text{Na} > \\text{Mg} > \\text{Cl} > \\text{Ar}$.\nStatement (II): Among $\\text{Ca}, \\text{Al}, \\text{Fe}$ and $\\text{B}$, the third ionisation enthalpy is very high for $\\text{Ca}$.\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both Statement I and Statement II are true"
+        },
+        {
+          "id": "B",
+          "text": "Both Statement I and Statement II are false"
+        },
+        {
+          "id": "C",
+          "text": "Statement I is true but Statement II is false"
+        },
+        {
+          "id": "D",
+          "text": "Statement I is false but Statement II is true"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q60",
+      "questionNumber": 60,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Given below are two statements:\nStatement (I): Oxidising power of halogens decreases in the order $\\text{F}_2 > \\text{Cl}_2 > \\text{Br}_2 > \\text{I}_2$, which is the basis of \"Layer test\".\nStatement (II): \"Layer test\" to identify $\\text{Br}_2$ and $\\text{I}_2$ in aqueous solution involves the oxidation of bromide or iodide into $\\text{Br}_2$ or $\\text{I}_2$ respectively with $\\text{Cl}_2$, which is a type of displacement redox reaction.\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both Statement I and Statement II are true"
+        },
+        {
+          "id": "B",
+          "text": "Both Statement I and Statement II are false"
+        },
+        {
+          "id": "C",
+          "text": "Statement I is true but Statement II is false"
+        },
+        {
+          "id": "D",
+          "text": "Statement I is false but Statement II is true"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q61",
+      "questionNumber": 61,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Which of the following sets includes all the species that will change the orange colour of $\\text{K}_2\\text{Cr}_2\\text{O}_7$ in acidic medium?",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\text{Fe}^{2+}, \\text{Sn}^{2+}, \\text{I}^-, \\text{S}^{2-}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\text{S}^{2-}, \\text{Fe}^{3+}, \\text{I}^-, \\text{C}_2\\text{O}_4^{2-}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\text{Fe}^{2+}, \\text{NO}_2^-, \\text{SO}_2, \\text{Sn}^{4+}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\text{Fe}^{3+}, \\text{SO}_4^{2-}, \\text{S}^{2-}, \\text{Sn}^{4+}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q62",
+      "questionNumber": 62,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Match List - I with List - II:\n| List - I (Chromium (III) Complexes, en = ethylenediamine) | List - II ($\\Delta_0$ in $\\text{cm}^{-1}$) |\n|---|---|\n| A. $[\\text{Cr(CN)}_6]^{3-}$ | I. 15,060 |\n| B. $[\\text{CrF}_6]^{3-}$ | II. 17,400 |\n| C. $[\\text{Cr(H}_2\\text{O)}_6]^{3+}$ | III. 22,300 |\n| D. $[\\text{Cr(en)}_3]^{3+}$ | IV. 26,600 |\nChoose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A-I, B-II, C-III, D-IV"
+        },
+        {
+          "id": "B",
+          "text": "A-II, B-III, C-IV, D-I"
+        },
+        {
+          "id": "C",
+          "text": "A-III, B-IV, C-I, D-II"
+        },
+        {
+          "id": "D",
+          "text": "A-IV, B-I, C-II, D-III"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q63",
+      "questionNumber": 63,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Given below are two statements:\nStatement (I): $1,2,3$-Trihydroxypropane can be separated from water by simple distillation.\nStatement (II): An azeotropic mixture cannot be separated by fractional distillation.\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both Statement I and Statement II are true"
+        },
+        {
+          "id": "B",
+          "text": "Both Statement I and Statement II are false"
+        },
+        {
+          "id": "C",
+          "text": "Statement I is true but Statement II is false"
+        },
+        {
+          "id": "D",
+          "text": "Statement I is false but Statement II is true"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q64",
+      "questionNumber": 64,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Given below are two statements:\nStatement (I): Benzyl chloride reacts faster in $\\text{S}_\\text{N}1$ mechanism than ethyl chloride.\nStatement (II): Ethyl carbocation intermediate is less stabilized by hyperconjugation than benzyl carbocation by resonance.\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both Statement I and Statement II are true"
+        },
+        {
+          "id": "B",
+          "text": "Both Statement I and Statement II are false"
+        },
+        {
+          "id": "C",
+          "text": "Statement I is true but Statement II is false"
+        },
+        {
+          "id": "D",
+          "text": "Statement I is false but Statement II is true"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q65",
+      "questionNumber": 65,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "In IUPAC nomenclature, the correct order of decreasing priority of functional groups is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-\\text{CONH}_2, >\\text{C=O}, -\\text{CHO}, -\\text{NH}_2, -\\text{C}\\equiv\\text{C}-$"
+        },
+        {
+          "id": "B",
+          "text": "$-\\text{CONH}_2, -\\text{COOCH}_3, -\\text{CHO}, -\\text{NH}_2, -\\text{OH}$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\text{CONH}_2, -\\text{CHO}, >\\text{C=O}, -\\text{NH}_2, -\\text{C}\\equiv\\text{C}-$"
+        },
+        {
+          "id": "D",
+          "text": "$-\\text{CONH}_2, -\\text{CHO}, -\\text{CN}, -\\text{NH}_2, -\\text{C}\\equiv\\text{C}-$"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q66",
+      "questionNumber": 66,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "For the given molecule \"$x$\" (shown in figure), the preferred site for the attack of the electrophile is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Predominantly at \"r\""
+        },
+        {
+          "id": "B",
+          "text": "\"r\" and \"u\""
+        },
+        {
+          "id": "C",
+          "text": "\"p\" and \"s\""
+        },
+        {
+          "id": "D",
+          "text": "Predominantly at \"u\""
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/chem_q66.png",
+      "sourcePdfPage": "Chemistry PDF Page 5"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q67",
+      "questionNumber": 67,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Match List - I with List - II:\n| List - I (Mixture of Compounds) | List - II (Reagent used to distinguish) |\n|---|---|\n| A. Diethyl amine + Ethyl amine | I. Bromine water |\n| B. Acetaldehyde + Acetone | II. $\\text{CHCl}_3 + \\text{KOH}, \\Delta$ |\n| C. Ethanol + Phenol | III. Neutral $\\text{FeCl}_3$ |\n| D. Benzoic acid + Cinnamic acid | IV. Ammonical silver nitrate |\nChoose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A-IV, B-II, C-I, D-III"
+        },
+        {
+          "id": "B",
+          "text": "A-IV, B-II, C-III, D-I"
+        },
+        {
+          "id": "C",
+          "text": "A-II, B-IV, C-I, D-III"
+        },
+        {
+          "id": "D",
+          "text": "A-II, B-IV, C-III, D-I"
+        }
+      ],
+      "correctAnswer": "D",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q68",
+      "questionNumber": 68,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Consider the three aromatic molecules ($P$, $Q$ and $R$) whose structures have been given below (shown in figure). The correct order regarding the reactivity of these compounds with $\\text{Ph}-\\text{N}^+\\equiv\\text{NCl}^-$ under optimum slightly acidic medium is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$P > Q > R$"
+        },
+        {
+          "id": "B",
+          "text": "$R > P > Q$"
+        },
+        {
+          "id": "C",
+          "text": "$R > Q > P$"
+        },
+        {
+          "id": "D",
+          "text": "$P > R > Q$"
+        }
+      ],
+      "correctAnswer": "A",
+      "hasDiagram": true,
+      "diagramRef": "/diagrams/2026-04-02-s1/chem_q68.png",
+      "sourcePdfPage": "Chemistry PDF Page 5"
+    },
+    {
+      "id": "jm_2026_04_02_s1_q69",
+      "questionNumber": 69,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "Match List - I with List - II:\n| List - I (Vitamin) | List - II (Name) |\n|---|---|\n| A. Vitamin $\\text{B}_1$ | I. Pyridoxine |\n| B. Vitamin $\\text{B}_2$ | II. Ascorbic acid |\n| C. Vitamin $\\text{B}_6$ | III. Thiamine |\n| D. Vitamin C | IV. Riboflavin |\nChoose the correct answer from the options given below:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A-II, B-I, C-III, D-IV"
+        },
+        {
+          "id": "B",
+          "text": "A-IV, B-III, C-II, D-I"
+        },
+        {
+          "id": "C",
+          "text": "A-III, B-IV, C-I, D-II"
+        },
+        {
+          "id": "D",
+          "text": "A-I, B-III, C-II, D-IV"
+        }
+      ],
+      "correctAnswer": "C",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q70",
+      "questionNumber": 70,
+      "subject": "Chemistry",
+      "section": "Section A",
+      "type": "mcq",
+      "statement": "A salt with few drops of conc. $\\text{HCl}$ gives apple green colour in flame test. The group precipitate of the salt is dissolved in acetic acid and treated with $\\text{K}_2\\text{CrO}_4$ to give yellow precipitate. When the sodium carbonate extract of the salt solution is heated with conc. $\\text{HNO}_3$ and ammonium molybdate, it resulted in a canary yellow precipitate. The cation and anion present in the salt are respectively:",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\text{Ca}^{2+}$ and $\\text{SO}_4^{2-}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\text{Ba}^{2+}$ and $\\text{PO}_4^{3-}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\text{Mn}^{2+}$ and $\\text{PO}_4^{3-}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\text{Ba}^{2+}$ and $\\text{SO}_4^{2-}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q71",
+      "questionNumber": 71,
+      "subject": "Chemistry",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "$5.33\\text{ g}$ of $\\text{CrCl}_3 \\cdot 6\\text{H}_2\\text{O}$, which is a $1:3$ electrolyte, is dissolved in water and is passed through a cation exchanger. The chloride ions in the eluted solution, on treatment with $\\text{AgNO}_3$, result in $8.61\\text{ g}$ of $\\text{AgCl}$. The ratio of moles of complex reacted and moles of $\\text{AgCl}$ formed is ____ $\\times 10^{-2}$. (Nearest integer) [Molar mass in $\\text{g mol}^{-1}$: $\\text{Cr}: 52, \\text{Ag}: 108, \\text{Cl}: 35.5, \\text{H}: 1, \\text{O}: 16$]",
+      "options": null,
+      "correctAnswer": "33",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q72",
+      "questionNumber": 72,
+      "subject": "Chemistry",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "Consider the isomers of hydrocarbon with molecular formula $\\text{C}_5\\text{H}_{10}$. These isomers do not decolourise $\\text{KMnO}_4$ solution. These isomers are subjected to chlorination with chlorine in presence of light to give monochloro compounds. The total number of monochloro compounds (structural isomers only) formed is ____.",
+      "options": null,
+      "correctAnswer": "14",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q73",
+      "questionNumber": 73,
+      "subject": "Chemistry",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "One mole of an alkane ($x$) requires $8$ moles of oxygen for complete combustion. Sum of number of carbon and hydrogen atoms in the alkane ($x$) is ____.",
+      "options": null,
+      "correctAnswer": "17",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q74",
+      "questionNumber": 74,
+      "subject": "Chemistry",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "For reaction $A \\to P$, rate constant $k = 1.5 \\times 10^3\\text{ s}^{-1}$ at $27^\\circ\\text{C}$. If activation energy for the above reaction is $60\\text{ kJ mol}^{-1}$, then the temperature (in $^\\circ\\text{C}$) at which rate constant $k = 4.5 \\times 10^3\\text{ s}^{-1}$ is ____. (Nearest integer) [Given: $\\log 2 = 0.30$, $\\log 3 = 0.48$, $R = 8.3\\text{ J K}^{-1}\\text{ mol}^{-1}$, $\\ln 10 = 2.3$]",
+      "options": null,
+      "correctAnswer": "41",
+      "hasDiagram": false,
+      "diagramRef": null
+    },
+    {
+      "id": "jm_2026_04_02_s1_q75",
+      "questionNumber": 75,
+      "subject": "Chemistry",
+      "section": "Section B",
+      "type": "numerical",
+      "statement": "At the transition temperature $T$, $A \\rightleftharpoons B$ and $\\Delta G^\\circ = 105 - 35\\log T$, where $A$ and $B$ are two states of substance $X$. The transition temperature in $^\\circ\\text{C}$ when pressure is $1\\text{ atm}$ is ____. (Nearest integer)",
+      "options": null,
+      "correctAnswer": "727",
+      "hasDiagram": false,
+      "diagramRef": null
+    }
+  ]
+}

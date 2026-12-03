@@ -1,0 +1,88 @@
+import type {
+  PaperSection,
+  Question,
+  QuestionType,
+  Subject,
+} from "../types";
+
+export type SectionPart = "A" | "B";
+
+export interface RunnerSection {
+  id: string;
+  subject: Subject;
+  part: SectionPart;
+  label: string;
+  type: QuestionType;
+  questions: Question[];
+  /** Global index (section-ordered list) of the section's first question. */
+  startIndex: number;
+  /** Marks at +4 per question. */
+  maxMarks: number;
+}
+
+const PLAN: Array<{
+  id: string;
+  subject: Subject;
+  part: SectionPart;
+  type: QuestionType;
+}> = [
+  { id: "physics-a", subject: "Physics", part: "A", type: "single" },
+  { id: "physics-b", subject: "Physics", part: "B", type: "numerical" },
+  { id: "chemistry-a", subject: "Chemistry", part: "A", type: "single" },
+  { id: "chemistry-b", subject: "Chemistry", part: "B", type: "numerical" },
+  { id: "maths-a", subject: "Mathematics", part: "A", type: "single" },
+  { id: "maths-b", subject: "Mathematics", part: "B", type: "numerical" },
+];
+
+/**
+ * NTA JEE Main pattern: Section A is single-correct MCQ, Section B is
+ * numerical value. Hosted actual papers pass their authored `sections` so the
+ * JSON plan (ids, order, 20 + 5 counts) drives the tabs; bundled papers fall
+ * back to the standard subject order. Counts stay data-driven.
+ */
+export function buildSections(
+  questions: Question[],
+  authoredSections?: PaperSection[],
+): RunnerSection[] {
+  let cursor = 0;
+
+  const plan = authoredSections?.length
+    ? authoredSections.map((section) => ({
+        id: section.id,
+        subject: section.subject,
+        part: section.part,
+        type: section.type,
+        label: section.label,
+      }))
+    : PLAN.map((section) => ({
+        ...section,
+        label: `${section.subject} (Section ${section.part})`,
+      }));
+
+  return plan.map((sectionPlan) => {
+    const sectionQuestions = questions.filter(
+      (question) =>
+        question.subject === sectionPlan.subject &&
+        question.type === sectionPlan.type,
+    );
+
+    const section: RunnerSection = {
+      id: sectionPlan.id,
+      subject: sectionPlan.subject,
+      part: sectionPlan.part,
+      label: sectionPlan.label,
+      type: sectionPlan.type,
+      questions: sectionQuestions,
+      startIndex: cursor,
+      maxMarks: sectionQuestions.length * 4,
+    };
+
+    cursor += sectionQuestions.length;
+    return section;
+  });
+}
+
+/** All questions in section order; the runner indexes into this list. */
+export function flattenSections(sections: RunnerSection[]): Question[] {
+  return sections.flatMap((section) => section.questions);
+}

@@ -1,0 +1,454 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   THEME TOKENS
+   Dark Mode (Twilight Horizon) is the default. Light Mode (Sky Blue) is opt-in
+   via `data-theme="light"` on <html>, written by ThemeContext.
+   Every `twilight-*` Tailwind colour reads these channels, so utilities flip.
+   The NTA CBT runner never reads them (.nta-exam-scope is hard-coded light).
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  --tw-bg: 11 18 27;
+  --tw-obsidian: 8 15 24;
+  --tw-surface: 18 28 41;
+  --tw-sunken: 14 23 36;
+  --tw-line: 216 181 134 / 0.16;
+  --tw-edge: 216 181 134 / 0.28;
+  --tw-ink: 244 242 238;
+  --tw-body: 195 203 214;
+  --tw-muted: 156 168 184;
+  --tw-faint: 127 139 155;
+  --tw-gold: 216 181 134;
+  --tw-gold-hover: 232 198 150;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* #EAF5FC soft sky canvas on every inner page */
+  --tw-bg: 234 245 252;
+  --tw-obsidian: 244 251 255;
+  --tw-surface: 255 255 255;
+  --tw-sunken: 247 252 255;
+  --tw-line: 14 116 184 / 0.18;
+  --tw-edge: 14 116 184 / 0.3;
+  /* #0E2238 deep twilight slate */
+  --tw-ink: 14 34 56;
+  --tw-body: 30 62 90;
+  /* #355470 muted slate-sky */
+  --tw-muted: 53 84 112;
+  --tw-faint: 92 122 148;
+  /* #9E6B20 rich burnished gold */
+  --tw-gold: 158 107 32;
+  --tw-gold-hover: 184 129 47;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-twilight-bg font-sans text-twilight-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--tw-gold) / 0.28);
+    color: rgb(var(--tw-ink));
+  }
+
+  /* KaTeX follows the surrounding text colour; exam surface stays light. */
+  .katex {
+    color: inherit;
+    font-size: 1.02em;
+  }
+
+  .katex-display {
+    @apply my-2 overflow-x-auto overflow-y-hidden py-1;
+  }
+}
+
+@layer components {
+  /* Twilight glass surfaces */
+  .glass-card {
+    @apply rounded-xl border border-twilight-line bg-twilight-surface/70 backdrop-blur-md;
+  }
+
+  .twilight-input {
+    @apply w-full rounded border border-twilight-edge bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink placeholder:text-twilight-muted/60 focus:border-twilight-gold/60 focus:outline-none focus:ring-2 focus:ring-twilight-gold/15;
+  }
+
+  .twilight-label {
+    @apply block text-[11px] font-medium text-twilight-muted;
+  }
+
+  /* Buttons — app surfaces only (the exam uses its own NTA styles). */
+  .cbt-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-twilight-gold/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .cbt-btn-primary {
+    @apply cbt-btn border-twilight-gold bg-twilight-gold text-[#0B121B] hover:bg-twilight-gold-hover;
+  }
+
+  .cbt-btn-secondary {
+    @apply cbt-btn border-twilight-line bg-twilight-surface/60 text-twilight-ink hover:bg-white/5;
+  }
+
+  .cbt-btn-mark {
+    @apply cbt-btn border-[#673AB7]/50 bg-[#673AB7]/15 text-[#C9A7F0] hover:bg-[#673AB7]/25;
+  }
+
+  .twilight-link {
+    @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-twilight-muted transition-colors hover:text-twilight-ink;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sky-Blue Light Mode component refinements
+   Token channels carry most of the flip; these keep frosted glass, contrast
+   and CTA fills on spec.
+   -------------------------------------------------------------------------- */
+[data-theme="light"] .glass-card {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .cbt-btn-primary {
+  border-color: #0e2238;
+  background-color: #0e2238;
+  color: #f6fbff;
+}
+
+[data-theme="light"] .cbt-btn-primary:hover {
+  background-color: #16324e;
+}
+
+[data-theme="light"] .cbt-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.72);
+  color: #0e2238;
+}
+
+[data-theme="light"] .cbt-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="light"] .cbt-btn-mark {
+  border-color: rgba(103, 58, 183, 0.3);
+  background-color: rgba(103, 58, 183, 0.12);
+  color: #4b2a86;
+}
+
+/* --------------------------------------------------------------------------
+   Landing surfaces
+   -------------------------------------------------------------------------- */
+.landing-shell {
+  background-color: rgb(var(--tw-bg));
+}
+
+[data-theme="light"] .landing-shell {
+  background-image: linear-gradient(180deg, #4ba8e6 0%, #8accf4 48%, #d9f0fc 100%);
+}
+
+.hero-wash {
+  background-image: linear-gradient(
+    90deg,
+    rgba(11, 18, 27, 0.96) 0%,
+    rgba(11, 18, 27, 0.72) 40%,
+    rgba(11, 18, 27, 0.1) 72%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-wash {
+    background-image: linear-gradient(
+      90deg,
+      rgba(11, 18, 27, 0.97) 0%,
+      rgba(11, 18, 27, 0.55) 38%,
+      transparent 60%
+    );
+  }
+}
+
+[data-theme="light"] .hero-wash {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.6) 40%,
+    rgba(255, 255, 255, 0.1) 72%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  [data-theme="light"] .hero-wash {
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.5) 38%,
+      transparent 60%
+    );
+  }
+}
+
+.features-band {
+  background-color: #080f18;
+}
+
+[data-theme="light"] .features-band {
+  background-color: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+}
+
+/* Circular Kicker CTA: gold outline in dark, ink outline → ink fill in light */
+.cta-ring {
+  border-color: rgb(var(--tw-gold) / 0.6);
+  color: rgb(var(--tw-gold));
+}
+
+.cta-ring:hover {
+  background-color: rgb(var(--tw-gold));
+  color: rgb(var(--tw-bg));
+}
+
+.cta-label {
+  color: rgb(var(--tw-ink));
+}
+
+.group:hover .cta-label {
+  color: rgb(var(--tw-gold));
+}
+
+[data-theme="light"] .cta-ring {
+  border-color: #0e2238;
+  color: #0e2238;
+}
+
+[data-theme="light"] .cta-ring:hover {
+  background-color: #0e2238;
+  color: #f6fbff;
+}
+
+[data-theme="light"] .group:hover .cta-label {
+  color: #0e2238;
+}
+
+/* Warm sheen keeps the gold headline at high contrast on sky blue. */
+[data-theme="light"] .hero-gold {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 32px rgba(158, 107, 32, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   CRITICAL EXAM ISOLATION
+   The CBT runner is rendered inside .nta-exam-scope. It resets the theme so
+   no twilight background, border, font colour or glass blur bleeds in, and no
+   [data-theme] rule above ever targets it.
+   -------------------------------------------------------------------------- */
+.nta-exam-scope {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #222222;
+  color-scheme: light;
+  isolation: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   Cinematic archway scene (GPU-only transforms/opacity)
+   -------------------------------------------------------------------------- */
+@keyframes sceneDrift {
+  0% {
+    transform: translate3d(-3%, 0, 0) scale(1.05);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.12);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0) scale(1.05);
+    opacity: 0.22;
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.4);
+  }
+  50% {
+    opacity: calc(var(--star-opacity, 0.4) * 0.25);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0);
+  }
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scaleY(0.15);
+    opacity: 0.2;
+  }
+}
+
+@keyframes archGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.scene-mist {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(70px);
+  will-change: transform, opacity;
+  animation: sceneDrift 42s ease-in-out infinite;
+}
+
+.scene-mist-a {
+  left: 18%;
+  bottom: 2%;
+  width: 62%;
+  height: 26%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(216, 181, 134, 0.2),
+    transparent 70%
+  );
+}
+
+.scene-mist-b {
+  right: -6%;
+  bottom: -2%;
+  width: 56%;
+  height: 30%;
+  animation-duration: 56s;
+  animation-direction: reverse;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(150, 178, 205, 0.12),
+    transparent 70%
+  );
+}
+
+.scene-star {
+  animation: starTwinkle 7s ease-in-out infinite;
+}
+
+/* Three parallax cloud layers: two behind the gateway, one in front. */
+.scene-cloud-back {
+  animation: cloudDrift 96s ease-in-out infinite;
+}
+
+.scene-cloud-mid {
+  animation: cloudDrift 72s ease-in-out infinite reverse;
+}
+
+.scene-cloud-front {
+  animation: cloudDrift 46s ease-in-out infinite;
+}
+
+.scene-arch-glow {
+  animation: archGlow 12s ease-in-out infinite;
+}
+
+.hero-scroll-line {
+  transform-origin: top;
+  animation: scrollPulse 2.8s ease-in-out infinite;
+}
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 62% 55%,
+      transparent 32%,
+      rgba(5, 10, 16, 0.5) 100%
+    ),
+    linear-gradient(180deg, rgba(8, 15, 24, 0.35) 0%, transparent 30%);
+}
+
+/* Light-mode atmosphere: soft haze instead of a dark vignette. */
+.scene-haze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 62% 18%,
+      rgba(255, 255, 255, 0.45),
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      transparent 34%
+    );
+}
+
+/* Scrollbar tuning follows the active theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--tw-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--tw-gold) / 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--tw-gold) / 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scene-mist,
+  .scene-star,
+  .scene-cloud-back,
+  .scene-cloud-mid,
+  .scene-cloud-front,
+  .scene-arch-glow,
+  .hero-scroll-line {
+    animation: none !important;
+  }
+}
