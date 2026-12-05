@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -11,6 +13,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import type { Paper, Question, QuestionStatus } from "../../types";
 import type { RunnerSection } from "../../lib/sections";
 import { createSession } from "../../lib/session";
+import { NumericKeypad } from "./NumericKeypad";
 import { SubmitConfirmModal } from "./SubmitConfirmModal";
 
 /**
@@ -24,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   saveAttemptRecord: vi.fn(),
   saveMistakesFromAttempt: vi.fn(),
   saveTestAttempt: vi.fn(),
+  fullscreen: { active: false },
 }));
 
 vi.mock("../../lib/attempts", () => ({
@@ -57,7 +61,7 @@ vi.mock("../../context/AuthContext", () => ({
 }));
 
 vi.mock("../../lib/fullscreen", () => ({
-  isFullscreen: () => false,
+  isFullscreen: () => mocks.fullscreen.active,
   exitFullscreen: async () => {},
   toggleFullscreen: async () => {},
 }));
@@ -95,18 +99,22 @@ const PAPER: Paper = {
   ],
 };
 
-function renderRunner() {
+function renderPaper(paper: Paper) {
   return render(
-    <MemoryRouter initialEntries={["/test/paper-1"]}>
+    <MemoryRouter initialEntries={["/test/" + paper.paperId]}>
       <Routes>
         <Route
           path="/test/:testId"
-          element={<CbtTestRunner paper={PAPER} candidateName="Aspirant" />}
+          element={<CbtTestRunner paper={paper} candidateName="Aspirant" />}
         />
         <Route path="/analysis/:attemptId" element={<div>Analysis ready</div>} />
       </Routes>
     </MemoryRouter>,
   );
+}
+
+function renderRunner() {
+  return renderPaper(PAPER);
 }
 
 async function submitOnce() {
@@ -157,6 +165,112 @@ describe("submitTest — a failed submit stays retryable (A3)", () => {
       expect(mocks.saveAttemptRecord).toHaveBeenCalledTimes(2),
     );
     expect(await screen.findByText("Analysis ready")).toBeTruthy();
+  });
+});
+
+describe("section tabs — only sections that carry questions", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("hides the empty Numerical tab and still mounts the paper", async () => {
+    renderPaper({ ...PAPER, paperId: "paper-physics-single-only" });
+
+    expect(
+      await screen.findByRole("button", { name: "Submit" }),
+    ).toBeTruthy();
+    expect(screen.queryByText("Physics Numerical")).toBeNull();
+    expect(screen.queryByText("Chemistry Numerical")).toBeNull();
+  });
+
+  it("keeps the empty-paper fallback when no section has questions", async () => {
+    renderPaper({ ...PAPER, paperId: "paper-empty", questions: [] });
+
+    expect(
+      await screen.findByText("This paper has no questions yet."),
+    ).toBeTruthy();
+  });
+});
+
+describe("marking strip and global Question No. parity", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  function fixture(id: string, overrides: Partial<Question> = {}): Question {
+    return {
+      id,
+      subject: "Physics",
+      type: "single",
+      chapter: "Kinematics",
+      difficulty: "Easy",
+      question: `Statement ${id}`,
+      options: [
+        { id: "A", text: "1" },
+        { id: "B", text: "2" },
+        { id: "C", text: "3" },
+        { id: "D", text: "4" },
+      ],
+      correctAnswer: "A",
+      solution: "",
+      ...overrides,
+    };
+  }
+
+  it("prints +4 and -1.0 on the numerical marking strip", async () => {
+    renderPaper({
+      ...PAPER,
+      paperId: "paper-numerical",
+      questions: [
+        fixture("n1", {
+          type: "numerical",
+          options: undefined,
+          correctAnswer: "36",
+        }),
+      ],
+    });
+
+    await screen.findByRole("button", { name: "Submit" });
+
+    const strip = screen.getByText(/Marks for correct answer:/);
+    expect(strip.textContent).toBe(
+      "Marks for correct answer: +4 | Negative Marks: -1.0",
+    );
+  });
+
+  it("numbers a cross-section question globally (Question No. 3)", async () => {
+    renderPaper({
+      ...PAPER,
+      paperId: "paper-multi-subject",
+      questions: [
+        fixture("p1", { subject: "Physics" }),
+        fixture("c1", { subject: "Chemistry" }),
+        fixture("m1", { subject: "Mathematics" }),
+      ],
+    });
+
+    await screen.findByRole("button", { name: "Submit" });
+    fireEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading.textContent).toContain("Question No. 3");
+    expect(heading.textContent).not.toContain("#q");
+    expect(screen.queryByText(/#q\d/)).toBeNull();
+  });
+
+  it("uses the authored questionNumber when the paper carries one", async () => {
+    renderPaper({
+      ...PAPER,
+      paperId: "paper-authored-number",
+      questions: [fixture("a1", { questionNumber: 21 })],
+    });
+
+    await screen.findByRole("button", { name: "Submit" });
+
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toContain(
+      "Question No. 21",
+    );
   });
 });
 
@@ -278,5 +392,151 @@ describe("SubmitConfirmModal — per-section 5-state counts", () => {
 
     expect(screen.queryByText("Attempted")).toBeNull();
     expect(screen.queryByText("Unattempted")).toBeNull();
+  });
+});
+
+describe("palette / keypad / full-screen regression lock (Task 1.14)", () => {
+  beforeEach(() => {
+    // Every test starts with no stored `cbt_active_*` resume slot.
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    cleanup();
+    mocks.fullscreen.active = false;
+  });
+
+  function fixture(id: string, overrides: Partial<Question> = {}): Question {
+    return {
+      id,
+      subject: "Physics",
+      type: "single",
+      chapter: "Kinematics",
+      difficulty: "Easy",
+      question: `Statement ${id}`,
+      options: [
+        { id: "A", text: "1" },
+        { id: "B", text: "2" },
+        { id: "C", text: "3" },
+        { id: "D", text: "4" },
+      ],
+      correctAnswer: "A",
+      solution: "",
+      ...overrides,
+    };
+  }
+
+  const TWO_QUESTIONS: Paper = {
+    ...PAPER,
+    paperId: "paper-two-questions",
+    questions: [fixture("r1"), fixture("r2")],
+  };
+
+  it("Save & Next keeps the selected option and advances", async () => {
+    renderPaper(TWO_QUESTIONS);
+    await screen.findByRole("button", { name: "Submit" });
+
+    fireEvent.click(screen.getByRole("radio", { name: "2" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toContain(
+      "Question No. 2",
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Question 1: Answered/ }),
+    );
+
+    expect(
+      (screen.getByRole("radio", { name: "2" }) as HTMLInputElement).checked,
+    ).toBe(true);
+  });
+
+  it("Clear Response turns Answered into Not Answered", async () => {
+    renderPaper(TWO_QUESTIONS);
+    await screen.findByRole("button", { name: "Submit" });
+
+    fireEvent.click(screen.getByRole("radio", { name: "2" }));
+    expect(
+      screen.getByRole("button", { name: /Question 1: Answered/ }),
+    ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear Response" }));
+
+    expect(
+      screen.getByRole("button", { name: /Question 1: Not Answered/ }),
+    ).toBeTruthy();
+  });
+
+  it("Clear Response turns Answered & Marked into Marked for Review", async () => {
+    renderPaper(TWO_QUESTIONS);
+    await screen.findByRole("button", { name: "Submit" });
+
+    fireEvent.click(screen.getByRole("radio", { name: "2" }));
+    fireEvent.click(screen.getByRole("button", { name: "Bookmark" }));
+    expect(
+      screen.getByRole("button", { name: /Question 1: Answered & Marked/ }),
+    ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear Response" }));
+
+    expect(
+      screen.getByRole("button", { name: /Question 1: Marked for Review/ }),
+    ).toBeTruthy();
+  });
+
+  it("rejects 1.2.3, accepts -1.5 and clears to null", () => {
+    function KeypadHost() {
+      const [value, setValue] = useState<string | null>(null);
+      return (
+        <>
+          <NumericKeypad value={value} onChange={setValue} />
+          <div data-testid="keypad-value">{value ?? "null"}</div>
+        </>
+      );
+    }
+
+    render(<KeypadHost />);
+    const value = () => screen.getByTestId("keypad-value").textContent;
+    const press = (key: string) =>
+      fireEvent.click(screen.getByRole("button", { name: key }));
+
+    for (const key of ["1", ".", "2", ".", "3"]) press(key);
+    // The second decimal point is rejected; the digits still land.
+    expect(value()).toBe("1.23");
+    expect(value()).not.toContain("1.2.3");
+
+    press("Clear");
+    expect(value()).toBe("null");
+
+    for (const key of ["-", "1", ".", "5"]) press(key);
+    expect(value()).toBe("-1.5");
+  });
+
+  it("flips the Full Screen label when fullscreenchange fires", async () => {
+    renderPaper(TWO_QUESTIONS);
+    await screen.findByRole("button", { name: "Submit" });
+
+    expect(
+      screen.getByRole("button", { name: "Full Screen" }),
+    ).toBeTruthy();
+
+    act(() => {
+      mocks.fullscreen.active = true;
+      document.dispatchEvent(new Event("fullscreenchange"));
+    });
+
+    expect(
+      screen.getByRole("button", { name: "Exit Full Screen" }),
+    ).toBeTruthy();
+
+    act(() => {
+      mocks.fullscreen.active = false;
+      document.dispatchEvent(new Event("fullscreenchange"));
+    });
+
+    expect(
+      screen.getByRole("button", { name: "Full Screen" }),
+    ).toBeTruthy();
   });
 });

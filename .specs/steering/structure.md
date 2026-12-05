@@ -35,6 +35,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── cbt/QuestionPalette.tsx
 │   │   ├── cbt/SubmitConfirmModal.tsx
 │   │   ├── cbt/TestRunner.tsx          # the actual CBT shell
+│   │   ├── cbt/TestRunner.test.tsx     # 14 component tests (save/clear/keypad/fullscreen)
 │   │   ├── landing/ArchwayHeroScene.tsx # DEAD — no imports
 │   │   ├── landing/TestAnalyseRepeatShowcase.tsx
 │   │   ├── layout/SiteHeader.tsx
@@ -50,7 +51,8 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   ├── data/samplePyq.json          # bundled sample paper (lib/pyq.ts)
 │   ├── lib/
 │   │   ├── analytics.ts             # pure analysis derivation (BentoCharts data)
-│   │   ├── attempts.ts              # attempt records + telemetry builders
+│   │   ├── attempts.ts              # attempt records, interval marks, persistAttemptRecord
+│   │   ├── attempts.test.ts         # 9 tests (interval marks + local-first persistence)
 │   │   ├── benchmarks.ts            # live 99%ile fetch + localStorage cache
 │   │   ├── difficulty.ts            # per-question difficulty overrides
 │   │   ├── format.ts
@@ -63,10 +65,12 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── pdfExtraction.ts         # DraftQuestion model for the upload flow
 │   │   ├── pdfRender.ts             # pdfjs-dist page rasterization
 │   │   ├── pyq.ts                   # SAMPLE_PAPER + CDN base resolution
-│   │   ├── scoring.ts               # pure +4/-1/0 evaluation
-│   │   ├── scoring.test.ts          # baseline Vitest suite (8 tests)
-│   │   ├── sections.ts
-│   │   ├── session.ts               # `cbt_active_<testId>` session persistence
+│   │   ├── scoring.ts               # pure +4/-1/0 evaluation + splitScore
+│   │   ├── scoring.test.ts          # Vitest suite (11 tests)
+│   │   ├── sections.ts              # + globalQuestionNumbers
+│   │   ├── sections.test.ts         # 4 tests (global question numbers)
+│   │   ├── session.ts               # `cbt_active_<testId>` + pure boot/clock helpers
+│   │   ├── session.test.ts          # 36 tests (boot/clock/persist/submit)
 │   │   ├── status.ts
 │   │   ├── supabase.ts              # client, quota RPC, Pro-only sync
 │   │   └── tex.tsx                  # KaTeX wrapper (throwOnError:false)
@@ -76,6 +80,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       ├── Dashboard.tsx
 │       ├── Analytics.tsx
 │       ├── TestRunner.tsx           # thin wrapper → components/cbt/TestRunner
+│       ├── TestRunner.test.tsx      # 2 route tests (paper identity, /pyqs CTA)
 │       ├── AnalysisDashboard.tsx     # ~1,364 lines
 │       ├── ReattemptMode.tsx
 │       └── UploadPdf.tsx
@@ -100,7 +105,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Baseline suite: `src/lib/scoring.test.ts`.
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Slice `01-cbt-runner` suite: **6 files / 76 tests** — `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (9), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (14), `src/routes/TestRunner.test.tsx` (2).
 
 ---
 
@@ -112,7 +117,7 @@ Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `sr
 | `/pyqs` | `src/routes/PyqBank.tsx` | |
 | `/dashboard` | `src/routes/Dashboard.tsx` | |
 | `/analytics` | `src/routes/Analytics.tsx` | |
-| `/test/:testId` | `src/routes/TestRunner.tsx` | wrapper only; mounts `CbtTestRunner` from `src/components/cbt/TestRunner.tsx` |
+| `/test/:testId` | `src/routes/TestRunner.tsx` | wrapper only; drops a cached paper whose id does not match (`paperMatchesTestId`), keeps the recovery CTA on `/pyqs`, and mounts `CbtTestRunner` with `key={paper.paperId}` so a paper switch remounts all runner state |
 | `/analysis/:attemptId` | `src/routes/AnalysisDashboard.tsx` | loads by persisted `attemptId`, not `location.state` |
 | `/analysis/:attemptId/reattempt` | `src/routes/ReattemptMode.tsx` | Clean Re-Attempt Mode |
 | `/upload-pdf` | `src/routes/UploadPdf.tsx` | **mounted** (import at `App.tsx:9`, route at `App.tsx:28`); linked from `SiteHeader`, `Dashboard`, `PyqBank`, `AccountQuotaCard` |
@@ -122,7 +127,7 @@ Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `sr
 Providers are wired in `src/main.tsx` (`ThemeProvider` → `PaywallProvider` → `AuthProvider` → `App`), **not** in `App.tsx`.
 No route is defined for a phone/`.env` doc; `dist/` is not routed.
 
-**Test resolution (`src/lib/papers.ts`):** `loadPaperById()` → synchronous `getPaperById()` (bundled sample from `lib/pyq.ts`, id alias `sample`, plus PDF imports through the `lib/localPapers.ts` localStorage pointer) → else the single hosted paper `jee-main-2026-04-02-shift-1`, fetched from `/papers/jee_main_2026_02apr_shift1.json` and mapped by `lib/hostedPapers.ts` (module-level `Map` cache, `cache: "force-cache"`). Unknown ids resolve to `null`.
+**Test resolution (`src/lib/papers.ts`):** `paperMatchesTestId(paper, testId)` guards every render (also accepts the `sample` alias). `loadPaperById()` → synchronous `getPaperById()` (bundled sample from `lib/pyq.ts`, id alias `sample`, plus PDF imports through the `lib/localPapers.ts` localStorage pointer) → else the single hosted paper `jee-main-2026-04-02-shift-1`, fetched from `/papers/jee_main_2026_02apr_shift1.json` and mapped by `lib/hostedPapers.ts` (module-level `Map` cache, `cache: "force-cache"`). Unknown ids resolve to `null`.
 
 ---
 

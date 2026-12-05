@@ -16,6 +16,7 @@ import { saveTestAttempt } from "../../lib/supabase";
 import {
   buildSections,
   flattenSections,
+  globalQuestionNumbers,
   type RunnerSection,
 } from "../../lib/sections";
 import {
@@ -87,6 +88,17 @@ export function CbtTestRunner({
     [paper.questions, paper.sections],
   );
   const orderedQuestions = useMemo(() => flattenSections(sections), [sections]);
+  // Tabs and the submit summary show ONLY sections actually present; the
+  // `currentSection` fallback keeps working for a paper with no questions.
+  const presentSections = useMemo(
+    () => sections.filter((section) => section.questions.length > 0),
+    [sections],
+  );
+  // One global 1..N label per question, matching `QuestionMetric.number`.
+  const questionNumbers = useMemo(
+    () => globalQuestionNumbers(orderedQuestions),
+    [orderedQuestions],
+  );
 
   const [phase, setPhase] = useState<ExamPhase>("loading");
   const [session, setSession] = useState<TestSession | null>(null);
@@ -834,7 +846,7 @@ export function CbtTestRunner({
             ref={tabsRef}
             className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto scroll-smooth"
           >
-            {sections.map((section) => {
+            {presentSections.map((section) => {
               const active = section.id === currentSection.id;
               const tooltip = `${section.questions.length} question${
                 section.questions.length === 1 ? "" : "s"
@@ -845,7 +857,6 @@ export function CbtTestRunner({
                   key={section.id}
                   type="button"
                   onClick={() => switchSection(section)}
-                  disabled={section.questions.length === 0}
                   aria-current={active ? "page" : undefined}
                   title={tooltip}
                   className={`flex shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1 text-[11.5px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
@@ -895,7 +906,7 @@ export function CbtTestRunner({
               <span>
                 Marks for correct answer:{" "}
                 <strong className="font-bold text-[#16A34A]">
-                  {currentQuestion.type === "single" ? "+4" : "4"}
+                  +4
                 </strong>{" "}
                 | Negative Marks: <strong className="font-bold text-[#DC2626]">-1.0</strong>
               </span>
@@ -903,11 +914,9 @@ export function CbtTestRunner({
 
             {/* Question number / bookmark / scroll */}
             <div className="flex flex-wrap items-center gap-2 border-b border-[#D0D7DE] px-3 py-2">
-              <h2 className="flex items-baseline gap-1.5 text-[13px] font-bold text-[#222]">
-                Question No. {localIndex + 1}
-                <span className="text-[11px] font-normal text-slate-400">
-                  #q{localIndex + 1}
-                </span>
+              <h2 className="text-[13px] font-bold text-[#222]">
+                Question No.{" "}
+                {questionNumbers.get(currentQuestion.id) ?? localIndex + 1}
               </h2>
 
               <button
@@ -1162,7 +1171,7 @@ export function CbtTestRunner({
       {confirmOpen && (
         <SubmitConfirmModal
           paperTitle={paper.title}
-          sections={sections}
+          sections={presentSections}
           session={session}
           statuses={statuses}
           timeLeftSeconds={secondsLeft}

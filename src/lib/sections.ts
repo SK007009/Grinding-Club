@@ -95,3 +95,23 @@ export function buildSections(
 export function flattenSections(sections: RunnerSection[]): Question[] {
   return sections.flatMap((section) => section.questions);
 }
+
+/**
+ * Global 1..N number per question id: the authored `questionNumber` when
+ * present (hosted PYQ papers), otherwise the section-ordered position, so
+ * bundled/custom PDFs still number 1..N and the runner stays 1-to-1 with
+ * `QuestionMetric.questionNumber` even when tabs reorder subjects.
+ */
+export function globalQuestionNumbers(
+  questions: Question[],
+): Map<string, number> {
+  return new Map(
+    questions.map((question, index) => [
+      question.id,
+      typeof question.questionNumber === "number" &&
+      Number.isFinite(question.questionNumber)
+        ? question.questionNumber
+        : index + 1,
+    ]),
+  );
+}

@@ -105,6 +105,8 @@ export function mapHostedPaper(json: HostedPaperJson): Paper {
       chapter: question.chapter || question.section,
       difficulty: normalizeDifficulty(question.difficulty),
       difficultyTagged: Boolean(question.difficulty),
+      // Keeps the authored global number 1-to-1 with `QuestionMetric`.
+      questionNumber: question.questionNumber,
       question: question.statement,
       diagram:
         question.hasDiagram && question.diagramRef

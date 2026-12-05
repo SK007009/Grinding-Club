@@ -34,6 +34,8 @@ export interface Question {
   difficulty: "Easy" | "Medium" | "Hard";
   /** False when the paper carried no authored tag (hosted PYQ papers). */
   difficultyTagged?: boolean;
+  /** Authored global 1..N number from the hosted paper JSON, when present. */
+  questionNumber?: number;
   /** Statement; maths is written as `$...$` (inline) or `$$...$$` (block). */
   question: string;
   /** Optional figure shown in a dedicated container under the statement. */

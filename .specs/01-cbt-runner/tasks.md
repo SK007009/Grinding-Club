@@ -100,29 +100,32 @@ Harness status: `vitest@^3.2.7`, `jsdom`, `@testing-library/react`, `@testing-li
 
 ## Task 1.12 — Section tabs render only present sections
 
-- [ ] **Test first:** `src/components/cbt/TestRunner.test.tsx` — a paper missing every numerical question renders no `Numerical` tab, and the runner still mounts on the first present section.
-- [ ] **Implement:** filter `sections` to `questions.length > 0` before rendering tabs (`components/cbt/TestRunner.tsx`), keeping `currentSection` resolution intact for empty-paper fallback.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — a paper missing every numerical question renders no `Numerical` tab, and the runner still mounts on the first present section. Failing first: the disabled `Physics Numerical` / `Chemistry Numerical` tabs were rendered (1 failed / 5 passed).
+- [x] **Implement:** filter `sections` to `questions.length > 0` before rendering tabs (`components/cbt/TestRunner.tsx`), keeping `currentSection` resolution intact for empty-paper fallback.
+- [x] **Verify:** `npx vitest run` → **64 passed** (11 scoring + 36 session + 9 attempts + 6 runner component + 2 route); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: `presentSections` also feeds `SubmitConfirmModal`, so the summary cannot list an empty section; the test render helper was generalised to `renderPaper(paper)` so tests can pass their own paper.
 - Covers REQ-4.2, A6.
 
 ## Task 1.13 — Marking strip parity and single GLOBAL question number
 
-- [ ] **Test first:** `src/components/cbt/TestRunner.test.tsx` — numerical marking strip shows `+4` and `-1.0`; the header shows `Question No. {n}` where `n` is the **global** 1..N position in `orderedQuestions` (the first question of the third section reads `Question No. 21`, not `1`); a paper carrying authored `questionNumber` values uses them even when the section tabs reorder subjects; a paper without them numbers from 1..N; the rendered text contains no `jm_`/`q.id` substring and no second `#q` badge.
-- [ ] **Implement (C4):** add `questionNumber?: number` to `Question` in `src/types.ts`; map it in `src/lib/hostedPapers.ts` (`questionNumber: question.questionNumber`); add pure `globalQuestionNumbers(questions: Question[]): Map<string, number>` to `src/lib/sections.ts` (prefer `q.questionNumber`, fall back to `index + 1` over the section-ordered list); render `Question No. {numbers.get(currentQuestion.id)}`, delete the `#q{localIndex + 1}` badge, and use `+4` for the numerical strip.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — numerical marking strip shows `+4` and `-1.0`; the header shows `Question No. {n}` where `n` is the **global** 1..N position in `orderedQuestions` (the first question of the third section reads `Question No. 21`, not `1`); a paper carrying authored `questionNumber` values uses them even when the section tabs reorder subjects; a paper without them numbers from 1..N; the rendered text contains no `jm_`/`q.id` substring and no second `#q` badge. Failing first: 4 unit + 3 component tests (7 failed / 6 passed).
+- [x] **Implement (C4):** add `questionNumber?: number` to `Question` in `src/types.ts`; map it in `src/lib/hostedPapers.ts` (`questionNumber: question.questionNumber`); add pure `globalQuestionNumbers(questions: Question[]): Map<string, number>` to `src/lib/sections.ts` (prefer `q.questionNumber`, fall back to `index + 1` over the section-ordered list); render `Question No. {numbers.get(currentQuestion.id)}`, delete the `#q{localIndex + 1}` badge, and use `+4` for the numerical strip.
+- [x] **Verify:** `npx vitest run` → **71 passed** (11 scoring + 36 session + 9 attempts + 4 sections + 9 runner component + 2 route); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: the unit tests live in the new `src/lib/sections.test.ts`; the component test for the cross-section number advances with Save & Next (not the palette) so the assertion does not depend on the palette's own indexing.
 - Covers REQ-4.3, REQ-4.7 (global `Q1`–`Q75` parity with the Analysis heatmap).
 
 ## Task 1.14 — Palette / keypad / full-screen regression lock
 
-- [ ] **Test first:** `src/components/cbt/TestRunner.test.tsx` — Save & Next keeps the selected option and advances; Clear Response reverts `answered → notAnswered` and `answeredMarked → marked`; keypad rejects `1.2.3`, accepts `-1.5`, Clear empties to `null`; the Full Screen button label flips when `fullscreenchange` fires.
-- [ ] **Implement:** only fixes surfaced by these tests (expected: none; this task is the regression lock for REQ-3.2/3.3, REQ-4.8, REQ-5.2/5.3).
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — Save & Next keeps the selected option and advances; Clear Response reverts `answered → notAnswered` and `answeredMarked → marked`; keypad rejects `1.2.3`, accepts `-1.5`, Clear empties to `null`; the Full Screen button label flips when `fullscreenchange` fires.
+- [x] **Implement:** only fixes surfaced by these tests — **none needed**; this task is the regression lock for REQ-3.2/3.3, REQ-4.8, REQ-5.2/5.3. The only test-side fixes were test hygiene: `localStorage.clear()` per test (a leftover `cbt_active_*` slot opened the resume screen instead of the runner) and the keypad expectation (`1.2.3` keeps the digits, so the field reads `1.23`, not `1.2`).
+- [x] **Verify:** `npx vitest run` → **76 passed** (11 scoring + 36 session + 9 attempts + 4 sections + 14 runner component + 2 route); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: the `fullscreen` module mock now reads a hoisted `{ active }` flag so a dispatched `fullscreenchange` can flip the label; `Full Screen` / `Exit Full Screen` are asserted through the button accessible name.
 - Covers REQ-3.2/3.3, REQ-4.8, REQ-5.2/5.3.
 
 ## Task 1.15 — Steering sync + final gate
 
-- [ ] Update `.specs/steering/structure.md` (test files added, any route/test change) and `.specs/steering/tech.md` (new `src/lib` helpers, new deps if any).
-- [ ] **Verify:** `npx vitest run` + `npm run build`, then mark this slice's tasks `[x]` only for tasks whose two gates passed.
+- [x] Update `.specs/steering/structure.md` (test files added, any route/test change) and `.specs/steering/tech.md` (new `src/lib` helpers, new deps if any): structure gains the 5 test files, the `paperMatchesTestId` route note and the `/pyqs` CTA; tech gains the 6-file/76-test suite, the test-hygiene notes and the pure-helper table (no new dependencies).
+- [x] **Verify:** `npx vitest run` → **76 passed** across 6 files; `npm run build` → **0**. All tasks 1.1–1.15 are `[x]`.
 - Covers the knowledge.md rule "update steering docs in the same task".
 
 ---

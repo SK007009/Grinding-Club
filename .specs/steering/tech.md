@@ -57,7 +57,22 @@ Tailwind is **v3** (`tailwind.config.js` + `postcss.config.js` with `tailwindcss
 - `vitest.config.ts` (repo root): `environment: "jsdom"`, `include: ["src/**/*.test.{ts,tsx}"]`, `restoreMocks: true`, and **`globals` deliberately OFF**. Tests import `describe` / `it` / `expect` from `"vitest"`, so `tsconfig.app.json` keeps `types: ["vite/client"]` and `npm run build` (`tsc -b`) stays clean without editing any tsconfig.
 - Typechecking split: `tsconfig.app.json` includes `src`, so every `src/**/*.test.ts` **is** checked by `tsc -b`; `tsconfig.node.json` includes only `vite.config.ts`, so `vitest.config.ts` is **not** typechecked.
 - Scripts: `test` = `vitest run`, `test:watch` = `vitest`.
-- Baseline suite: `src/lib/scoring.test.ts` — 8 tests pinning `+4 / -1 / 0`, the zero-attempt `0` score / `0` accuracy (no `NaN`), and `positiveScore - marksLost === totalScore`.
+
+### Pure helpers added by Slice `01-cbt-runner` (all in existing `src/lib/` modules)
+
+| Helper | Module | Role |
+| --- | --- | --- |
+| `hydrateSession`, `parseFreshFlag`, `stripFreshFlag`, `bootExam`, `canTick`, `shouldAutoSubmit`, `flushActiveQuestion`, `shouldPersistSession`, `finalizeSession` | `src/lib/session.ts` | pure boot/`?fresh=1`/clock/persist/submit decisions |
+| `ScoreSplit`, `splitScore`, `scoreIdentityHolds` | `src/lib/scoring.ts` | positive / lost / net split (REQ-6.2) |
+| `IntervalMarkBucket`, `IntervalMarks`, `buildIntervalMarks`, `AttemptWriters`, `persistAttemptRecord` | `src/lib/attempts.ts` | per-window marks (REQ-7.2) and local-first + IndexedDB persistence (REQ-8.1); `AttemptRecord` now carries `intervalMarks` next to `intervalJourney` |
+| `paperMatchesTestId` | `src/lib/papers.ts` | route guard so a cached paper never renders under another `testId` |
+| `globalQuestionNumbers` | `src/lib/sections.ts` | single global 1..N number per question id (REQ-4.7) |
+| `Question.questionNumber?` | `src/types.ts` | authored global number (mapped from the hosted JSON in `src/lib/hostedPapers.ts`) |
+
+- The runner now persists at most every 5 s (`shouldPersistSession`) plus forced saves on answer/navigation/mark/clear/`pagehide`/submit, flushes real wall-clock seconds (`flushActiveQuestion` + `takeClock()`), and writes attempts through `persistAttemptRecord` (local first, IndexedDB best-effort).
+- Baseline suite: `src/lib/scoring.test.ts` — **11** tests pinning `+4 / -1 / 0`, the zero-attempt `0` score / `0` accuracy (no `NaN`), and `positiveScore - marksLost === totalScore` (now exposed as `splitScore` / `scoreIdentityHolds`).
+- **Slice `01-cbt-runner` suite (all green): 6 files / 76 tests** — `src/lib/scoring.test.ts` (11), `src/lib/session.test.ts` (36), `src/lib/attempts.test.ts` (9), `src/lib/sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (14 component), `src/routes/TestRunner.test.tsx` (2 route).
+- Because `globals` are OFF, component/route tests call `cleanup()` in `afterEach`; renderer tests also call `localStorage.clear()` in `beforeEach`, otherwise a stored `cbt_active_*` resume slot changes the boot path. `src/components/cbt/TestRunner.test.tsx` mocks `lib/attempts`, `lib/supabase`, `lib/indexedDb`, `lib/mistakesStore`, `lib/fullscreen`, `lib/tex` and `AuthContext`; `src/routes/TestRunner.test.tsx` mocks `lib/papers` (including a mirror of `paperMatchesTestId`) and `CbtTestRunner`.
 - Install noise that is safe to ignore: npm reports 9 vulnerabilities in the pre-existing tree and asks to approve install scripts for `esbuild@0.21.5` and `canvas@3.2.3` (pulled by jsdom). Tests pass without approving them.
 
 ---
