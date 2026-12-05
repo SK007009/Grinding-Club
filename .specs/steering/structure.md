@@ -105,7 +105,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Slice `01-cbt-runner` suite: **6 files / 76 tests** — `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (9), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (14), `src/routes/TestRunner.test.tsx` (2).
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Slice `01-cbt-runner` suite: **6 files / 79 tests** — `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (9), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (17), `src/routes/TestRunner.test.tsx` (2). `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
 
 ---
 

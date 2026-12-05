@@ -128,6 +128,15 @@ Harness status: `vitest@^3.2.7`, `jsdom`, `@testing-library/react`, `@testing-li
 - [x] **Verify:** `npx vitest run` → **76 passed** across 6 files; `npm run build` → **0**. All tasks 1.1–1.15 are `[x]`.
 - Covers the knowledge.md rule "update steering docs in the same task".
 
+## Task 1.16 — Canonical NTA section tab order (Maths → Physics → Chemistry)
+
+- [x] **Spec:** update REQ-4.2 in `requirements.md` + `design.md` so the canonical tab order is `Mathematics Single Correct` → `Mathematics Numerical` → `Physics Single Correct` → `Physics Numerical` → `Chemistry Single Correct` → `Chemistry Numerical` (empty sections still hidden).
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — a six-section paper renders the tabs in the exact canonical order, opens on `Mathematics Single Correct` with `Question No. 1`, advances flattened `Question No. 1 → 3 → 5 → 7 → 9 → 11` across every section boundary with `Save & Next`, and `SubmitConfirmModal` lists the populated rows in the same `M → P → C` order. Failing first: 3 failed / 14 passed, both the tabs and the modal rows still `Physics → Physics Numerical → Chemistry → Chemistry Numerical → Mathematics → Mathematics Numerical`.
+- [x] **Implement:** change the `PLAN` order and the `subjectOrder` sort in `src/lib/sections.ts` to `Mathematics → Physics → Chemistry` (now one exported `SUBJECT_SECTION_ORDER`); no other section override exists in `TestRunner.tsx` / `SubmitConfirmModal.tsx` (both consume `buildSections` order). No existing test assumed Physics was the first tab, so none had to change.
+- [x] **Verify:** `npx vitest run` → **79 passed** across 6 files (11 scoring + 36 session + 9 attempts + 4 sections + 17 runner component + 2 route); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: test-only fixes inside the new block — `localStorage.clear()` per test (a stored `cbt_active_*` slot otherwise opened the resume screen), and `tabButtons()` selects the strip by its `title` tooltip because the instruction card's collapse toggle also starts with the same section label.
+- Covers REQ-4.2.
+
 ---
 
 ## Definition of Done (per task)

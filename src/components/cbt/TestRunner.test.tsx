@@ -11,7 +11,7 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import type { Paper, Question, QuestionStatus } from "../../types";
-import type { RunnerSection } from "../../lib/sections";
+import { buildSections, type RunnerSection } from "../../lib/sections";
 import { createSession } from "../../lib/session";
 import { NumericKeypad } from "./NumericKeypad";
 import { SubmitConfirmModal } from "./SubmitConfirmModal";
@@ -538,5 +538,157 @@ describe("palette / keypad / full-screen regression lock (Task 1.14)", () => {
     expect(
       screen.getByRole("button", { name: "Full Screen" }),
     ).toBeTruthy();
+  });
+});
+
+/**
+ * Task 1.16 — the canonical NTA tab order is Mathematics → Physics →
+ * Chemistry (each subject's Single Correct before Numerical). Tabs, section
+ * opening, the flattened Save & Next progression and the submit summary must
+ * all agree on that one order (REQ-4.2).
+ */
+describe("canonical NTA section order — Mathematics → Physics → Chemistry", () => {
+  beforeEach(() => {
+    // No stored `cbt_active_*` slot may open the resume screen instead.
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  function fixture(
+    id: string,
+    subject: Question["subject"],
+    type: Question["type"],
+    questionNumber: number,
+  ): Question {
+    return {
+      id,
+      subject,
+      type,
+      chapter: "Kinematics",
+      difficulty: "Easy",
+      questionNumber,
+      question: `Statement ${questionNumber}`,
+      ...(type === "single"
+        ? {
+            options: [
+              { id: "A" as const, text: "1" },
+              { id: "B" as const, text: "2" },
+              { id: "C" as const, text: "3" },
+              { id: "D" as const, text: "4" },
+            ],
+            correctAnswer: "A",
+          }
+        : { correctAnswer: "36" }),
+      solution: "",
+    };
+  }
+
+  const CANONICAL_TABS = [
+    "Mathematics Single Correct",
+    "Mathematics Numerical",
+    "Physics Single Correct",
+    "Physics Numerical",
+    "Chemistry Single Correct",
+    "Chemistry Numerical",
+  ];
+
+  /** Six sections, 12 authored questions: Q1–2 Maths MCQ, Q3–4 Maths
+   * numerical, Q5–6 Physics MCQ, Q7–8 Physics numerical, Q9–10 Chemistry
+   * MCQ, Q11–12 Chemistry numerical. */
+  const SIX_SECTIONS: Paper = {
+    ...PAPER,
+    paperId: "paper-canonical-order",
+    questions: [
+      fixture("m1", "Mathematics", "single", 1),
+      fixture("m2", "Mathematics", "single", 2),
+      fixture("m3", "Mathematics", "numerical", 3),
+      fixture("m4", "Mathematics", "numerical", 4),
+      fixture("p5", "Physics", "single", 5),
+      fixture("p6", "Physics", "single", 6),
+      fixture("p7", "Physics", "numerical", 7),
+      fixture("p8", "Physics", "numerical", 8),
+      fixture("c9", "Chemistry", "single", 9),
+      fixture("c10", "Chemistry", "single", 10),
+      fixture("c11", "Chemistry", "numerical", 11),
+      fixture("c12", "Chemistry", "numerical", 12),
+    ],
+  };
+
+  /** The section tabs only: their `title` carries the marks tooltip, which
+   * separates them from the instruction card's collapse toggle, whose text
+   * also starts with the same section label. */
+  function tabButtons() {
+    return screen
+      .getAllByRole("button")
+      .filter((button) =>
+        /^\d+ questions? · Maximum/.test(button.getAttribute("title") ?? ""),
+      );
+  }
+
+  /** The active tab's label (the `i` badge is the last text node). */
+  function tabLabel(tab: HTMLElement) {
+    return (tab.textContent ?? "").replace(/i$/, "");
+  }
+
+  function currentQuestionNumber() {
+    const heading = screen.getByRole("heading", { level: 2 });
+    const match = /Question No\. (\d+)/.exec(heading.textContent ?? "");
+    return match ? Number(match[1]) : null;
+  }
+
+  it("orders the tabs M → P → C and opens on Mathematics Single Correct", async () => {
+    renderPaper(SIX_SECTIONS);
+    await screen.findByRole("button", { name: "Submit" });
+
+    expect(tabButtons().map(tabLabel)).toEqual(CANONICAL_TABS);
+
+    const active = tabButtons().find(
+      (tab) => tab.getAttribute("aria-current") === "page",
+    );
+    expect(active && tabLabel(active)).toBe("Mathematics Single Correct");
+    expect(currentQuestionNumber()).toBe(1);
+  });
+
+  it("advances flattened Save & Next across every section boundary", async () => {
+    renderPaper(SIX_SECTIONS);
+    await screen.findByRole("button", { name: "Submit" });
+
+    const seen = [currentQuestionNumber()];
+    for (let step = 1; step < SIX_SECTIONS.questions.length; step += 1) {
+      fireEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+      seen.push(currentQuestionNumber());
+    }
+
+    expect(seen).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    // Section boundaries: Maths numerical, Physics MCQ, Chemistry MCQ.
+    expect(seen[2]).toBe(3);
+    expect(seen[4]).toBe(5);
+    expect(seen[8]).toBe(9);
+  });
+
+  it("lists the populated sections M → P → C in SubmitConfirmModal", () => {
+    const sections = buildSections(SIX_SECTIONS.questions, SIX_SECTIONS.sections);
+
+    render(
+      <SubmitConfirmModal
+        paperTitle={SIX_SECTIONS.title}
+        sections={sections}
+        session={createSession(SIX_SECTIONS)}
+        statuses={{}}
+        timeLeftSeconds={3600}
+        onCancel={() => {}}
+        onConfirm={() => {}}
+      />,
+    );
+
+    const rowLabels = screen
+      .getAllByRole("row")
+      .map((row) => within(row).queryAllByRole("cell")[0]?.textContent)
+      .filter((label): label is string => Boolean(label));
+
+    expect(rowLabels).toEqual(CANONICAL_TABS);
   });
 });

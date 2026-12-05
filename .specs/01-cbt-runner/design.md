@@ -47,7 +47,7 @@ Verified trigger wiring for `?fresh=1`: `routes/PyqBank.tsx:139-140`, `routes/Up
 | # | Verdict | Evidence / divergence |
 | --- | --- | --- |
 | 4.1 `.nta-exam-scope` isolation, Arial stack | **PASS** | `routes/TestRunner.tsx:58` wraps the runner; `src/index.css:261-267` hard-codes white bg, `color-scheme: light`, `isolation: isolate`, `Arial, Helvetica, "Liberation Sans", sans-serif`. |
-| 4.2 Sections header + rectangular tabs, only present sections | **PARTIAL** | Header text and `rounded-[3px]` tabs are correct, **but `sections.map(...)` renders every planned section with `disabled` when empty** instead of hiding it — REQ says "displaying ONLY sections actually present". |
+| 4.2 Sections header + rectangular tabs, only present sections, canonical M → P → C order | **PASS** | Header text and `rounded-[3px]` tabs are correct; `presentSections` (`components/cbt/TestRunner.tsx`) keeps only sections with questions (Task 1.12), and `buildSections` (`lib/sections.ts`) sorts them by the canonical NTA order `Mathematics → Physics → Chemistry` (each subject `Single Correct` before `Numerical`, Task 1.16), so tabs, section opening, flattened `Save & Next` progression and the `SubmitConfirmModal` rows all share one order. |
 | 4.3 marking strip `+4 \| -1.0` | **PARTIAL** | Negative marks always `-1.0` ✅; for **numerical** questions the positive marks render as `4` (no `+`), so the strip is not identical across types. |
 | 4.4 instruction card (`rounded-none`, `1px solid #4A4A4A`, count, `maxMarks`) | **PASS** | Card markup in `components/cbt/TestRunner.tsx`; `maxMarks` computed as `sectionQuestions.length * 4` in `lib/sections.ts:76`; both Single Correct and Numerical variants show Full/Zero/Negative Marks with `<u>according to the following marking scheme</u>`. |
 | 4.5 unboxed options, native circular radios, no letter badges | **PASS** | `<label>` + `<input type="radio">` with `accent-[#1976D2]`; no bordered option cards, no `(A)` badges. |
@@ -311,7 +311,7 @@ Component tests use `@testing-library/react` + `vitest` imports (globals OFF), `
 | REQ-7.2 | `src/lib/attempts.test.ts` | `buildIntervalMarks` returns 6 buckets, per-bucket attempted/correct/incorrect/net marks, bucket 5 clamp, and `total` = sum |
 | REQ-8.1 | `src/lib/attempts.test.ts` | `persistAttemptRecord` writes local first, then IDB; IDB rejection resolves `false` and still allows navigation; local throw propagates |
 | REQ-5.4 | `src/components/cbt/TestRunner.test.tsx` | `SubmitConfirmModal` shows per-section Answered / Not Answered / Marked / Not Visited |
-| REQ-4.2 | `src/components/cbt/TestRunner.test.tsx` | empty sections are not rendered as tabs; non-empty ones are |
+| REQ-4.2 | `src/components/cbt/TestRunner.test.tsx` | empty sections are not rendered as tabs; non-empty ones are, in the canonical `Mathematics → Physics → Chemistry` tab order (Task 1.16), opening on `Mathematics Single Correct` and advancing flattened `Q1 → Q3 → Q5 → Q7 → Q9 → Q11` across section boundaries |
 | REQ-4.3 | `src/components/cbt/TestRunner.test.tsx` | numerical marking strip renders `+4` and `-1.0` |
 | REQ-4.7 | `src/components/cbt/TestRunner.test.tsx` | header shows a single integer `Q{n}` per section and never a raw `q.id` |
 | REQ-4.5/4.6, 4.8 | `src/components/cbt/TestRunner.test.tsx` | radios + `diagramRef` images render; keypad rejects `1.2.3`, accepts `-1.5`, Clear empties |

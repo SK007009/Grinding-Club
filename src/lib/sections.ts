@@ -20,25 +20,35 @@ export interface RunnerSection {
   maxMarks: number;
 }
 
+/** Canonical NTA tab order: Mathematics → Physics → Chemistry. */
+export const SUBJECT_SECTION_ORDER: Subject[] = [
+  "Mathematics",
+  "Physics",
+  "Chemistry",
+];
+
 const PLAN: Array<{
   id: string;
   subject: Subject;
   part: SectionPart;
   type: QuestionType;
 }> = [
+  { id: "maths-a", subject: "Mathematics", part: "A", type: "single" },
+  { id: "maths-b", subject: "Mathematics", part: "B", type: "numerical" },
   { id: "physics-a", subject: "Physics", part: "A", type: "single" },
   { id: "physics-b", subject: "Physics", part: "B", type: "numerical" },
   { id: "chemistry-a", subject: "Chemistry", part: "A", type: "single" },
   { id: "chemistry-b", subject: "Chemistry", part: "B", type: "numerical" },
-  { id: "maths-a", subject: "Mathematics", part: "A", type: "single" },
-  { id: "maths-b", subject: "Mathematics", part: "B", type: "numerical" },
 ];
 
 /**
  * NTA JEE Main pattern: Section A is single-correct MCQ, Section B is
  * numerical value. Hosted actual papers pass their authored `sections` so the
- * JSON plan (ids, order, 20 + 5 counts) drives the tabs; bundled papers fall
- * back to the standard subject order. Counts stay data-driven.
+ * JSON plan (ids, counts) drives the tabs; bundled papers fall back to the
+ * standard plan. Either way the tabs, the runner's opening section, the
+ * flattened `Save & Next` progression and the submit summary share the one
+ * canonical NTA order: Mathematics → Physics → Chemistry, each subject's
+ * Single Correct before Numerical. Counts stay data-driven.
  */
 export function buildSections(
   questions: Question[],
@@ -60,8 +70,9 @@ export function buildSections(
       }));
 
   const orderedPlan = [...plan].sort((a, b) => {
-    const subjectOrder: Subject[] = ["Physics", "Chemistry", "Mathematics"];
-    const subjectDiff = subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject);
+    const subjectDiff =
+      SUBJECT_SECTION_ORDER.indexOf(a.subject) -
+      SUBJECT_SECTION_ORDER.indexOf(b.subject);
     if (subjectDiff !== 0) return subjectDiff;
     return (a.type === "single" ? 0 : 1) - (b.type === "single" ? 0 : 1);
   });
