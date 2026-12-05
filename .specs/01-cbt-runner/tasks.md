@@ -83,17 +83,19 @@ Harness status: `vitest@^3.2.7`, `jsdom`, `@testing-library/react`, `@testing-li
 
 ## Task 1.10 — Route paper identity guard (A1) + recovery CTA (A2)
 
-- [ ] **Test first:** `src/routes/TestRunner.test.tsx` — with `lib/papers` mocked, navigating from `/test/paper-a` to `/test/paper-b` renders **paper-b's** title (never paper-a); an unknown id renders the recovery screen whose link points to `/pyqs`.
-- [ ] **Implement:** add `paperMatchesTestId(paper, testId)` to `src/lib/papers.ts`; in `src/routes/TestRunner.tsx` reset `paper` when `!paperMatchesTestId(paper, testId)` (and guard the `if (paper)` early return with it), render `<CbtTestRunner key={paper.paperId} … />` so `/test/A` → `/test/B` remounts **all** runner state, and change the recovery `Link` from `/test/sample` to `/pyqs`.
-- [ ] **Regression (C3):** `?fresh=1` while already mounted on the same `testId` still wipes (covered with Task 1.2's `bootExam` tests plus this route test).
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/routes/TestRunner.test.tsx` — with `lib/papers` mocked, navigating from `/test/paper-a` to `/test/paper-b` renders **paper-b's** title (never paper-a); an unknown id renders the recovery screen whose link points to `/pyqs`. Failing first: paper-a stayed rendered, link was `/test/sample` (2 failed).
+- [x] **Implement:** add `paperMatchesTestId(paper, testId)` to `src/lib/papers.ts` (accepts the `sample` alias); in `src/routes/TestRunner.tsx` reset `paper` when `!paperMatchesTestId(paper, testId)` (and guard the `if (paper)` early return/render with it), render `<CbtTestRunner key={paper.paperId} … />` so `/test/A` → `/test/B` remounts **all** runner state, and change the recovery `Link` from `/test/sample` to `/pyqs`.
+- [x] **Regression (C3):** `?fresh=1` while already mounted on the same `testId` still wipes (covered with Task 1.2's `bootExam` tests plus this route test).
+- [x] **Verify:** `npx vitest run` → **59 passed** (11 scoring + 36 session + 9 attempts + 1 runner component + 2 route); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: while the new paper is loading the route renders “Loading paper…” whenever the cached paper does not match the `testId`, so a stale title never flashes; the test-only `paperMatchesTestId` mock mirrors the real guard.
 - Covers REQ-1.4, A1, A2.
 
 ## Task 1.11 — Submit modal per-section 5-state counts
 
-- [ ] **Test first:** `src/components/cbt/TestRunner.test.tsx` — `SubmitConfirmModal` renders, per section, `Answered`, `Not Answered`, `Marked for Review`, `Not Visited` counts that match the supplied `statuses`, plus Total; unattempted row no longer stands in for `Not Answered`.
-- [ ] **Implement:** in `SubmitConfirmModal.tsx`, derive per-section counts from `statuses` (not `hasAnswer`) while keeping the existing Total row.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — `SubmitConfirmModal` renders, per section, `Answered`, `Not Answered`, `Marked for Review`, `Not Visited` counts that match the supplied `statuses`, plus Total; unattempted row no longer stands in for `Not Answered`. Failing first: the old Attempted/Unattempted table rendered 3 cells per row (3 failed / 1 passed).
+- [x] **Implement:** in `SubmitConfirmModal.tsx`, derive per-section counts from `statuses` (not `hasAnswer`) while keeping the existing Total row.
+- [x] **Verify:** `npx vitest run` → **62 passed** (11 scoring + 36 session + 9 attempts + 4 runner component + 2 route); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: the five official states are five **disjoint** columns — `Answered`, `Ans & Marked`, `Not Answered`, `Marked`, `Not Visited` — plus `Total`; `answeredMarked` has its own column (option allowed by the task) so every section's states sum exactly to its total. The summary sentence's “attempted” now counts `answered + answeredMarked` from `statuses`, and the global five-state legend grid is unchanged. `session` stays in the props for the caller but the modal no longer reads `hasAnswer`.
 - Covers REQ-5.4.
 
 ## Task 1.12 — Section tabs render only present sections

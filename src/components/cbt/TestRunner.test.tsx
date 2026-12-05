@@ -1,7 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import type { Paper } from "../../types";
+import type { Paper, Question, QuestionStatus } from "../../types";
+import type { RunnerSection } from "../../lib/sections";
+import { createSession } from "../../lib/session";
+import { SubmitConfirmModal } from "./SubmitConfirmModal";
 
 /**
  * Task 1.6 — a failed submit must be retryable. `submittingRef` is reset
@@ -58,6 +68,7 @@ vi.mock("../../lib/tex", () => ({
 }));
 
 import { CbtTestRunner } from "./TestRunner";
+
 
 const PAPER: Paper = {
   paperId: "paper-1",
@@ -146,5 +157,126 @@ describe("submitTest — a failed submit stays retryable (A3)", () => {
       expect(mocks.saveAttemptRecord).toHaveBeenCalledTimes(2),
     );
     expect(await screen.findByText("Analysis ready")).toBeTruthy();
+  });
+});
+
+describe("SubmitConfirmModal — per-section 5-state counts", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  const questions: Question[] = [
+    { ...PAPER.questions[0], id: "q1" },
+    { ...PAPER.questions[0], id: "q2" },
+    { ...PAPER.questions[0], id: "q3" },
+    {
+      ...PAPER.questions[0],
+      id: "q4",
+      subject: "Mathematics",
+      type: "numerical",
+      options: undefined,
+    },
+  ];
+
+  const sections: RunnerSection[] = [
+    {
+      id: "physics-a",
+      subject: "Physics",
+      part: "A",
+      label: "Physics Single Correct",
+      type: "single",
+      questions: questions.slice(0, 3),
+      startIndex: 0,
+      maxMarks: 12,
+    },
+    {
+      id: "maths-b",
+      subject: "Mathematics",
+      part: "B",
+      label: "Mathematics Numerical",
+      type: "numerical",
+      questions: questions.slice(3),
+      startIndex: 3,
+      maxMarks: 4,
+    },
+  ];
+
+  const statuses: Record<string, QuestionStatus> = {
+    q1: "answeredMarked",
+    q2: "marked",
+    q3: "notAnswered",
+    q4: "answered",
+  };
+
+  function renderModal() {
+    return render(
+      <SubmitConfirmModal
+        paperTitle="JEE Main Test"
+        sections={sections}
+        session={createSession({ ...PAPER, questions })}
+        statuses={statuses}
+        timeLeftSeconds={3600}
+        onCancel={() => {}}
+        onConfirm={() => {}}
+      />,
+    );
+  }
+
+  it("shows per-section Total / Answered / Ans & Marked / Not Answered / Marked / Not Visited", () => {
+    renderModal();
+
+    const physics = screen.getByRole("row", { name: /Physics/ });
+    const cells = within(physics)
+      .getAllByRole("cell")
+      .map((cell) => cell.textContent);
+
+    expect(cells).toEqual([
+      "Physics Single Correct",
+      "3", // Total
+      "0", // Answered
+      "1", // Answered & Marked (q1)
+      "1", // Not Answered (q3)
+      "1", // Marked for Review (q2)
+      "0", // Not Visited
+    ]);
+
+    const maths = screen.getByRole("row", { name: /Mathematics/ });
+    const mathsCells = within(maths)
+      .getAllByRole("cell")
+      .map((cell) => cell.textContent);
+
+    expect(mathsCells).toEqual([
+      "Mathematics Numerical",
+      "1",
+      "1", // q4 answered
+      "0",
+      "0",
+      "0",
+      "0",
+    ]);
+  });
+
+  it("reconciles the five states with the section total", () => {
+    renderModal();
+
+    for (const row of [
+      screen.getByRole("row", { name: /Physics/ }),
+      screen.getByRole("row", { name: /Mathematics/ }),
+    ]) {
+      const values = within(row)
+        .getAllByRole("cell")
+        .slice(1)
+        .map((cell) => Number(cell.textContent));
+      const [total, ...states] = values;
+
+      expect(states.reduce((sum, value) => sum + value, 0)).toBe(total);
+    }
+  });
+
+  it("no longer stands the old Attempted / Unattempted row in for Not Answered", () => {
+    renderModal();
+
+    expect(screen.queryByText("Attempted")).toBeNull();
+    expect(screen.queryByText("Unattempted")).toBeNull();
   });
 });

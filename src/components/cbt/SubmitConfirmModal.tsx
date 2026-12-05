@@ -1,6 +1,5 @@
 import type { QuestionStatus } from "../../types";
 import type { TestSession } from "../../lib/session";
-import { hasAnswer } from "../../lib/session";
 import type { RunnerSection } from "../../lib/sections";
 import { formatCountdown } from "../../lib/format";
 
@@ -14,27 +13,65 @@ interface SubmitConfirmModalProps {
   onConfirm: () => void;
 }
 
+interface SectionStateCounts {
+  label: string;
+  total: number;
+  counts: Record<QuestionStatus, number>;
+}
+
+/**
+ * The five official NTA states as disjoint columns: an answered-and-marked
+ * question counts in its own column, so the columns always reconcile with
+ * the section total and no question is dropped (REQ-5.4).
+ */
+const STATE_COLUMNS: Array<[QuestionStatus, string]> = [
+  ["answered", "Answered"],
+  ["answeredMarked", "Ans & Marked"],
+  ["notAnswered", "Not Answered"],
+  ["marked", "Marked"],
+  ["notVisited", "Not Visited"],
+];
+
+function emptyCounts(): Record<QuestionStatus, number> {
+  return {
+    notVisited: 0,
+    notAnswered: 0,
+    answered: 0,
+    marked: 0,
+    answeredMarked: 0,
+  };
+}
+
+/** Counts from `statuses`, never from `hasAnswer` (design Task 1.11). */
+function countSection(
+  section: RunnerSection,
+  statuses: Record<string, QuestionStatus>,
+): SectionStateCounts {
+  const counts = emptyCounts();
+
+  for (const question of section.questions) {
+    const status = statuses[question.id] ?? "notVisited";
+    counts[status] += 1;
+  }
+
+  return { label: section.label, total: section.questions.length, counts };
+}
+
 export function SubmitConfirmModal({
   paperTitle,
   sections,
-  session,
   statuses,
   timeLeftSeconds,
   onCancel,
   onConfirm,
 }: SubmitConfirmModalProps) {
-  const rows = sections.map((section) => {
-    const attempted = section.questions.filter((question) =>
-      hasAnswer(session, question.id),
-    ).length;
-    return {
-      label: section.label,
-      total: section.questions.length,
-      attempted,
-    };
-  });
+  const rows = sections.map((section) => countSection(section, statuses));
 
-  const attempted = rows.reduce((sum, row) => sum + row.attempted, 0);
+  // Answered-and-marked is still an attempted answer.
+  const attempted = rows.reduce(
+    (sum, row) => sum + row.counts.answered + row.counts.answeredMarked,
+    0,
+  );
   const total = rows.reduce((sum, row) => sum + row.total, 0);
 
   const counts = Object.values(statuses).reduce<Record<string, number>>(
@@ -51,7 +88,7 @@ export function SubmitConfirmModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="submit-title"
-        className="w-full max-w-xl overflow-hidden rounded-sm border border-[#D0D7DE] bg-white shadow-2xl"
+        className="w-full max-w-2xl overflow-hidden rounded-sm border border-[#D0D7DE] bg-white shadow-2xl"
       >
         <div className="flex items-center justify-between bg-[#1976D2] px-4 py-2.5 text-white">
           <h2 id="submit-title" className="text-[13.5px] font-semibold">
@@ -71,32 +108,43 @@ export function SubmitConfirmModal({
             submitting.
           </p>
 
-          <table className="mt-3 w-full border-collapse text-[12.5px]">
-            <thead>
-              <tr className="border-b border-[#D0D7DE] text-left text-[10.5px] uppercase tracking-wide text-slate-500">
-                <th className="py-1.5 font-semibold">Section</th>
-                <th className="py-1.5 text-right font-semibold">Attempted</th>
-                <th className="py-1.5 text-right font-semibold">Unattempted</th>
-                <th className="py-1.5 text-right font-semibold">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.label} className="border-b border-slate-100">
-                  <td className="py-1.5 font-medium text-[#333]">{row.label}</td>
-                  <td className="py-1.5 text-right font-mono text-[#2E7D32]">
-                    {row.attempted}
-                  </td>
-                  <td className="py-1.5 text-right font-mono text-[#C62828]">
-                    {row.total - row.attempted}
-                  </td>
-                  <td className="py-1.5 text-right font-mono text-slate-500">
-                    {row.total}
-                  </td>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-[11.5px]">
+              <thead>
+                <tr className="border-b border-[#D0D7DE] text-left text-[10px] uppercase tracking-wide text-slate-500">
+                  <th className="py-1.5 pr-2 font-semibold">Section</th>
+                  <th className="py-1.5 text-right font-semibold">Total</th>
+                  {STATE_COLUMNS.map(([key, label]) => (
+                    <th key={key} className="py-1.5 text-right font-semibold">
+                      {label}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.label} className="border-b border-slate-100">
+                    <td className="py-1.5 pr-2 font-medium text-[#333]">
+                      {row.label}
+                    </td>
+                    <td className="py-1.5 text-right font-mono font-semibold text-[#222]">
+                      {row.total}
+                    </td>
+                    {STATE_COLUMNS.map(([key]) => (
+                      <td
+                        key={key}
+                        className={`py-1.5 text-right font-mono ${
+                          row.counts[key] > 0 ? "text-[#222]" : "text-slate-400"
+                        }`}
+                      >
+                        {row.counts[key]}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-sm border border-[#D0D7DE] bg-[#F6F8FA] p-2.5 text-[11px] text-[#333] sm:grid-cols-3">
             {(

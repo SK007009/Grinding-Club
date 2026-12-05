@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CbtTestRunner } from "../components/cbt/TestRunner";
 import { useAuth } from "../context/AuthContext";
-import { getPaperById, loadPaperById } from "../lib/papers";
+import {
+  getPaperById,
+  loadPaperById,
+  paperMatchesTestId,
+} from "../lib/papers";
 import type { Paper } from "../types";
 
 export default function TestRunnerRoute() {
@@ -14,11 +18,13 @@ export default function TestRunnerRoute() {
   );
 
   useEffect(() => {
-    if (paper) {
+    if (paperMatchesTestId(paper, testId)) {
       setState("ready");
       return;
     }
 
+    // A cached paper for another testId belongs to another route (A1): it is
+    // never rendered (see the guard below) and the new id is loaded instead.
     let cancelled = false;
     setState("loading");
 
@@ -37,7 +43,8 @@ export default function TestRunnerRoute() {
     };
   }, [testId, paper]);
 
-  if (state === "loading") {
+  // A stale paper must never render while its replacement is loading.
+  if (state === "loading" || (paper && !paperMatchesTestId(paper, testId))) {
     return (
       <div className="nta-exam-scope flex min-h-screen items-center justify-center p-6">
         <p className="text-[13px] text-[#444]">Loading paper…</p>
@@ -53,10 +60,15 @@ export default function TestRunnerRoute() {
     "Guest Aspirant";
 
   // CRITICAL: the NTA exam lives inside its own light-theme scope so the
-  // twilight app styles can never bleed into the CBT interface.
+  // twilight app styles can never bleed into the CBT interface. `key` remounts
+  // the whole runner on a paper change, so no session/refs/timers survive.
   return (
     <div className="nta-exam-scope">
-      <CbtTestRunner paper={paper} candidateName={candidateName} />
+      <CbtTestRunner
+        key={paper.paperId}
+        paper={paper}
+        candidateName={candidateName}
+      />
     </div>
   );
 }
@@ -75,10 +87,10 @@ function TestNotFound({ testId }: { testId?: string }) {
           in <code className="font-mono text-[12px]">src/lib/papers.ts</code>.
         </p>
         <Link
-          to="/test/sample"
+          to="/pyqs"
           className="mt-4 inline-flex rounded bg-[#1976D2] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#1565C0]"
         >
-          Open the sample paper
+          Browse PYQ papers
         </Link>
       </div>
     </div>

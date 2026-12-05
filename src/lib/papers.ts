@@ -27,6 +27,20 @@ export const FEATURED_PAPER = {
 
 const hostedCache = new Map<string, Paper>();
 
+/**
+ * Route guard: a cached paper is only valid for the testId it belongs to,
+ * so `/test/A` → `/test/B` can never keep rendering paper A (A1). The
+ * `sample` alias is accepted because `getPaperById` maps it.
+ */
+export function paperMatchesTestId(
+  paper: Paper | null,
+  testId?: string,
+): boolean {
+  if (!paper || !testId) return false;
+  if (paper.paperId === testId) return true;
+  return testId === "sample" && paper.paperId === SAMPLE_PAPER.paperId;
+}
+
 /** Synchronous registry: bundled sample + PDF imports only. */
 export function getPaperById(testId: string | undefined): Paper | null {
   if (!testId) return null;
