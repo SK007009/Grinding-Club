@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { SAMPLE_PAPER } from "../lib/pyq";
 import { quotaFromProfile } from "../lib/supabase";
 import { latestAttemptForTest, latestAttemptRecord } from "../lib/attempts";
+import { enterFullscreen } from "../lib/fullscreen";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -76,7 +77,10 @@ export default function Dashboard() {
             <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-twilight-line pt-5">
               <button
                 type="button"
-                onClick={() => navigate(`/test/${SAMPLE_PAPER.paperId}?fresh=1`)}
+                onClick={() => {
+                  void enterFullscreen();
+                  navigate(`/test/${SAMPLE_PAPER.paperId}?fresh=1`);
+                }}
                 className="cbt-btn-primary"
               >
                 Start Test

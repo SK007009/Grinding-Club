@@ -124,6 +124,14 @@ export interface AttemptRecord extends AttemptTelemetry {
   timings: Record<string, number>;
   /** Submitted snapshot: enough to rebuild every question verdict offline. */
   session: TestSession;
+  /** Live shift benchmark fetched for the dashed 99%ile line. */
+  p99Score?: number | null;
+  p95Score?: number | null;
+  p90Score?: number | null;
+  p99SourceTitle?: string | null;
+  p99SourceUrl?: string | null;
+  p99IsEstimated?: boolean;
+  p99ShiftKey?: string | null;
 }
 
 export function createAttemptId(): string {
@@ -352,7 +360,8 @@ export function toNewTestAttempt(record: AttemptRecord): NewTestAttempt {
     score: record.score,
     max_score: record.maxScore,
     accuracy: record.accuracy,
-    responses_json: { ...telemetry },
+    // testId lets synced cloud attempts be matched to their paper.
+    responses_json: { ...telemetry, testId: record.testId },
   };
 }
 

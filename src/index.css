@@ -264,6 +264,7 @@
   color: #222222;
   color-scheme: light;
   isolation: isolate;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
 }
 
 /* --------------------------------------------------------------------------
@@ -450,5 +451,229 @@
   .scene-arch-glow,
   .hero-scroll-line {
     animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Test · Analyse · Repeat product showcase
+   All motion is GPU-friendly where possible and is disabled by the component
+   when prefers-reduced-motion is active.
+   -------------------------------------------------------------------------- */
+@keyframes phaseEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes phaseExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.phase-enter {
+  animation: phaseEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.phase-exit {
+  pointer-events: none;
+  animation: phaseExit 420ms ease both;
+}
+
+@keyframes phaseFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-phase-fill {
+  transform-origin: left;
+  animation-name: phaseFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes ntaPointerGlide {
+  0%,
+  20% {
+    left: 40%;
+    top: 23%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  24% {
+    opacity: 1;
+  }
+  30%,
+  46% {
+    left: 78%;
+    top: 33%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  52%,
+  68% {
+    left: 78%;
+    top: 86%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  78%,
+  100% {
+    left: 78%;
+    top: 86%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+.nta-pointer {
+  animation: ntaPointerGlide 4.2s ease-in-out infinite;
+}
+
+@keyframes ntaRadioFill {
+  0%,
+  22% {
+    background-color: #ffffff;
+    border-color: #7a90a8;
+    box-shadow: inset 0 0 0 1.5px #7a90a8;
+  }
+  28%,
+  100% {
+    background-color: #1976d2;
+    border-color: #1976d2;
+    box-shadow: inset 0 0 0 3px #ffffff;
+  }
+}
+
+.nta-option-dot {
+  animation: ntaRadioFill 4.2s ease-in-out infinite;
+}
+
+@keyframes ntaSavePulse {
+  0%,
+  48% {
+    transform: scale(1);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+  }
+  54% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 6px rgba(25, 118, 210, 0.16);
+  }
+  62%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+  }
+}
+
+.nta-save {
+  animation: ntaSavePulse 4.2s ease-in-out infinite;
+}
+
+@keyframes ntaQ1Answer {
+  0%,
+  48% {
+    background-color: #e53935;
+    border-color: #e53935;
+  }
+  56%,
+  100% {
+    background-color: #4caf50;
+    border-color: #4caf50;
+  }
+}
+
+.nta-q1 {
+  animation: ntaQ1Answer 4.2s ease-in-out infinite;
+}
+
+@keyframes ntaQ2Focus {
+  0%,
+  68% {
+    box-shadow: none;
+  }
+  76%,
+  100% {
+    box-shadow: 0 0 0 1.5px #1976d2;
+  }
+}
+
+.nta-q2 {
+  animation: ntaQ2Focus 4.2s ease-in-out infinite;
+}
+
+@keyframes analysisScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -52%, 0);
+  }
+}
+
+.analysis-scroll {
+  will-change: transform;
+  animation: analysisScroll 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@keyframes analysisThumb {
+  from {
+    top: 5px;
+  }
+  to {
+    top: calc(100% - 45px);
+  }
+}
+
+.analysis-thumb {
+  animation: analysisThumb 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@keyframes growthBar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.growth-bar {
+  transform-origin: bottom;
+  will-change: transform;
+  animation: growthBar 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase-enter,
+  .phase-exit,
+  .animate-phase-fill,
+  .nta-pointer,
+  .nta-option-dot,
+  .nta-save,
+  .nta-q1,
+  .nta-q2,
+  .analysis-scroll,
+  .analysis-thumb,
+  .growth-bar {
+    animation: none !important;
+  }
+
+  .phase-enter,
+  .phase-exit {
+    opacity: 1;
+    transform: none;
   }
 }

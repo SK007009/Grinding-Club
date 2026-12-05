@@ -39,21 +39,9 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1400px] items-center gap-4 px-5 py-3.5">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-twilight-gold/40 bg-twilight-gold/5">
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden
-              className="h-4 w-4 fill-none stroke-twilight-gold"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            >
-              <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-              <path d="M4 20h16" />
-            </svg>
-          </span>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.34em] text-twilight-ink">
-            JEE CBT
+        <Link to="/" className="flex shrink-0 items-center">
+          <span className="whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.2em] text-twilight-ink sm:text-sm md:text-base">
+            GRINDER'S CLUB
           </span>
         </Link>
 
@@ -63,7 +51,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `text-[10.5px] font-medium uppercase tracking-[0.24em] transition-colors ${
+                `text-sm font-bold uppercase tracking-[0.18em] transition-colors md:text-base ${
                   isActive
                     ? "text-twilight-gold"
                     : "text-twilight-muted hover:text-twilight-ink"
@@ -76,7 +64,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <button
             type="button"
             onClick={() => showPaywall("cloud_sync")}
-            className="text-[10.5px] font-medium uppercase tracking-[0.24em] text-twilight-muted transition-colors hover:text-twilight-ink"
+            className="text-sm font-bold uppercase tracking-[0.18em] text-twilight-muted transition-colors hover:text-twilight-ink md:text-base"
           >
             PRICING
           </button>
@@ -93,7 +81,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-twilight-gold/15 text-[10px] font-semibold uppercase text-twilight-gold">
                 {name.slice(0, 1)}
               </span>
-              <span className="max-w-[110px] truncate text-[11.5px] text-twilight-ink">
+              <span className="max-w-[130px] truncate text-sm font-bold text-twilight-ink md:text-base">
                 {name}
               </span>
               <span
@@ -110,7 +98,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             <button
               type="button"
               onClick={() => openAuthModal("signin")}
-              className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-twilight-gold transition-colors hover:text-twilight-gold-hover"
+              className="text-sm font-bold uppercase tracking-[0.18em] text-twilight-gold transition-colors hover:text-twilight-gold-hover md:text-base"
             >
               SIGN IN
             </button>

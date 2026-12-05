@@ -1,19 +1,19 @@
 import { useNavigate } from "react-router-dom";
-import { ArchwayHeroScene } from "../components/landing/ArchwayHeroScene";
+import { TestAnalyseRepeatShowcase } from "../components/landing/TestAnalyseRepeatShowcase";
 import { SiteHeader } from "../components/layout/SiteHeader";
 
 const FEATURES = [
   {
-    title: "NTA CBT Fidelity",
-    copy: "Rehearse in the exact exam shell — the 3-hour clock, section palettes, reviewed answers and the five official state shapes.",
+    title: "NTA CBT INTERFACE",
+    copy: "Practice in the exact JEE Main exam screen with the 3-hour timer, question palette, and section layout so exam day feels familiar.",
   },
   {
-    title: "PYQ Archive",
-    copy: "Every JEE Main session in chunked, CDN-cached archives. Zero database egress, instant cold starts, offline-friendly review.",
+    title: "PREVIOUS YEAR PAPERS",
+    copy: "Solve real past JEE Main shifts under timed exam conditions and track your score, accuracy, and weak areas.",
   },
   {
-    title: "Custom PDF-to-CBT Engine",
-    copy: "Drop any coaching paper. Vision AI extracts the questions, you fix the LaTeX and crop diagrams, then launch a timed test.",
+    title: "CUSTOM PDF TO TEST",
+    copy: "Turn any coaching sheet or test PDF into a timed CBT mock test in seconds and review every mistake afterward.",
   },
 ];
 
@@ -25,19 +25,15 @@ export default function LandingPage() {
       <SiteHeader overlay />
 
       {/* Hero */}
-      <section className="relative flex min-h-screen items-center overflow-hidden">
-        <ArchwayHeroScene />
-
+      <section className="relative flex min-h-[calc(100vh-80px)] items-center overflow-hidden">
         {/* Left legibility wash for the editorial column */}
         <div className="hero-wash pointer-events-none absolute inset-0" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-24 pt-28">
-          <div className="max-w-[580px] lg:w-[42%]">
-            <p className="text-[9.5px] font-medium uppercase tracking-[0.4em] text-twilight-gold/80">
-              JEE Main · Computer Based Test
-            </p>
-
-            <h1 className="mt-6 font-display text-[44px] font-light leading-[1.04] tracking-[-0.035em] sm:text-[56px] xl:text-[66px]">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="max-w-[580px]">
+            <h1 className="font-display text-[44px] font-light leading-[1.04] tracking-[-0.035em] sm:text-[56px] xl:text-[66px]">
               <span className="block text-twilight-ink">Step through</span>
               <span className="hero-gold block text-twilight-gold">
                 to 99%ile &amp; your dream NIT.
@@ -66,12 +62,11 @@ export default function LandingPage() {
                 Get Started
               </span>
             </button>
+              </div>
+            </div>
 
-            <div className="mt-14 flex items-center gap-3">
-              <span className="text-[8.5px] font-medium uppercase tracking-[0.4em] text-twilight-muted">
-                Scroll
-              </span>
-              <span className="hero-scroll-line h-12 w-px bg-gradient-to-b from-twilight-gold/70 to-transparent" />
+            <div className="lg:col-span-7">
+              <TestAnalyseRepeatShowcase />
             </div>
           </div>
         </div>
@@ -85,8 +80,8 @@ export default function LandingPage() {
         <div className="mx-auto max-w-[1200px]">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[9px] font-medium uppercase tracking-[0.4em] text-twilight-gold/70">
-                Built for serious aspirants
+              <p className="text-xl font-bold uppercase tracking-[0.18em] text-twilight-gold/70 md:text-2xl">
+                BUILT FOR SERIOUS ASPIRANTS
               </p>
               <h2 className="mt-3 font-display text-[24px] font-light tracking-[-0.02em] text-twilight-ink sm:text-[30px]">
                 Three tools. One exam-ready loop.
@@ -99,9 +94,8 @@ export default function LandingPage() {
             {FEATURES.map((feature, index) => (
               <article
                 key={feature.title}
-                className="glass-card group relative overflow-hidden p-6 transition-all duration-300 hover:border-twilight-gold/35"
+                className="group relative overflow-hidden border-transparent bg-transparent p-6 shadow-none transition-all duration-300"
               >
-                <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-twilight-gold/5 blur-2xl transition-opacity group-hover:opacity-100" />
                 <span className="font-mono text-[10px] tracking-[0.2em] text-twilight-gold/70">
                   0{index + 1}
                 </span>

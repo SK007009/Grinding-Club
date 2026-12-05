@@ -1,11 +1,64 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { FEATURED_PAPER } from "../lib/papers";
 import { latestAttemptForTest } from "../lib/attempts";
+import { enterFullscreen } from "../lib/fullscreen";
+import { listTestAttempts, type TestAttempt } from "../lib/supabase";
+import { useAuth } from "../context/AuthContext";
+
+/** Cloud attempts carry the local test id inside responses_json. */
+function cloudAttemptTestId(attempt: TestAttempt): string | undefined {
+  const payload = attempt.responses_json as
+    | { testId?: unknown }
+    | unknown[]
+    | null;
+  if (payload && !Array.isArray(payload) && typeof payload === "object") {
+    return typeof payload.testId === "string" ? payload.testId : undefined;
+  }
+  return undefined;
+}
+
+function cloudAttemptMatches(attempt: TestAttempt, testId: string): boolean {
+  return (
+    cloudAttemptTestId(attempt) === testId ||
+    attempt.test_title === FEATURED_PAPER.title
+  );
+}
 
 export default function PyqBank() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const latestAttempt = latestAttemptForTest(FEATURED_PAPER.paperId);
+  const [cloudAttemptId, setCloudAttemptId] = useState<string | null>(null);
+
+  // Cloud-synced attempts are another source of truth for Pro users.
+  useEffect(() => {
+    if (!user?.id) {
+      setCloudAttemptId(null);
+      return;
+    }
+
+    let active = true;
+    listTestAttempts(user.id)
+      .then((attempts) => {
+        if (!active) return;
+        const match = attempts.find((attempt) =>
+          cloudAttemptMatches(attempt, FEATURED_PAPER.paperId),
+        );
+        setCloudAttemptId(match?.id ?? null);
+      })
+      .catch(() => {
+        // Offline/RLS: the local attempt history still drives the freeze.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
+
+  const attempted = Boolean(latestAttempt) || Boolean(cloudAttemptId);
+  const analysisAttemptId = latestAttempt?.attemptId ?? cloudAttemptId;
 
   return (
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
@@ -19,24 +72,16 @@ export default function PyqBank() {
           Previous year papers, inside the real exam shell.
         </h1>
         <p className="mt-4 max-w-xl text-[13px] leading-7 text-twilight-muted">
-          Chunked archives stream from the CDN, never from Supabase. Pick a paper
-          and rehearse the full NTA interface as a guest or signed in.
+          Pick a previous year paper and practice under real JEE Main exam
+          conditions.
         </p>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article className="glass-card p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-twilight-gold/70">
-                  JEE Main · 2026 · 2nd April Shift 1
-                </p>
-                <h2 className="mt-2 text-[17px] font-medium leading-6 text-twilight-ink">
-                  {FEATURED_PAPER.title}
-                </h2>
-              </div>
-              <span className="rounded-full border border-twilight-line px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-twilight-muted">
-                Actual paper · Free · Guest OK
-              </span>
+            <div>
+              <h2 className="text-[17px] font-medium leading-6 text-twilight-ink">
+                {FEATURED_PAPER.title}
+              </h2>
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -75,58 +120,55 @@ export default function PyqBank() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-twilight-line pt-5">
-              <button
-                type="button"
-                onClick={() => navigate(`/test/${FEATURED_PAPER.paperId}?fresh=1`)}
-                className="cbt-btn-primary"
-              >
-                Start Test →
-              </button>
-              {latestAttempt && (
+              {attempted ? (
                 <button
                   type="button"
-                  onClick={() => navigate(`/analysis/${latestAttempt.attemptId}`)}
+                  disabled
+                  aria-disabled="true"
+                  className="cbt-btn-secondary cursor-not-allowed opacity-60"
+                >
+                  <span aria-hidden className="mr-1.5">
+                    ✓
+                  </span>
+                  Attempted
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void enterFullscreen();
+                    navigate(`/test/${FEATURED_PAPER.paperId}?fresh=1`);
+                  }}
+                  className="cbt-btn-primary"
+                >
+                  Start Test →
+                </button>
+              )}
+              {analysisAttemptId && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/analysis/${analysisAttemptId}`)}
                   className="cbt-btn-secondary"
                 >
                   View Analysis
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => navigate("/upload-pdf")}
-                className="cbt-btn-secondary"
-              >
-                Build from a PDF instead
-              </button>
-              <span className="text-[10.5px] text-twilight-muted/70">
-                No sign-in required for PYQ mocks
-              </span>
             </div>
           </article>
 
-          <aside className="space-y-4">
-            <div className="glass-card p-5">
-              <h3 className="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-twilight-gold/80">
-                Archive pipeline
-              </h3>
-              <ul className="mt-3 space-y-2 text-[11.5px] leading-5 text-twilight-muted">
-                <li>· Static JSON chunks on Cloudflare R2</li>
-                <li>· Immutable edge caching, zero DB reads</li>
-                <li>· One chunk per subject section</li>
-                <li>· New sessions appear via manifest</li>
-              </ul>
-            </div>
-            <div className="glass-card p-5">
-              <h3 className="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-twilight-gold/80">
+          <aside>
+            <div className="glass-card p-7">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.26em] text-twilight-gold/80">
                 Want your own paper?
               </h3>
-              <p className="mt-2 text-[11.5px] leading-5 text-twilight-muted">
-                Convert a coaching PDF into a timed CBT with the vision extractor.
+              <p className="mt-3 text-[13px] leading-6 text-twilight-muted">
+                Upload any coaching test PDF and turn it into a timed JEE Main
+                mock test.
               </p>
               <button
                 type="button"
                 onClick={() => navigate("/upload-pdf")}
-                className="cbt-btn-secondary mt-3 w-full"
+                className="cbt-btn-primary mt-5 w-full"
               >
                 PDF to CBT
               </button>

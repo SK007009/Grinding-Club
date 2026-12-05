@@ -17,17 +17,28 @@ import {
   type RunnerSection,
 } from "../../lib/sections";
 import {
+  bootExam,
+  canTick,
   clearSession,
   createSession,
   deriveStatus,
   emptyIntervals,
   intervalBucket,
   loadSession,
+  parseFreshFlag,
   saveSession,
+  shouldAutoSubmit,
+  stripFreshFlag,
   subjectsFromIntervals,
+  type ExamPhase,
   type TestSession,
 } from "../../lib/session";
 import { saveMistakesFromAttempt } from "../../lib/mistakesStore";
+import {
+  exitFullscreen,
+  isFullscreen,
+  toggleFullscreen,
+} from "../../lib/fullscreen";
 import { NumericKeypad } from "./NumericKeypad";
 import { QuestionPalette } from "./QuestionPalette";
 import { SubmitConfirmModal } from "./SubmitConfirmModal";
@@ -40,8 +51,6 @@ interface CbtTestRunnerProps {
 
 const HEADER_BG = "#222222";
 const NTA_BLUE = "#1976D2";
-
-type TestPhase = "loading" | "ready" | "running" | "submitting" | "submitted";
 
 /** Exam seconds elapsed since the paper started (absolute, refresh-safe). */
 function elapsedSeconds(startedAt: number): number {
@@ -74,7 +83,7 @@ export function CbtTestRunner({
   );
   const orderedQuestions = useMemo(() => flattenSections(sections), [sections]);
 
-  const [phase, setPhase] = useState<TestPhase>("loading");
+  const [phase, setPhase] = useState<ExamPhase>("loading");
   const [session, setSession] = useState<TestSession | null>(null);
   // null until the paper is ready: nothing can tick before the exam exists.
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
@@ -84,41 +93,63 @@ export function CbtTestRunner({
   const [fontScale, setFontScale] = useState(1);
   const [magnified, setMagnified] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false);
   const answerRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
 
-  // Bootstrap the attempt exactly once: fresh runs clear stale state, otherwise
-  // a live session asks the candidate before hydrating.
   useEffect(() => {
-    if (session || resumeCandidate) return;
-
-    const fresh = new URLSearchParams(location.search).get("fresh") === "1";
-    if (fresh) {
-      clearSession(paper.paperId);
-      // Consume the flag so a later refresh can offer Resume instead of wiping.
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-
-    const stored = fresh ? null : loadSession(paper.paperId);
-    if (stored?.status === "active") {
-      const remaining = Math.max(
-        0,
-        Math.round((stored.endsAt - Date.now()) / 1000),
+    const syncFullScreen = () => setFullScreen(isFullscreen());
+    const events = [
+      "fullscreenchange",
+      "webkitfullscreenchange",
+      "mozfullscreenchange",
+      "MSFullscreenChange",
+    ];
+    events.forEach((event) =>
+      document.addEventListener(event, syncFullScreen),
+    );
+    syncFullScreen();
+    return () =>
+      events.forEach((event) =>
+        document.removeEventListener(event, syncFullScreen),
       );
-      if (remaining > 0) {
-        setResumeCandidate(stored);
-        setTimeLeft(remaining);
-        setPhase("ready");
-        return;
-      }
-      clearSession(paper.paperId);
-    }
+  }, []);
 
-    const created = createSession(paper);
-    setSession(created);
-    setTimeLeft(created.remainingSeconds);
-    setPhase("running");
-  }, [session, resumeCandidate, paper, location.search]);
+  // Bootstrap the attempt: `?fresh=1` wipes even when a run is already mounted,
+  // otherwise a live session asks the candidate before hydrating.
+  useEffect(() => {
+    const fresh = parseFreshFlag(location.search);
+    if (!fresh && (session || resumeCandidate)) return;
+
+    const boot = bootExam({
+      paper,
+      search: location.search,
+      now: Date.now(),
+      readSession: loadSession,
+    });
+
+    if (fresh) {
+      // Consume ONLY the flag: every other query param survives the refresh.
+      navigate(
+        { pathname: location.pathname, search: stripFreshFlag(location.search) },
+        { replace: true },
+      );
+    }
+    if (boot.wiped) clearSession(paper.paperId);
+
+    setResumeCandidate(boot.phase === "ready" ? boot.session : null);
+    setSession(boot.phase === "running" ? boot.session : null);
+    setTimeLeft(boot.timeLeft);
+    setPhase(boot.phase);
+  }, [
+    session,
+    resumeCandidate,
+    paper,
+    location.pathname,
+    location.search,
+    navigate,
+  ]);
 
   // Persist ONLY live, unexpired runs under cbt_active_<testId>.
   useEffect(() => {
@@ -131,15 +162,21 @@ export function CbtTestRunner({
   // Countdown exists only while phase === "running".
   useEffect(() => {
     if (
-      phase !== "running" ||
-      orderedQuestions.length === 0 ||
-      !session ||
-      timeLeft === null
+      !canTick({
+        phase,
+        session,
+        timeLeft,
+        questionCount: orderedQuestions.length,
+      })
     ) {
       return;
     }
 
-    const endsAt = session.endsAt;
+    // `canTick` already rejects a null session; narrow it for this closure.
+    const liveSession = session;
+    if (!liveSession) return;
+
+    const endsAt = liveSession.endsAt;
     const timer = window.setInterval(() => {
       const remaining = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
       setTimeLeft(remaining);
@@ -367,15 +404,18 @@ export function CbtTestRunner({
     setSession(finalSession);
     setTimeLeft(finalSession.remainingSeconds);
     setPhase("submitted");
+    await exitFullscreen();
     navigate(`/analysis/${record.attemptId}`, { replace: true });
   }, [session, phase, paper, profile, navigate]);
 
   // Auto-submit only from a live, fully-loaded run.
   useEffect(() => {
     if (
-      phase === "running" &&
-      timeLeft === 0 &&
-      orderedQuestions.length > 0
+      shouldAutoSubmit({
+        phase,
+        timeLeft,
+        questionCount: orderedQuestions.length,
+      })
     ) {
       void submitTest();
     }
@@ -427,6 +467,10 @@ export function CbtTestRunner({
   const switchSection = (section: RunnerSection) => {
     if (section.questions.length === 0) return;
     goTo(section.startIndex);
+  };
+
+  const scrollTabs = (direction: number) => {
+    tabsRef.current?.scrollBy({ left: direction * 220, behavior: "smooth" });
   };
 
   if (phase === "ready" && resumeCandidate) {
@@ -544,13 +588,55 @@ export function CbtTestRunner({
             >
               <span aria-hidden>⌕</span> Screen Magnifier
             </button>
+
+            <button
+              type="button"
+              onClick={() => void toggleFullscreen()}
+              aria-pressed={fullScreen}
+              className="flex items-center gap-1.5 rounded border border-white/25 bg-white/10 px-2 py-1 font-semibold text-white/85 hover:bg-white/20"
+            >
+              {fullScreen ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 4v5H4" />
+                  <path d="M15 20v-5h5" />
+                  <path d="M20 9h-5V4" />
+                  <path d="M4 15h5v5" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 9V4h5" />
+                  <path d="M20 15v5h-5" />
+                  <path d="M15 4h5v5" />
+                  <path d="M9 20H4v-5" />
+                </svg>
+              )}
+              {fullScreen ? "Exit Full Screen" : "Full Screen"}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Sub-bar */}
+      {/* Blue exam badge row */}
       <div className="border-b border-[#D0D7DE] bg-white">
-        <div className="mx-auto flex w-full max-w-[1400px] items-center gap-3 px-4 py-2">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-3 px-4 py-2">
           <span
             className="rounded-full px-3 py-1 text-[11.5px] font-semibold text-white"
             style={{ backgroundColor: NTA_BLUE }}
@@ -561,8 +647,15 @@ export function CbtTestRunner({
             {candidateName}
             {rollNumber ? ` · ${rollNumber}` : ""}
           </span>
+        </div>
+      </div>
+
+      {/* Sections + Time Left */}
+      <div className="border-b border-[#D0D7DE] bg-white">
+        <div className="mx-auto flex w-full max-w-[1400px] items-center gap-3 px-4 py-1.5">
+          <span className="text-[13px] font-bold text-[#222]">Sections</span>
           <span
-            className={`ml-auto font-mono text-[13px] font-semibold ${
+            className={`ml-auto font-mono text-[13px] font-bold ${
               secondsLeft <= 300 ? "text-[#E53935]" : "text-[#222]"
             }`}
           >
@@ -571,44 +664,64 @@ export function CbtTestRunner({
         </div>
       </div>
 
-      {/* Six-tab section strip */}
-      <div className="border-b border-[#D0D7DE] bg-[#F6F8FA]">
-        <div className="mx-auto flex w-full max-w-[1400px] gap-2 overflow-x-auto px-4 py-2">
-          {sections.map((section) => {
-            const active = section.id === currentSection.id;
-            const tooltip = `${section.questions.length} question${
-              section.questions.length === 1 ? "" : "s"
-            } · Maximum ${section.maxMarks} marks · +4 / −1`;
+      {/* Rectangular section tabs with scroll arrows */}
+      <div className="border-b border-[#D0D7DE] bg-white">
+        <div className="mx-auto flex w-full max-w-[1400px] items-center gap-1.5 px-2 py-1.5">
+          <button
+            type="button"
+            onClick={() => scrollTabs(-1)}
+            aria-label="Scroll sections left"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[#C8D6E5] bg-white text-[14px] font-bold text-[#1976D2] hover:bg-[#F1F7FC]"
+          >
+            ‹
+          </button>
+          <div
+            ref={tabsRef}
+            className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto scroll-smooth"
+          >
+            {sections.map((section) => {
+              const active = section.id === currentSection.id;
+              const tooltip = `${section.questions.length} question${
+                section.questions.length === 1 ? "" : "s"
+              } · Maximum ${section.maxMarks} marks · +4 / −1`;
 
-            return (
-              <button
-                key={section.id}
-                type="button"
-                onClick={() => switchSection(section)}
-                disabled={section.questions.length === 0}
-                aria-current={active ? "page" : undefined}
-                title={tooltip}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                  active
-                    ? "text-white"
-                    : "border-[#D0D7DE] bg-white text-[#1976D2] hover:bg-[#E6F3FA]"
-                }`}
-                style={active ? { backgroundColor: NTA_BLUE, borderColor: NTA_BLUE } : undefined}
-              >
-                {section.label}
-                <span
-                  aria-label={tooltip}
-                  className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border text-[8px] font-bold leading-none ${
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => switchSection(section)}
+                  disabled={section.questions.length === 0}
+                  aria-current={active ? "page" : undefined}
+                  title={tooltip}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1 text-[11.5px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                     active
-                      ? "border-white/70 text-white"
-                      : "border-[#1976D2]/60 text-[#1976D2]"
+                      ? "border-[#1976D2] bg-[#1976D2] font-bold text-white"
+                      : "border-[#C8D6E5] bg-white font-medium text-[#1976D2] hover:bg-[#F1F7FC]"
                   }`}
                 >
-                  i
-                </span>
-              </button>
-            );
-          })}
+                  {section.label}
+                  <span
+                    aria-label={tooltip}
+                    className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border text-[8px] font-bold leading-none ${
+                      active
+                        ? "border-white/80 text-white"
+                        : "border-[#1976D2]/60 text-[#1976D2]"
+                    }`}
+                  >
+                    i
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => scrollTabs(1)}
+            aria-label="Scroll sections right"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[#C8D6E5] bg-white text-[14px] font-bold text-[#1976D2] hover:bg-[#F1F7FC]"
+          >
+            ›
+          </button>
         </div>
       </div>
 
@@ -620,22 +733,25 @@ export function CbtTestRunner({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D0D7DE] px-3 py-2 text-[11.5px] text-[#444]">
               <span>
                 Question Type:{" "}
-                <strong className="font-semibold text-[#222]">
-                  {currentQuestion.type === "single" ? "Multiple Choice" : "Numerical Value"}
+                <strong className="font-bold text-[#222]">
+                  {currentQuestion.type === "single" ? "Single Correct" : "Numerical"}
                 </strong>
               </span>
               <span>
-                Marks for correct answer: <strong className="text-[#2E7D32]">+4</strong>{" "}
-                | Negative Marks: <strong className="text-[#C62828]">1</strong>
+                Marks for correct answer:{" "}
+                <strong className="font-bold text-[#16A34A]">
+                  {currentQuestion.type === "single" ? "+4" : "4"}
+                </strong>{" "}
+                | Negative Marks: <strong className="font-bold text-[#DC2626]">-1.0</strong>
               </span>
             </div>
 
             {/* Question number / bookmark / scroll */}
             <div className="flex flex-wrap items-center gap-2 border-b border-[#D0D7DE] px-3 py-2">
-              <h2 className="text-[13px] font-bold text-[#222]">
+              <h2 className="flex items-baseline gap-1.5 text-[13px] font-bold text-[#222]">
                 Question No. {localIndex + 1}
-                <span className="ml-1.5 text-[11px] font-normal text-slate-400">
-                  / {currentSection.questions.length}
+                <span className="text-[11px] font-normal text-slate-400">
+                  #q{localIndex + 1}
                 </span>
               </h2>
 
@@ -643,10 +759,10 @@ export function CbtTestRunner({
                 type="button"
                 onClick={toggleBookmark}
                 aria-pressed={Boolean(session.marked[currentQuestion.id])}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                className={`rounded-[3px] border px-2 py-0.5 text-[10.5px] font-medium transition-colors ${
                   session.marked[currentQuestion.id]
                     ? "border-[#673AB7] bg-[#673AB7] text-white"
-                    : "border-[#D0D7DE] bg-white text-[#673AB7] hover:bg-[#F3EEFB]"
+                    : "border-[#D0D7DE] bg-white text-slate-500 hover:bg-[#F6F8FA]"
                 }`}
               >
                 {session.marked[currentQuestion.id] ? "Bookmarked" : "Bookmark"}
@@ -667,32 +783,89 @@ export function CbtTestRunner({
 
             {/* Instruction card + question body */}
             <div className="px-3 py-3">
-              <div className="overflow-hidden rounded-sm border border-[#D0D7DE]">
+              <div className="rounded-none border border-[#4A4A4A] bg-white">
                 <button
                   type="button"
                   onClick={() => setInstructionOpen((value) => !value)}
                   aria-expanded={instructionOpen}
-                  className="flex w-full items-center justify-between gap-2 bg-[#F6F8FA] px-3 py-2 text-left"
+                  className="relative flex w-full items-center justify-center px-9 py-2 text-center"
                 >
-                  <span className="text-[12px] font-semibold text-[#222]">
+                  <span className="text-[12.5px] font-bold text-[#222]">
                     {currentSection.label} (Maximum Marks: {currentSection.maxMarks})
                   </span>
-                  <span aria-hidden className="text-[11px] text-[#1D5B96]">
+                  <span aria-hidden className="absolute right-2 top-1.5 text-[11px] text-[#666]">
                     {instructionOpen ? "▴" : "▾"}
                   </span>
                 </button>
                 {instructionOpen && (
-                  <ul className="list-disc space-y-1 px-7 py-2 text-[11.5px] leading-5 text-[#444]">
-                    <li>
-                      {currentSection.type === "single"
-                        ? "Each question has four options. Only one option is correct."
-                        : "Enter the numerical value using the on-screen keypad. Only digits, a decimal point and a minus sign are allowed."}
-                    </li>
-                    <li>
-                      Marking scheme: +4 for every correct answer, −1 for every
-                      incorrect answer.
-                    </li>
-                    <li>Unattempted questions score 0. All questions are compulsory.</li>
+                  <ul className="list-disc space-y-1 px-7 pb-3 pt-1 text-[11.5px] leading-5 text-[#222]">
+                    {currentSection.type === "single" ? (
+                      <>
+                        <li>
+                          This section contains{" "}
+                          <strong>{currentSection.questions.length}</strong> questions.
+                        </li>
+                        <li>
+                          Each question has 4 options A, B, C, D.{" "}
+                          <strong>ONLY ONE</strong> of these 4 options is the correct
+                          answer.
+                        </li>
+                        <li>
+                          For each question, choose the option corresponding to the
+                          correct answer.
+                        </li>
+                        <li>
+                          Answer to each question will be evaluated{" "}
+                          <u>according to the following marking scheme</u>:
+                          <div className="mt-1 space-y-0.5 pl-6 italic">
+                            <p>
+                              Full Marks : <strong>+4</strong> If{" "}
+                              <strong>ONLY</strong> the correct option is chosen
+                            </p>
+                            <p>
+                              Zero Marks : <strong>0</strong> If the question is
+                              unanswered
+                            </p>
+                            <p>
+                              Negative Marks : <strong>-1</strong> In all other cases.
+                            </p>
+                          </div>
+                        </li>
+                      </>
+                    ) : (
+                      <>
+                        <li>
+                          This section contains{" "}
+                          <strong>{currentSection.questions.length}</strong> questions.
+                        </li>
+                        <li>
+                          The answer to each question is a{" "}
+                          <strong>NUMERICAL VALUE</strong>.
+                        </li>
+                        <li>
+                          Enter the correct numerical value using the on-screen
+                          virtual numeric keypad.
+                        </li>
+                        <li>
+                          Answer to each question will be evaluated{" "}
+                          <u>according to the following marking scheme</u>:
+                          <div className="mt-1 space-y-0.5 pl-6 italic">
+                            <p>
+                              Full Marks : <strong>+4</strong> If{" "}
+                              <strong>ONLY</strong> the correct numerical value is
+                              entered
+                            </p>
+                            <p>
+                              Zero Marks : <strong>0</strong> If the question is
+                              unanswered
+                            </p>
+                            <p>
+                              Negative Marks : <strong>-1</strong> In all other cases.
+                            </p>
+                          </div>
+                        </li>
+                      </>
+                    )}
                   </ul>
                 )}
               </div>
@@ -724,21 +897,14 @@ export function CbtTestRunner({
 
                 <div ref={answerRef} className="mt-4 scroll-mt-4">
                   {currentQuestion.type === "single" ? (
-                    <fieldset className="space-y-2" aria-label="Answer options">
-                      <legend className="mb-1.5 text-[11.5px] font-semibold text-[#444]">
-                        Choose the correct option
-                      </legend>
+                    <fieldset aria-label="Answer options">
                       {(currentQuestion.options ?? []).map((option) => {
                         const selected =
                           session.answers[currentQuestion.id] === option.id;
                         return (
                           <label
                             key={option.id}
-                            className={`flex cursor-pointer items-start gap-3 rounded-[3px] border px-3 py-2 transition-colors ${
-                              selected
-                                ? "border-[#4CAF50] bg-[#4CAF50]/5"
-                                : "border-[#D0D7DE] hover:border-[#1976D2]/50 hover:bg-[#F6F8FA]"
-                            }`}
+                            className="flex cursor-pointer items-start gap-3 py-2"
                           >
                             <input
                               type="radio"
@@ -746,29 +912,18 @@ export function CbtTestRunner({
                               value={option.id}
                               checked={selected}
                               onChange={() => setAnswer(currentQuestion.id, option.id)}
-                              className="sr-only"
+                              className="mt-1 h-4 w-4 shrink-0 accent-[#1976D2]"
                             />
-                            <span
-                              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11.5px] font-bold ${
-                                selected
-                                  ? "border-[#4CAF50] bg-[#4CAF50] text-white"
-                                  : "border-[#9E9E9E] bg-white text-[#555]"
-                              }`}
-                            >
-                              {option.id}
-                            </span>
-                            <span className="min-w-0 flex-1 pt-0.5 text-[14px] leading-6 text-[#222]">
+                            <span className="min-w-0 flex-1 text-[14px] leading-6 text-[#222]">
                               {option.diagramRef ? (
                                 <span className="flex flex-col items-start gap-1.5">
-                                  <span className="flex items-start justify-center rounded-sm border border-[#D0D7DE] bg-white p-2">
-                                    <img
-                                      src={option.diagramRef}
-                                      alt={`Diagram for option ${option.id}`}
-                                      loading="lazy"
-                                      draggable={false}
-                                      className="max-h-[150px] w-auto max-w-full bg-white object-contain"
-                                    />
-                                  </span>
+                                  <img
+                                    src={option.diagramRef}
+                                    alt={`Diagram for option ${option.id}`}
+                                    loading="lazy"
+                                    draggable={false}
+                                    className="max-h-[150px] w-auto max-w-full bg-white object-contain"
+                                  />
                                   {!isDiagramPlaceholder(option.text) && (
                                     <span>
                                       <InlineMathText text={option.text} />
@@ -809,7 +964,7 @@ export function CbtTestRunner({
       </div>
 
       {/* Bottom action bar */}
-      <footer className="sticky bottom-0 z-20 border-t border-[#D0D7DE] bg-white px-3 py-2.5 shadow-[0_-2px_8px_rgba(15,23,42,0.06)]">
+      <footer className="sticky bottom-0 z-30 border-t border-[#D0D7DE] bg-white px-3 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-2.5 shadow-[0_-2px_8px_rgba(15,23,42,0.06)]">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-2">
             <button

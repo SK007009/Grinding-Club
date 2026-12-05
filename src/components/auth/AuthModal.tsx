@@ -104,7 +104,7 @@ export function AuthModal({ open, mode, onClose }: AuthModalProps) {
         <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-twilight-gold">
-              JEE Main CBT
+              GRINDER'S CLUB
             </p>
             <h2 id="auth-title" className="text-[16px] font-bold text-twilight-ink">
               {isSignup ? "Create your account" : "Welcome back"}
@@ -244,7 +244,7 @@ export function AuthModal({ open, mode, onClose }: AuthModalProps) {
           </form>
 
           <p className="mt-3 text-center text-[11px] text-twilight-muted">
-            {isSignup ? "Already have an account?" : "New to JEE CBT?"}{" "}
+            {isSignup ? "Already have an account?" : "New to Grinder's Club?"}{" "}
             <button
               type="button"
               onClick={() => {

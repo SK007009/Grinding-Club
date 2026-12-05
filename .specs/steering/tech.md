@@ -1,0 +1,212 @@
+# Tech Steering — Grinder's Club
+
+Audited from the repository as of **2026-12-05** (read-only: no app, API, config or DB file was changed).
+Everything below describes what is on disk **right now**, not what the older steering docs assumed.
+
+**Task 0 update:** the Vitest harness was installed (§1) and `package.json` gained `test` / `test:watch`. No feature code was touched.
+
+---
+
+## 1. Runtime stack (exact versions from `package.json`)
+
+### dependencies
+
+| Package | Declared | Role in this repo |
+| --- | --- | --- |
+| `react` | `^18.3.1` | UI |
+| `react-dom` | `^18.3.1` | UI |
+| `react-router-dom` | `^6.30.6` | `BrowserRouter` route table in `src/App.tsx` |
+| `@supabase/supabase-js` | `^2.45.4` | auth, profiles, attempts, `consume_pdf_parse()` RPC |
+| `idb` | `^8.0.0` | IndexedDB wrappers (papers / attempts / mistakes) |
+| `katex` | `^0.16.11` | LaTeX rendering via `src/lib/tex.tsx` |
+| `react-katex` | `^3.0.1` | Declared, but **no import exists in `src/`**; only a hand-written ambient declaration `src/react-katex.d.ts` remains. Rendering goes through `katex.renderToString` in `src/lib/tex.tsx`. |
+| `pdfjs-dist` | `^4.8.69` | Client-side PDF page rasterization (`src/lib/pdfRender.ts`) |
+
+- **No chart library is installed** — no recharts / chart.js / d3 / victory / nivo. `src/components/analysis/BentoCharts.tsx` and `ScoreTrendChart.tsx` draw hand-authored inline SVG.
+- **No PDF-writing or PDF-parsing library** on the server: PDFs are only rasterized in the browser; the API receives JPEG page images.
+
+### devDependencies
+
+| Package | Declared |
+| --- | --- |
+| `@testing-library/jest-dom` | `^6.9.1` |
+| `@testing-library/react` | `^16.3.3` |
+| `@types/katex` | `^0.16.7` |
+| `@types/react` | `^18.3.12` |
+| `@types/react-dom` | `^18.3.1` |
+| `@vitejs/plugin-react` | `^4.3.3` |
+| `autoprefixer` | `^10.4.20` |
+| `jsdom` | `^31.0.1` |
+| `postcss` | `^8.4.47` |
+| `tailwindcss` | `^3.4.14` |
+| `typescript` | `^5.6.3` |
+| `vite` | `^5.4.10` |
+| `vitest` | `^3.2.7` |
+
+Tailwind is **v3** (`tailwind.config.js` + `postcss.config.js` with `tailwindcss`/`autoprefixer`), not v4.
+
+### Testing harness (installed in Task 0)
+
+| Package | Declared | Why this exact major |
+| --- | --- | --- |
+| `vitest` | `^3.2.7` | **Not 5.x**: Vitest 5 requires `vite` 6.4+/7/8, and this repo stays on Vite 5.4.x. Vitest 3 is the newest major that peers on Vite 5. |
+| `jsdom` | `^31.0.1` | DOM environment for `environment: "jsdom"` |
+| `@testing-library/react` | `^16.3.3` | ready for component tests; brings `@testing-library/dom ^10` as its own peer |
+| `@testing-library/jest-dom` | `^6.9.1` | **Not 8.x**: jest-dom 8 peers on `vitest` 5. Version 6 is the one that works with Vitest 3. |
+
+- `vitest.config.ts` (repo root): `environment: "jsdom"`, `include: ["src/**/*.test.{ts,tsx}"]`, `restoreMocks: true`, and **`globals` deliberately OFF**. Tests import `describe` / `it` / `expect` from `"vitest"`, so `tsconfig.app.json` keeps `types: ["vite/client"]` and `npm run build` (`tsc -b`) stays clean without editing any tsconfig.
+- Typechecking split: `tsconfig.app.json` includes `src`, so every `src/**/*.test.ts` **is** checked by `tsc -b`; `tsconfig.node.json` includes only `vite.config.ts`, so `vitest.config.ts` is **not** typechecked.
+- Scripts: `test` = `vitest run`, `test:watch` = `vitest`.
+- Baseline suite: `src/lib/scoring.test.ts` — 8 tests pinning `+4 / -1 / 0`, the zero-attempt `0` score / `0` accuracy (no `NaN`), and `positiveScore - marksLost === totalScore`.
+- Install noise that is safe to ignore: npm reports 9 vulnerabilities in the pre-existing tree and asks to approve install scripts for `esbuild@0.21.5` and `canvas@3.2.3` (pulled by jsdom). Tests pass without approving them.
+
+---
+
+## 2. npm scripts (exact, current)
+
+| Script | Command |
+| --- | --- |
+| `dev` | `vite` |
+| `build` | `tsc -b && vite build` |
+| `preview` | `vite preview` |
+| `start` | `node server.js` |
+| `typecheck` | `tsc --noEmit` |
+| `test` | `vitest run` |
+| `test:watch` | `vitest` |
+
+No `lint` and no `format` script exists.
+
+---
+
+## 3. `vite.config.ts` (dev middleware + env bridge)
+
+- **Plugins:** `react()` and a locally defined `apiDevMiddleware()` plugin (no other plugins).
+- `apiDevMiddleware()` serves exactly **two** handlers in dev:
+
+  | Dev URL | Handler file |
+  | --- | --- |
+  | `/api/parse-pdf` | `api/parse-pdf.js` |
+  | `/api/fetch-p99` | `api/fetch-p99.js` |
+
+  `/api/health` is **not** mapped, so it is unavailable under `npm run dev` (dev-only gap; it works on Vercel).
+- It patches `res.status()` / `res.json()` onto Node's response to imitate Vercel, imports the handler with a cache-busted `pathToFileURL(...)` dynamic import, and answers `500 {"error":"Unexpected API error."}` if the handler throws.
+- `bridgeServerEnv(mode)` calls `loadEnv(mode, process.cwd(), "")` and copies these keys into `process.env` **only when not already set**: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISION_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_VISION_MODEL`. It also defaults `process.env.GEMINI_MODEL` to `gemini-3.5-flash-lite`.
+- `server`: fixed `host: "127.0.0.1"`, `port: 5173`. `build`: `outDir: "dist"`, `sourcemap: false`.
+
+---
+
+## 4. Vercel config (`vercel.json`)
+
+- `framework: "vite"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`.
+- `functions: { "api/*.js": { "maxDuration": 60 } }` — the 60 s budget covers all three handlers (two sequential Groq vision calls already budget for it).
+- `rewrites`: `/((?!api/|papers/|diagrams/|assets/).*)` → `/index.html`. So `/api/*` hits functions, `/papers/`, `/diagrams/`, `/assets/` are served statically, everything else is the SPA.
+
+`server.js` (`npm start`) is a **separate** static file server for `dist` (`PORT` or `3000`, binds `0.0.0.0`, MIME map, SPA fallback, path-traversal guard). It does **not** execute `/api/*` handlers, so it is not a Vercel substitute.
+
+---
+
+## 5. API inventory — `/api/*.js`
+
+All three are Vercel-style `export default async function handler(req, res)` with **no framework, no router and no shared helper module**: `readJsonBody()`, `HttpError` and the CORS preflight block are duplicated verbatim in `fetch-p99.js` and `parse-pdf.js`.
+
+### `api/health.js` — GET /api/health
+
+| Item | Value |
+| --- | --- |
+| Methods | `GET` → 200, `OPTIONS` → 204, anything else → 405 (`Allow: GET, OPTIONS`) |
+| Auth | none |
+| Payload | none |
+| Env read | `SUPABASE_URL` ∥ `VITE_SUPABASE_URL`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` — reported as booleans only, never values |
+| Headers | `Cache-Control: no-store` |
+
+### `api/fetch-p99.js` — POST /api/fetch-p99
+
+| Item | Value |
+| --- | --- |
+| Methods | `POST` → 200, `OPTIONS` → 204, else 405 (`Allow: POST, OPTIONS`) |
+| Auth | **none** (no bearer token) |
+| Request body | `{ shiftKey: string (≤200 chars), paperTitle: string, maxScore?: number, forceRefresh?: boolean }` — 400 when `shiftKey`/`paperTitle` missing |
+| Response | `{ p99Score, p95Score, p90Score, sourceTitle, sourceUrl, isEstimated, cached }` |
+| Env read | `GEMINI_API_KEY` (required, else 503), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `SUPABASE_URL` ∥ `VITE_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (optional `shift_benchmarks` cache) |
+| Upstream | Gemini `v1beta/models/{model}:generateContent` with `tools: [{ google_search: {} }]`, `temperature: 0.1`, `maxOutputTokens: 1024`, 45 s `AbortSignal.timeout` |
+| Fallback | `Math.round(maxScore * 0.63)` estimate when the title is not a dated official shift; cached row served first unless `forceRefresh` |
+| Errors | 400, 405, 502 (upstream), 503 (no key) |
+| `config` | `bodyParser.sizeLimit: "1mb"` |
+
+### `api/parse-pdf.js` — POST /api/parse-pdf
+
+| Item | Value |
+| --- | --- |
+| Methods | `POST` → 200, `OPTIONS` → 204, else 405 |
+| Auth | **required**: `Authorization: Bearer <supabase access token>` → 401 if missing/invalid (`admin.auth.getUser`); 503 if `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` are unset |
+| Request body | `{ images: [{ page: number, data: string /* base64 JPEG */ }], isFirstBatch?: boolean (default `true`), fileName?: string }` |
+| Limits | `MAX_PAGES = 12`; `MAX_TOTAL_BASE64 = 4_000_000`; images must be base64 JPEG (`0xFF 0xD8`) else 415 |
+| Response | `{ questions, meta: { pages, provider, model, batches, extractedCount, isFirstBatch }, quota: { used, limit, tier } }` |
+| Env read | `SUPABASE_URL` ∥ `VITE_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISION_PROVIDER` (`gemini` default, `groq`), `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GROQ_API_KEY`, `GROQ_VISION_MODEL` (default `llama-3.2-11b-vision-preview`) |
+| Batching | Gemini: 3 pages per call; Groq: 1 page per call. Timeouts: Gemini 45 s, Groq 25 s |
+| Quota | 402 + `code: "pdf_limit"` when `isFirstBatch` and a Free profile is at `pdf_parse_limit`; `profiles.pdf_parses_used` is incremented **only** when `isFirstBatch !== false` |
+| Errors | 400, 401, 402, 403, 405, 413, 415, 422 (no questions), 500, 502, 503 |
+| `config` | `bodyParser.sizeLimit: "8mb"` |
+
+The vision model can never set an answer key: `normaliseQuestions()` forces `correctOption: null` on every question.
+
+### Gemini model strings currently in code
+
+Only `gemini-3.5-flash-lite` appears, as the literal fallback/default in **`api/parse-pdf.js`, `api/fetch-p99.js`, `api/health.js` and `vite.config.ts`**. No `gemini-1.5-*`, `gemini-2.0-*` or `gemini-2.5-*` string exists anywhere in the repo (the only mention of those legacy names is the prohibition in `specs/steering/rules.md`).
+
+---
+
+## 6. Environment variables (`.env.example`)
+
+Never read `.env` itself; it exists locally and is gitignored (`/.env*`, `!/.env.example`).
+
+**Frontend (`VITE_*`, browser-safe):**
+
+| Variable | Notes |
+| --- | --- |
+| `VITE_SUPABASE_URL` | public project URL |
+| `VITE_SUPABASE_ANON_KEY` | public anon key (RLS protects every table) |
+| `VITE_PYQ_CDN_BASE` | *optional*; read in `src/lib/pyq.ts` as `CDN_BASE` and declared in `src/vite-env.d.ts` / `src/types.ts` |
+| `VITE_PRO_CHECKOUT_URL` | *optional*; Pro checkout page opened by the paywall |
+
+**Server-only (never `VITE_`-prefixed):**
+`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISION_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_VISION_MODEL`.
+
+**Defect to fix later:** the file begins with two stray literal lines `[TEMPLATE]` (not comments). Harmless to dotenv parsing, but noise — clean it in a future task, not during this audit.
+
+---
+
+## 7. Supabase schema (`supabase/schema.sql`)
+
+Single multi-tenant project. Tenancy is isolated by RLS on `auth.uid()`, **never** by per-user projects. All six tables have `ENABLE ROW LEVEL SECURITY`.
+
+| Table | Columns (abridged) |
+| --- | --- |
+| `profiles` | `id` → `auth.users`, `email`, `full_name`, `plan_tier` (`free`\|`pro`), `pdf_parses_used`, `pdf_parse_limit` (default 3), `created_at` |
+| `test_attempts` | `id`, `user_id`, `test_source` (`pyq`\|`custom_pdf`), `test_title`, `score`, `max_score`, `accuracy` (0–100), `responses_json` (array **or** object), `created_at`; index `(user_id, created_at desc)` |
+| `custom_tests` | `id`, `user_id`, `title`, `questions_json` (array), `created_at` |
+| `mistake_entries` | PK `(user_id, id)`; `question_id`, `test_id`, `test_title`, `subject`, `chapter`, `difficulty`, `question_snapshot` (object), `wrong_count ≥ 1`, `last_status`, `error_tag`, `mastery_status`, `notebook_ids text[]`, `personal_note`, `updated_at` |
+| `revision_notebooks` | `id`, `user_id`, `name`, `subject`, `created_at`, `updated_at` |
+| `shift_benchmarks` | PK `shift_key`, `paper_title`, `p99_score`, `p95_score`, `p90_score`, `source_title`, `source_url`, `is_estimated`, `updated_at` |
+
+**Functions / triggers**
+
+- `public.handle_new_user()` — `SECURITY DEFINER`, `AFTER INSERT ON auth.users`; creates a Free profile with `pdf_parse_limit = 3`.
+- `public.protect_profile_billing_columns()` + trigger `trg_profiles_protect_billing` — `BEFORE INSERT OR UPDATE`; deliberately `SECURITY INVOKER` so `current_user` reflects the real caller; clients cannot change `plan_tier`, `pdf_parse_limit` or `pdf_parses_used` (raises `42501`).
+- `public.consume_pdf_parse()` — `SECURITY DEFINER` RPC, `SELECT ... FOR UPDATE`, returns `(allowed, used, max_allowed)`; Free users stop at the limit, Pro is uncapped.
+
+**RLS policies**
+
+| Table | Policies |
+| --- | --- |
+| `profiles` | `select`/`insert`/`update` self (`auth.uid() = id`) |
+| `test_attempts` | `select`/`insert`/`update` own (`auth.uid() = user_id`); no delete |
+| `custom_tests` | `select`/`insert`/`update` own; no delete |
+| `mistake_entries` | `select`/`insert`/`update`/`delete` own |
+| `revision_notebooks` | `select`/`insert`/`update`/`delete` own |
+| `shift_benchmarks` | `select` to `anon, authenticated` with `using (true)` (public read; writes are server/`service_role` only) |
+
+**Grants (column-level hardening):** all `anon` access revoked; `profiles` = `select` + `insert (id, email)` + `update (email)`; explicit `revoke update` on `plan_tier` / `pdf_parse_limit` / `pdf_parses_used`; `test_attempts` & `custom_tests` = `select, insert, update` (no delete); `mistake_entries` & `revision_notebooks` = `select, insert, update, delete`; `shift_benchmarks` = `select` only; `execute` on `consume_pdf_parse()` for `authenticated` only; trigger functions revoked from `public, anon, authenticated`.
+
+**Client usage (`src/lib/supabase.ts`):** `profiles` select + insert + update(email); RPC `consume_pdf_parse`; `test_attempts` insert/select; `custom_tests` insert/select; `mistake_entries` upsert (`onConflict: "user_id,id"`). **No client query for `revision_notebooks` exists in `src/`** — it is schema-only today.
+`createClient()` is called **without** a KaTeX-style `throwOnError` option (supabase-js has none); the only `throwOnError: false` in the codebase is the KaTeX config in `src/lib/tex.tsx`.

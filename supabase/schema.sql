@@ -1,5 +1,5 @@
 -- ============================================================================
--- JEE Main CBT — Supabase schema (single multi-tenant backend)
+-- Grinder's Club — Supabase schema (single multi-tenant backend)
 --
 -- Apply with:  supabase db push
 --   or paste this file into the Supabase SQL editor.
@@ -268,6 +268,21 @@ create index if not exists revision_notebooks_user_created_idx
   on public.revision_notebooks (user_id, created_at desc);
 
 -- ----------------------------------------------------------------------------
+-- 6. shift_benchmarks — public read-only cache of live 99%ile cutoffs
+-- ----------------------------------------------------------------------------
+create table if not exists public.shift_benchmarks (
+  shift_key text primary key,
+  paper_title text not null,
+  p99_score integer not null,
+  p95_score integer,
+  p90_score integer,
+  source_title text,
+  source_url text,
+  is_estimated boolean default false,
+  updated_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
 -- Row Level Security — enabled explicitly on EVERY table
 -- ----------------------------------------------------------------------------
 alter table public.profiles enable row level security;
@@ -275,6 +290,7 @@ alter table public.test_attempts enable row level security;
 alter table public.custom_tests enable row level security;
 alter table public.mistake_entries enable row level security;
 alter table public.revision_notebooks enable row level security;
+alter table public.shift_benchmarks enable row level security;
 
 -- profiles: a user may read/insert/update only their own row.
 drop policy if exists "profiles_select_self" on public.profiles;
@@ -371,6 +387,13 @@ create policy "revision_notebooks_delete_own" on public.revision_notebooks
   for delete to authenticated
   using (auth.uid() = user_id);
 
+-- shift_benchmarks: everyone can read the shared cache, nobody can write it
+-- from the browser. The server uses service_role, which bypasses RLS.
+drop policy if exists "shift_benchmarks_select_public" on public.shift_benchmarks;
+create policy "shift_benchmarks_select_public" on public.shift_benchmarks
+  for select to anon, authenticated
+  using (true);
+
 -- No DELETE policies for attempts and custom tests: append/update only.
 
 -- ----------------------------------------------------------------------------
@@ -407,6 +430,11 @@ grant select, insert, update, delete on table public.mistake_entries to authenti
 revoke all on table public.revision_notebooks from anon;
 revoke all on table public.revision_notebooks from authenticated;
 grant select, insert, update, delete on table public.revision_notebooks to authenticated;
+
+-- shift_benchmarks: public read-only. Only the service_role key may upsert.
+revoke all on table public.shift_benchmarks from anon;
+revoke all on table public.shift_benchmarks from authenticated;
+grant select on table public.shift_benchmarks to anon, authenticated;
 
 -- Quota RPC
 revoke all on function public.consume_pdf_parse() from public, anon;

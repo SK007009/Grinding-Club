@@ -3,6 +3,7 @@ import { SiteHeader } from "../components/layout/SiteHeader";
 import { useAuth } from "../context/AuthContext";
 import { SAMPLE_PAPER } from "../lib/pyq";
 import { latestAttemptRecord } from "../lib/attempts";
+import { enterFullscreen } from "../lib/fullscreen";
 
 export default function Analytics() {
   const navigate = useNavigate();
@@ -48,7 +49,10 @@ export default function Analytics() {
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <button
               type="button"
-              onClick={() => navigate(`/test/${SAMPLE_PAPER.paperId}?fresh=1`)}
+              onClick={() => {
+                void enterFullscreen();
+                navigate(`/test/${SAMPLE_PAPER.paperId}?fresh=1`);
+              }}
               className="cbt-btn-primary"
             >
               Take the sample test

@@ -1,0 +1,21 @@
+# Product Steering — Grinder's Club
+
+## 1. Identity & Brand Rules
+- **Platform Name:** `Grinder's Club` (uppercase tracking: `GRINDER'S CLUB`). Never use legacy names (`JEE CBT`, `JEE MAIN CBT`, `Twilight Mock Tests`).
+- **No Logo Icon:** Render the brand strictly as clean, bold typography with zero SVG/PNG logo icons anywhere (navbar, auth modal, footer, favicon).
+- **Exam Name Guardrail:** Never replace `"JEE Main"` or `"NTA"` when referring to the actual exam or paper titles (e.g., `JEE Main 2026 - 2nd April Shift 1`).
+- **Aspirant-First Copy:** User-facing pages (Landing, PYQ Bank, PDF to CBT, Analysis, Mistakes Hub) must NEVER expose backend/infrastructure jargon (no "CDN", "Cloudflare R2", "Supabase", "chunked archives", "database egress", "cold starts", "Vision AI", or "LaTeX" in marketing copy).
+
+## 2. Core Theme & Visual Isolation
+- **Global Dual Theme:** Every non-exam page supports both **Twilight Horizon Dark Mode** (`#0B121B` base) and **Sky-Blue Light Mode** (`#EAF5FC` base).
+- **Strict Exam Isolation (`.nta-exam-scope`):** The CBT test runner MUST remain strictly isolated in authentic NTA white/blue styling using `Arial, Helvetica, "Liberation Sans", sans-serif` (KaTeX for equations) regardless of global dark/light mode.
+
+## 3. Core Product Slices (Spec Roadmap)
+1. **`01-cbt-runner`**: Authentic 3-hour NTA CBT exam engine — explicit lifecycle state machine, `?fresh=1` clean start, auto full-screen + header toggle, unboxed radio options, 6 rectangular section tabs, exact NTA instructions box, virtual numeric keypad, exact `+4 / -1 / 0` scoring, 30-min interval telemetry, and local-first submit persistence.
+2. **`02-analysis-dashboard`**: Bento executive summary (highlighted Total Score & Est. Percentile hero cards + 5 color-coded KPI cards), floating pill tabs (`Overview`, `Section & Difficulty`, `Time Analysis`, `Clean Re-Attempt`, `Solutions & Mistakes`), section accuracy charts, segmented radial gauge, Score vs. 99%ile Progression Line Graph (live AI shift cutoff fetch + cache), Timing Classification (`Perfectly Timed`, `Overtimed`, `Rushed`, `Smart Skip`), Painful Questions, and blind Clean Re-Attempt Mode.
+3. **`03-pdf-to-cbt`**: Custom PDF-to-CBT converter (`/upload-pdf`) — browser PDF rasterization, 2-page batched Gemini extraction (`/api/parse-pdf` with `gemini-3.5-flash-lite`), chapter + difficulty tagging, diagram cropping (zero-division guarded), draft LaTeX editor, IndexedDB storage (Free) + Supabase sync (Pro), and server-enforced quota counted once per PDF (`isFirstBatch`).
+4. **`04-mistakes-hub`**: Auto-aggregated Mistakes Hub (`/mistakes`) across all attempted papers — Chapter-wise & Test-wise views, Error Tags, Mastery States, Revision Notebooks (wired to `revision_notebooks` + IndexedDB), and one-click Clean Re-Attempt drills.
+5. **`05-landing-page`**: Landing page (`/`) with static left hero copy + live right-half animated `Test · Analyse · Repeat` showcase (NTA clip → scrolling Bento analysis → 4-test `63%ile → 99%ile` bar graph), background-merged aspirant-focused feature cards, and removal of dead `ArchwayHeroScene.tsx`.
+6. **`06-pyq-database`**: PYQ Database & Bank (`/pyqs`) — scalable multi-shift paper manifest (`public/papers/` + `/diagrams/`), shift metadata & 99%ile benchmarks, fast paper loading & caching, attempted-paper button freeze (`Attempted` + active `View Analysis`), and automated JSON/diagram validation script for collaborator-contributed shifts.
+7. **`07-auth-and-login`**: Dedicated Login / Sign Up page (`/login`) + synced `AuthModal` — Email/Password and Google OAuth via Supabase Auth, post-login redirect preservation, profile bootstrap verification, clean error states, and seamless guest-to-signed-in attempt/custom-paper continuity.
+8. **`08-payments-and-pro`**: Payments & Pro Tier slice — Pricing page/section, Free vs. Pro entitlement gating (`QuotaPaywallModal`), checkout integration (`VITE_PRO_CHECKOUT_URL` / payment gateway + verified server webhook), secure server-side `plan_tier` upgrade respecting `trg_profiles_protect_billing`, and Pro cross-device cloud sync activation.

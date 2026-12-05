@@ -6,6 +6,7 @@ import {
   type DragEvent,
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { enterFullscreen } from "../lib/fullscreen";
 import {
   MAX_PDF_BYTES,
   renderPdfToJpeg,
@@ -73,6 +74,7 @@ export default function UploadPdf() {
   const [rangeStart, setRangeStart] = useState(1);
   const [rangeEnd, setRangeEnd] = useState(1);
   const [extracting, setExtracting] = useState(false);
+  const [scanProgress, setScanProgress] = useState<string | null>(null);
 
   const [drafts, setDrafts] = useState<DraftQuestion[] | null>(null);
   const [selectedDraftId, setSelectedDraftId] = useState<string | null>(null);
@@ -178,59 +180,93 @@ export default function UploadPdf() {
     }
 
     setExtracting(true);
+    setScanProgress(null);
+    let consumedQuota = false;
+
     try {
-      const response = await fetch("/api/parse-pdf", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({
-          fileName: file.name,
-          pages: rangePages.map((page) => page.pageNumber),
-          images: rangePages.map((page) => ({
-            page: page.pageNumber,
-            data: page.dataUrl.split(",")[1] ?? "",
-          })),
-        }),
-      });
+      const collected: ExtractedQuestion[] = [];
 
-      const payload = (await response.json().catch(() => ({}))) as {
-        error?: string;
-        questions?: ExtractedQuestion[];
-        quota?: ApiQuota;
-      };
+      // Two pages per request keeps every function invocation under the
+      // serverless body limit while still halving the number of round trips.
+      for (let start = 0; start < rangePages.length; start += 2) {
+        const batch = rangePages.slice(start, start + 2);
+        const firstPage = batch[0].pageNumber;
+        const lastPage = batch[batch.length - 1].pageNumber;
+        const pagesLabel =
+          batch.length === 1
+            ? `page ${firstPage}`
+            : `pages ${firstPage}–${lastPage}`;
+        setScanProgress(`Scanning ${pagesLabel} of ${clampedEnd}...`);
 
-      if (response.status === 401) {
-        setError("Your session has expired. Sign in again to continue.");
-        return;
+        const response = await fetch("/api/parse-pdf", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({
+            fileName: file.name,
+            pages: batch.map((page) => page.pageNumber),
+            images: batch.map((page) => ({
+              page: page.pageNumber,
+              data: page.dataUrl.split(",")[1] ?? "",
+            })),
+            isFirstBatch: start === 0,
+          }),
+        });
+
+        const payload = (await response.json().catch(() => ({}))) as {
+          error?: string;
+          questions?: ExtractedQuestion[];
+          quota?: ApiQuota;
+        };
+
+        if (response.status === 401) {
+          setError("Your session has expired. Sign in again to continue.");
+          return;
+        }
+        if (response.status === 402) {
+          showPaywall("pdf_limit", quotaFromApi(payload.quota));
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(
+            payload.error ?? `Extraction failed (HTTP ${response.status}).`,
+          );
+        }
+        if (!payload.questions?.length) {
+          throw new Error(
+            `No questions were extracted from ${pagesLabel}.`,
+          );
+        }
+
+        collected.push(...payload.questions);
+        if (start === 0) consumedQuota = true;
       }
-      if (response.status === 402) {
-        showPaywall("pdf_limit", quotaFromApi(payload.quota));
-        return;
-      }
-      if (!response.ok) {
-        throw new Error(
-          payload.error ?? `Extraction failed (HTTP ${response.status}).`,
-        );
-      }
-      if (!payload.questions?.length) {
+
+      if (collected.length === 0) {
         throw new Error("No questions were extracted from those pages.");
       }
 
-      const nextDrafts = draftsFromExtraction(payload.questions);
+      const nextDrafts = draftsFromExtraction(collected);
       setDrafts(nextDrafts);
       setSelectedDraftId(nextDrafts[0]?.id ?? null);
       setCropPage(clampedStart);
       setAnswerKeyInput("");
       setKeyMessage(null);
-
-      // Quota was consumed server-side after a successful extraction.
-      await refreshProfile();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Extraction failed.");
     } finally {
+      // One PDF consumes one parse; the server increments only the first batch.
+      if (consumedQuota) {
+        try {
+          await refreshProfile();
+        } catch {
+          // The quota badge can refresh later; never leave the form stuck.
+        }
+      }
       setExtracting(false);
+      setScanProgress(null);
     }
   };
 
@@ -276,6 +312,8 @@ export default function UploadPdf() {
   const launch = async () => {
     if (!drafts?.length || !file) return;
     setError(null);
+    // Fullscreen must start inside the click gesture, before any awaiting.
+    void enterFullscreen();
 
     const blank = drafts.find((draft) => !draft.statementLatex.trim());
     if (blank) {
@@ -312,6 +350,7 @@ export default function UploadPdf() {
         }
       }
 
+      void enterFullscreen();
       navigate(`/test/${paper.paperId}?fresh=1`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save this test.");
@@ -538,6 +577,16 @@ export default function UploadPdf() {
                     {extracting ? "Extracting…" : "Extract Questions"}
                   </button>
                 </div>
+
+                {extracting && scanProgress && (
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className="mt-2 text-[11.5px] font-medium text-twilight-gold"
+                  >
+                    {scanProgress}
+                  </p>
+                )}
 
                 {rangePages.length > 0 && (
                   <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">

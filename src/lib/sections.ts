@@ -59,7 +59,14 @@ export function buildSections(
         label: `${section.subject} (Section ${section.part})`,
       }));
 
-  return plan.map((sectionPlan) => {
+  const orderedPlan = [...plan].sort((a, b) => {
+    const subjectOrder: Subject[] = ["Physics", "Chemistry", "Mathematics"];
+    const subjectDiff = subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject);
+    if (subjectDiff !== 0) return subjectDiff;
+    return (a.type === "single" ? 0 : 1) - (b.type === "single" ? 0 : 1);
+  });
+
+  return orderedPlan.map((sectionPlan) => {
     const sectionQuestions = questions.filter(
       (question) =>
         question.subject === sectionPlan.subject &&
@@ -70,7 +77,9 @@ export function buildSections(
       id: sectionPlan.id,
       subject: sectionPlan.subject,
       part: sectionPlan.part,
-      label: sectionPlan.label,
+      label: `${sectionPlan.subject} ${
+        sectionPlan.type === "single" ? "Single Correct" : "Numerical"
+      }`,
       type: sectionPlan.type,
       questions: sectionQuestions,
       startIndex: cursor,

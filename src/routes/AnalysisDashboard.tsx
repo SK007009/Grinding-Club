@@ -4,7 +4,8 @@ import { MathText, InlineMathText } from "../lib/tex";
 import { AccountQuotaCard } from "../components/account/AccountQuotaCard";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { useAuth } from "../context/AuthContext";
-import { formatClock, formatDuration } from "../lib/format";
+import { useTheme } from "../context/ThemeContext";
+import { formatDuration } from "../lib/format";
 import { getPaperById, loadPaperById } from "../lib/papers";
 import { getPaper as getStoredPaper } from "../lib/indexedDb";
 import {
@@ -13,12 +14,24 @@ import {
   type AttemptRecord,
 } from "../lib/attempts";
 import { getTestAttempt, type TestAttempt } from "../lib/supabase";
+import { enterFullscreen } from "../lib/fullscreen";
 import {
   buildAnalysis,
   type AnalysisQuestion,
   type AnalysisSnapshot,
   type DifficultyRow,
 } from "../lib/analytics";
+import {
+  IntervalJourneyChart,
+  QuestionHeatmap,
+  RadialGaugeCard,
+  SectionPerformanceChart,
+  SubjectTimeChart,
+  TimeQualityPanel,
+  TimingClassificationChart,
+  formatMinutes,
+} from "../components/analysis/BentoCharts";
+import { ScoreTrendChart } from "../components/analysis/ScoreTrendChart";
 import {
   DIFFICULTIES,
   getDifficultyOverrides,
@@ -44,9 +57,9 @@ type TabId =
   | "solutions";
 
 const TABS: Array<{ id: TabId; label: string; badge?: (a: AnalysisSnapshot) => string | null }> = [
-  { id: "overview", label: "Overview & Time Quality" },
-  { id: "difficulty", label: "Difficulty & Painful Qs" },
-  { id: "pacing", label: "Pacing & Stamina" },
+  { id: "overview", label: "Overview" },
+  { id: "difficulty", label: "Section & Difficulty" },
+  { id: "pacing", label: "Time Analysis" },
   {
     id: "reattempt",
     label: "Clean Re-Attempt",
@@ -211,6 +224,8 @@ function ReadyDashboard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [paper, attempt, overrides, overridesVersion],
   );
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const jumpToQuestion = (qId: string) => {
     setTab("solutions");
@@ -233,9 +248,25 @@ function ReadyDashboard({
     return map;
   }, [analysis]);
 
-  const correctMarks = analysis.correct * 4;
-  const negativeMarks = analysis.incorrect * 1;
-  const percentile = Math.max(1, Math.min(99, Math.round((analysis.score / analysis.maxScore) * 100)));
+  const correctMark = paper.marking?.correct ?? 4;
+  const incorrectMark = Math.abs(paper.marking?.incorrect ?? -1);
+  const correctMarks = analysis.correct * correctMark;
+  const negativeMarks = analysis.incorrect * incorrectMark;
+  const percentile = Math.max(
+    1,
+    Math.min(99.9, Math.round((analysis.score / Math.max(1, analysis.maxScore)) * 1000) / 10),
+  );
+  const pool = 1200000;
+  const percentileHigh = Math.min(99.9, percentile + 5);
+  const percentileLow = Math.max(1, percentile - 5);
+  const bestRank = Math.max(
+    1,
+    Math.round(((100 - percentileHigh) / 100) * pool),
+  );
+  const worstRank = Math.max(
+    bestRank + 1,
+    Math.round(((100 - percentileLow) / 100) * pool),
+  );
 
   const [percentileOpen, setPercentileOpen] = useState(false);
 
@@ -245,11 +276,17 @@ function ReadyDashboard({
 
       <main className="mx-auto w-full max-w-[1240px] space-y-4 px-5 pb-16 pt-5">
         {/* Top Summary Header */}
-        <section className="glass-card overflow-hidden">
-          <div className="flex flex-wrap items-start gap-4 p-5">
-            <div className="min-w-0 flex-1 border-l-4 border-twilight-gold pl-4">
-              <p className="text-[9.5px] font-medium uppercase tracking-[0.34em] text-twilight-gold/80">
-                Analysis · Twilight Horizon
+        <section
+          className={`rounded-2xl border p-5 backdrop-blur ${
+            isLight
+              ? "border-[#0E74B8]/15 bg-white/75"
+              : "border-white/8 bg-[#121C29]/75"
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="min-w-0 flex-1">
+              <p className="text-[9.5px] font-semibold uppercase tracking-[0.34em] text-twilight-gold/80">
+                Analysis · Executive Report
               </p>
               <h1 className="mt-1.5 truncate font-display text-[22px] font-light leading-tight tracking-[-0.02em] sm:text-[26px]">
                 {paper.title}
@@ -258,123 +295,149 @@ function ReadyDashboard({
                 Submitted{" "}
                 {attempt.submittedAt
                   ? new Date(attempt.submittedAt).toLocaleString()
-                  : "at the deadline"}{" "}
-                · {formatClock(attempt.timeSeconds)} on questions
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-end gap-x-7 gap-y-3">
-                <div>
-                  <p className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-twilight-faint">
-                    Overall Score
-                  </p>
-                  <p className="mt-0.5 font-mono text-[30px] font-bold leading-8 text-twilight-gold">
-                    {analysis.score}
-                    <span className="ml-1 text-[13px] font-normal text-twilight-muted">
-                      / {analysis.maxScore}
-                    </span>
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  {presentSubjects.includes("Physics") && (
-                    <span className="font-mono text-[12px] font-semibold text-emerald-400">
-                      Phy {subjectScores.Physics}
-                    </span>
-                  )}
-                  {presentSubjects.includes("Chemistry") && (
-                    <span className="font-mono text-[12px] font-semibold text-amber-400">
-                      Chem {subjectScores.Chemistry}
-                    </span>
-                  )}
-                  {presentSubjects.includes("Mathematics") && (
-                    <span className="font-mono text-[12px] font-semibold text-blue-400">
-                      Math {subjectScores.Mathematics}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:items-end">
-              <Link
-                to={`/analysis/${attempt.attemptId}/reattempt`}
-                className="cbt-btn-primary w-full justify-between px-4 py-2.5 text-[12.5px] sm:w-auto"
-              >
-                <span>Clean Re-Attempt</span>
-                <span className="rounded-full bg-[#0B121B] px-2 py-0.5 font-mono text-[11px] font-bold text-twilight-gold">
-                  {analysis.targetCount}
-                </span>
-              </Link>
-              <p className="text-[10.5px] text-twilight-muted">
-                {analysis.wrong} wrong · {analysis.skipped} unattempted
+                  : "at the deadline"}
               </p>
             </div>
+
+            <Link
+              to={`/analysis/${attempt.attemptId}/reattempt`}
+              className="cbt-btn-primary w-full px-4 py-2.5 text-[12.5px] sm:w-auto"
+            >
+              Clean Re-Attempt ({analysis.targetCount})
+            </Link>
           </div>
         </section>
 
-        {/* 2×3 KPI grid */}
-        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <KpiCard
-            icon="📊"
-            label="Est. Percentile"
-            value={`${percentile}`}
-            tooltip="Estimated from your score band. Not an official NTA percentile."
-            action={
+        {/* Tier 1 — Hero score and percentile */}
+        <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <article className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#1E40AF] p-6 text-white shadow-[0_24px_60px_-24px_rgba(37,99,235,0.55)] md:p-7">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
+                Total Score
+              </p>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-[18px]">
+                🏆
+              </span>
+            </div>
+            <p className="mt-4 flex items-baseline gap-2">
+              <span className="text-5xl font-bold tracking-tight sm:text-[54px]">
+                {analysis.score}
+              </span>
+              <span className="text-lg font-semibold text-white/65">
+                / {analysis.maxScore}
+              </span>
+            </p>
+            <div className="mt-6 flex flex-wrap gap-1.5">
+              {presentSubjects.includes("Physics") && (
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                  Phy {subjectScores.Physics}
+                </span>
+              )}
+              {presentSubjects.includes("Chemistry") && (
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                  Chem {subjectScores.Chemistry}
+                </span>
+              )}
+              {presentSubjects.includes("Mathematics") && (
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                  Math {subjectScores.Mathematics}
+                </span>
+              )}
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                Positive: +{correctMarks} | Lost: -{negativeMarks}
+              </span>
+            </div>
+          </article>
+
+          <article className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#4338CA] p-6 text-white shadow-[0_24px_60px_-24px_rgba(79,70,229,0.55)] md:p-7">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
+                Est. Percentile
+              </p>
               <button
                 type="button"
                 onClick={() => setPercentileOpen(true)}
-                className="rounded-full border border-twilight-gold/40 bg-twilight-gold/10 px-2 py-0.5 text-[9.5px] font-semibold text-twilight-gold"
+                className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold text-white/90 backdrop-blur transition-colors hover:bg-white/25"
               >
                 View &gt;
               </button>
-            }
+            </div>
+            <p className="mt-4 flex items-baseline gap-1.5">
+              <span className="text-5xl font-bold tracking-tight sm:text-[54px]">
+                {percentile.toFixed(1)}
+              </span>
+              <span className="text-lg font-semibold text-white/70">%ile</span>
+            </p>
+            <div className="mt-6 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur">
+              Rank ~#{bestRank.toLocaleString()}–#{worstRank.toLocaleString()} · Attempted{" "}
+              {analysis.attempted}/{analysis.questions.length}
+            </div>
+          </article>
+        </section>
+
+        {/* Tier 2 — color-coded stat cards */}
+        <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <StatCard
+            tone="emerald"
+            icon="✓"
+            label="CORRECT"
+            value={String(analysis.correct)}
+            pill={`+${correctMarks} marks`}
           />
-          <KpiCard
-            icon="✅"
-            label="Qs Attempted"
-            value={`${analysis.attempted} / ${analysis.questions.length}`}
-            tooltip="Questions you locked an answer for."
+          <StatCard
+            tone="rose"
+            icon="✗"
+            label="WRONG"
+            value={String(analysis.incorrect)}
+            pill={`-${negativeMarks} marks lost`}
           />
-          <KpiCard
-            icon="🎯"
-            label="Accuracy"
+          <StatCard
+            tone="amber"
+            icon="—"
+            label="SKIPPED"
+            value={String(analysis.unattempted)}
+            pill={`${(
+              (analysis.unattempted / Math.max(1, analysis.questions.length)) *
+              100
+            ).toFixed(1)}% of paper`}
+          />
+          <StatCard
+            tone="sky"
+            icon="◎"
+            label="ACCURACY"
             value={
               analysis.attempted === 0
                 ? "0.00%"
                 : `${((analysis.correct / analysis.attempted) * 100).toFixed(2)}%`
             }
-            tooltip="Correct divided by attempted."
+            pill={`${analysis.correct} / ${analysis.attempted} attempted`}
           />
-          <KpiCard
-            icon="➕"
-            label="Positive Score"
-            value={`${correctMarks} / ${analysis.maxScore}`}
-            tooltip="Marks earned on correct answers."
-          />
-          <KpiCard
-            icon="➖"
-            label="Marks Lost"
-            value={`${negativeMarks} / ${analysis.maxScore}`}
-            tooltip="Penalty on incorrect answers. Positive − Lost = Overall."
-          />
-          <KpiCard
-            icon="⏱"
-            label="Time Taken"
-            value={formatClock(attempt.timeSeconds)}
-            tooltip="Total time spent on questions."
+          <StatCard
+            tone="violet"
+            icon="⌚"
+            label="TIME TAKEN"
+            value={formatMinutes(attempt.timeSeconds)}
+            pill={`Avg ${Math.round(
+              attempt.timeSeconds / Math.max(1, analysis.questions.length),
+            )}s / Q`}
           />
         </section>
 
         {percentileOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-            <div className="glass-card w-full max-w-sm p-5">
-              <h3 className="text-[13px] font-semibold text-twilight-ink">
-                Estimated Percentile Band
-              </h3>
+            <div
+              className={`w-full max-w-sm rounded-2xl border p-5 ${
+                isLight
+                  ? "border-[#0E74B8]/20 bg-white text-[#0E2238]"
+                  : "border-white/10 bg-[#121C29] text-twilight-ink"
+              }`}
+            >
+              <h3 className="text-[14px] font-bold">Estimated Percentile Band</h3>
               <p className="mt-2 text-[12px] leading-6 text-twilight-muted">
                 Based on your score of {analysis.score}/{analysis.maxScore}, your
                 estimated percentile band is{" "}
                 <strong className="text-twilight-gold">
-                  {Math.max(1, percentile - 5)} – {Math.min(99, percentile + 5)}
+                  {percentileLow.toFixed(1)} – {percentileHigh.toFixed(1)}
                 </strong>
                 . This is an approximation, not an official NTA result.
               </p>
@@ -389,36 +452,59 @@ function ReadyDashboard({
           </div>
         )}
 
-        {/* Tab bar */}
-        <nav className="flex gap-2 overflow-x-auto border-b border-twilight-line pb-1">
-          {TABS.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setTab(tab.id)}
-                aria-pressed={active}
-                className={`whitespace-nowrap rounded-t-md border-b-2 px-3 py-2 text-[11.5px] font-semibold transition-colors ${
-                  active
-                    ? "border-twilight-gold text-twilight-gold"
-                    : "border-transparent text-twilight-muted hover:text-twilight-ink"
-                }`}
-              >
-                {tab.label}
-                {tab.badge?.(analysis) && (
-                  <span className="ml-1.5 rounded-full bg-twilight-gold/20 px-1.5 py-0.5 font-mono text-[9.5px] text-twilight-gold">
-                    {tab.badge(analysis)}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+        {/* Floating pill tab bar */}
+        <nav
+          className={`overflow-x-auto rounded-full border p-1.5 shadow-lg ${
+            isLight
+              ? "border-[#0E74B8]/20 bg-white/70 shadow-[#0E74B8]/5 backdrop-blur-xl"
+              : "border-white/8 bg-[#121C29] shadow-black/30"
+          }`}
+        >
+          <div className="flex min-w-max gap-1">
+            {TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              const badge = tab.badge?.(analysis);
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setTab(tab.id)}
+                  aria-pressed={active}
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px] transition-colors ${
+                    active
+                      ? isLight
+                        ? "bg-[#0E2238] font-semibold text-white"
+                        : "bg-[#D8B586] font-semibold text-[#0B121B]"
+                      : "text-twilight-muted hover:text-twilight-ink"
+                  }`}
+                >
+                  {tab.label}
+                  {badge && (
+                    <span
+                      className={`ml-1.5 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] ${
+                        active
+                          ? isLight
+                            ? "bg-white/20 text-white"
+                            : "bg-black/10 text-[#0B121B]"
+                          : "bg-twilight-gold/15 text-twilight-gold"
+                      }`}
+                    >
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </nav>
 
         {/* Tab content */}
         {activeTab === "overview" && (
-          <OverviewTab analysis={analysis} jumpToQuestion={jumpToQuestion} />
+          <OverviewBentoTab
+            analysis={analysis}
+            jumpToQuestion={jumpToQuestion}
+            activeAttemptId={attempt.attemptId}
+          />
         )}
         {activeTab === "difficulty" && (
           <DifficultyTab
@@ -430,7 +516,9 @@ function ReadyDashboard({
             overridesVersion={overridesVersion}
           />
         )}
-        {activeTab === "pacing" && <PacingTab analysis={analysis} />}
+        {activeTab === "pacing" && (
+          <TimeAnalysisTab analysis={analysis} jumpToQuestion={jumpToQuestion} />
+        )}
         {activeTab === "reattempt" && (
           <ReattemptTab attemptId={attempt.attemptId} analysis={analysis} />
         )}
@@ -448,204 +536,179 @@ function ReadyDashboard({
   );
 }
 
-function KpiCard({
+const STAT_TONES = {
+  emerald: {
+    light: {
+      card: "border-emerald-200 bg-emerald-50",
+      icon: "bg-emerald-500/15 text-emerald-600",
+      value: "text-emerald-700",
+      pill: "bg-emerald-500/10 text-emerald-700",
+    },
+    dark: {
+      card: "border-emerald-500/30 bg-emerald-500/10",
+      icon: "bg-emerald-500/15 text-emerald-300",
+      value: "text-emerald-300",
+      pill: "bg-emerald-500/15 text-emerald-300",
+    },
+  },
+  rose: {
+    light: {
+      card: "border-rose-200 bg-rose-50",
+      icon: "bg-rose-500/15 text-rose-600",
+      value: "text-rose-700",
+      pill: "bg-rose-500/10 text-rose-700",
+    },
+    dark: {
+      card: "border-rose-500/30 bg-rose-500/10",
+      icon: "bg-rose-500/15 text-rose-300",
+      value: "text-rose-300",
+      pill: "bg-rose-500/15 text-rose-300",
+    },
+  },
+  amber: {
+    light: {
+      card: "border-amber-200 bg-amber-50",
+      icon: "bg-amber-500/15 text-amber-600",
+      value: "text-amber-700",
+      pill: "bg-amber-500/10 text-amber-700",
+    },
+    dark: {
+      card: "border-amber-500/30 bg-amber-500/10",
+      icon: "bg-amber-500/15 text-amber-300",
+      value: "text-amber-300",
+      pill: "bg-amber-500/15 text-amber-300",
+    },
+  },
+  sky: {
+    light: {
+      card: "border-sky-200 bg-sky-50",
+      icon: "bg-sky-500/15 text-sky-600",
+      value: "text-sky-700",
+      pill: "bg-sky-500/10 text-sky-700",
+    },
+    dark: {
+      card: "border-sky-500/30 bg-sky-500/10",
+      icon: "bg-sky-500/15 text-sky-300",
+      value: "text-sky-300",
+      pill: "bg-sky-500/15 text-sky-300",
+    },
+  },
+  violet: {
+    light: {
+      card: "border-violet-200 bg-violet-50",
+      icon: "bg-violet-500/15 text-violet-600",
+      value: "text-violet-700",
+      pill: "bg-violet-500/10 text-violet-700",
+    },
+    dark: {
+      card: "border-violet-500/30 bg-violet-500/10",
+      icon: "bg-violet-500/15 text-violet-300",
+      value: "text-violet-300",
+      pill: "bg-violet-500/15 text-violet-300",
+    },
+  },
+} as const;
+
+function StatCard({
+  tone,
   icon,
   label,
   value,
-  tooltip,
-  action,
+  pill,
 }: {
+  tone: keyof typeof STAT_TONES;
   icon: string;
   label: string;
   value: string;
-  tooltip: string;
-  action?: ReactNode;
+  pill: string;
 }) {
+  const { theme } = useTheme();
+  const styles = STAT_TONES[tone][theme === "light" ? "light" : "dark"];
+
   return (
     <div
-      title={tooltip}
-      className="glass-card group relative p-4 transition-transform hover:-translate-y-0.5"
+      className={`rounded-2xl border p-4 shadow-sm transition-transform hover:-translate-y-0.5 ${styles.card}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[16px]" aria-hidden>
+        <p
+          className={`pt-1 text-[9px] font-bold uppercase tracking-[0.16em] ${styles.value}`}
+        >
+          {label}
+        </p>
+        <span
+          aria-hidden
+          className={`flex h-8 w-8 items-center justify-center rounded-lg text-[14px] ${styles.icon}`}
+        >
           {icon}
         </span>
-        {action}
       </div>
-      <p className="mt-2 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-twilight-faint">
-        {label}
-      </p>
-      <p className="mt-1 font-mono text-[18px] font-bold text-twilight-ink">
+      <p className={`mt-2 text-3xl font-bold tracking-tight ${styles.value}`}>
         {value}
       </p>
       <span
-        aria-hidden
-        className="absolute right-2 top-2 text-[10px] text-twilight-faint opacity-0 transition-opacity group-hover:opacity-100"
-        title={tooltip}
+        className={`mt-3 inline-flex rounded-full px-2 py-0.5 text-[9.5px] font-semibold ${styles.pill}`}
       >
-        (i)
+        {pill}
       </span>
     </div>
   );
 }
 
-function OverviewTab({
+function OverviewBentoTab({
+  analysis,
+  jumpToQuestion,
+  activeAttemptId,
+}: {
+  analysis: AnalysisSnapshot;
+  jumpToQuestion: (qId: string) => void;
+  activeAttemptId?: string;
+}) {
+  return (
+    <div className="space-y-5">
+      <ScoreTrendChart activeAttemptId={activeAttemptId} />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <SectionPerformanceChart analysis={analysis} />
+        </div>
+        <div className="lg:col-span-4">
+          <RadialGaugeCard analysis={analysis} />
+        </div>
+      </div>
+      <QuestionHeatmap analysis={analysis} jumpToQuestion={jumpToQuestion} />
+    </div>
+  );
+}
+
+function TimeAnalysisTab({
   analysis,
   jumpToQuestion,
 }: {
   analysis: AnalysisSnapshot;
   jumpToQuestion: (qId: string) => void;
 }) {
-  const { time } = analysis;
-  const segments = [
-    { key: "productive" as const, pct: time.productivePct, sec: time.productiveSec, label: "Correct %" },
-    { key: "negative" as const, pct: time.negativePct, sec: time.negativeSec, label: "Incorrect %" },
-    { key: "zero" as const, pct: time.zeroPct, sec: time.zeroSec, label: "Unattempted %" },
-  ];
-  const meta = {
-    productive: { color: "#25a244", text: "text-state-answered" },
-    negative: { color: "#d9534f", text: "text-state-not-answered" },
-    zero: { color: "#9aa0a6", text: "text-twilight-muted" },
-  };
-
   return (
-    <div className="space-y-4">
-      <section className="glass-card overflow-hidden">
-        <SectionHeading index="01" title="Quality of Time Spent" />
-        <div className="space-y-4 p-5">
-          <div className="flex h-3.5 w-full overflow-hidden rounded-full border border-twilight-line bg-twilight-sunken">
-            {segments.map((segment) =>
-              segment.pct > 0 ? (
-                <div
-                  key={segment.key}
-                  title={`${segment.label}: ${segment.pct}%`}
-                  style={{ width: `${segment.pct}%`, backgroundColor: meta[segment.key].color }}
-                  className="h-full"
-                />
-              ) : null,
-            )}
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {segments.map((segment) => (
-              <div
-                key={segment.key}
-                className="rounded-lg border border-twilight-line bg-twilight-sunken p-3.5"
-              >
-                <div className="flex items-center gap-1.5">
-                  <span
-                    aria-hidden
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: meta[segment.key].color }}
-                  />
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-twilight-muted">
-                    {segment.label}
-                  </p>
-                </div>
-                <p className={`mt-1.5 font-mono text-[19px] font-bold ${meta[segment.key].text}`}>
-                  {Math.round(segment.sec / 60)}m
-                  <span className="ml-1.5 text-[11px] font-normal text-twilight-muted">
-                    {segment.pct}%
-                  </span>
-                </p>
-              </div>
+    <div className="space-y-5">
+      <TimingClassificationChart
+        analysis={analysis}
+        jumpToQuestion={jumpToQuestion}
+      />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <TimeQualityPanel analysis={analysis} />
+        <SubjectTimeChart analysis={analysis} />
+      </div>
+      <IntervalJourneyChart analysis={analysis} />
+      {analysis.pacing.flags.length > 0 && (
+        <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-500">
+            Pacing flags
+          </p>
+          <ul className="mt-2 space-y-1 text-[11px] text-twilight-body">
+            {analysis.pacing.flags.map((flag) => (
+              <li key={flag}>· {flag}</li>
             ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-state-not-answered/30 bg-state-not-answered/5 px-4 py-2.5">
-            <p className="text-[12px] text-twilight-body">
-              <strong className="text-twilight-ink">Total Unproductive Time</strong>{" "}
-              <span className="text-twilight-muted">
-                (Incorrect {time.negativePct}% + Unattempted {time.zeroPct}%)
-              </span>
-            </p>
-            <p className="font-mono text-[15px] font-bold text-state-not-answered">
-              {Math.round(time.unproductiveSec / 60)}m · {time.unproductivePct}%
-            </p>
-          </div>
+          </ul>
         </div>
-      </section>
-
-      <section className="glass-card overflow-hidden">
-        <SectionHeading index="02" title="Top 5 Time Sinks" />
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-[12px]">
-            <thead>
-              <tr className="text-left text-[9.5px] uppercase tracking-wide text-twilight-faint">
-                <th className="px-4 py-2 font-semibold">Question</th>
-                <th className="px-3 py-2 font-semibold">Verdict</th>
-                <th className="px-3 py-2 font-semibold">Difficulty</th>
-                <th className="px-3 py-2 font-semibold">Chapter</th>
-                <th className="px-4 py-2 text-right font-semibold">Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {analysis.sinks.map((row) => (
-                <tr key={row.qId} className="border-t border-twilight-line/60">
-                  <td className="px-4 py-2 font-mono text-twilight-body">
-                    Q{row.number}
-                  </td>
-                  <td className="px-3 py-2">
-                    <VerdictBadge status={row.status} />
-                  </td>
-                  <td className="px-3 py-2 text-twilight-muted">{row.difficulty}</td>
-                  <td className="max-w-[220px] truncate px-3 py-2 text-twilight-muted">
-                    {row.chapter}
-                  </td>
-                  <td className="px-4 py-2 text-right font-mono font-semibold text-twilight-ink">
-                    {formatDuration(row.timeSec)}
-                  </td>
-                </tr>
-              ))}
-              {analysis.sinks.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-3 text-[11.5px] text-twilight-muted">
-                    No time losses recorded.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="glass-card overflow-hidden">
-        <SectionHeading
-          index="03"
-          title="Time per Question"
-          action={
-            <span className="text-[10.5px] text-twilight-muted">
-              Click any tile to open its solution
-            </span>
-          }
-        />
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(58px,1fr))] gap-2 p-4">
-          {analysis.questions.map((row, index) => {
-            const label = `Q${row.number ?? index + 1}`;
-            const speed = row.timeSec <= 60 ? "Fast" : "Slow";
-            const verdict =
-              row.status === "correct" ? "Correct" : row.status === "incorrect" ? "Wrong" : "Skipped";
-            const tone =
-              row.status === "correct"
-                ? "border-state-answered/40 bg-state-answered/10 text-state-answered"
-                : row.status === "incorrect"
-                  ? "border-state-not-answered/40 bg-state-not-answered/10 text-state-not-answered"
-                  : "border-twilight-line bg-twilight-sunken text-twilight-muted";
-            return (
-              <button
-                key={row.qId}
-                type="button"
-                title={`${label} (${row.subject}) • ${speed} & ${verdict} • ${formatDuration(row.timeSec)}`}
-                onClick={() => jumpToQuestion(row.qId)}
-                className={`flex min-h-[56px] flex-col items-center justify-center overflow-hidden rounded-md border px-1 py-1.5 text-center transition-transform hover:-translate-y-0.5 ${tone}`}
-              >
-                <span className="font-mono text-[11px] font-bold leading-none">{label}</span>
-                <span className="mt-1 font-mono text-[9px] leading-none text-twilight-faint">
-                  {formatDuration(row.timeSec)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      )}
     </div>
   );
 }
@@ -842,122 +905,12 @@ function DifficultyTab({
             <div className="flex flex-wrap items-center gap-2 border-t border-twilight-line px-4 py-3">
               <Link
                 to={`/analysis/${attempt.attemptId}/reattempt?filter=painful`}
+                onClick={() => void enterFullscreen()}
                 className="cbt-btn-primary px-3.5 py-1.5 text-[11.5px]"
               >
                 Re-Attempt Painful Only
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function PacingTab({ analysis }: { analysis: AnalysisSnapshot }) {
-  const { pacing } = analysis;
-  const maxBar = Math.max(
-    1,
-    ...pacing.intervals.map((row) => row.correct + row.incorrect),
-    ...pacing.intervals.map((row) => row.timeSec),
-  );
-
-  return (
-    <div className="space-y-4">
-      <section className="glass-card overflow-hidden">
-        <SectionHeading index="01" title="Subject Time Split (P / C / M)" />
-        <div className="space-y-4 p-5">
-          <div className="flex h-3 w-full overflow-hidden rounded-full border border-twilight-line bg-twilight-sunken">
-            {pacing.subjects.map((row) =>
-              row.pct > 0 ? (
-                <div
-                  key={row.subject}
-                  title={`${row.subject}: ${row.pct}%`}
-                  style={{ width: `${row.pct}%` }}
-                  className={`h-full ${
-                    row.subject === "Physics"
-                      ? "bg-[#4b8fd6]"
-                      : row.subject === "Chemistry"
-                        ? "bg-[#25a244]"
-                        : "bg-twilight-gold"
-                  }`}
-                />
-              ) : null,
-            )}
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-3">
-            {pacing.subjects.map((row) => (
-              <div
-                key={row.subject}
-                className="rounded-lg border border-twilight-line bg-twilight-sunken p-3"
-              >
-                <div className="flex items-baseline justify-between">
-                  <p className="text-[11px] font-semibold text-twilight-ink">{row.subject}</p>
-                  <p className="font-mono text-[11px] text-twilight-muted">
-                    {Math.round(row.timeSec / 60)}m
-                  </p>
-                </div>
-                <p className="mt-1 text-[10px] text-twilight-faint">
-                  {row.pct}% of time · {row.attempted}/{row.total} attempted
-                </p>
-                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10.5px]">
-                  <span className="text-twilight-body">
-                    {row.score}
-                    <span className="text-twilight-faint">/{row.maxScore}</span>
-                  </span>
-                  <span className="text-twilight-muted">{row.accuracy}% acc</span>
-                  <span className="text-twilight-gold">{row.marksPerMinute} marks/min</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          {pacing.flags.length > 0 && (
-            <ul className="space-y-1">
-              {pacing.flags.map((flag) => (
-                <li
-                  key={flag}
-                  className="rounded border border-twilight-gold/25 bg-twilight-gold/5 px-2.5 py-1 text-[10.5px] text-twilight-body"
-                >
-                  {flag}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-
-      <section className="glass-card overflow-hidden">
-        <SectionHeading index="02" title="30-Minute Interval Time Journey" />
-        <div className="p-5">
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {pacing.intervals.map((row) => (
-              <div
-                key={row.index}
-                className="rounded-lg border border-twilight-line bg-twilight-sunken p-2"
-              >
-                <p className="text-center font-mono text-[10px] text-twilight-faint">
-                  {row.label}
-                </p>
-                <div className="mt-1.5 flex h-20 items-end justify-center gap-1">
-                  <Bar value={row.correct} max={maxBar} color="#25a244" title={`${row.correct} correct`} />
-                  <Bar value={row.incorrect} max={maxBar} color="#d9534f" title={`${row.incorrect} incorrect`} />
-                  <Bar value={row.attempted} max={maxBar} color="#4b8fd6" title={`${row.attempted} attempted`} />
-                </div>
-                <p className="mt-1.5 text-center font-mono text-[10.5px] font-semibold text-twilight-gold">
-                  {row.netMarks > 0 ? "+" : ""}
-                  {row.netMarks}
-                </p>
-                <p className="text-center text-[9px] text-twilight-faint">
-                  {Math.round(row.timeSec / 60)}m
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-twilight-muted">
-            <Legend color="#25a244" label="Correct" />
-            <Legend color="#d9534f" label="Incorrect" />
-            <Legend color="#4b8fd6" label="Attempted" />
-            <Legend color="rgb(var(--tw-gold))" label="Net marks" />
           </div>
         </div>
       </section>
@@ -985,12 +938,14 @@ function ReattemptTab({
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
           to={`/analysis/${attemptId}/reattempt`}
+          onClick={() => void enterFullscreen()}
           className="cbt-btn-primary px-4 py-2 text-[12px]"
         >
           Launch Clean Re-Attempt Mode ({analysis.targetCount})
         </Link>
         <Link
           to={`/analysis/${attemptId}/reattempt?filter=painful`}
+          onClick={() => void enterFullscreen()}
           className="cbt-btn-secondary px-4 py-2 text-[12px]"
         >
           Painful Only ({analysis.painfulQuestions.length})
@@ -1329,39 +1284,6 @@ function SectionHeading({
       </div>
       {action}
     </div>
-  );
-}
-
-function Bar({
-  value,
-  max,
-  color,
-  title,
-}: {
-  value: number;
-  max: number;
-  color: string;
-  title: string;
-}) {
-  return (
-    <div
-      title={title}
-      className="w-2 rounded-t-[2px]"
-      style={{
-        height: `${Math.max(2, Math.round((value / max) * 80))}px`,
-        backgroundColor: color,
-        opacity: value === 0 ? 0.14 : 1,
-      }}
-    />
-  );
-}
-
-function Legend({ color, label }: { color: string; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1">
-      <span aria-hidden className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: color }} />
-      {label}
-    </span>
   );
 }
 

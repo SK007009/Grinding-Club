@@ -18,8 +18,9 @@
  */
 import { createClient } from "@supabase/supabase-js";
 
+// maxDuration is configured for every /api/*.js handler in vercel.json. The
+// body parser limit stays here because page images arrive as JSON payloads.
 export const config = {
-  maxDuration: 60,
   api: { bodyParser: { sizeLimit: "8mb" } },
 };
 
@@ -32,6 +33,38 @@ class HttpError extends Error {
     super(message);
     this.name = "HttpError";
     this.status = status;
+  }
+}
+
+async function readJsonBody(req) {
+  if (req.body !== undefined && req.body !== null && req.body !== "") {
+    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
+      return req.body;
+    }
+
+    const raw = Buffer.isBuffer(req.body)
+      ? req.body.toString("utf8")
+      : String(req.body);
+
+    try {
+      return JSON.parse(raw || "{}");
+    } catch {
+      throw new HttpError(400, "Request body must be valid JSON.");
+    }
+  }
+
+  const chunks = [];
+  for await (const chunk of req) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+
+  const raw = Buffer.concat(chunks).toString("utf8");
+  if (!raw) return {};
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new HttpError(400, "Request body must be valid JSON.");
   }
 }
 
@@ -145,7 +178,9 @@ async function callGroq({ model, images, prompt }) {
       response_format: { type: "json_object" },
       messages: [{ role: "user", content }],
     }),
-    signal: AbortSignal.timeout(45_000),
+    // Two Groq calls run sequentially for one two-page request, so keep each
+    // call short enough to stay inside the 60-second function budget.
+    signal: AbortSignal.timeout(25_000),
   });
 
   const payload = await response.json().catch(() => ({}));
@@ -268,7 +303,7 @@ async function authenticate(req) {
   const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
   if (!token) throw new HttpError(401, "Sign in to extract questions.");
 
-  const url = process.env.SUPABASE_URL;
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
     throw new HttpError(
@@ -341,12 +376,25 @@ function readImages(body) {
 
 export default async function handler(req, res) {
   try {
+    res.setHeader("Cache-Control", "no-store");
+
+    if (req.method === "OPTIONS") {
+      res.setHeader("Allow", "POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+      return res.status(204).end();
+    }
+
     if (req.method !== "POST") {
-      res.setHeader("Allow", "POST");
+      res.setHeader("Allow", "POST, OPTIONS");
       return res.status(405).json({ error: "Method not allowed. Use POST." });
     }
 
     const { admin, userId } = await authenticate(req);
+    const body = await readJsonBody(req);
+    // Missing flag means first batch for older clients. Newer clients send
+    // isFirstBatch: false for every batch after the first.
+    const isFirstBatch = body?.isFirstBatch !== false;
 
     const { data: profile, error: profileError } = await admin
       .from("profiles")
@@ -358,7 +406,11 @@ export default async function handler(req, res) {
     if (!profile) throw new HttpError(403, "No profile exists for this account.");
 
     const isPro = profile.plan_tier === "pro";
-    if (!isPro && profile.pdf_parses_used >= profile.pdf_parse_limit) {
+    if (
+      isFirstBatch &&
+      !isPro &&
+      profile.pdf_parses_used >= profile.pdf_parse_limit
+    ) {
       return res.status(402).json({
         error: "Your free PDF extraction limit is used up. Upgrade to Pro for unlimited imports.",
         code: "pdf_limit",
@@ -370,7 +422,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const images = readImages(req.body);
+    const images = readImages(body);
     const provider = activeProvider();
     const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const model =
@@ -407,14 +459,20 @@ export default async function handler(req, res) {
       );
     }
 
-    // Quota is consumed ONLY after a successful extraction, server-side.
-    const nextUsed = profile.pdf_parses_used + 1;
-    const { error: bumpError } = await admin
-      .from("profiles")
-      .update({ pdf_parses_used: nextUsed })
-      .eq("id", userId);
-    if (bumpError) {
-      console.error("parse-pdf: quota increment failed:", bumpError.message);
+    // One PDF costs one parse: only the first batch increments the counter.
+    // Later batches for the same PDF skip both the limit check and increment.
+    let quotaUsed = profile.pdf_parses_used;
+    if (isFirstBatch) {
+      const nextUsed = profile.pdf_parses_used + 1;
+      const { error: bumpError } = await admin
+        .from("profiles")
+        .update({ pdf_parses_used: nextUsed })
+        .eq("id", userId);
+      if (bumpError) {
+        console.error("parse-pdf: quota increment failed:", bumpError.message);
+      } else {
+        quotaUsed = nextUsed;
+      }
     }
 
     return res.status(200).json({
@@ -425,9 +483,10 @@ export default async function handler(req, res) {
         model,
         batches,
         extractedCount: questions.length,
+        isFirstBatch,
       },
       quota: {
-        used: bumpError ? profile.pdf_parses_used : nextUsed,
+        used: quotaUsed,
         limit: profile.pdf_parse_limit,
         tier: profile.plan_tier,
       },

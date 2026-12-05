@@ -6,7 +6,9 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 export const MAX_PDF_BYTES = 15 * 1024 * 1024;
 /** 1.5× the PDF's native points — readable for the vision model, small enough to upload. */
 export const RENDER_SCALE = 1.5;
-export const JPEG_QUALITY = 0.7;
+/** Cap the long side before JPEG encoding so uploads stay under serverless limits. */
+export const MAX_RENDER_WIDTH = 1400;
+export const JPEG_QUALITY = 0.75;
 
 export interface RenderedPage {
   pageNumber: number;
@@ -43,7 +45,10 @@ export async function renderPdfToJpeg(
   try {
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       const page = await pdfDocument.getPage(pageNumber);
-      const viewport = page.getViewport({ scale: RENDER_SCALE });
+      const baseViewport = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({
+        scale: Math.min(RENDER_SCALE, MAX_RENDER_WIDTH / baseViewport.width),
+      });
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.ceil(viewport.width));

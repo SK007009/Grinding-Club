@@ -87,8 +87,7 @@ export function sessionKey(paperId: string): string {
   return `${STORAGE_PREFIX}${paperId}`;
 }
 
-export function createSession(paper: Paper): TestSession {
-  const now = Date.now();
+export function createSession(paper: Paper, now = Date.now()): TestSession {
   const seconds = (paper.durationMinutes || 180) * 60;
   return {
     version: 1,
@@ -122,45 +121,168 @@ export function saveSession(session: TestSession): void {
   }
 }
 
+/**
+ * Pure hydration: validates an already-parsed payload and rebuilds a live
+ * session, defaulting anything a corrupted or older record could miss.
+ * Storage access lives in `loadSession`, so Vitest can exercise this without
+ * touching localStorage or timers.
+ */
+export function hydrateSession(
+  raw: unknown,
+  paperId: string,
+  now: number,
+): TestSession | null {
+  if (!raw || typeof raw !== "object") return null;
+
+  const parsed = raw as Partial<TestSession>;
+  if (parsed.version !== 1 || parsed.paperId !== paperId) return null;
+  // Submitted runs are never resumable; they live in attempt history.
+  if (parsed.status !== "active") return null;
+
+  const index = parsed.currentIndex;
+  return {
+    version: 1,
+    paperId,
+    status: "active",
+    startedAt: finiteNumber(parsed.startedAt, now),
+    endsAt: finiteNumber(parsed.endsAt, now),
+    submittedAt: finiteNumber(parsed.submittedAt, null),
+    remainingSeconds: finiteNumber(parsed.remainingSeconds, 0),
+    currentIndex: Number.isInteger(index) && (index as number) >= 0 ? (index as number) : 0,
+    visited: parsed.visited ?? {},
+    marked: parsed.marked ?? {},
+    answers: parsed.answers ?? {},
+    timeSpent: parsed.timeSpent ?? {},
+    intervalStats: parsed.intervalStats ?? {},
+    visitCount: parsed.visitCount ?? {},
+    answeredAtElapsedSec: parsed.answeredAtElapsedSec ?? {},
+    timeByBucket: parsed.timeByBucket ?? emptyJourney(),
+  };
+}
+
+/** Keep a finite number, otherwise the fallback (null allowed for timestamps). */
+function finiteNumber<T extends number | null>(value: unknown, fallback: T): number | T {
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
 export function loadSession(paperId: string): TestSession | null {
   if (typeof localStorage === "undefined") return null;
   try {
     const raw = localStorage.getItem(sessionKey(paperId));
     if (!raw) return null;
-
-    const parsed = JSON.parse(raw) as Partial<TestSession>;
-    if (!parsed || parsed.version !== 1 || parsed.paperId !== paperId) return null;
-
-    const session: TestSession = {
-      version: 1,
-      paperId,
-      status: parsed.status === "submitted" ? "submitted" : "active",
-      startedAt: typeof parsed.startedAt === "number" ? parsed.startedAt : Date.now(),
-      endsAt: typeof parsed.endsAt === "number" ? parsed.endsAt : Date.now(),
-      submittedAt: typeof parsed.submittedAt === "number" ? parsed.submittedAt : null,
-      remainingSeconds:
-        typeof parsed.remainingSeconds === "number" ? parsed.remainingSeconds : 0,
-      currentIndex:
-        Number.isInteger(parsed.currentIndex) && (parsed.currentIndex as number) >= 0
-          ? (parsed.currentIndex as number)
-          : 0,
-      visited: parsed.visited ?? {},
-      marked: parsed.marked ?? {},
-      answers: parsed.answers ?? {},
-      timeSpent: parsed.timeSpent ?? {},
-      intervalStats: parsed.intervalStats ?? {},
-      visitCount: parsed.visitCount ?? {},
-      answeredAtElapsedSec: parsed.answeredAtElapsedSec ?? {},
-      timeByBucket: parsed.timeByBucket ?? emptyJourney(),
-    };
-
-    // Submitted runs are never resumable; they live in attempt history.
-    if (session.status !== "active") return null;
-
-    return session;
+    return hydrateSession(JSON.parse(raw), paperId, Date.now());
   } catch {
     return null;
   }
+}
+
+/**
+ * Boot decisions stay pure: the caller injects storage reads so Vitest can
+ * exercise the whole `?fresh=1` / resume / expiry ordering without a browser.
+ */
+export type ExamPhase =
+  | "loading"
+  | "ready"
+  | "running"
+  | "submitting"
+  | "submitted";
+
+/** Recognises only the `fresh` key (`fresh=1`), never a substring match. */
+export function parseFreshFlag(search: string): boolean {
+  return new URLSearchParams(search).get("fresh") === "1";
+}
+
+/** Removes ONLY `fresh`: every other query param survives a refresh. */
+export function stripFreshFlag(search: string): string {
+  const params = new URLSearchParams(search);
+  params.delete("fresh");
+  const rest = params.toString();
+  return rest ? `?${rest}` : "";
+}
+
+export interface BootInput {
+  paper: Paper;
+  /** Raw `location.search`, e.g. "?fresh=1" (this module never reads window). */
+  search: string;
+  now: number;
+  /** Injected so tests never touch localStorage. */
+  readSession: (paperId: string) => TestSession | null;
+}
+
+export interface BootResult {
+  /** Session to hand to the runner (fresh or resumed). */
+  session: TestSession;
+  phase: "ready" | "running";
+  timeLeft: number;
+  /** True when `?fresh=1` overrode a stored record; the caller clears it. */
+  wiped: boolean;
+  resumeCandidate: TestSession | null;
+}
+
+/**
+ * Ordering is fixed: `fresh` wipes before hydration, so a `?fresh=1` boot can
+ * never hand back a resume candidate, and an expired record is never resumable.
+ */
+export function bootExam({
+  paper,
+  search,
+  now,
+  readSession,
+}: BootInput): BootResult {
+  const fresh = parseFreshFlag(search);
+  const stored = readSession(paper.paperId);
+
+  if (!fresh && stored) {
+    const remaining = Math.max(0, Math.round((stored.endsAt - now) / 1000));
+    if (remaining > 0) {
+      const live = { ...stored, remainingSeconds: remaining };
+      return {
+        session: live,
+        phase: "ready",
+        timeLeft: remaining,
+        wiped: false,
+        resumeCandidate: live,
+      };
+    }
+  }
+
+  const created = createSession(paper, now);
+  return {
+    session: created,
+    phase: "running",
+    timeLeft: created.remainingSeconds,
+    wiped: fresh && stored !== null,
+    resumeCandidate: null,
+  };
+}
+
+/** The countdown may only run for a live, loaded attempt with time left. */
+export function canTick(input: {
+  phase: ExamPhase;
+  session: TestSession | null;
+  timeLeft: number | null;
+  questionCount: number;
+}): boolean {
+  return (
+    input.phase === "running" &&
+    input.session !== null &&
+    input.timeLeft !== null &&
+    input.timeLeft > 0 &&
+    input.questionCount > 0
+  );
+}
+
+/** Auto-submit fires exactly at zero, once, and never from a dead phase. */
+export function shouldAutoSubmit(input: {
+  phase: ExamPhase;
+  timeLeft: number | null;
+  questionCount: number;
+}): boolean {
+  return (
+    input.phase === "running" &&
+    input.timeLeft === 0 &&
+    input.questionCount > 0
+  );
 }
 
 export function clearSession(paperId: string): void {
