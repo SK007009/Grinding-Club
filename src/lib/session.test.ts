@@ -5,13 +5,19 @@ import {
   bootExam,
   canTick,
   createSession,
+  finalizeSession,
+  flushActiveQuestion,
   hydrateSession,
+  intervalBucket,
   loadSession,
   parseFreshFlag,
   saveSession,
   sessionKey,
   shouldAutoSubmit,
+  shouldPersistSession,
   stripFreshFlag,
+  totalTimeSpent,
+  type TestSession,
 } from "./session";
 
 /**
@@ -337,5 +343,157 @@ describe("shouldAutoSubmit — exactly once, at zero", () => {
     expect(
       shouldAutoSubmit({ phase: "running", timeLeft: 0, questionCount: 0 }),
     ).toBe(false);
+  });
+});
+
+describe("flushActiveQuestion — real wall-clock seconds, never `+1 s`", () => {
+  function live() {
+    return {
+      ...createSession(PAPER, NOW - 600_000),
+      visited: { q1: true },
+      timeSpent: { q1: 4 },
+      intervalStats: { q1: [3, 1, 0, 0, 0, 0] },
+    };
+  }
+
+  it("adds exactly `deltaSec` to the question and its 30-minute window", () => {
+    const flushed = flushActiveQuestion(live(), "q1", 1, 600);
+
+    expect(flushed.timeSpent.q1).toBe(5);
+    expect(flushed.intervalStats.q1).toEqual([4, 1, 0, 0, 0, 0]);
+  });
+
+  it("returns the same session for a zero or negative delta (click storm)", () => {
+    const session = live();
+
+    expect(flushActiveQuestion(session, "q1", 0, 600)).toBe(session);
+    expect(flushActiveQuestion(session, "q1", -2, 600)).toBe(session);
+  });
+
+  it("files the seconds into the window of the elapsed second", () => {
+    const flushed = flushActiveQuestion(live(), "q1", 1, 1800);
+
+    expect(flushed.intervalStats.q1).toEqual([3, 2, 0, 0, 0, 0]);
+  });
+
+  it("returns the same session for an unknown or missing question id", () => {
+    const session = live();
+
+    expect(flushActiveQuestion(session, "unknown", 5, 600)).toBe(session);
+    expect(flushActiveQuestion(session, undefined, 5, 600)).toBe(session);
+  });
+
+  it("moves the question total and the window total by the same delta", () => {
+    const session = {
+      ...createSession(PAPER, NOW - 3_600_000),
+      visited: { q1: true },
+      intervalStats: {},
+    };
+    const flushed = flushActiveQuestion(session, "q1", 7, 3600);
+    const bucket = intervalBucket(3600);
+
+    expect(flushed.timeSpent.q1).toBe(7);
+    expect(flushed.intervalStats.q1?.[bucket]).toBe(7);
+    expect(totalTimeSpent(flushed)).toBe(7);
+    expect(flushed.intervalStats.q1!.reduce((sum, s) => sum + s, 0)).toBe(7);
+  });
+});
+
+describe("shouldPersistSession — 5 s throttle plus forced saves", () => {
+  const base = {
+    phase: "running" as const,
+    timeLeft: 600,
+    lastPersistedAt: 1_000,
+    now: 5_999,
+  };
+
+  it("throttles periodic writes to every 5 000 ms", () => {
+    expect(shouldPersistSession({ ...base, now: 5_999 })).toBe(false);
+    expect(shouldPersistSession({ ...base, now: 5_500 })).toBe(false);
+    expect(shouldPersistSession({ ...base, now: 6_000 })).toBe(true);
+  });
+
+  it("saves immediately when forced (answer, navigation, pagehide)", () => {
+    expect(shouldPersistSession({ ...base, now: 1_001, force: true })).toBe(
+      true,
+    );
+  });
+
+  it("never saves outside a live, unexpired run", () => {
+    expect(
+      shouldPersistSession({ ...base, now: 6_000, phase: "ready" }),
+    ).toBe(false);
+    expect(
+      shouldPersistSession({ ...base, now: 6_000, phase: "submitting" }),
+    ).toBe(false);
+    expect(shouldPersistSession({ ...base, now: 6_000, timeLeft: 0 })).toBe(
+      false,
+    );
+    expect(shouldPersistSession({ ...base, now: 6_000, timeLeft: null })).toBe(
+      false,
+    );
+  });
+});
+
+describe("finalizeSession — submitted snapshot, idempotent", () => {
+  function liveSession(overrides: Partial<TestSession> = {}): TestSession {
+    return {
+      ...createSession(PAPER, NOW - 600_000),
+      startedAt: NOW - 600_000,
+      endsAt: NOW + 600_000,
+      remainingSeconds: 600,
+      visited: { q1: true },
+      ...overrides,
+    };
+  }
+
+  it("stamps the snapshot and books the tail second on the active question", () => {
+    const live = liveSession({ timeSpent: { q1: 599 } });
+    const submitted = finalizeSession(live, NOW, 600, "q1");
+
+    expect(submitted.status).toBe("submitted");
+    expect(submitted.submittedAt).toBe(NOW);
+    expect(submitted.remainingSeconds).toBe(600);
+    expect(submitted.timeSpent.q1).toBe(600);
+    expect(submitted.intervalStats.q1).toEqual([1, 0, 0, 0, 0, 0]);
+    expect(totalTimeSpent(submitted)).toBe(600);
+  });
+
+  it("keeps the original snapshot when finalised again", () => {
+    const submitted = finalizeSession(
+      liveSession({ timeSpent: { q1: 599 } }),
+      NOW,
+      600,
+      "q1",
+    );
+
+    expect(finalizeSession(submitted, NOW + 5_000, 605, "q1")).toBe(submitted);
+    const later = finalizeSession(submitted, NOW + 9_000, 609, "q1");
+    expect(later.submittedAt).toBe(NOW);
+    expect(later.remainingSeconds).toBe(600);
+    expect(later.timeSpent.q1).toBe(600);
+  });
+
+  it("clamps the remaining time at zero after the deadline", () => {
+    const submitted = finalizeSession(
+      liveSession({ endsAt: NOW - 1_000 }),
+      NOW,
+      605,
+    );
+
+    expect(submitted.status).toBe("submitted");
+    expect(submitted.remainingSeconds).toBe(0);
+  });
+
+  it("only stamps the snapshot without a question id", () => {
+    const submitted = finalizeSession(
+      liveSession({ timeSpent: { q1: 599 } }),
+      NOW,
+      600,
+    );
+
+    expect(submitted.submittedAt).toBe(NOW);
+    expect(submitted.timeSpent.q1).toBe(599);
+    expect(submitted.intervalStats).toEqual({});
   });
 });

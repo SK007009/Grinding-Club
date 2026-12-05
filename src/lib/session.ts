@@ -285,6 +285,120 @@ export function shouldAutoSubmit(input: {
   );
 }
 
+/** 5 s persistence throttle (A5); forced saves bypass it. */
+export const SESSION_PERSIST_INTERVAL_MS = 5000;
+
+/**
+ * Pure: books whole wall-clock seconds on the question that was on screen.
+ * `deltaSec` is a real delta measured between two flushes (never a
+ * hardcoded `1`), so clicking through questions cannot inflate `timeSpent`,
+ * and the same seconds are filed into their 30-minute window so the
+ * per-question total and its buckets can never drift apart.
+ */
+export function flushActiveQuestion(
+  session: TestSession,
+  questionId: string | undefined,
+  deltaSec: number,
+  elapsedSec: number,
+): TestSession {
+  if (!questionId) return session;
+  if (!Number.isFinite(deltaSec)) return session;
+  // A question the attempt never touched is not the active one: nothing to
+  // book (the runner always passes the question it is showing).
+  if (!isKnownQuestion(session, questionId)) return session;
+
+  const seconds = Math.floor(deltaSec);
+  if (seconds <= 0) return session;
+
+  const bucket = intervalBucket(elapsedSec);
+  const timeSpent = {
+    ...session.timeSpent,
+    [questionId]: (session.timeSpent[questionId] ?? 0) + seconds,
+  };
+  const slots = [...(session.intervalStats[questionId] ?? emptyIntervals())];
+  slots[bucket] = (slots[bucket] ?? 0) + seconds;
+
+  return {
+    ...session,
+    timeSpent,
+    intervalStats: { ...session.intervalStats, [questionId]: slots },
+  };
+}
+
+/**
+ * Throttled persistence gate (A5): a periodic save is allowed at most once
+ * every `minIntervalMs` (5 s) while the run is live, and immediately when
+ * `force` is set (answer change, navigation, mark toggle, Clear Response,
+ * `pagehide`, submit). REQ-2.1 is unchanged: never save unless running
+ * with time left.
+ */
+export function shouldPersistSession(input: {
+  phase: ExamPhase;
+  timeLeft: number | null;
+  lastPersistedAt: number;
+  now: number;
+  minIntervalMs?: number;
+  force?: boolean;
+}): boolean {
+  if (input.phase !== "running") return false;
+  if (input.timeLeft === null || input.timeLeft <= 0) return false;
+  if (input.force) return true;
+  const interval = input.minIntervalMs ?? SESSION_PERSIST_INTERVAL_MS;
+  return input.now - input.lastPersistedAt >= interval;
+}
+
+/**
+ * Freezes the attempt into its submitted snapshot (REQ-2.1, REQ-2.4, REQ-7.1):
+ * `status`, `submittedAt`, the remaining seconds clamped from the real
+ * deadline, and the tail second the throttled 1 s tick had not booked yet,
+ * filed on the question that was on screen. Idempotent: finalising a
+ * submitted session keeps the original snapshot instead of re-stamping it.
+ */
+export function finalizeSession(
+  session: TestSession,
+  now: number,
+  elapsedSec: number,
+  questionId?: string,
+): TestSession {
+  if (session.status === "submitted") return session;
+
+  const totalSeconds = Math.max(
+    0,
+    Math.round((session.endsAt - session.startedAt) / 1000),
+  );
+  const remaining = Math.max(0, Math.round((session.endsAt - now) / 1000));
+
+  const elapsed = Number.isFinite(elapsedSec)
+    ? Math.max(0, Math.round(elapsedSec))
+    : 0;
+  const tailSec = questionId ? elapsed - totalTimeSpent(session) : 0;
+  const tail =
+    questionId && tailSec > 0
+      ? flushActiveQuestion(session, questionId, tailSec, elapsed)
+      : session;
+
+  return {
+    ...tail,
+    status: "submitted",
+    submittedAt: now,
+    remainingSeconds:
+      totalSeconds > 0 ? Math.min(remaining, totalSeconds) : remaining,
+  };
+}
+
+/** True when the attempt ever touched this question id. */
+function isKnownQuestion(session: TestSession, questionId: string): boolean {
+  return (
+    Boolean(session.visited[questionId]) ||
+    Boolean(session.marked[questionId]) ||
+    questionId in session.answers ||
+    questionId in session.timeSpent ||
+    questionId in session.intervalStats ||
+    questionId in session.visitCount ||
+    questionId in session.answeredAtElapsedSec
+  );
+}
+
 export function clearSession(paperId: string): void {
   if (typeof localStorage === "undefined") return;
   try {

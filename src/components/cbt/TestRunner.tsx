@@ -22,12 +22,14 @@ import {
   clearSession,
   createSession,
   deriveStatus,
-  emptyIntervals,
-  intervalBucket,
+  finalizeSession,
+  flushActiveQuestion,
+  hasAnswer,
   loadSession,
   parseFreshFlag,
   saveSession,
   shouldAutoSubmit,
+  shouldPersistSession,
   stripFreshFlag,
   subjectsFromIntervals,
   type ExamPhase,
@@ -52,9 +54,10 @@ interface CbtTestRunnerProps {
 const HEADER_BG = "#222222";
 const NTA_BLUE = "#1976D2";
 
-/** Exam seconds elapsed since the paper started (absolute, refresh-safe). */
-function elapsedSeconds(startedAt: number): number {
-  return Math.max(0, Math.round((Date.now() - startedAt) / 1000));
+/** Real wall-clock delta between two flushes; never a hardcoded `+1 s`. */
+interface ClockDelta {
+  deltaSec: number;
+  elapsedSec: number;
 }
 
 /** Fold per-question 30-minute buckets into per-subject windows. */
@@ -98,6 +101,17 @@ export function CbtTestRunner({
   const tabsRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
 
+  // Wall-clock anchors: `lastClockMsRef` is the epoch ms of the last flush and
+  // `clockCarryMsRef` keeps the sub-second remainder, so a tick and a click
+  // can never count the same second twice.
+  const lastClockMsRef = useRef(Date.now());
+  const clockCarryMsRef = useRef(0);
+  // Latest session for event handlers (pagehide, clock math), so listeners
+  // are bound once instead of on every tick.
+  const sessionRef = useRef<TestSession | null>(null);
+  const pendingForcePersistRef = useRef(false);
+  const lastPersistedAtRef = useRef(0);
+
   useEffect(() => {
     const syncFullScreen = () => setFullScreen(isFullscreen());
     const events = [
@@ -115,6 +129,68 @@ export function CbtTestRunner({
         document.removeEventListener(event, syncFullScreen),
       );
   }, []);
+
+  useEffect(() => {
+    sessionRef.current = session;
+  }, [session]);
+
+  /** Real whole seconds since the previous flush; the remainder is carried. */
+  const takeClock = useCallback((): ClockDelta => {
+    const now = Date.now();
+    const ms =
+      Math.max(0, now - lastClockMsRef.current) + clockCarryMsRef.current;
+    const deltaSec = Math.floor(ms / 1000);
+
+    // The anchor moves to `now` and the remainder stays in the carry, so a
+    // 1 s tick and a click never count the same fractional second twice.
+    clockCarryMsRef.current = ms - deltaSec * 1000;
+    lastClockMsRef.current = now;
+
+    const startedAt = sessionRef.current?.startedAt ?? now;
+    return {
+      deltaSec,
+      elapsedSec: Math.max(0, Math.round((now - startedAt) / 1000)),
+    };
+  }, []);
+
+  /** Flush the clock into a question; a zero delta keeps the reference. */
+  const flushActive = useCallback(
+    (prev: TestSession, questionId: string | undefined, clock: ClockDelta) => {
+      const flushed = flushActiveQuestion(
+        prev,
+        questionId,
+        clock.deltaSec,
+        clock.elapsedSec,
+      );
+      return flushed === prev
+        ? prev
+        : withIntervalJourney(flushed, orderedQuestions);
+    },
+    [orderedQuestions],
+  );
+
+  // `pagehide` (tab close, back/forward, mobile app switch) saves at once,
+  // including the second in flight at that moment.
+  useEffect(() => {
+    const flush = () => {
+      const latest = sessionRef.current;
+      if (!latest) return;
+      const flushed = flushActive(
+        latest,
+        orderedQuestions[latest.currentIndex]?.id,
+        takeClock(),
+      );
+      saveSession({
+        ...flushed,
+        remainingSeconds: Math.max(
+          0,
+          Math.round((flushed.endsAt - Date.now()) / 1000),
+        ),
+      });
+    };
+    window.addEventListener("pagehide", flush);
+    return () => window.removeEventListener("pagehide", flush);
+  }, [flushActive, orderedQuestions, takeClock]);
 
   // Bootstrap the attempt: `?fresh=1` wipes even when a run is already mounted,
   // otherwise a live session asks the candidate before hydrating.
@@ -151,11 +227,28 @@ export function CbtTestRunner({
     navigate,
   ]);
 
-  // Persist ONLY live, unexpired runs under cbt_active_<testId>.
+  // Persist ONLY live, unexpired runs under cbt_active_<testId>: periodic
+  // writes are throttled to 5 s, while an answer, navigation, mark toggle,
+  // Clear Response or `pagehide` forces an immediate save (A5).
   useEffect(() => {
-    if (phase !== "running" || !session || timeLeft === null || timeLeft <= 0) {
+    if (phase !== "running" || !session || timeLeft === null) return;
+
+    const now = Date.now();
+    const force = pendingForcePersistRef.current;
+    if (
+      !shouldPersistSession({
+        phase,
+        timeLeft,
+        lastPersistedAt: lastPersistedAtRef.current,
+        now,
+        force,
+      })
+    ) {
       return;
     }
+
+    pendingForcePersistRef.current = false;
+    lastPersistedAtRef.current = now;
     saveSession({ ...session, remainingSeconds: timeLeft });
   }, [phase, session, timeLeft]);
 
@@ -180,30 +273,31 @@ export function CbtTestRunner({
     const timer = window.setInterval(() => {
       const remaining = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
       setTimeLeft(remaining);
+
+      // The tick books its OWN real delta, never a hardcoded `+1 s`, so it
+      // cannot double count a second a click already flushed.
+      const clock = takeClock();
       setSession((prev) => {
         if (!prev) return prev;
         const activeQuestion = orderedQuestions[prev.currentIndex];
-        const timeSpent = { ...prev.timeSpent };
-        const intervalStats = { ...prev.intervalStats };
+        if (!activeQuestion) return { ...prev, remainingSeconds: remaining };
 
-        if (activeQuestion) {
-          timeSpent[activeQuestion.id] = (timeSpent[activeQuestion.id] ?? 0) + 1;
-          // The same tick is filed into its 30-minute window, so per-question
-          // totals and interval telemetry can never drift apart.
-          const bucket = intervalBucket(elapsedSeconds(prev.startedAt));
-          const slots = [
-            ...(intervalStats[activeQuestion.id] ?? emptyIntervals()),
-          ];
-          slots[bucket] = (slots[bucket] ?? 0) + 1;
-          intervalStats[activeQuestion.id] = slots;
-        }
-
-        return { ...prev, timeSpent, intervalStats, remainingSeconds: remaining };
+        const flushed = flushActiveQuestion(
+          prev,
+          activeQuestion.id,
+          clock.deltaSec,
+          clock.elapsedSec,
+        );
+        const next =
+          flushed === prev
+            ? prev
+            : withIntervalJourney(flushed, orderedQuestions);
+        return { ...next, remainingSeconds: remaining };
       });
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [phase, orderedQuestions, session?.endsAt, timeLeft === null]);
+  }, [phase, orderedQuestions, session?.endsAt, takeClock, timeLeft === null]);
 
   // First visit marks Not Answered (red) and bumps the question's visit count.
   useEffect(() => {
@@ -231,20 +325,25 @@ export function CbtTestRunner({
       const clamped = Math.min(Math.max(index, 0), orderedQuestions.length - 1);
       const target = orderedQuestions[clamped];
       if (!target) return;
-      setSession((prev) =>
-        !prev
-          ? prev
-          : withIntervalJourney(
-              {
-                ...prev,
-                currentIndex: clamped,
-                visited: { ...prev.visited, [target.id]: true },
-              },
-              orderedQuestions,
-            ),
-      );
+
+      // Navigation flushes the in-flight second and saves immediately.
+      const clock = takeClock();
+      pendingForcePersistRef.current = true;
+      setSession((prev) => {
+        if (!prev) return prev;
+        const flushed = flushActive(
+          prev,
+          orderedQuestions[prev.currentIndex]?.id,
+          clock,
+        );
+        return {
+          ...flushed,
+          currentIndex: clamped,
+          visited: { ...flushed.visited, [target.id]: true },
+        };
+      });
     },
-    [orderedQuestions],
+    [orderedQuestions, takeClock, flushActive],
   );
 
   const currentQuestion = session
@@ -262,22 +361,30 @@ export function CbtTestRunner({
     : -1;
 
   const setAnswer = (questionId: string, value: string | null) => {
+    const clock = takeClock();
+    pendingForcePersistRef.current = true;
     setSession((prev) => {
       if (!prev) return prev;
 
+      const flushed = flushActive(
+        prev,
+        orderedQuestions[prev.currentIndex]?.id,
+        clock,
+      );
+
       // Every answer change re-stamps when the student settled on it, so a
-      // revisited question keeps the time of the final decision.
-      const answeredAt = { ...prev.answeredAtElapsedSec };
+      // revisited question keeps the wall-clock second of the final decision.
+      const answeredAt = { ...flushed.answeredAtElapsedSec };
       if (value === null || value.trim() === "") {
         delete answeredAt[questionId];
       } else {
-        answeredAt[questionId] = elapsedSeconds(prev.startedAt);
+        answeredAt[questionId] = clock.elapsedSec;
       }
 
       return {
-        ...prev,
-        answers: { ...prev.answers, [questionId]: value },
-        visited: { ...prev.visited, [questionId]: true },
+        ...flushed,
+        answers: { ...flushed.answers, [questionId]: value },
+        visited: { ...flushed.visited, [questionId]: true },
         answeredAtElapsedSec: answeredAt,
       };
     });
@@ -286,83 +393,102 @@ export function CbtTestRunner({
   const clearResponse = () => {
     if (!currentQuestion) return;
     const questionId = currentQuestion.id;
+    const clock = takeClock();
+    pendingForcePersistRef.current = true;
     setSession((prev) => {
       if (!prev) return prev;
-      const answeredAt = { ...prev.answeredAtElapsedSec };
+      const flushed = flushActive(prev, questionId, clock);
+      const answeredAt = { ...flushed.answeredAtElapsedSec };
       delete answeredAt[questionId];
-      return withIntervalJourney(
-        {
-          ...prev,
-          answers: { ...prev.answers, [questionId]: null },
-          visited: { ...prev.visited, [questionId]: true },
-          answeredAtElapsedSec: answeredAt,
-        },
-        orderedQuestions,
-      );
+      return {
+        ...flushed,
+        answers: { ...flushed.answers, [questionId]: null },
+        visited: { ...flushed.visited, [questionId]: true },
+        answeredAtElapsedSec: answeredAt,
+      };
     });
   };
 
   const toggleBookmark = () => {
     if (!currentQuestion) return;
-    setSession((prev) =>
-      !prev
-        ? prev
-        : {
-            ...prev,
-            marked: {
-              ...prev.marked,
-              [currentQuestion.id]: !prev.marked[currentQuestion.id],
-            },
-          },
-    );
+    const questionId = currentQuestion.id;
+    const clock = takeClock();
+    pendingForcePersistRef.current = true;
+    setSession((prev) => {
+      if (!prev) return prev;
+      const flushed = flushActive(prev, questionId, clock);
+      return {
+        ...flushed,
+        marked: {
+          ...flushed.marked,
+          [questionId]: !flushed.marked[questionId],
+        },
+      };
+    });
   };
 
   const markForReviewNext = () => {
     if (!currentQuestion || !session) return;
     const nextIndex = Math.min(session.currentIndex + 1, orderedQuestions.length - 1);
     const nextQuestion = orderedQuestions[nextIndex];
-    setSession((prev) =>
-      !prev
-        ? prev
-        : withIntervalJourney(
-            {
-              ...prev,
-              marked: { ...prev.marked, [currentQuestion.id]: true },
-              currentIndex: nextIndex,
-              visited: nextQuestion
-                ? { ...prev.visited, [nextQuestion.id]: true }
-                : prev.visited,
-            },
-            orderedQuestions,
-          ),
-    );
+    const clock = takeClock();
+    pendingForcePersistRef.current = true;
+    setSession((prev) => {
+      if (!prev) return prev;
+      const flushed = flushActive(prev, currentQuestion.id, clock);
+      return {
+        ...flushed,
+        marked: { ...flushed.marked, [currentQuestion.id]: true },
+        currentIndex: nextIndex,
+        visited: nextQuestion
+          ? { ...flushed.visited, [nextQuestion.id]: true }
+          : flushed.visited,
+      };
+    });
   };
 
   const saveNext = () => {
     if (!currentQuestion || !session) return;
     const nextIndex = Math.min(session.currentIndex + 1, orderedQuestions.length - 1);
     const nextQuestion = orderedQuestions[nextIndex];
-    setSession((prev) =>
-      !prev
-        ? prev
-        : withIntervalJourney(
-            {
-              ...prev,
-              marked: { ...prev.marked, [currentQuestion.id]: false },
-              currentIndex: nextIndex,
-              visited: nextQuestion
-                ? { ...prev.visited, [nextQuestion.id]: true }
-                : prev.visited,
-            },
-            orderedQuestions,
-          ),
-    );
+    const clock = takeClock();
+    pendingForcePersistRef.current = true;
+    setSession((prev) => {
+      if (!prev) return prev;
+      const flushed = flushActive(prev, currentQuestion.id, clock);
+
+      // Save & Next locks the answer and records the wall-clock second it
+      // was locked at (REQ-5.2), so the 30-minute bucket never depends on
+      // the next redraw.
+      const answeredAt = { ...flushed.answeredAtElapsedSec };
+      if (hasAnswer(flushed, currentQuestion.id)) {
+        answeredAt[currentQuestion.id] = clock.elapsedSec;
+      }
+
+      return {
+        ...flushed,
+        marked: { ...flushed.marked, [currentQuestion.id]: false },
+        currentIndex: nextIndex,
+        visited: nextQuestion
+          ? { ...flushed.visited, [nextQuestion.id]: true }
+          : flushed.visited,
+        answeredAtElapsedSec: answeredAt,
+      };
+    });
   };
 
   const startFresh = useCallback(() => {
     submittingRef.current = false;
     clearSession(paper.paperId);
     const created = createSession(paper);
+
+    // Re-anchor the wall clock: the discarded attempt's tail seconds must
+    // never leak into the fresh one.
+    lastClockMsRef.current = Date.now();
+    clockCarryMsRef.current = 0;
+    lastPersistedAtRef.current = 0;
+    pendingForcePersistRef.current = true;
+
     setResumeCandidate(null);
     setSession(created);
     setTimeLeft(created.remainingSeconds);
@@ -373,40 +499,49 @@ export function CbtTestRunner({
     if (!session || phase !== "running" || submittingRef.current) return;
     submittingRef.current = true;
 
-    const submittedAt = Date.now();
-    const finalSession: TestSession = {
-      ...session,
-      status: "submitted",
-      submittedAt,
-      remainingSeconds: Math.max(
-        0,
-        Math.round((session.endsAt - submittedAt) / 1000),
-      ),
-    };
+    try {
+      // Submit flushes the in-flight tail second, then freezes the snapshot:
+      // clear the resume slot → finalise → evaluate → persist → navigate.
+      const clock = takeClock();
+      const activeId = orderedQuestions[session.currentIndex]?.id;
+      const flushed = flushActive(session, activeId, clock);
+      const finalSession = finalizeSession(
+        flushed,
+        Date.now(),
+        clock.elapsedSec,
+        activeId,
+      );
 
-    setConfirmOpen(false);
-    setPhase("submitting");
-    clearSession(paper.paperId);
+      setConfirmOpen(false);
+      setPhase("submitting");
+      clearSession(paper.paperId);
 
-    const result = evaluate(paper, finalSession);
-    const record = buildAttemptRecord(paper, finalSession, result);
-    // Local history FIRST: guests, offline devices and expired tokens still
-    // get a working analysis route.
-    saveAttemptRecord(record);
+      const result = evaluate(paper, finalSession);
+      const record = buildAttemptRecord(paper, finalSession, result);
+      // Local history FIRST: guests, offline devices and expired tokens still
+      // get a working analysis route.
+      saveAttemptRecord(record);
 
-    // Mistakes Hub feed: wrong, missed-easy/slow and bookmarked questions are
-    // captured in the same submit, never behind a separate button.
-    void saveMistakesFromAttempt(paper, record, profile).catch(() => {});
+      // Mistakes Hub feed: wrong, missed-easy/slow and bookmarked questions
+      // are captured in the same submit, never behind a separate button.
+      void saveMistakesFromAttempt(paper, record, profile).catch(() => {});
 
-    // Best-effort cloud copy; paywall/RLS/network failures never block.
-    void saveTestAttempt(toNewTestAttempt(record), profile).catch(() => {});
+      // Best-effort cloud copy; paywall/RLS/network failures never block.
+      void saveTestAttempt(toNewTestAttempt(record), profile).catch(() => {});
 
-    setSession(finalSession);
-    setTimeLeft(finalSession.remainingSeconds);
-    setPhase("submitted");
-    await exitFullscreen();
-    navigate(`/analysis/${record.attemptId}`, { replace: true });
-  }, [session, phase, paper, profile, navigate]);
+      setSession(finalSession);
+      setTimeLeft(finalSession.remainingSeconds);
+      setPhase("submitted");
+      await exitFullscreen();
+      navigate(`/analysis/${record.attemptId}`, { replace: true });
+    } catch {
+      // A failed submit must stay retryable: reset ONLY here, never in a
+      // `finally`, because a successful submit keeps `submittingRef` locked
+      // through exit/navigation so auto-submit cannot refire.
+      submittingRef.current = false;
+      setPhase("running");
+    }
+  }, [session, phase, paper, profile, navigate, orderedQuestions, takeClock, flushActive]);
 
   // Auto-submit only from a live, fully-loaded run.
   useEffect(() => {
@@ -440,6 +575,10 @@ export function CbtTestRunner({
       remainingSeconds: remaining,
     });
     setTimeLeft(remaining);
+    lastClockMsRef.current = Date.now();
+    clockCarryMsRef.current = 0;
+    lastPersistedAtRef.current = 0;
+    pendingForcePersistRef.current = true;
     setResumeCandidate(null);
     setPhase("running");
   }, [resumeCandidate, orderedQuestions.length, startFresh]);

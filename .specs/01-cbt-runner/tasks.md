@@ -32,27 +32,30 @@ Harness status: `vitest@^3.2.7`, `jsdom`, `@testing-library/react`, `@testing-li
 
 ## Task 1.4 — Real wall-clock flush (`flushActiveQuestion`), no `+1 s` inflation
 
-- [ ] **Test first:** `src/lib/session.test.ts` — `flushActiveQuestion(session, "q1", 1, 0)` adds exactly **1 s** to `timeSpent.q1` and 1 s to `intervalStats.q1[0]`; `deltaSec = 0` returns the **same session reference** (a click storm adds nothing); `deltaSec = 1` at `elapsed = 1800` lands in bucket **1**; an unknown/`undefined` question id returns the same reference; per-question total and bucket total always move by the same `deltaSec`.
-- [ ] **Test first (C1c):** `shouldPersistSession` is `false` 4 999 ms after the last save, `true` at 5 000 ms, `true` immediately with `force: true`, and always `false` when `phase !== "running"` or `timeLeft <= 0`.
-- [ ] **Implement:** add `flushActiveQuestion(session, questionId, deltaSec, elapsedSec)` and `shouldPersistSession(...)` to `src/lib/session.ts` (no hardcoded `seconds = 1`). In `components/cbt/TestRunner.tsx` add `lastClockMsRef` + `clockCarryMsRef`: `ms = Date.now() - lastClockMsRef.current + clockCarryMsRef.current`, `deltaSec = Math.floor(ms / 1000)`, carry the remainder, advance `lastClockMsRef` by `deltaSec * 1000`, then flush on `goTo`, `switchSection`, `saveNext`, `markForReviewNext`, `clearResponse` and submit. The 1 s tick advances `lastClockMsRef` by its own real delta, so a tick and a click never count the same second twice.
-- [ ] **Implement (C1b):** `saveNext` stamps `answeredAtElapsedSec[questionId] = elapsedSec` when `hasAnswer(session, questionId)`.
-- [ ] **Implement (C1c, A5):** replace the per-second `saveSession` effect with the 5 000 ms throttle plus **immediate `force` saves** on answer change, navigation, mark toggle, Clear Response, `pagehide` and submit.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/lib/session.test.ts` — `flushActiveQuestion(session, "q1", 1, 0)` adds exactly **1 s** to `timeSpent.q1` and 1 s to `intervalStats.q1[0]`; `deltaSec = 0` returns the **same session reference** (a click storm adds nothing); `deltaSec = 1` at `elapsed = 1800` lands in bucket **1**; an unknown/`undefined` question id returns the same reference; per-question total and bucket total always move by the same `deltaSec`.
+- [x] **Test first (C1c):** `shouldPersistSession` is `false` 4 999 ms after the last save, `true` at 5 000 ms, `true` immediately with `force: true`, and always `false` when `phase !== "running"` or `timeLeft <= 0`. Failing first: `TypeError: flushActiveQuestion is not a function` / `shouldPersistSession is not a function` (8 failed / 24 passed).
+- [x] **Implement:** add `flushActiveQuestion(session, questionId, deltaSec, elapsedSec)` and `shouldPersistSession(...)` to `src/lib/session.ts` (no hardcoded `seconds = 1`). In `components/cbt/TestRunner.tsx` add `lastClockMsRef` + `clockCarryMsRef`: `ms = Date.now() - lastClockMsRef.current + clockCarryMsRef.current`, `deltaSec = Math.floor(ms / 1000)`, carry the remainder, re-anchor `lastClockMsRef` at `now`, then flush on `goTo`, `switchSection`, `saveNext`, `markForReviewNext`, `clearResponse` and submit. The 1 s tick books its own real delta through the same `takeClock()`, so a tick and a click never count the same second twice.
+- [x] **Implement (C1b):** `saveNext` stamps `answeredAtElapsedSec[questionId] = elapsedSec` when `hasAnswer(session, questionId)`.
+- [x] **Implement (C1c, A5):** replace the per-second `saveSession` effect with the 5 000 ms throttle plus **immediate `force` saves** on answer change, navigation, mark toggle, Clear Response, `pagehide` and submit.
+- [x] **Verify:** `npx vitest run` → **40 passed** (8 scoring + 32 session); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: the anchor is re-set to `now` (with the remainder kept in the carry) instead of being advanced by `deltaSec * 1000`; advancing it *and* keeping the remainder would count that fractional second twice. `flushActiveQuestion` also ignores a question id the attempt never touched (`isKnownQuestion`), which is how the "unknown id" contract is met without the paper.
 - Covers REQ-7.1, REQ-5.2 (elapsed-on-click clause), A5.
 - Fixes the reported failure: navigation loses the partial second, while blind `+1 s` per click would inflate `timeSpent` past real elapsed time.
 
 ## Task 1.5 — Submitted snapshot + storage deletion order (`finalizeSession`)
 
-- [ ] **Test first:** `src/lib/session.test.ts` — `finalizeSession` sets `status: "submitted"`, `submittedAt`, `remainingSeconds = clamp((endsAt - now)/1000)`, flushes the tail second, and is **idempotent**; a session already `submitted` keeps its original `submittedAt`.
-- [ ] **Implement:** add `finalizeSession`; use it in `submitTest` (`components/cbt/TestRunner.tsx:361-396`), then order: `clearSession(paperId)` → `finalizeSession` → `evaluate` → persist → `navigate`.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/lib/session.test.ts` — `finalizeSession` sets `status: "submitted"`, `submittedAt`, `remainingSeconds = clamp((endsAt - now)/1000)`, flushes the tail second, and is **idempotent**; a session already `submitted` keeps its original `submittedAt`. Failing first: `TypeError: finalizeSession is not a function` (4 failed / 32 passed).
+- [x] **Implement:** add `finalizeSession`; use it in `submitTest` (`components/cbt/TestRunner.tsx`), then order: `clearSession(paperId)` → `finalizeSession` → `evaluate` → persist → `navigate`.
+- [x] **Verify:** `npx vitest run` → **44 passed** (8 scoring + 36 session); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: `finalizeSession` keeps the design's three parameters and gains an optional fourth `questionId`, because the tail second cannot be attributed to a question without it (the runner always passes it).
 - Covers REQ-2.1, REQ-2.4, REQ-7.1 (submit flush).
 
 ## Task 1.6 — `submittingRef` reset on failure
 
-- [ ] **Test first:** `src/components/cbt/TestRunner.test.tsx` — with `lib/attempts` mocked to throw once, `submitTest` leaves the runner able to retry (a second submit attempt calls the writer again instead of returning early).
-- [ ] **Implement (C2):** `try { …persist…; setPhase("submitted"); await exitFullscreen(); navigate("/analysis/" + attemptId, { replace: true }); } catch { submittingRef.current = false; setPhase("running"); }` — **NO `finally`**. On success `submittingRef.current` stays `true` and `phase` stays `"submitted"` until unmount, so auto-submit cannot refire during exit/navigate.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — with `lib/attempts` mocked to throw once, `submitTest` leaves the runner able to retry (a second submit attempt calls the writer again instead of returning early). Failing first: the throw escaped as an unhandled rejection (1 failed).
+- [x] **Implement (C2):** `try { …persist…; setPhase("submitted"); await exitFullscreen(); navigate("/analysis/" + attemptId, { replace: true }); } catch { submittingRef.current = false; setPhase("running"); }` — **NO `finally`**. On success `submittingRef.current` stays `true` and `phase` stays `"submitted"` until unmount, so auto-submit cannot refire during exit/navigate.
+- [x] **Verify:** `npx vitest run` → **45 passed** (8 scoring + 36 session + 1 runner component); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: `src/components/cbt/TestRunner.test.tsx` mocks `lib/attempts`, `lib/supabase`, `lib/mistakesStore`, `AuthContext`, `lib/fullscreen` and `lib/tex`; it mounts the runner through `MemoryRouter` and asserts the second `Yes, Submit Test` reaches `/analysis/attempt-1`.
 - Covers REQ-1.5 (robustness), A3.
 
 ## Task 1.7 — `splitScore` + score identity
