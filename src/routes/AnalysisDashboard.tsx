@@ -16,9 +16,13 @@ import {
 import { getTestAttempt, type TestAttempt } from "../lib/supabase";
 import { enterFullscreen } from "../lib/fullscreen";
 import {
+  analysisScoreIdentityHolds,
   buildAnalysis,
+  parseTabId,
+  percentOrZero,
   type AnalysisQuestion,
   type AnalysisSnapshot,
+  type DashboardTabId,
   type DifficultyRow,
 } from "../lib/analytics";
 import {
@@ -49,12 +53,7 @@ type DashboardView =
   | { status: "cloud"; attempt: TestAttempt }
   | { status: "ready"; attempt: AttemptRecord; paper: Paper };
 
-type TabId =
-  | "overview"
-  | "difficulty"
-  | "pacing"
-  | "reattempt"
-  | "solutions";
+type TabId = DashboardTabId;
 
 const TABS: Array<{ id: TabId; label: string; badge?: (a: AnalysisSnapshot) => string | null }> = [
   { id: "overview", label: "Overview" },
@@ -92,7 +91,7 @@ export default function AnalysisDashboard() {
   const [overrides, setOverrides] = useState<Record<string, Difficulty>>({});
   const [overridesVersion, setOverridesVersion] = useState(0);
 
-  const activeTab = (searchParams.get("tab") as TabId) || "overview";
+  const activeTab = parseTabId(searchParams.get("tab"));
   const setTab = (tab: TabId) => {
     const next = new URLSearchParams(searchParams);
     next.set("tab", tab);
@@ -248,10 +247,10 @@ function ReadyDashboard({
     return map;
   }, [analysis]);
 
-  const correctMark = paper.marking?.correct ?? 4;
-  const incorrectMark = Math.abs(paper.marking?.incorrect ?? -1);
-  const correctMarks = analysis.correct * correctMark;
-  const negativeMarks = analysis.incorrect * incorrectMark;
+  // One shared split (REQ-2.2): earned marks, not `marking.correct × count`,
+  // so a custom PDF whose marking is not literally +4/-1 cannot drift.
+  const correctMarks = analysis.scoreSplit.positiveScore;
+  const negativeMarks = analysis.scoreSplit.marksLost;
   const percentile = Math.max(
     1,
     Math.min(99.9, Math.round((analysis.score / Math.max(1, analysis.maxScore)) * 1000) / 10),
@@ -346,6 +345,11 @@ function ReadyDashboard({
               <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
                 Positive: +{correctMarks} | Lost: -{negativeMarks}
               </span>
+              {!analysisScoreIdentityHolds(analysis) && (
+                <span className="rounded-full bg-amber-300/25 px-2.5 py-1 text-[11px] font-semibold text-amber-50 backdrop-blur">
+                  Score check mismatch
+                </span>
+              )}
             </div>
           </article>
 
@@ -396,20 +400,19 @@ function ReadyDashboard({
             icon="—"
             label="SKIPPED"
             value={String(analysis.unattempted)}
-            pill={`${(
-              (analysis.unattempted / Math.max(1, analysis.questions.length)) *
-              100
-            ).toFixed(1)}% of paper`}
+            pill={`${percentOrZero(
+              analysis.unattempted,
+              analysis.questions.length,
+            )}% of paper`}
           />
           <StatCard
             tone="sky"
             icon="◎"
             label="ACCURACY"
-            value={
-              analysis.attempted === 0
-                ? "0.00%"
-                : `${((analysis.correct / analysis.attempted) * 100).toFixed(2)}%`
-            }
+            value={`${percentOrZero(
+              analysis.correct,
+              analysis.attempted,
+            ).toFixed(2)}%`}
             pill={`${analysis.correct} / ${analysis.attempted} attempted`}
           />
           <StatCard

@@ -1,6 +1,6 @@
 import type { Paper, Question, Subject } from "../types";
 import type { AttemptRecord, QuestionMetric } from "./attempts";
-import { QUESTION_MARKING, SUBJECTS } from "./scoring";
+import { QUESTION_MARKING, SUBJECTS, type ScoreSplit } from "./scoring";
 import {
   DIFFICULTIES,
   resolveDifficulty,
@@ -99,6 +99,8 @@ export interface ReattemptOutcome {
 
 export interface AnalysisSnapshot {
   questions: AnalysisQuestion[];
+  /** One shared split, so `positiveScore - marksLost === netScore`. */
+  scoreSplit: ScoreSplit;
   time: TimeQuality;
   sinks: AnalysisQuestion[];
   difficulty: DifficultyRow[];
@@ -151,9 +153,37 @@ const PAINFUL_LABELS: Record<PainfulKind, { label: string; note: string }> = {
   },
 };
 
-function percent(part: number, total: number): number {
+/** Zero-safe percentage rounded to 1 decimal: `0`, never `NaN`/`Infinity`. */
+export function percentOrZero(part: number, total: number): number {
   if (total <= 0) return 0;
   return Math.round((part / total) * 1000) / 10;
+}
+
+/**
+ * The hero's positive / lost marks come from the earned marks themselves, not
+ * from `paper.marking.correct × correctCount`, so a custom PDF whose marking
+ * is not literally +4/-1 can never drift from the score (REQ-2.2). `ScoreSplit`
+ * is reused from `scoring.ts` — this is not a second formula.
+ */
+export function scoreSplit(
+  rows: Array<Pick<AnalysisQuestion, "marks">>,
+): ScoreSplit {
+  let positiveScore = 0;
+  let marksLost = 0;
+
+  for (const row of rows) {
+    if (row.marks > 0) positiveScore += row.marks;
+    else if (row.marks < 0) marksLost -= row.marks;
+  }
+
+  return { positiveScore, marksLost, netScore: positiveScore - marksLost };
+}
+
+/** `positiveScore - marksLost === overall score` holds for the snapshot. */
+export function analysisScoreIdentityHolds(
+  analysis: AnalysisSnapshot,
+): boolean {
+  return analysis.scoreSplit.netScore === analysis.score;
 }
 
 function marksFor(status: Verdict): number {
@@ -235,18 +265,23 @@ export function buildAnalysis(
   );
   const trackedSec = sum(questions, (row) => row.timeSec);
   const totalSec = Math.max(attempt.durationSec || 0, trackedSec, 1);
-  // Time the timer never attributed to a question is still zero return.
-  const zeroSec = Math.max(0, totalSec - productiveSec - negativeSec);
+  // A paper with no questions has no timing evidence: every percentage is 0
+  // (REQ-2.3), never the `100%` the `totalSec` clamp below would produce.
+  const hasQuestions = questions.length > 0;
+  const zeroSec = hasQuestions
+    ? Math.max(0, totalSec - productiveSec - negativeSec)
+    : 0;
+  const timeBase = hasQuestions ? totalSec : 0;
   const time: TimeQuality = {
     totalSec,
     productiveSec,
     negativeSec,
     zeroSec,
-    productivePct: percent(productiveSec, totalSec),
-    negativePct: percent(negativeSec, totalSec),
-    zeroPct: percent(zeroSec, totalSec),
+    productivePct: percentOrZero(productiveSec, timeBase),
+    negativePct: percentOrZero(negativeSec, timeBase),
+    zeroPct: percentOrZero(zeroSec, timeBase),
     unproductiveSec: negativeSec + zeroSec,
-    unproductivePct: percent(negativeSec + zeroSec, totalSec),
+    unproductivePct: percentOrZero(negativeSec + zeroSec, timeBase),
   };
 
   const sinks = questions
@@ -325,6 +360,7 @@ export function buildAnalysis(
   const incorrectRows = questions.filter((row) => row.status === "incorrect");
   const attempted = correct + incorrectRows.length;
   const score = sum(questions, (row) => row.marks);
+  const split = scoreSplit(questions);
   const maxScore = Math.max(
     attempt.maxScore,
     questions.length * QUESTION_MARKING.single.correct,
@@ -341,6 +377,7 @@ export function buildAnalysis(
 
   return {
     questions,
+    scoreSplit: split,
     time,
     sinks,
     difficulty,
@@ -476,7 +513,7 @@ function buildPacing(
       total: rows.length,
       attempted: attemptedRows,
       timeSec: subjectTime[subject],
-      pct: percent(subjectTime[subject], timeTotal),
+      pct: percentOrZero(subjectTime[subject], timeTotal),
       score,
       maxScore: rows.length * QUESTION_MARKING.single.correct,
       accuracy:
@@ -514,4 +551,31 @@ function buildPacing(
     flags,
     summaryLine,
   };
+}
+
+/** Bento tab ids in URL order: the single source for `?tab=` parsing. */
+export type DashboardTabId =
+  | "overview"
+  | "difficulty"
+  | "pacing"
+  | "reattempt"
+  | "solutions";
+
+export const DASHBOARD_TAB_IDS: readonly DashboardTabId[] = [
+  "overview",
+  "difficulty",
+  "pacing",
+  "reattempt",
+  "solutions",
+];
+
+/**
+ * A bare `as TabId` cast let `/analysis/:id?tab=foo` pass every panel guard
+ * and render a blank body, so an unknown value now defaults to Overview.
+ */
+export function parseTabId(value: string | null | undefined): DashboardTabId {
+  if (!value) return "overview";
+  return (DASHBOARD_TAB_IDS as readonly string[]).includes(value)
+    ? (value as DashboardTabId)
+    : "overview";
 }

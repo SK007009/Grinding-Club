@@ -50,7 +50,8 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   └── ThemeContext.tsx
 │   ├── data/samplePyq.json          # bundled sample paper (lib/pyq.ts)
 │   ├── lib/
-│   │   ├── analytics.ts             # pure analysis derivation (BentoCharts data)
+│   │   ├── analytics.ts             # pure analysis derivation + `parseTabId`/`scoreSplit`/`percentOrZero`
+│   │   ├── analytics.test.ts        # 9 tests (tab whitelist, split identity, zero-safe %)
 │   │   ├── attempts.ts              # attempt records, interval marks, persistAttemptRecord
 │   │   ├── attempts.test.ts         # 9 tests (interval marks + local-first persistence)
 │   │   ├── benchmarks.ts            # live 99%ile fetch + localStorage cache
@@ -82,6 +83,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       ├── TestRunner.tsx           # thin wrapper → components/cbt/TestRunner
 │       ├── TestRunner.test.tsx      # 2 route tests (paper identity, /pyqs CTA)
 │       ├── AnalysisDashboard.tsx     # ~1,364 lines
+│       ├── AnalysisDashboard.test.tsx # 3 route tests (mocks attempts/papers/theme/supabase)
 │       ├── ReattemptMode.tsx
 │       └── UploadPdf.tsx
 ├── supabase/schema.sql    # the only DB definition (tables, RLS, grants, RPCs)
@@ -105,7 +107,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Slice `01-cbt-runner` suite: **6 files / 79 tests** — `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (9), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (17), `src/routes/TestRunner.test.tsx` (2). `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Suite total: **8 files / 91 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (9), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (17), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (9), `src/routes/AnalysisDashboard.test.tsx` (3). `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
 
 ---
 
