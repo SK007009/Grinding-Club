@@ -130,6 +130,35 @@ export function evaluate(paper: Paper, session: TestSession): TestResult {
   };
 }
 
+/**
+ * The three score views every result screen shows (REQ-6.2): positive marks,
+ * lost marks as a magnitude (always `>= 0`) and the net marks.
+ */
+export interface ScoreSplit {
+  positiveScore: number;
+  marksLost: number;
+  netScore: number;
+}
+
+/** Sums `+4` rows and `-1` rows separately; net is their difference. */
+export function splitScore(result: TestResult): ScoreSplit {
+  let positiveScore = 0;
+  let marksLost = 0;
+
+  for (const row of result.results) {
+    if (row.marks > 0) positiveScore += row.marks;
+    else if (row.marks < 0) marksLost -= row.marks;
+  }
+
+  return { positiveScore, marksLost, netScore: positiveScore - marksLost };
+}
+
+/** `positiveScore - marksLost === totalScore` by construction, always. */
+export function scoreIdentityHolds(result: TestResult): boolean {
+  const split = splitScore(result);
+  return split.netScore === result.totalScore;
+}
+
 /** A question is "fast" if it was solved in under 90 seconds. */
 export const FAST_SECONDS = 90;
 

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Paper, Question, Subject } from "../types";
-import { QUESTION_MARKING, evaluate } from "./scoring";
+import {
+  QUESTION_MARKING,
+  evaluate,
+  scoreIdentityHolds,
+  splitScore,
+} from "./scoring";
 import { createSession, type TestSession } from "./session";
 
 /**
@@ -217,5 +222,79 @@ describe("evaluate — score identity", () => {
     );
     expect(wrongRun.result.totalScore).toBe(-2);
     expect(wrongRun.positiveScore - wrongRun.marksLost).toBe(-2);
+  });
+});
+
+describe("splitScore — production positive / lost / net split", () => {
+  function mixedResult() {
+    const paper = makePaper([
+      mcq("q1", "B"),
+      mcq("q2", "B"),
+      mcq("q3", "B"),
+      numerical("q4", "40"),
+      numerical("q5", "40"),
+      numerical("q6", "40"),
+    ]);
+
+    return evaluate(
+      paper,
+      sessionFor(paper, {
+        q1: "B", // correct    +4
+        q2: "C", // incorrect  -1
+        q3: null, // unattempted 0
+        q4: "40", // correct    +4
+        q5: "41", // incorrect  -1
+        q6: "", // unattempted 0
+      }),
+    );
+  }
+
+  it("splits a mixed paper into 8 positive / 2 lost / 6 net", () => {
+    const split = splitScore(mixedResult());
+
+    expect(split.positiveScore).toBe(8);
+    expect(split.marksLost).toBe(2);
+    expect(split.netScore).toBe(6);
+    expect(scoreIdentityHolds(mixedResult())).toBe(true);
+  });
+
+  it("holds for an all-correct and an all-wrong paper", () => {
+    const allCorrect = makePaper([mcq("a1", "A"), mcq("a2", "B")]);
+    const correctResult = evaluate(
+      allCorrect,
+      sessionFor(allCorrect, { a1: "A", a2: "B" }),
+    );
+
+    expect(splitScore(correctResult)).toEqual({
+      positiveScore: 8,
+      marksLost: 0,
+      netScore: 8,
+    });
+    expect(scoreIdentityHolds(correctResult)).toBe(true);
+
+    const allWrong = makePaper([mcq("b1", "A"), mcq("b2", "B")]);
+    const wrongResult = evaluate(
+      allWrong,
+      sessionFor(allWrong, { b1: "B", b2: "C" }),
+    );
+
+    expect(splitScore(wrongResult)).toEqual({
+      positiveScore: 0,
+      marksLost: 2,
+      netScore: -2,
+    });
+    expect(scoreIdentityHolds(wrongResult)).toBe(true);
+  });
+
+  it("returns 0/0/0 for a zero-attempt paper and still holds", () => {
+    const paper = makePaper([mcq("q1", "A"), numerical("q2", "7")]);
+    const result = evaluate(paper, sessionFor(paper, {}));
+
+    expect(splitScore(result)).toEqual({
+      positiveScore: 0,
+      marksLost: 0,
+      netScore: 0,
+    });
+    expect(scoreIdentityHolds(result)).toBe(true);
   });
 });

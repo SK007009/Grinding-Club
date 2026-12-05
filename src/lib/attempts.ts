@@ -1,12 +1,18 @@
 import type { Paper, QuestionType, Subject } from "../types";
 import type { NewTestAttempt } from "./supabase";
 import {
+  INTERVAL_COUNT,
   deriveStatus,
   intervalBucket,
   subjectsFromIntervals,
   type TestSession,
 } from "./session";
-import { evaluate, type AnswerVerdict, type TestResult } from "./scoring";
+import {
+  QUESTION_MARKING,
+  evaluate,
+  type AnswerVerdict,
+  type TestResult,
+} from "./scoring";
 
 /**
  * Completed attempts are the source of truth for analysis. They are written to
@@ -55,6 +61,91 @@ export interface QuestionMetric {
 
 /** Per-subject seconds for each of the six 30-minute windows. */
 export type IntervalJourney = Record<Subject, number[]>;
+
+/** Marks in one 30-minute window; `bucket` is its 0..5 index. */
+export interface IntervalMarkBucket {
+  bucket: number;
+  attempted: number;
+  correct: number;
+  incorrect: number;
+  positiveScore: number;
+  marksLost: number;
+  netScore: number;
+}
+
+/** Six windows plus the paper-wide total (REQ-7.2). */
+export interface IntervalMarks {
+  /** Index 0..5, always length 6. */
+  buckets: IntervalMarkBucket[];
+  total: IntervalMarkBucket;
+}
+
+/** The total row is not a window: it carries this sentinel bucket id. */
+export const TOTAL_MARKS_BUCKET = -1;
+
+function emptyMarkBucket(bucket: number): IntervalMarkBucket {
+  return {
+    bucket,
+    attempted: 0,
+    correct: 0,
+    incorrect: 0,
+    positiveScore: 0,
+    marksLost: 0,
+    netScore: 0,
+  };
+}
+
+/** One question folded in; `netScore` is derived, never accumulated. */
+function withMetric(
+  bucket: IntervalMarkBucket,
+  metric: QuestionMetric,
+): IntervalMarkBucket {
+  if (metric.status !== "correct" && metric.status !== "incorrect") {
+    return bucket;
+  }
+
+  const marking = QUESTION_MARKING[metric.type];
+  const correct = metric.status === "correct";
+  const positiveScore =
+    bucket.positiveScore + (correct ? marking.correct : 0);
+  const marksLost =
+    bucket.marksLost + (correct ? 0 : Math.abs(marking.incorrect));
+
+  return {
+    ...bucket,
+    attempted: bucket.attempted + 1,
+    correct: bucket.correct + (correct ? 1 : 0),
+    incorrect: bucket.incorrect + (correct ? 0 : 1),
+    positiveScore,
+    marksLost,
+    netScore: positiveScore - marksLost,
+  };
+}
+
+/**
+ * Buckets each question by the 30-minute window in which its final answer
+ * was locked; a metric without an `answeredBucket` is counted in `total`
+ * only. `netScore === positiveScore - marksLost` holds in every row.
+ */
+export function buildIntervalMarks(metrics: QuestionMetric[]): IntervalMarks {
+  let buckets = Array.from({ length: INTERVAL_COUNT }, (_, bucket) =>
+    emptyMarkBucket(bucket),
+  );
+  let total = emptyMarkBucket(TOTAL_MARKS_BUCKET);
+
+  for (const metric of metrics) {
+    total = withMetric(total, metric);
+
+    const index = metric.answeredBucket;
+    if (typeof index === "number" && index >= 0 && index < INTERVAL_COUNT) {
+      buckets = buckets.map((bucket, position) =>
+        position === index ? withMetric(bucket, metric) : bucket,
+      );
+    }
+  }
+
+  return { buckets, total };
+}
 
 export interface SubjectSplitEntry {
   total: number;
@@ -124,6 +215,8 @@ export interface AttemptRecord extends AttemptTelemetry {
   timings: Record<string, number>;
   /** Submitted snapshot: enough to rebuild every question verdict offline. */
   session: TestSession;
+  /** Per-window marks, next to the journey (REQ-7.2). */
+  intervalMarks: IntervalMarks;
   /** Live shift benchmark fetched for the dashed 99%ile line. */
   p99Score?: number | null;
   p95Score?: number | null;
@@ -228,6 +321,39 @@ export function saveAttemptRecord(record: AttemptRecord): void {
   }
 }
 
+/** Injected writers, so Vitest never touches localStorage or IndexedDB. */
+export interface AttemptWriters {
+  local: (record: AttemptRecord) => void;
+  indexedDb: (record: AttemptRecord) => Promise<void>;
+}
+
+/**
+ * Persists a submitted attempt (REQ-8.1): the local history writer runs
+ * FIRST and synchronously, so guests, offline devices and expired tokens
+ * still open `/analysis/:attemptId`. The IndexedDB copy is best-effort: a
+ * rejection resolves `false` instead of blocking navigation, and a local
+ * throw propagates without starting IndexedDB.
+ */
+export function persistAttemptRecord(
+  record: AttemptRecord,
+  writers: AttemptWriters,
+): { local: boolean; indexedDb: Promise<boolean> } {
+  writers.local(record);
+
+  let indexedDb: Promise<boolean>;
+  try {
+    indexedDb = writers.indexedDb(record).then(
+      () => true,
+      () => false,
+    );
+  } catch {
+    // A synchronous IDB failure (e.g. `indexedDB` missing) is just a miss.
+    indexedDb = Promise.resolve(false);
+  }
+
+  return { local: true, indexedDb };
+}
+
 /** One row per question, numbered in paper order. */
 export function buildQuestionMetrics(
   paper: Paper,
@@ -305,6 +431,7 @@ export function buildAttemptRecord(
     durationMinutes * 60,
     Math.max(0, Math.round((submittedAt - session.startedAt) / 1000)),
   );
+  const questionMetrics = buildQuestionMetrics(paper, session, result);
 
   return {
     version: 1,
@@ -320,7 +447,8 @@ export function buildAttemptRecord(
       paper.questions,
       session.intervalStats ?? {},
     ),
-    questionMetrics: buildQuestionMetrics(paper, session, result),
+    intervalMarks: buildIntervalMarks(questionMetrics),
+    questionMetrics,
     // Clean Re-Attempt Mode fills this in when the attempt is re-run.
     reattemptResults: {},
     score: result.totalScore,

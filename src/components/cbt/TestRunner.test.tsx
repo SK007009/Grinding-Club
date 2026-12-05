@@ -20,6 +20,18 @@ vi.mock("../../lib/attempts", () => ({
   buildAttemptRecord: mocks.buildAttemptRecord,
   saveAttemptRecord: mocks.saveAttemptRecord,
   toNewTestAttempt: () => ({}),
+  // Keep the real local-first contract so the retry test still exercises it.
+  persistAttemptRecord: (
+    record: unknown,
+    writers: { local: (entry: unknown) => void },
+  ) => {
+    writers.local(record);
+    return { local: true, indexedDb: Promise.resolve(true) };
+  },
+}));
+
+vi.mock("../../lib/indexedDb", () => ({
+  saveAttempt: async () => {},
 }));
 
 vi.mock("../../lib/supabase", () => ({

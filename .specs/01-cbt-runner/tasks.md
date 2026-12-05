@@ -60,23 +60,25 @@ Harness status: `vitest@^3.2.7`, `jsdom`, `@testing-library/react`, `@testing-li
 
 ## Task 1.7 — `splitScore` + score identity
 
-- [ ] **Test first:** `src/lib/scoring.test.ts` — `splitScore` on a mixed paper returns `positiveScore 8`, `marksLost 2`, `netScore 6`, and `scoreIdentityHolds(result) === true`; all-correct and all-wrong papers hold too; zero-attempt returns `0/0/0` and holds.
-- [ ] **Implement:** add `ScoreSplit`, `splitScore`, `scoreIdentityHolds` to `src/lib/scoring.ts` (no change to `evaluate`).
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/lib/scoring.test.ts` — `splitScore` on a mixed paper returns `positiveScore 8`, `marksLost 2`, `netScore 6`, and `scoreIdentityHolds(result) === true`; all-correct and all-wrong papers hold too; zero-attempt returns `0/0/0` and holds. Failing first: `splitScore is not a function` (3 failed / 8 passed).
+- [x] **Implement:** add `ScoreSplit`, `splitScore`, `scoreIdentityHolds` to `src/lib/scoring.ts` (no change to `evaluate`).
+- [x] **Verify:** `npx vitest run` → **48 passed** (11 scoring + 36 session + 1 runner component); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
 - Covers REQ-6.2.
 
 ## Task 1.8 — Per-bucket 30-minute marks (`buildIntervalMarks`)
 
-- [ ] **Test first:** `src/lib/attempts.test.ts` — six buckets always returned; a correct answer answered at elapsed `1900 s` lands in bucket 1 with `correct: 1, positiveScore: 4`; an incorrect answer in bucket 0 gives `marksLost: 1`; an untimed/unanswered metric is counted in `total` only; `netScore === positiveScore - marksLost` for every bucket.
-- [ ] **Implement:** add `IntervalMarkBucket`, `IntervalMarks`, `buildIntervalMarks` to `src/lib/attempts.ts`; store the result on the attempt record (`intervalMarks`) next to `intervalJourney`.
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/lib/attempts.test.ts` — six buckets always returned; a correct answer answered at elapsed `1900 s` lands in bucket 1 with `correct: 1, positiveScore: 4`; an incorrect answer in bucket 0 gives `marksLost: 1`; an untimed/unanswered metric is counted in `total` only; `netScore === positiveScore - marksLost` for every bucket. Failing first: `buildIntervalMarks is not a function` (6 failed).
+- [x] **Implement:** add `IntervalMarkBucket`, `IntervalMarks`, `buildIntervalMarks` to `src/lib/attempts.ts`; store the result on the attempt record (`intervalMarks`) next to `intervalJourney`.
+- [x] **Verify:** `npx vitest run` → **54 passed** (11 scoring + 36 session + 6 attempts + 1 runner component); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: `total` carries the sentinel `bucket: TOTAL_MARKS_BUCKET (-1)` because it is not a window; `intervalMarks` lives on `AttemptRecord` (not `AttemptTelemetry`), so the `responses_json` payload shape is unchanged.
 - Covers REQ-7.2 (net-marks clause that is currently missing).
 
 ## Task 1.9 — IndexedDB persistence (`persistAttemptRecord`)
 
-- [ ] **Test first:** `src/lib/attempts.test.ts` — `persistAttemptRecord(record, writers)` calls `writers.local` before `writers.indexedDb`; returns `local: true` and a promise resolving `true`; when IDB rejects the promise resolves `false` without throwing; when `writers.local` throws the error propagates and IDB is not started.
-- [ ] **Implement:** add `AttemptWriters` + `persistAttemptRecord`; wire it in `submitTest` with `local: saveAttemptRecord` and `indexedDb: (record) => saveAttempt({ id: record.attemptId, paperId: record.testId, paperTitle: record.testTitle, answers: ..., score: record.score, maxScore: record.maxScore, submittedAt: record.submittedAt, synced: Boolean(profile?.plan_tier === "pro") })` (real `src/lib/indexedDb.ts:108` caller).
-- [ ] **Verify:** `npx vitest run` + `npm run build`.
+- [x] **Test first:** `src/lib/attempts.test.ts` — `persistAttemptRecord(record, writers)` calls `writers.local` before `writers.indexedDb`; returns `local: true` and a promise resolving `true`; when IDB rejects the promise resolves `false` without throwing; when `writers.local` throws the error propagates and IDB is not started. Failing first: `persistAttemptRecord is not a function` (3 failed / 6 passed).
+- [x] **Implement:** add `AttemptWriters` + `persistAttemptRecord`; wire it in `submitTest` with `local: saveAttemptRecord` and `indexedDb: (record) => saveAttempt({ id: record.attemptId, paperId: record.testId, paperTitle: record.testTitle, answers: record.session.answers, score: record.score, maxScore: record.maxScore, submittedAt: record.submittedAt, synced: Boolean(profile?.plan_tier === "pro") })` — the real `src/lib/indexedDb.ts` `saveAttempt` caller that REQ-8.1 was missing.
+- [x] **Verify:** `npx vitest run` → **57 passed** (11 scoring + 36 session + 9 attempts + 1 runner component); `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
+- Note: the IndexedDB promise is intentionally not awaited in `submitTest`; it never rejects (`persistAttemptRecord` maps both async and sync failures to `false`), so navigation cannot break. The 1.6 test now mocks `lib/indexedDb` and keeps the real local-first contract of `persistAttemptRecord` in its mock.
 - Covers REQ-8.1 (IndexedDB clause that is currently FAIL), REQ-8.2/8.3 ordering.
 
 ## Task 1.10 — Route paper identity guard (A1) + recovery CTA (A2)

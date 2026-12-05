@@ -6,9 +6,11 @@ import { InlineMathText, MathText } from "../../lib/tex";
 import { useAuth } from "../../context/AuthContext";
 import {
   buildAttemptRecord,
+  persistAttemptRecord,
   saveAttemptRecord,
   toNewTestAttempt,
 } from "../../lib/attempts";
+import { saveAttempt } from "../../lib/indexedDb";
 import { evaluate } from "../../lib/scoring";
 import { saveTestAttempt } from "../../lib/supabase";
 import {
@@ -518,9 +520,23 @@ export function CbtTestRunner({
 
       const result = evaluate(paper, finalSession);
       const record = buildAttemptRecord(paper, finalSession, result);
-      // Local history FIRST: guests, offline devices and expired tokens still
-      // get a working analysis route.
-      saveAttemptRecord(record);
+      // Local history FIRST (synchronously), then the IndexedDB copy is
+      // best-effort: an IDB rejection resolves `false` and never blocks the
+      // analysis navigation (REQ-8.1).
+      persistAttemptRecord(record, {
+        local: saveAttemptRecord,
+        indexedDb: (entry) =>
+          saveAttempt({
+            id: entry.attemptId,
+            paperId: entry.testId,
+            paperTitle: entry.testTitle,
+            answers: entry.session.answers,
+            score: entry.score,
+            maxScore: entry.maxScore,
+            submittedAt: entry.submittedAt,
+            synced: Boolean(profile?.plan_tier === "pro"),
+          }),
+      });
 
       // Mistakes Hub feed: wrong, missed-easy/slow and bookmarked questions
       // are captured in the same submit, never behind a separate button.
