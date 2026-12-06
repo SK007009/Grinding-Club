@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   getDifficultyOverrides: vi.fn(),
   recordReattemptOutcome: vi.fn(),
   addToRevisionNotebook: vi.fn(),
+  getMistake: vi.fn(),
 }));
 
 vi.mock("../lib/attempts", async (importOriginal) => {
@@ -38,9 +39,11 @@ vi.mock("../lib/difficulty", async (importOriginal) => {
 });
 
 vi.mock("../lib/mistakesStore", () => ({
+  DEFAULT_REVISION_NOTEBOOK: "revision",
   mistakeId: (testId: string, questionId: string) => `${testId}::${questionId}`,
   addToRevisionNotebook: mocks.addToRevisionNotebook,
   recordReattemptOutcome: mocks.recordReattemptOutcome,
+  getMistake: mocks.getMistake,
 }));
 
 vi.mock("../lib/tex", () => ({
@@ -88,6 +91,34 @@ function makeAttempt(paper: Paper): AttemptRecord {
   return buildAttemptRecord(paper, session, evaluate(paper, session));
 }
 
+function revealedAttempt(paper: Paper): AttemptRecord {
+  const base = makeAttempt(paper);
+  return {
+    ...base,
+    reattemptResults: {
+      [base.attemptId]: {
+        attemptId: base.attemptId,
+        submittedAt: Date.now(),
+        score: 0,
+        maxScore: 300,
+        correct: 0,
+        incorrect: 0,
+        unattempted: paper.questions.length,
+        timeSeconds: 0,
+        marksGained: 0,
+        answers: {
+          q1: {
+            answer: null,
+            status: "unattempted",
+            timeSec: 0,
+            errorTag: null,
+          },
+        },
+      },
+    },
+  };
+}
+
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -116,6 +147,8 @@ describe("ReattemptMode — attempt hydration (REQ-1.1)", () => {
     mocks.recordReattemptOutcome.mockResolvedValue(null);
     mocks.addToRevisionNotebook.mockReset();
     mocks.addToRevisionNotebook.mockResolvedValue(null);
+    mocks.getMistake.mockReset();
+    mocks.getMistake.mockResolvedValue(undefined);
   });
 
   afterEach(() => {
@@ -139,6 +172,38 @@ describe("ReattemptMode — attempt hydration (REQ-1.1)", () => {
     expect(
       getItem.mock.calls.filter(([key]) => key === "cbt_attempts_history"),
     ).toHaveLength(0);
+  });
+
+  it("restores a saved revision-notebook flag as disabled", async () => {
+    const paper = makePaper();
+    const attempt = revealedAttempt(paper);
+    mocks.getAttemptRecord.mockReturnValue(attempt);
+    mocks.getPaperById.mockReturnValue(paper);
+    mocks.getMistake.mockImplementation(async (id: string) =>
+      id === "paper-1::q1" ? { notebookIds: ["revision"] } : undefined,
+    );
+
+    renderAt(`/analysis/${attempt.attemptId}/reattempt`);
+
+    const button = await screen.findByRole("button", {
+      name: "Added to Revision Notebook",
+    });
+    expect(button.hasAttribute("disabled")).toBe(true);
+    expect(mocks.getMistake).toHaveBeenCalledWith("paper-1::q1");
+  });
+
+  it("leaves the notebook button enabled without a saved flag", async () => {
+    const paper = makePaper();
+    const attempt = revealedAttempt(paper);
+    mocks.getAttemptRecord.mockReturnValue(attempt);
+    mocks.getPaperById.mockReturnValue(paper);
+
+    renderAt(`/analysis/${attempt.attemptId}/reattempt`);
+
+    const button = await screen.findByRole("button", {
+      name: "+ Add to Revision Notebook",
+    });
+    expect(button.hasAttribute("disabled")).toBe(false);
   });
 
   it("shows the recovery card for an unknown attempt id", async () => {

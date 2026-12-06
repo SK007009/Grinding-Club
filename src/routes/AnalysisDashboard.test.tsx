@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import type { AttemptRecord, QuestionMetric } from "../lib/attempts";
 import { buildIntervalMarks } from "../lib/attempts";
@@ -44,8 +50,12 @@ vi.mock("../context/ThemeContext", () => ({
 }));
 
 vi.mock("../lib/tex", () => ({
-  MathText: ({ text }: { text: string }) => <>{text}</>,
-  InlineMathText: ({ text }: { text: string }) => <>{text}</>,
+  MathText: ({ text }: { text: string }) => (
+    <span data-math={text}>{text}</span>
+  ),
+  InlineMathText: ({ text }: { text: string }) => (
+    <span data-math={text}>{text}</span>
+  ),
 }));
 
 vi.mock("../lib/mistakesStore", () => ({
@@ -245,6 +255,92 @@ describe("AnalysisDashboard — URL tab routing (REQ-3.3)", () => {
 
     // 1 correct + 1 incorrect on a +4/-1 engine: positive +4, lost -1.
     expect(await screen.findByText("Positive: +4 | Lost: -1")).toBeTruthy();
+  });
+
+  it("labels the section toggle for the sections this paper actually has", async () => {
+    renderAt("/analysis/attempt-1");
+
+    expect(await screen.findByText("All Present Sections")).toBeTruthy();
+    expect(screen.queryByText("All 6 Sections")).toBeNull();
+  });
+
+  it("exposes both gauge readings", async () => {
+    renderAt("/analysis/attempt-1");
+
+    expect((await screen.findAllByText("Productive Time")).length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole("button", { name: "Accuracy" }));
+
+    expect(await screen.findByText("Overall Accuracy")).toBeTruthy();
+  });
+
+  it("labels every heatmap tile Q<number> with no raw ids", async () => {
+    renderAt("/analysis/attempt-1");
+
+    expect(await screen.findByText("Time per Question")).toBeTruthy();
+
+    const tiles = screen
+      .getAllByRole("button")
+      .filter((button) => /^Q\d+ \(/.test(button.getAttribute("title") ?? ""));
+
+    expect(tiles).toHaveLength(2);
+    for (const tile of tiles) {
+      expect(tile.querySelector("span")?.textContent ?? "").toMatch(/^Q\d+$/);
+    }
+    expect(screen.queryByText(/jm_/)).toBeNull();
+  });
+
+  it("renders a Markdown solution table with every cell through MathText", async () => {
+    const paper = makePaper();
+    paper.questions[0] = {
+      ...paper.questions[0],
+      solution: "| Step | Value |\n| --- | --- |\n| $x$ | 4 |",
+    };
+    mocks.getPaperById.mockReturnValue(paper);
+    mocks.getAttemptRecord.mockReturnValue(
+      attemptFor(paper, ["correct", "incorrect"]),
+    );
+
+    renderAt("/analysis/attempt-1?tab=solutions");
+
+    expect(await screen.findByRole("table")).toBeTruthy();
+    for (const header of screen.getAllByRole("columnheader")) {
+      expect(header.querySelector("[data-math]")).not.toBeNull();
+    }
+
+    const cell = screen.getByText("$x$").closest("td");
+    expect(cell?.querySelector("[data-math]")?.getAttribute("data-math")).toBe(
+      "$x$",
+    );
+  });
+
+  it("persists an error-tag click through updateMistake", async () => {
+    renderAt("/analysis/attempt-1?tab=solutions");
+
+    const tag = (
+      await screen.findAllByRole("button", { name: "Conceptual Gap" })
+    )[0];
+    fireEvent.click(tag);
+
+    expect(mocks.updateMistake).toHaveBeenCalledWith("paper-1::q1", {
+      errorTag: "Conceptual Gap",
+    });
+  });
+
+  it("hydrates an already-saved error tag on mount", async () => {
+    mocks.getMistake.mockImplementation(async (id: string) =>
+      id === "paper-1::q1" ? { errorTag: "Conceptual Gap" } : undefined,
+    );
+
+    renderAt("/analysis/attempt-1?tab=solutions");
+
+    await waitFor(() => {
+      expect(
+        screen
+          .getAllByRole("button", { name: "Conceptual Gap" })[0]
+          .getAttribute("aria-pressed"),
+      ).toBe("true");
+    });
   });
 
   it("links the recovery card to the PYQ bank and analytics", async () => {

@@ -1,16 +1,36 @@
 import { describe, expect, it } from "vitest";
 import {
   DASHBOARD_TAB_IDS,
+  IDEAL_SECONDS,
+  INTERVAL_LABELS,
+  TIMING_CATEGORIES,
   analysisScoreIdentityHolds,
   buildAnalysis,
+  classifyTiming,
+  intervalRows,
+  painfulSwing,
   parseTabId,
   percentOrZero,
+  defaultTrendMode,
   scoreSplit,
+  solutionBlocks,
+  timingRows,
+  trendBenchmarkValue,
+  trendMax,
+  trendSeries,
+  trendValue,
+  trendWindow,
+  type AnalysisQuestion,
 } from "./analytics";
-import type { AttemptRecord, QuestionMetric } from "./attempts";
+import type {
+  AttemptRecord,
+  IntervalMarkBucket,
+  IntervalMarks,
+  QuestionMetric,
+} from "./attempts";
 import { buildIntervalMarks } from "./attempts";
 import { createSession } from "./session";
-import type { Paper, Question } from "../types";
+import type { Paper, Question, Subject } from "../types";
 
 /**
  * Task 2.1 — `?tab=` whitelist (REQ-3.3). The dashboard used a bare
@@ -204,7 +224,499 @@ describe("percentOrZero — zero-safe percentages", () => {
     expect(percentOrZero(2, 2)).toBe(100);
     expect(percentOrZero(0, 7)).toBe(0);
   });
+});
 
+/** An `AnalysisQuestion` fixture; `marks` follows the +4 / -1 / 0 verdict. */
+let fixtureSeq = 0;
+function analysisRow(
+  overrides: Partial<AnalysisQuestion> & Pick<AnalysisQuestion, "status">,
+): AnalysisQuestion {
+  fixtureSeq += 1;
+  const status = overrides.status;
+  return {
+    qId: `row-${fixtureSeq}`,
+    number: fixtureSeq,
+    subject: "Physics",
+    chapter: "Kinematics",
+    difficulty: "Medium",
+    selectedAnswer: "A",
+    timeSec: 60,
+    marks: status === "correct" ? 4 : status === "incorrect" ? -1 : 0,
+    answeredBucket: 0,
+    bookmarked: false,
+    ...overrides,
+  };
+}
+
+/**
+ * Task 2.7 — timing classification belongs in `analytics.ts`, not the chart
+ * component, so every threshold is pinned (REQ-6.1).
+ */
+describe("classifyTiming / timingRows — pure timing classification (REQ-6.1)", () => {
+  it("uses Chemistry ≤90 / Physics ≤120 / Mathematics ≤150 for correct answers", () => {
+    expect(IDEAL_SECONDS).toEqual({
+      Chemistry: 90,
+      Physics: 120,
+      Mathematics: 150,
+    });
+
+    const at = (subject: Subject, timeSec: number) =>
+      classifyTiming({ subject, status: "correct", timeSec });
+
+    expect(at("Chemistry", 90)).toBe("perfect");
+    expect(at("Chemistry", 91)).toBe("overtimeCorrect");
+    expect(at("Physics", 120)).toBe("perfect");
+    expect(at("Physics", 121)).toBe("overtimeCorrect");
+    expect(at("Mathematics", 150)).toBe("perfect");
+    expect(at("Mathematics", 151)).toBe("overtimeCorrect");
+  });
+
+  it("falls back to the 120s default for an unknown subject", () => {
+    const unknown = "Biology" as Subject;
+
+    expect(
+      classifyTiming({ subject: unknown, status: "correct", timeSec: 120 }),
+    ).toBe("perfect");
+    expect(
+      classifyTiming({ subject: unknown, status: "correct", timeSec: 121 }),
+    ).toBe("overtimeCorrect");
+  });
+
+  it("separates rushed (<30s) misses from on-pace misses", () => {
+    expect(
+      classifyTiming({ subject: "Physics", status: "incorrect", timeSec: 29 }),
+    ).toBe("rushedWrong");
+    expect(
+      classifyTiming({ subject: "Physics", status: "incorrect", timeSec: 30 }),
+    ).toBe("onPace");
+    expect(
+      classifyTiming({ subject: "Physics", status: "unattempted", timeSec: 29 }),
+    ).toBe("smartSkip");
+    expect(
+      classifyTiming({ subject: "Physics", status: "unattempted", timeSec: 30 }),
+    ).toBe("onPace");
+  });
+
+  it("books a slow miss to overtimeMiss at >120s", () => {
+    expect(
+      classifyTiming({ subject: "Physics", status: "unattempted", timeSec: 121 }),
+    ).toBe("overtimeMiss");
+    expect(
+      classifyTiming({ subject: "Physics", status: "incorrect", timeSec: 121 }),
+    ).toBe("overtimeMiss");
+    expect(
+      classifyTiming({ subject: "Physics", status: "incorrect", timeSec: 120 }),
+    ).toBe("onPace");
+  });
+
+  it("timingRows counts every question exactly once across six rows", () => {
+    const rows = [
+      analysisRow({ status: "correct", subject: "Physics", timeSec: 60 }),
+      analysisRow({ status: "correct", subject: "Physics", timeSec: 200 }),
+      analysisRow({ status: "incorrect", timeSec: 10 }),
+      analysisRow({ status: "unattempted", timeSec: 10 }),
+      analysisRow({ status: "unattempted", timeSec: 200 }),
+      analysisRow({ status: "incorrect", timeSec: 60 }),
+    ];
+
+    const counts = timingRows(rows);
+
+    expect(counts.map((row) => row.key)).toEqual(
+      TIMING_CATEGORIES.map((category) => category.key),
+    );
+    expect(counts).toHaveLength(6);
+    expect(counts.reduce((total, row) => total + row.count, 0)).toBe(
+      rows.length,
+    );
+    expect(counts.every((row) => row.count === 1)).toBe(true);
+  });
+
+  it("exposes the six rows on the analysis snapshot", () => {
+    const paper = makePaper();
+    const analysis = buildAnalysis(
+      paper,
+      attemptFor(paper, ["correct", "unattempted"]),
+      {},
+    );
+
+    expect(analysis.timing).toHaveLength(6);
+    expect(
+      analysis.timing.reduce((total, row) => total + row.count, 0),
+    ).toBe(analysis.questions.length);
+  });
+});
+
+/** Six zeroed windows plus a zeroed total, the shape `buildIntervalMarks` returns. */
+function emptyMarkBucket(bucket: number): IntervalMarkBucket {
+  return {
+    bucket,
+    attempted: 0,
+    correct: 0,
+    incorrect: 0,
+    positiveScore: 0,
+    marksLost: 0,
+    netScore: 0,
+  };
+}
+
+function emptyMarks(): IntervalMarks {
+  return {
+    buckets: Array.from({ length: 6 }, (_, index) => emptyMarkBucket(index)),
+    total: emptyMarkBucket(-1),
+  };
+}
+
+/**
+ * Task 2.8 — the 30-minute journey merges real per-window time with the marks
+ * `intervalMarks` already recorded (REQ-6.3); a legacy attempt without marks
+ * still gets its time and a count-based fallback.
+ */
+describe("intervalRows — per-window time merged with marks (REQ-6.3)", () => {
+  it("puts window time and window marks in the same row", () => {
+    const marks = emptyMarks();
+    marks.buckets[1] = {
+      bucket: 1,
+      attempted: 2,
+      correct: 1,
+      incorrect: 1,
+      positiveScore: 4,
+      marksLost: 1,
+      netScore: 3,
+    };
+
+    const rows = intervalRows(
+      marks,
+      { a: [0, 100, 0, 0, 0, 0], b: [0, 50, 0, 0, 0, 0] },
+      [
+        analysisRow({ qId: "a", status: "correct", answeredBucket: 1 }),
+        analysisRow({ qId: "b", status: "incorrect", answeredBucket: 1 }),
+      ],
+    );
+
+    expect(rows).toHaveLength(6);
+    expect(rows[1].label).toBe(INTERVAL_LABELS[1]);
+    expect(rows[1]).toMatchObject({
+      index: 1,
+      timeSec: 150,
+      attempted: 2,
+      correct: 1,
+      incorrect: 1,
+      positiveScore: 4,
+      marksLost: 1,
+      netScore: 3,
+    });
+    expect(rows[0].timeSec).toBe(0);
+    expect(rows[1].netScore).toBe(
+      rows[1].positiveScore - rows[1].marksLost,
+    );
+  });
+
+  it("falls back to answeredBucket counts while keeping the time", () => {
+    const rows = intervalRows(
+      null,
+      { a: [0, 100, 0, 0, 0, 0] },
+      [analysisRow({ qId: "a", status: "correct", answeredBucket: 1 })],
+    );
+
+    expect(rows[1].timeSec).toBe(100);
+    expect(rows[1]).toMatchObject({
+      attempted: 1,
+      correct: 1,
+      incorrect: 0,
+      positiveScore: 4,
+      marksLost: 0,
+      netScore: 4,
+    });
+  });
+
+  it("ignores an out-of-range bucket and never throws", () => {
+    const marks = emptyMarks();
+
+    const rows = intervalRows(marks, undefined, [
+      analysisRow({ status: "correct", answeredBucket: 9 }),
+      analysisRow({ status: "incorrect", answeredBucket: -2 }),
+      analysisRow({ status: "correct" }),
+    ]);
+
+    expect(rows).toHaveLength(6);
+    expect(rows.every((row) => row.timeSec === 0)).toBe(true);
+    expect(rows.reduce((total, row) => total + row.attempted, 0)).toBe(0);
+  });
+
+  it("keeps marks when session.intervalStats is empty", () => {
+    const marks = emptyMarks();
+    marks.buckets[4] = {
+      bucket: 4,
+      attempted: 1,
+      correct: 1,
+      incorrect: 0,
+      positiveScore: 4,
+      marksLost: 0,
+      netScore: 4,
+    };
+
+    const rows = intervalRows(marks, {}, []);
+
+    expect(rows.every((row) => row.timeSec === 0)).toBe(true);
+    expect(rows[4].netScore).toBe(4);
+    expect(rows[4].attempted).toBe(1);
+  });
+
+  it("feeds buildPacing from attempt.intervalMarks", () => {
+    const paper = makePaper();
+    const base = attemptFor(paper, ["correct", "incorrect"]);
+    const marks = emptyMarks();
+    marks.buckets[2] = {
+      bucket: 2,
+      attempted: 2,
+      correct: 1,
+      incorrect: 1,
+      positiveScore: 4,
+      marksLost: 1,
+      netScore: 3,
+    };
+    const attempt: AttemptRecord = {
+      ...base,
+      intervalMarks: marks,
+      session: {
+        ...base.session,
+        intervalStats: {
+          q1: [0, 0, 200, 0, 0, 0],
+          q2: [0, 0, 100, 0, 0, 0],
+        },
+      },
+    };
+
+    const analysis = buildAnalysis(paper, attempt, {});
+    const row = analysis.pacing.intervals[2];
+
+    expect(row.timeSec).toBe(300);
+    expect(row.positiveScore).toBe(4);
+    expect(row.marksLost).toBe(1);
+    expect(row.netScore).toBe(3);
+  });
+});
+
+/**
+ * Task 2.9 — the recoverable swing (REQ-7.2): every painful question is worth
+ * `correctMark - marks`, i.e. +5 for a wrong answer and +4 for a skip, and the
+ * three groups never double-count the same question.
+ */
+describe("painfulSwing — exact recoverable marks (REQ-7.2)", () => {
+  it("sums +5 per wrong and +4 per skip, across Easy and High-Effort", () => {
+    const swing = painfulSwing([
+      analysisRow({ status: "incorrect", difficulty: "Easy", timeSec: 60 }),
+      analysisRow({ status: "incorrect", difficulty: "Easy", timeSec: 90 }),
+      analysisRow({ status: "unattempted", difficulty: "Easy", timeSec: 60 }),
+      analysisRow({ status: "incorrect", difficulty: "Medium", timeSec: 200 }),
+    ]);
+
+    // A wrong answer is worth `4 - (-1) = +5`, a skip `4 - 0 = +4`: the same
+    // formula in every group, so the slow wrong question recovers 5, not 4.
+    expect(swing).toEqual({
+      easyIncorrect: 10,
+      easyUnattempted: 4,
+      highEffort: 5,
+      total: 19,
+    });
+  });
+
+  it("keeps groups disjoint when an Easy wrong ran past two minutes", () => {
+    const swing = painfulSwing([
+      analysisRow({ status: "incorrect", difficulty: "Easy", timeSec: 300 }),
+    ]);
+
+    expect(swing).toEqual({
+      easyIncorrect: 5,
+      easyUnattempted: 0,
+      highEffort: 0,
+      total: 5,
+    });
+  });
+
+  it("charges nothing for correct work or fast non-Easy misses", () => {
+    const swing = painfulSwing([
+      analysisRow({ status: "correct", difficulty: "Easy", timeSec: 300 }),
+      analysisRow({ status: "incorrect", difficulty: "Medium", timeSec: 60 }),
+      analysisRow({ status: "correct", difficulty: "Hard", timeSec: 200 }),
+      analysisRow({ status: "unattempted", difficulty: "Hard", timeSec: 60 }),
+    ]);
+
+    expect(swing).toEqual({
+      easyIncorrect: 0,
+      easyUnattempted: 0,
+      highEffort: 0,
+      total: 0,
+    });
+  });
+
+  it("is exposed on the snapshot while easyMarksLeft stays the Easy-only +4 figure", () => {
+    const paper: Paper = {
+      ...makePaper(),
+      questions: [
+        question("q1"),
+        question("q2"),
+        { ...question("q3"), difficulty: "Medium" },
+      ],
+    };
+    const analysis = buildAnalysis(
+      paper,
+      attemptFor(paper, ["incorrect", "unattempted", "incorrect"]),
+      {},
+    );
+
+    expect(analysis.swing).toEqual({
+      easyIncorrect: 5,
+      easyUnattempted: 4,
+      highEffort: 5,
+      total: 14,
+    });
+    expect(analysis.easyMarksLeft).toBe(8);
+    expect(analysis.painful.map((group) => group.label)).toEqual([
+      "Easy questions marked incorrect",
+      "Easy questions left unattempted",
+      "High-effort failures",
+    ]);
+    expect(analysis.painful[0].note).toContain("+5");
+  });
+});
+
+/**
+ * Task 2.11 — solutions render real Markdown tables, and a `|` inside a math
+ * span (`$|x - 1|$`, `$\vert{}x\vert{}$`) must never become a column break.
+ */
+describe("solutionBlocks — pipe tables that survive KaTeX", () => {
+  it("splits an intro paragraph from a pipe table", () => {
+    const blocks = solutionBlocks(
+      "Intro line\n\n| Step | Value |\n| --- | --- |\n| $x$ | 4 |",
+    );
+
+    expect(blocks).toEqual([
+      { kind: "text", text: "Intro line" },
+      {
+        kind: "table",
+        head: ["Step", "Value"],
+        rows: [["$x$", "4"]],
+      },
+    ]);
+  });
+
+  it("keeps empty cells", () => {
+    const blocks = solutionBlocks("| a | b | c |\n| --- | --- | --- |\n| 1 | | 3 |");
+
+    expect(blocks).toEqual([
+      {
+        kind: "table",
+        head: ["a", "b", "c"],
+        rows: [["1", "", "3"]],
+      },
+    ]);
+  });
+
+  it("ignores pipes inside `$...$` spans", () => {
+    const absolute = solutionBlocks("| $|x - 1|$ | 4 |\n| --- | --- |");
+    expect(absolute).toEqual([
+      { kind: "table", head: ["$|x - 1|$", "4"], rows: [] },
+    ]);
+
+    const vert = solutionBlocks(
+      "| $\\vert{}x\\vert{}$ | 4 |\n| --- | --- |",
+    );
+    expect(vert).toEqual([
+      {
+        kind: "table",
+        head: ["$\\vert{}x\\vert{}$", "4"],
+        rows: [],
+      },
+    ]);
+  });
+
+  it("falls back to text for a malformed table", () => {
+    const text = "| a | b |\n| 1 |";
+
+    expect(solutionBlocks(text)).toEqual([{ kind: "text", text }]);
+  });
+
+  it("returns one text block when there is no table", () => {
+    expect(solutionBlocks("Just words")).toEqual([
+      { kind: "text", text: "Just words" },
+    ]);
+  });
+});
+
+/**
+ * Task 2.13 — the score trend's two modes (REQ-5.1): `full` keeps 300-mark
+ * papers only, `percent` keeps everything and normalizes score and 99%ile onto
+ * one 0–100 axis.
+ */
+describe("trend helpers — Full Mocks (300) vs All Tests (%)", () => {
+  function trendAttempt(
+    attemptId: string,
+    score: number,
+    maxScore: number,
+    submittedAt: number,
+  ): AttemptRecord {
+    const paper = makePaper();
+    return {
+      ...attemptFor(paper, ["correct", "incorrect"]),
+      attemptId,
+      score,
+      maxScore,
+      submittedAt,
+    };
+  }
+
+  it("keeps only 300-mark papers in full mode, everything in percent", () => {
+    const full = trendAttempt("full", 189, 300, 1);
+    const hundred = trendAttempt("hundred", 60, 100, 2);
+    const legacy = { ...trendAttempt("legacy", 120, 0, 3) };
+    const list = [full, hundred, legacy];
+
+    expect(trendSeries(list, "full").map((row) => row.attemptId)).toEqual([
+      "full",
+      "legacy",
+    ]);
+    expect(trendSeries(list, "percent")).toEqual(list);
+  });
+
+  it("defaults to full only when the open attempt is a 300-mark paper", () => {
+    expect(defaultTrendMode({ maxScore: 300 })).toBe("full");
+    expect(defaultTrendMode({ maxScore: 100 })).toBe("percent");
+    expect(defaultTrendMode(null)).toBe("percent");
+    expect(defaultTrendMode(undefined)).toBe("percent");
+  });
+
+  it("normalizes score and 99%ile onto the same 0–100 axis", () => {
+    expect(trendValue({ score: 189, maxScore: 300 }, "percent")).toBe(63);
+    expect(trendValue({ score: 60, maxScore: 100 }, "percent")).toBe(60);
+    expect(trendValue({ score: 189, maxScore: 300 }, "full")).toBe(189);
+
+    expect(trendMax({ maxScore: 300 }, "percent")).toBe(100);
+    expect(trendMax({ maxScore: 100 }, "percent")).toBe(100);
+    expect(trendMax({ maxScore: 300 }, "full")).toBe(300);
+
+    expect(trendBenchmarkValue(189, 300, "percent")).toBe(63);
+    expect(trendBenchmarkValue(60, 100, "percent")).toBe(60);
+    expect(trendBenchmarkValue(189, 300, "full")).toBe(189);
+    expect(trendBenchmarkValue(null, 300, "percent")).toBeNull();
+    expect(trendBenchmarkValue(undefined, 300, "full")).toBeNull();
+  });
+
+  it("keeps the newest ten in `last10` and everything in `all`", () => {
+    const list = Array.from({ length: 12 }, (_, index) =>
+      trendAttempt(`a${index}`, 100 + index, 300, index),
+    );
+
+    expect(trendWindow(list, "last10")).toHaveLength(10);
+    expect(trendWindow(list, "last10").map((row) => row.attemptId)).toEqual(
+      ["a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9"],
+    );
+    expect(trendWindow(list, "all")).toHaveLength(12);
+    expect(trendWindow(list, "last10", 3)).toHaveLength(3);
+  });
+});
+
+describe("buildAnalysis — zero-question safety (REQ-2.3)", () => {
   it("builds a zero-question analysis without NaN or Infinity", () => {
     const paper = makePaper();
     const empty = { ...paper, questions: [] };

@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
-import type { AnalysisQuestion, AnalysisSnapshot } from "../../lib/analytics";
+import {
+  classifyTiming,
+  timingRows,
+  type AnalysisQuestion,
+  type AnalysisSnapshot,
+  type TimingKey,
+} from "../../lib/analytics";
 
 const GREEN = "#10B981";
 const ROSE = "#F43F5E";
@@ -9,12 +15,6 @@ const SKY = "#38BDF8";
 const ORANGE = "#F97316";
 const VIOLET = "#8B5CF6";
 const SLATE = "#64748B";
-
-const IDEAL_SECONDS = {
-  Chemistry: 90,
-  Physics: 120,
-  Mathematics: 150,
-} as const;
 
 export function formatMinutes(seconds: number): string {
   return `${Math.max(0, Math.round(seconds / 60))}m`;
@@ -162,7 +162,7 @@ export function SectionPerformanceChart({
         >
           {(
             [
-              { id: "sections", label: "All 6 Sections" },
+              { id: "sections", label: "All Present Sections" },
               { id: "subjects", label: "By Subject (P / C / M)" },
             ] as const
           ).map((item) => (
@@ -502,68 +502,14 @@ export function RadialGaugeCard({ analysis }: { analysis: AnalysisSnapshot }) {
 /* Timing classification — clickable horizontal bars                            */
 /* -------------------------------------------------------------------------- */
 
-type TimingKey =
-  | "perfect"
-  | "overtimeCorrect"
-  | "overtimeMiss"
-  | "rushedWrong"
-  | "smartSkip"
-  | "onPace";
-
-const TIMING_CATEGORIES: Array<{
-  key: TimingKey;
-  label: string;
-  color: string;
-  note: string;
-}> = [
-  {
-    key: "perfect",
-    label: "Perfectly Timed",
-    color: GREEN,
-    note: "Correct within the subject's ideal time",
-  },
-  {
-    key: "overtimeCorrect",
-    label: "Overtimed — Correct",
-    color: AMBER,
-    note: "Correct, but past the ideal threshold",
-  },
-  {
-    key: "overtimeMiss",
-    label: "Overtimed — Wrong/Skipped",
-    color: ROSE,
-    note: "More than 120s with 0 or -1 marks",
-  },
-  {
-    key: "rushedWrong",
-    label: "Rushed Wrong",
-    color: ORANGE,
-    note: "Incorrect in under 30s",
-  },
-  {
-    key: "smartSkip",
-    label: "Smart Skip",
-    color: SKY,
-    note: "Left unattempted in under 30s",
-  },
-  {
-    key: "onPace",
-    label: "On-Pace Miss",
-    color: SLATE,
-    note: "Wrong or skipped within the middle window",
-  },
-];
-
-export function timingCategory(row: AnalysisQuestion): TimingKey {
-  const ideal = IDEAL_SECONDS[row.subject] ?? 120;
-  if (row.status === "correct") {
-    return row.timeSec <= ideal ? "perfect" : "overtimeCorrect";
-  }
-  if (row.status === "incorrect" && row.timeSec < 30) return "rushedWrong";
-  if (row.status === "unattempted" && row.timeSec < 30) return "smartSkip";
-  if (row.timeSec > 120) return "overtimeMiss";
-  return "onPace";
-}
+const TIMING_COLORS: Record<TimingKey, string> = {
+  perfect: GREEN,
+  overtimeCorrect: AMBER,
+  overtimeMiss: ROSE,
+  rushedWrong: ORANGE,
+  smartSkip: SKY,
+  onPace: SLATE,
+};
 
 export function TimingClassificationChart({
   analysis,
@@ -578,19 +524,13 @@ export function TimingClassificationChart({
 
   const rows = useMemo(
     () =>
-      TIMING_CATEGORIES.map((category) => {
-        const questions = analysis.questions.filter(
-          (row) => timingCategory(row) === category.key,
-        );
-        return {
-          ...category,
-          count: questions.length,
-          minutes: Math.round(
-            questions.reduce((total, row) => total + row.timeSec, 0) / 60,
-          ),
-          questions,
-        };
-      }),
+      timingRows(analysis.questions).map((row) => ({
+        ...row,
+        color: TIMING_COLORS[row.key],
+        questions: analysis.questions.filter(
+          (question) => classifyTiming(question) === row.key,
+        ),
+      })),
     [analysis.questions],
   );
 
@@ -1055,13 +995,13 @@ export function IntervalJourneyChart({
   const peak = intervals
     .filter((row) => row.attempted > 0)
     .slice()
-    .sort((a, b) => b.netMarks - a.netMarks)[0];
+    .sort((a, b) => b.netScore - a.netScore)[0];
   const stamina = new Set(analysis.pacing.badges);
   if (intervals[0]?.attempted === 0 && intervals.some((row) => row.attempted > 0)) {
     stamina.add("Slow Start");
   }
-  if (peak && peak.netMarks > 0) stamina.add(`Peak Window: ${peak.label}`);
-  if (intervals[5] && intervals[5].netMarks < 0) {
+  if (peak && peak.netScore > 0) stamina.add(`Peak Window: ${peak.label}`);
+  if (intervals[5] && intervals[5].netScore < 0) {
     stamina.add("Final-Hour Fatigue");
   }
   if (stamina.has("Final-Hour Accuracy Drop")) {
@@ -1143,10 +1083,10 @@ export function IntervalJourneyChart({
                 textAnchor="middle"
                 fontSize="9"
                 fontWeight="700"
-                fill={row.netMarks >= 0 ? GREEN : ROSE}
+                fill={row.netScore >= 0 ? GREEN : ROSE}
               >
-                {row.netMarks > 0 ? "+" : ""}
-                {row.netMarks}
+                {row.netScore > 0 ? "+" : ""}
+                {row.netScore}
               </text>
               <text
                 x={groupX + groupW / 2}

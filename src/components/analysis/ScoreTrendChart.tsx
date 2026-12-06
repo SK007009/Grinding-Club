@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
+import {
+  defaultTrendMode,
+  trendBenchmarkValue,
+  trendMax,
+  trendSeries,
+  trendValue,
+  trendWindow,
+  type TrendMode,
+  type TrendRange,
+} from "../../lib/analytics";
 import {
   listAttemptRecords,
   updateAttemptRecord,
@@ -98,6 +109,15 @@ export function ScoreTrendChart({
 }) {
   const { theme } = useTheme();
   const isLight = theme === "light";
+  const navigate = useNavigate();
+
+  const [mode, setMode] = useState<TrendMode>(() => {
+    const open = chronologicalAttempts().find(
+      (attempt) => attempt.attemptId === activeAttemptId,
+    );
+    return defaultTrendMode(open ?? null);
+  });
+  const [range, setRange] = useState<TrendRange>("last10");
 
   const [attempts, setAttempts] = useState<AttemptRecord[]>(() =>
     chronologicalAttempts(),
@@ -186,20 +206,24 @@ export function ScoreTrendChart({
     };
   }, []);
 
-  const points = useMemo<TrendPoint[]>(
-    () =>
-      attempts.map((attempt) => {
+  const points = useMemo<TrendPoint[]>(() => {
+    const newestFirst = attempts
+      .slice()
+      .sort((a, b) => b.submittedAt - a.submittedAt);
+
+    return trendWindow(trendSeries(newestFirst, mode), range)
+      .slice()
+      .sort((a, b) => a.submittedAt - b.submittedAt)
+      .map((attempt) => {
         const shiftKey = shiftKeyFor(attempt);
         return {
           attempt,
           shiftKey,
           benchmark:
-            benchmarks[shiftKey] ??
-            benchmarkFromRecord(attempt, shiftKey),
+            benchmarks[shiftKey] ?? benchmarkFromRecord(attempt, shiftKey),
         };
-      }),
-    [attempts, benchmarks],
-  );
+      });
+  }, [attempts, benchmarks, mode, range]);
 
   const refreshBenchmark = async () => {
     // Refresh the dot under the cursor, or the newest attempt when nothing is
@@ -246,13 +270,20 @@ export function ScoreTrendChart({
   const plotW = chartW - padL - padR;
   const plotH = base - top;
 
+  const benchmarkValueOf = (point: TrendPoint) =>
+    trendBenchmarkValue(
+      point.benchmark?.p99Score ?? null,
+      point.attempt.maxScore,
+      mode,
+    );
+
   const rawMax = Math.max(
     100,
     ...points.map((point) =>
-      Math.max(point.attempt.maxScore, point.benchmark?.p99Score ?? 0),
+      Math.max(trendMax(point.attempt, mode), benchmarkValueOf(point) ?? 0),
     ),
   );
-  const yMax = Math.ceil(rawMax / 50) * 50;
+  const yMax = mode === "percent" ? 100 : Math.ceil(rawMax / 50) * 50;
 
   const xFor = (index: number) =>
     points.length === 1
@@ -266,7 +297,7 @@ export function ScoreTrendChart({
     .map(
       (point, index) =>
         `${index === 0 ? "M" : "L"} ${xFor(index)} ${yFor(
-          point.attempt.score,
+          trendValue(point.attempt, mode),
         )}`,
     )
     .join(" ");
@@ -332,6 +363,50 @@ export function ScoreTrendChart({
         )}
       </div>
 
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {(
+          [
+            { id: "full" as const, label: "Full Mocks (300)" },
+            { id: "percent" as const, label: "All Tests (%)" },
+          ]
+        ).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setMode(item.id)}
+            aria-pressed={mode === item.id}
+            className={`rounded-full border px-2.5 py-0.5 text-[9.5px] font-semibold transition-colors ${
+              mode === item.id
+                ? "border-transparent bg-twilight-gold text-twilight-bg"
+                : "border-twilight-line text-twilight-muted hover:border-twilight-gold/40"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+        <span aria-hidden className="mx-1 h-3 w-px bg-twilight-line" />
+        {(
+          [
+            { id: "last10" as const, label: "Last 10" },
+            { id: "all" as const, label: "All" },
+          ]
+        ).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setRange(item.id)}
+            aria-pressed={range === item.id}
+            className={`rounded-full border px-2.5 py-0.5 text-[9.5px] font-semibold transition-colors ${
+              range === item.id
+                ? "border-transparent bg-twilight-gold text-twilight-bg"
+                : "border-twilight-line text-twilight-muted hover:border-twilight-gold/40"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[9.5px] text-twilight-muted">
         <span className="inline-flex items-center gap-1">
           <span
@@ -367,6 +442,13 @@ export function ScoreTrendChart({
           Dashed line = shift cutoff
         </span>
       </div>
+
+      {points.length === 1 && (
+        <p className="mt-2 text-[10px] text-twilight-muted" role="status">
+          Only one attempt so far — the dot is this paper's 99%ile target.
+          Take another test to see a trend.
+        </p>
+      )}
 
       <div className="relative mt-2">
         {hoveredPoint && (
@@ -484,7 +566,11 @@ export function ScoreTrendChart({
               .map(
                 ({ point, index }, position) =>
                   `${position === 0 ? "M" : "L"} ${xFor(index)} ${yFor(
-                    point.benchmark?.p99Score ?? 0,
+                    trendBenchmarkValue(
+                      point.benchmark?.p99Score ?? null,
+                      point.attempt.maxScore,
+                      mode,
+                    ) ?? 0,
                   )}`,
               )
               .join(" ");
@@ -505,13 +591,18 @@ export function ScoreTrendChart({
 
           {points.map((point, index) => {
             const x = xFor(index);
-            const y = yFor(point.attempt.score);
+            const y = yFor(trendValue(point.attempt, mode));
             const active = point.attempt.attemptId === activeAttemptId;
 
             return (
               <g
                 key={point.attempt.attemptId}
+                data-testid={`trend-point-${point.attempt.attemptId}`}
+                data-active={active ? "true" : "false"}
                 onMouseEnter={() => setHovered(index)}
+                onClick={() =>
+                  navigate(`/analysis/${point.attempt.attemptId}`)
+                }
                 style={{ cursor: "pointer" }}
               >
                 <circle cx={x} cy={y} r="12" fill="transparent" />

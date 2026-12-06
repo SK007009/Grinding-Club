@@ -20,6 +20,7 @@ import {
   buildAnalysis,
   parseTabId,
   percentOrZero,
+  solutionBlocks,
   type AnalysisQuestion,
   type AnalysisSnapshot,
   type DashboardTabId,
@@ -45,7 +46,13 @@ import {
 } from "../lib/difficulty";
 import { SUBJECTS } from "../lib/scoring";
 import type { Paper, Subject } from "../types";
-import { MistakeErrorTag } from "../lib/mistakesStore";
+import {
+  addToRevisionNotebook,
+  getMistake,
+  mistakeId,
+  updateMistake,
+  type MistakeErrorTag,
+} from "../lib/mistakesStore";
 
 type DashboardView =
   | { status: "loading" }
@@ -867,8 +874,10 @@ function DifficultyTab({
               </h3>
               <p className="text-[10.5px] text-twilight-muted">
                 {analysis.painfulQuestions.length} flagged ·{" "}
-                <strong className="font-mono text-twilight-gold">+{analysis.easyMarksLeft} easy marks</strong>{" "}
-                left on the table
+                <strong className="font-mono text-twilight-gold">
+                  +{analysis.swing.total} recoverable marks
+                </strong>{" "}
+                · +{analysis.easyMarksLeft} easy marks left on the table
               </p>
             </div>
             <div className="grid gap-2.5 p-3 sm:grid-cols-3">
@@ -1207,10 +1216,44 @@ function SolutionCard({
             <summary className="cursor-pointer list-none px-3 py-2 text-[11px] font-semibold text-twilight-ink">
               Show solution
             </summary>
-            <MathText
-              text={question.solution}
-              className="border-t border-twilight-line px-3 py-2 text-[12.5px] leading-[1.8] text-twilight-body"
-            />
+            <div className="border-t border-twilight-line px-3 py-2 text-[12.5px] leading-[1.8] text-twilight-body">
+              {solutionBlocks(question.solution).map((block, index) =>
+                block.kind === "text" ? (
+                  <MathText key={`text-${index}`} text={block.text} />
+                ) : (
+                  <div key={`table-${index}`} className="my-2 overflow-x-auto">
+                    <table className="w-full border-collapse text-[12px]">
+                      <thead>
+                        <tr>
+                          {block.head.map((cell, cellIndex) => (
+                            <th
+                              key={`head-${cellIndex}`}
+                              className="border border-twilight-line px-2 py-1 text-left font-semibold"
+                            >
+                              <MathText text={cell} />
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row, rowIndex) => (
+                          <tr key={`row-${rowIndex}`}>
+                            {row.map((cell, cellIndex) => (
+                              <td
+                                key={`cell-${cellIndex}`}
+                                className="border border-twilight-line px-2 py-1 align-top"
+                              >
+                                <MathText text={cell} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ),
+              )}
+            </div>
           </details>
         )}
       </div>
@@ -1233,6 +1276,26 @@ function ErrorTagSelector({
     "Misread Question",
   ];
   const [active, setActive] = useState<MistakeErrorTag | null>(null);
+  const id = mistakeId(attempt.testId, questionId);
+
+  // Hydrate the saved tag on mount; a click always wins if it lands first.
+  useEffect(() => {
+    let cancelled = false;
+    void getMistake(id)
+      .then((entry) => {
+        if (cancelled) return;
+        setActive((prev) => (prev === null ? (entry?.errorTag ?? null) : prev));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  const select = (tag: MistakeErrorTag) => {
+    setActive(tag);
+    void updateMistake(id, { errorTag: tag }).catch(() => null);
+  };
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -1243,7 +1306,7 @@ function ErrorTagSelector({
         <button
           key={tag}
           type="button"
-          onClick={() => setActive(tag)}
+          onClick={() => select(tag)}
           aria-pressed={active === tag}
           className={`rounded-full border px-2 py-0.5 text-[9.5px] font-medium transition-colors ${
             active === tag
@@ -1256,9 +1319,8 @@ function ErrorTagSelector({
       ))}
       <button
         type="button"
-        onClick={async () => {
-          const { addToRevisionNotebook, mistakeId } = await import("../lib/mistakesStore");
-          await addToRevisionNotebook(mistakeId(attempt.testId, questionId)).catch(() => null);
+        onClick={() => {
+          void addToRevisionNotebook(id).catch(() => null);
         }}
         className="cbt-btn-secondary px-2.5 py-0.5 text-[9.5px]"
       >

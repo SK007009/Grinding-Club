@@ -1,5 +1,9 @@
 import type { Paper, Question, Subject } from "../types";
-import type { AttemptRecord, QuestionMetric } from "./attempts";
+import type {
+  AttemptRecord,
+  IntervalMarks,
+  QuestionMetric,
+} from "./attempts";
 import { QUESTION_MARKING, SUBJECTS, type ScoreSplit } from "./scoring";
 import {
   DIFFICULTIES,
@@ -60,14 +64,25 @@ export interface PainfulGroup {
   questions: AnalysisQuestion[];
 }
 
+/** Recoverable marks per painful group, using `correctMark - question.marks`. */
+export interface PainfulSwing {
+  easyIncorrect: number;
+  easyUnattempted: number;
+  highEffort: number;
+  total: number;
+}
+
 export interface IntervalRow {
   index: number;
   label: string;
+  /** Real seconds spent in this window (`session.intervalStats`, summed). */
+  timeSec: number;
   attempted: number;
   correct: number;
   incorrect: number;
-  netMarks: number;
-  timeSec: number;
+  positiveScore: number;
+  marksLost: number;
+  netScore: number;
 }
 
 export interface SubjectRow {
@@ -101,10 +116,14 @@ export interface AnalysisSnapshot {
   questions: AnalysisQuestion[];
   /** One shared split, so `positiveScore - marksLost === netScore`. */
   scoreSplit: ScoreSplit;
+  /** Six timing categories, counts summing to `questions.length`. */
+  timing: TimingRow[];
   time: TimeQuality;
   sinks: AnalysisQuestion[];
   difficulty: DifficultyRow[];
   painful: PainfulGroup[];
+  /** Full recoverable swing across the three disjoint painful groups. */
+  swing: PainfulSwing;
   painfulQuestions: AnalysisQuestion[];
   easyMarksLeft: number;
   pacing: PacingDiagnostics;
@@ -184,6 +203,137 @@ export function analysisScoreIdentityHolds(
   analysis: AnalysisSnapshot,
 ): boolean {
   return analysis.scoreSplit.netScore === analysis.score;
+}
+
+/* Timing classification — moved out of `BentoCharts.tsx` (REQ-6.1). */
+export type TimingKey =
+  | "perfect"
+  | "overtimeCorrect"
+  | "overtimeMiss"
+  | "rushedWrong"
+  | "smartSkip"
+  | "onPace";
+
+/** Ideal seconds per subject; anything else (custom papers) uses 120s. */
+export const IDEAL_SECONDS: Record<Subject, number> = {
+  Chemistry: 90,
+  Physics: 120,
+  Mathematics: 150,
+};
+
+export const TIMING_CATEGORIES: readonly {
+  key: TimingKey;
+  label: string;
+  note: string;
+}[] = [
+  {
+    key: "perfect",
+    label: "Perfectly Timed",
+    note: "Correct within the subject's ideal time",
+  },
+  {
+    key: "overtimeCorrect",
+    label: "Overtimed — Correct",
+    note: "Correct, but past the ideal threshold",
+  },
+  {
+    key: "overtimeMiss",
+    label: "Overtimed — Wrong/Skipped",
+    note: "More than 120s with 0 or -1 marks",
+  },
+  {
+    key: "rushedWrong",
+    label: "Rushed Wrong",
+    note: "Incorrect in under 30s",
+  },
+  {
+    key: "smartSkip",
+    label: "Smart Skip",
+    note: "Left unattempted in under 30s",
+  },
+  {
+    key: "onPace",
+    label: "On-Pace Miss",
+    note: "Wrong or skipped within the middle window",
+  },
+];
+
+/** One key per question; the six keys partition every question exactly once. */
+export function classifyTiming(
+  row: Pick<AnalysisQuestion, "subject" | "status" | "timeSec">,
+): TimingKey {
+  const ideal =
+    (IDEAL_SECONDS as Record<string, number>)[row.subject] ?? 120;
+  if (row.status === "correct") {
+    return row.timeSec <= ideal ? "perfect" : "overtimeCorrect";
+  }
+  if (row.status === "incorrect" && row.timeSec < 30) return "rushedWrong";
+  if (row.status === "unattempted" && row.timeSec < 30) return "smartSkip";
+  if (row.timeSec > 120) return "overtimeMiss";
+  return "onPace";
+}
+
+export interface TimingRow {
+  key: TimingKey;
+  label: string;
+  note: string;
+  count: number;
+  minutes: number;
+}
+
+/** Six rows; `Σ count === questions.length` by construction. */
+export function timingRows(questions: AnalysisQuestion[]): TimingRow[] {
+  return TIMING_CATEGORIES.map((category) => {
+    const rows = questions.filter(
+      (row) => classifyTiming(row) === category.key,
+    );
+    return {
+      ...category,
+      count: rows.length,
+      minutes: Math.round(
+        rows.reduce((total, row) => total + row.timeSec, 0) / 60,
+      ),
+    };
+  });
+}
+
+/**
+ * Recoverable marks for the three painful groups (REQ-7.2). The groups are
+ * strictly disjoint — an Easy question stays in an Easy group even when it ran
+ * past two minutes — and each question is worth `correctMark - marks`, so a
+ * wrong answer is +5 and a skip is +4 against a +4/-1 paper.
+ */
+export function painfulSwing(questions: AnalysisQuestion[]): PainfulSwing {
+  const recoverable = (row: AnalysisQuestion) =>
+    Math.max(0, QUESTION_MARKING.single.correct - row.marks);
+  const sum = (rows: AnalysisQuestion[]) =>
+    rows.reduce((total, row) => total + recoverable(row), 0);
+
+  const easyIncorrect = sum(
+    questions.filter(
+      (row) => row.difficulty === "Easy" && row.status === "incorrect",
+    ),
+  );
+  const easyUnattempted = sum(
+    questions.filter(
+      (row) => row.difficulty === "Easy" && row.status === "unattempted",
+    ),
+  );
+  const highEffort = sum(
+    questions.filter(
+      (row) =>
+        row.difficulty !== "Easy" &&
+        row.timeSec > 120 &&
+        row.status !== "correct",
+    ),
+  );
+
+  return {
+    easyIncorrect,
+    easyUnattempted,
+    highEffort,
+    total: easyIncorrect + easyUnattempted + highEffort,
+  };
 }
 
 function marksFor(status: Verdict): number {
@@ -378,10 +528,12 @@ export function buildAnalysis(
   return {
     questions,
     scoreSplit: split,
+    timing: timingRows(questions),
     time,
     sinks,
     difficulty,
     painful,
+    swing: painfulSwing(questions),
     painfulQuestions,
     easyMarksLeft,
     pacing: buildPacing(questions, attempt),
@@ -404,6 +556,84 @@ export function buildAnalysis(
   };
 }
 
+/**
+ * Six 30-minute rows that merge real elapsed time with the marks the attempt
+ * already recorded (REQ-6.3). Time always comes from `session.intervalStats`;
+ * marks come from `intervalMarks.buckets`, or are recounted from each
+ * question's `answeredBucket` for a legacy attempt (or one mid-flight).
+ */
+export function intervalRows(
+  marks: IntervalMarks | null | undefined,
+  intervalStats: Record<string, number[]> | null | undefined,
+  questions: AnalysisQuestion[],
+): IntervalRow[] {
+  const rows: IntervalRow[] = INTERVAL_LABELS.map((label, index) => ({
+    index,
+    label,
+    timeSec: 0,
+    attempted: 0,
+    correct: 0,
+    incorrect: 0,
+    positiveScore: 0,
+    marksLost: 0,
+    netScore: 0,
+  }));
+
+  if (intervalStats) {
+    for (const slots of Object.values(intervalStats)) {
+      if (!Array.isArray(slots)) continue;
+      for (let index = 0; index < rows.length; index += 1) {
+        const seconds = slots[index];
+        if (
+          typeof seconds === "number" &&
+          Number.isFinite(seconds) &&
+          seconds > 0
+        ) {
+          rows[index].timeSec += seconds;
+        }
+      }
+    }
+  }
+
+  const buckets = marks?.buckets;
+  if (Array.isArray(buckets) && buckets.length > 0) {
+    for (const bucket of buckets) {
+      if (!bucket || !Number.isInteger(bucket.bucket)) continue;
+      const row = rows[bucket.bucket];
+      if (!row) continue;
+      row.attempted += bucket.attempted;
+      row.correct += bucket.correct;
+      row.incorrect += bucket.incorrect;
+      row.positiveScore += bucket.positiveScore;
+      row.marksLost += bucket.marksLost;
+    }
+  } else {
+    // Legacy fallback: no `intervalMarks` on the record.
+    for (const question of questions) {
+      const index = question.answeredBucket;
+      if (typeof index !== "number" || !Number.isInteger(index)) continue;
+      const row = rows[index];
+      if (!row) continue;
+
+      if (question.status === "correct") {
+        row.attempted += 1;
+        row.correct += 1;
+        row.positiveScore += Math.max(0, question.marks);
+      } else if (question.status === "incorrect") {
+        row.attempted += 1;
+        row.incorrect += 1;
+        row.marksLost += Math.max(0, -question.marks);
+      }
+    }
+  }
+
+  for (const row of rows) {
+    row.netScore = row.positiveScore - row.marksLost;
+  }
+
+  return rows;
+}
+
 /** 30-minute journey, subject split, imbalance flags and diagnostics. */
 function buildPacing(
   questions: AnalysisQuestion[],
@@ -411,56 +641,23 @@ function buildPacing(
 ): PacingDiagnostics {
   const intervalStats = attempt.session?.intervalStats ?? {};
 
-  const intervals: IntervalRow[] = INTERVAL_LABELS.map((label, index) => ({
-    index,
-    label,
-    attempted: 0,
-    correct: 0,
-    incorrect: 0,
-    netMarks: 0,
-    timeSec: 0,
-  }));
-
-  const windowOf = (row: AnalysisQuestion): number | null => {
-    const slots = intervalStats[row.qId];
-    if (Array.isArray(slots) && slots.some((sec) => sec > 0)) {
-      let best = 0;
-      for (let index = 1; index < INTERVAL_LABELS.length; index += 1) {
-        if ((slots[index] ?? 0) > (slots[best] ?? 0)) best = index;
-      }
-      return best;
-    }
-    return typeof row.answeredBucket === "number" ? row.answeredBucket : null;
-  };
-
-  for (const row of questions) {
-    const bucket = windowOf(row);
-    if (bucket === null || !intervals[bucket]) continue;
-
-    const interval = intervals[bucket];
-    interval.timeSec += row.timeSec;
-    if (row.status === "correct") {
-      interval.correct += 1;
-      interval.attempted += 1;
-      interval.netMarks += QUESTION_MARKING.single.correct;
-    } else if (row.status === "incorrect") {
-      interval.incorrect += 1;
-      interval.attempted += 1;
-      interval.netMarks += QUESTION_MARKING.single.incorrect;
-    }
-  }
+  const intervals = intervalRows(
+    attempt.intervalMarks,
+    intervalStats,
+    questions,
+  );
 
   const strongest =
     intervals
       .filter((interval) => interval.attempted > 0)
       .slice()
-      .sort((a, b) => b.netMarks - a.netMarks)[0] ?? null;
+      .sort((a, b) => b.netScore - a.netScore)[0] ?? null;
 
   const badges: string[] = [];
   const first = intervals[0];
   if (first && first.attempted === 0 && intervals.some((row) => row.attempted > 0)) {
     badges.push("Slow Start");
-  } else if (first && first.netMarks < 0) {
+  } else if (first && first.netScore < 0) {
     badges.push("Slow Start");
   }
 
@@ -551,6 +748,170 @@ function buildPacing(
     flags,
     summaryLine,
   };
+}
+
+/** One solution block: prose, or a GFM table with every cell kept verbatim. */
+export type SolutionBlock =
+  | { kind: "text"; text: string }
+  | { kind: "table"; head: string[]; rows: string[][] };
+
+/** Split on `|` only outside `$...$` spans, so `$|x - 1|$` stays one cell. */
+function splitOutsideMath(line: string): string[] {
+  const cells: string[] = [];
+  let current = "";
+  let inMath = false;
+
+  for (let index = 0; index < line.length; index += 1) {
+    const char = line[index];
+    if (char === "\\" && index + 1 < line.length) {
+      current += char + line[index + 1];
+      index += 1;
+      continue;
+    }
+    if (char === "$") inMath = !inMath;
+    if (char === "|" && !inMath) {
+      cells.push(current);
+      current = "";
+      continue;
+    }
+    current += char;
+  }
+
+  cells.push(current);
+  return cells;
+}
+
+/** The trimmed cells of a `| a | b |` line, or `null` when it is not one. */
+function pipeCells(line: string): string[] | null {
+  const trimmed = line.trim();
+  if (
+    trimmed.length < 2 ||
+    !trimmed.startsWith("|") ||
+    !trimmed.endsWith("|")
+  ) {
+    return null;
+  }
+  const cells = splitOutsideMath(trimmed)
+    .slice(1, -1)
+    .map((cell) => cell.trim());
+  return cells.length > 0 ? cells : null;
+}
+
+function isSeparatorRow(line: string): boolean {
+  const cells = pipeCells(line);
+  return Boolean(
+    cells && cells.every((cell) => /^:?-{2,}:?$/.test(cell)),
+  );
+}
+
+/**
+ * Splits a solution into prose and pipe tables so a Markdown table renders as
+ * a real `<table>` instead of a wall of raw pipes (REQ-8.3). A malformed table
+ * (row width mismatch) falls back to the whole text, never a broken grid.
+ */
+export function solutionBlocks(text: string): SolutionBlock[] {
+  if (!text) return [];
+  const lines = text.split(/\r?\n/);
+  const blocks: SolutionBlock[] = [];
+  let buffer: string[] = [];
+
+  const flush = () => {
+    const joined = buffer.join("\n").trim();
+    if (joined) blocks.push({ kind: "text", text: joined });
+    buffer = [];
+  };
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const head = pipeCells(lines[index]);
+    const separator = lines[index + 1];
+    if (!head || separator === undefined || !isSeparatorRow(separator)) {
+      buffer.push(lines[index]);
+      continue;
+    }
+
+    const rows: string[][] = [];
+    let cursor = index + 2;
+    while (cursor < lines.length) {
+      const row = pipeCells(lines[cursor]);
+      if (!row) break;
+      rows.push(row);
+      cursor += 1;
+    }
+
+    if (rows.some((row) => row.length !== head.length)) {
+      return [{ kind: "text", text }];
+    }
+
+    flush();
+    blocks.push({ kind: "table", head, rows });
+    index = cursor - 1;
+  }
+
+  flush();
+  return blocks;
+}
+
+/* Score-trend modes (REQ-5.1). `full` = 300-mark mocks only, raw marks;
+   `percent` = every attempt normalized to 0–100. */
+export type TrendMode = "full" | "percent";
+export type TrendRange = "last10" | "all";
+
+/** `full` keeps only 300-mark papers; `percent` keeps every attempt. */
+export function trendSeries(
+  attempts: AttemptRecord[],
+  mode: TrendMode,
+): AttemptRecord[] {
+  if (mode === "percent") return attempts;
+  return attempts.filter((attempt) => (attempt.maxScore || 300) === 300);
+}
+
+/** Initial mode: `full` only when the open attempt is a 300-mark paper. */
+export function defaultTrendMode(
+  attempt: Pick<AttemptRecord, "maxScore"> | null | undefined,
+): TrendMode {
+  return attempt && (attempt.maxScore || 300) === 300 ? "full" : "percent";
+}
+
+/** The plotted score on the current axis. */
+export function trendValue(
+  attempt: Pick<AttemptRecord, "score" | "maxScore">,
+  mode: TrendMode,
+): number {
+  if (mode === "full") return attempt.score;
+  const max = attempt.maxScore || 300;
+  if (max <= 0) return 0;
+  return Math.round((attempt.score / max) * 1000) / 10;
+}
+
+/** The top of the axis: 100 in percent mode, the paper's max in full mode. */
+export function trendMax(
+  attempt: Pick<AttemptRecord, "maxScore">,
+  mode: TrendMode,
+): number {
+  return mode === "percent" ? 100 : attempt.maxScore || 300;
+}
+
+/** The 99%ile line uses the same divisor as `trendValue` in percent mode. */
+export function trendBenchmarkValue(
+  p99Score: number | null | undefined,
+  maxScore: number,
+  mode: TrendMode,
+): number | null {
+  if (typeof p99Score !== "number" || !Number.isFinite(p99Score)) return null;
+  if (mode === "full") return p99Score;
+  const max = maxScore || 300;
+  if (max <= 0) return null;
+  return Math.round((p99Score / max) * 1000) / 10;
+}
+
+/** `last10` keeps the newest `limit` items of a newest-first list. */
+export function trendWindow<T>(
+  items: T[],
+  range: TrendRange,
+  limit = 10,
+): T[] {
+  if (range === "all") return items;
+  return items.slice(0, Math.max(0, limit));
 }
 
 /** Bento tab ids in URL order: the single source for `?tab=` parsing. */

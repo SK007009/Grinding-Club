@@ -10,6 +10,8 @@ Harness: `vitest@^3.2.7`, jsdom, `@testing-library/react`, globals OFF.
 Existing gate baseline: **6 files / 79 tests**, `npm run build` exit 0.
 Batch 2A status: Tasks 2.1–2.3 are `[x]`.
 Batch 2B status: Tasks 2.4–2.6 are `[x]`; the suite is now **9 files / 102 tests** (`src/lib/attempts.test.ts` 17, `src/lib/analytics.test.ts` 9, `src/routes/AnalysisDashboard.test.tsx` 4, `src/routes/ReattemptMode.test.tsx` 2).
+Batch 2C status: Tasks 2.7–2.9 are `[x]`; the suite was **9 files / 117 tests**.
+Batch 2D status: Tasks 2.10–2.12 are `[x]`; the suite is now **9 files / 130 tests** (`src/lib/analytics.test.ts` 29, `src/routes/AnalysisDashboard.test.tsx` 10, `src/routes/ReattemptMode.test.tsx` 4).
 
 Task order follows the gap severity: storage consistency → math → URL →
 pure timing → interval marks → painful → charts → benchmarks → steering.
@@ -60,46 +62,50 @@ pure timing → interval marks → painful → charts → benchmarks → steerin
 - Covers REQ-1.4 (G-1.4).
 - Note: normalization allocates a new record object (so absent 99%ile fields can become explicit `null`), but keeps the original `intervalMarks` object by reference.
 
-## Task 2.7 — Timing classification as pure analytics (`classifyTiming`, `timingRows`)
+## Task 2.7 — Timing classification as pure analytics (`classifyTiming`, `timingRows`) — DONE
 
-- [ ] **Test first:** `src/lib/analytics.test.ts` — every threshold boundary from design §5 (Chem 90/91, Phy 120/121, Math 150/151, default 120; 29s/30s incorrect; 29s/30s unattempted; unattempted 121s → `overtimeMiss`), and `Σ timingRows(questions).count === questions.length` for a paper mixing all six categories.
-- [ ] **Implement:** move `TimingKey`, `IDEAL_SECONDS`, `TIMING_CATEGORIES`, `timingCategory` out of `src/components/analysis/BentoCharts.tsx:13-17`, `:513-568` into `src/lib/analytics.ts` as `classifyTiming`/`timingRows`; `BentoCharts` imports them (no duplicate constants left behind).
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/analytics.test.ts` — every threshold boundary (Chem 90/91, Phy 120/121, Math 150/151, default 120 for an unknown subject; 29s/30s incorrect; 29s/30s unattempted; 121s → `overtimeMiss`), `timingRows` partitioning a paper across all six categories, and `analysis.timing` on the snapshot. Failing first: 6 failed / 13 passed (`classifyTiming`/`timingRows` not exported).
+- [x] **Implement:** `TimingKey`, `IDEAL_SECONDS`, `TIMING_CATEGORIES`, `TimingRow`, `classifyTiming`, `timingRows` now live in `src/lib/analytics.ts`; `AnalysisSnapshot.timing` is filled by `buildAnalysis`; `BentoCharts.tsx` imports them and keeps only a presentation `TIMING_COLORS` map (no duplicated thresholds or category list).
+- [x] **Verify:** `npx vitest run` → **9 files / 108 passed**; `npm run build` → **0**.
 - Covers REQ-6.1 (G-6.1).
 
-## Task 2.8 — Interval journey merges per-window **time** with **marks**
+## Task 2.8 — Interval journey merges per-window **time** with **marks** — DONE
 
-- [ ] **Test first:** `src/lib/analytics.test.ts` — `intervalRows(marks, intervalStats, questions)` puts `timeSec` from `intervalStats` (Σ per-question seconds in that window) in the SAME row as `attempted`/`correct`/`incorrect`/`positiveScore`/`marksLost`/`netScore` from `intervalMarks.buckets`; `netScore === positiveScore - marksLost` per row; `intervalRows(null, stats, questions)` keeps the time but recounts marks from `answeredBucket` (legacy fallback); a missing/out-of-range bucket is ignored; never throws.
-- [ ] **Implement:** add `intervalRows(marks, intervalStats, questions)` to `src/lib/analytics.ts` (`IntervalRow` gains `positiveScore`/`marksLost`; `timeSec` no longer derived from question rows alone); `buildPacing:371` calls it with `attempt.intervalMarks` and `attempt.session?.intervalStats`; `src/components/analysis/BentoCharts.tsx:1030-1205` labels each window with `netScore` (the bar heights stay correct/incorrect counts).
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/analytics.test.ts` — `intervalRows` merges `timeSec` (Σ of `intervalStats` slices) with `attempted`/`correct`/`incorrect`/`positiveScore`/`marksLost`/`netScore`; `netScore === positiveScore - marksLost`; `intervalRows(null, …)` keeps time and recounts marks from `answeredBucket`; out-of-range buckets are ignored; empty stats keep marks; `buildPacing` reads the record's `intervalMarks`. Failing first: 5 failed / 13 passed (`intervalRows is not a function`).
+- [x] **Implement:** `intervalRows` added to `src/lib/analytics.ts` with `IntervalRow` now carrying `positiveScore`/`marksLost`/`netScore` (`netMarks` removed); `buildPacing` delegates to it; `BentoCharts` Interval Journey reads `netScore` above each window.
+- [x] **Verify:** `npx vitest run` → **9 files / 113 passed**; `npm run build` → **0**.
 - Covers REQ-6.3 (G-6.3).
+- Note: the fallback derives marks from each question's `marks` (so a custom marking still counts correctly), not a hard-coded +4/-1.
 
-## Task 2.9 — Painful-questions exact recovery math (`correctMark - q.marks`)
+## Task 2.9 — Painful-questions exact recovery math (`correctMark - q.marks`) — DONE
 
-- [ ] **Test first:** `src/lib/analytics.test.ts` — `painfulSwing` on 2 easy-wrong + 1 easy-skip + 1 non-Easy slow wrong returns `easyIncorrect 10`, `easyUnattempted 4`, `highEffort 4`, `total 18`; an Easy wrong that took > 120s still counts ONLY in `easyIncorrect` (groups strictly disjoint, no double count); an Easy correct, a non-Easy fast wrong and a correct high-effort row all contribute 0; `buildAnalysis.easyMarksLeft` stays the Easy-only +4 figure; groups keep their labels/notes.
-- [ ] **Implement:** add `PainfulSwing`/`painfulSwing` to `src/lib/analytics.ts` computing recoverable marks per question as `QUESTION_MARKING.single.correct - row.marks` (`+5` incorrect, `+4` unattempted), applied identically to the Easy and High-Effort groups, and expose it as `analysis.swing`; `src/routes/AnalysisDashboard.tsx` Painful header (`~:860-880`) shows the swing total next to `+{easyMarksLeft} easy marks`, CTA label stays `Re-Attempt Painful Only`.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/analytics.test.ts` — `painfulSwing` on 2 easy-wrong + 1 easy-skip + 1 non-Easy slow wrong returns `easyIncorrect 10`, `easyUnattempted 4`, `highEffort 5`, `total 19`; an Easy wrong over 120s stays ONLY in `easyIncorrect` (groups disjoint); an Easy correct, a fast non-Easy wrong and a correct high-effort row contribute 0; `buildAnalysis.easyMarksLeft` stays the Easy-only +4 figure; group labels/notes unchanged. Failing first: 4 failed (`painfulSwing is not a function`).
+- [x] **Implement:** `PainfulSwing`/`painfulSwing` added to `src/lib/analytics.ts`, computing `QUESTION_MARKING.single.correct - row.marks` (`+5` incorrect, `+4` unattempted) identically in every group and exposed as `analysis.swing`; the Painful header shows `+{swing.total} recoverable marks` next to `+{easyMarksLeft} easy marks`; the CTA label is unchanged.
+- [x] **Verify:** `npx vitest run` → **9 files / 117 passed**; `npm run build` → **0**.
 - Covers REQ-7.2 (G-7.2).
+- Correction: the earlier illustrative `highEffort 4 / total 18` contradicted the `correctMark - marks` formula (a slow wrong answer recovers +5). The design matrix now reads `highEffort 5 / total 19`.
 
 ## Task 2.10 — Section toggle wording and radial/heatmap regression lock
 
-- [ ] **Test first:** `src/routes/AnalysisDashboard.test.tsx` — Overview shows `All Present Sections` (never `All 6 Sections`) for a paper with two sections, the gauge exposes both `Productive Time` and `Overall Accuracy`, and every heatmap tile label matches `/^Q\d+$/` with no `jm_` id.
-- [ ] **Implement:** `src/components/analysis/BentoCharts.tsx:164` label → `All Present Sections`; no other behaviour change (the mode filters at `:95-122` and the gauge toggle at `:369-410` already satisfy REQ-4.1).
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/routes/AnalysisDashboard.test.tsx` — Overview shows `All Present Sections` (never `All 6 Sections`) for a two-question Physics paper, the gauge shows `Productive Time` and toggles to `Overall Accuracy`, and every heatmap tile label matches `/^Q\d+$/` with no `jm_` id. Failing first: the toggle assertion (the gauge/heatmap locks already held).
+- [x] **Implement:** `src/components/analysis/BentoCharts.tsx` section toggle label → `All Present Sections`; no other behaviour change.
+- [x] **Verify:** `npx vitest run` → **9 files / 120 passed**; `npm run build` → **0**.
 - Covers REQ-4.1 (G-4.1).
+- Test-harness note: `Productive Time` also appears in the time-quality legend, so the assertion uses `findAllByText` instead of `findByText`.
 
-## Task 2.11 — KaTeX-safe Markdown tables + hydrated error tags
+## Task 2.11 — KaTeX-safe Markdown tables + hydrated error tags — DONE
 
-- [ ] **Test first:** `src/lib/analytics.test.ts` — `solutionBlocks` returns text + one table for a pipe table, keeps empty cells, and falls back to `text` for a malformed table; `|` delimiters inside `$...$` are ignored, so `| $\vert{}x\vert{} $ | 4 |` yields exactly two cells and `$\vert{}x\vert{}$` survives intact. `src/routes/AnalysisDashboard.test.tsx` — a solution with a table renders a `<table>` with every `<th>`/`<td>` still going through `MathText` (a cell with `$x$` renders the math text); clicking an error tag calls `updateMistake`; a question whose stored entry already has `errorTag: "Conceptual Gap"` renders that tag as pressed on mount without a click.
-- [ ] **Implement:** `solutionBlocks` in `src/lib/analytics.ts` tokenizes `|` only outside `$...$` spans; `src/routes/AnalysisDashboard.tsx` `SolutionCard` (`:1071-1216`) renders text through `MathText` and table cells through `MathText` (no raw pipes); `ErrorTagSelector` (`:1218-1266`) hydrates `active` from `getMistake(...)` on mount and persists with `updateMistake(mistakeId(...), { errorTag })`.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/analytics.test.ts` — `solutionBlocks` returns prose + one table for a pipe table, keeps empty cells, ignores `|` inside `$...$` (`$|x - 1|$`, `$\vert{}x\vert{}$` stay one cell), and falls back to the whole text for a malformed table. `src/routes/AnalysisDashboard.test.tsx` — a table solution renders a `<table>` whose `<th>`/`<td>` all pass through `MathText` (the mock marks them `data-math`); a tag click calls `updateMistake(mistakeId, { errorTag })`; a pre-saved `errorTag` renders pressed on mount. Failing first: 8 failed (`solutionBlocks is not a function`, no `<table>`, tag not persisted/hydrated).
+- [x] **Implement:** `SolutionBlock` + `solutionBlocks` in `src/lib/analytics.ts` (math-span-aware pipe splitting, separator row required, malformed → text); `SolutionCard` renders text and every table cell through `MathText`; `ErrorTagSelector` hydrates from `getMistake` on mount and persists clicks with `updateMistake` (static imports, no dynamic import left).
+- [x] **Verify:** `npx vitest run` → **9 files / 128 passed**; `npm run build` → **0**.
 - Covers REQ-8.3, REQ-8.2 tag persistence (G-8.3).
+- Note: hydration never overwrites a tag clicked before the async lookup resolves (`setActive(prev => prev ?? saved)`).
 
-## Task 2.12 — Re-Attempt restores saved notebook flags
+## Task 2.12 — Re-Attempt restores saved notebook flags — DONE
 
-- [ ] **Test first:** `src/routes/ReattemptMode.test.tsx` — a stored entry with `notebookIds: ["revision"]` starts with the button reading `Added to Revision Notebook` (disabled); an entry without it starts enabled.
-- [ ] **Implement:** `src/routes/ReattemptMode.tsx` loads `getMistake(mistakeId(...))` for the queued questions after `buildAnalysis` and seeds `notebook` (`:79`) from `notebookIds.includes(DEFAULT_REVISION_NOTEBOOK)`.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/routes/ReattemptMode.test.tsx` — with a revealed queue, a stored entry carrying `notebookIds: ["revision"]` renders the button as `Added to Revision Notebook` and disabled (and `getMistake` is called with the entry id); without it the button stays `+ Add to Revision Notebook` enabled. Failing first: 1 failed / 3 passed (button still offered to add).
+- [x] **Implement:** `src/routes/ReattemptMode.tsx` resolves `getMistake(mistakeId(testId, qId))` for every queued question once `buildAnalysis` is available and seeds `notebook` from `notebookIds.includes(DEFAULT_REVISION_NOTEBOOK)`; a click made while loading wins over the stored flag.
+- [x] **Verify:** `npx vitest run` → **9 files / 130 passed**; `npm run build` → **0**.
 - Covers REQ-8.2 notebook clause (G-8.2).
 
 ## Task 2.13 — Score trend mode filtering + 99%ile normalization (`Full Mocks (300)` / `All Tests (%)`)

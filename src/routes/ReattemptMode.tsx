@@ -20,7 +20,9 @@ import {
   type ReattemptSummary,
 } from "../lib/attempts";
 import {
+  DEFAULT_REVISION_NOTEBOOK,
   addToRevisionNotebook,
+  getMistake,
   mistakeId,
   recordReattemptOutcome,
   type MistakeErrorTag,
@@ -172,6 +174,33 @@ export default function ReattemptMode() {
       ? byVerdict
       : byVerdict.filter((row) => row.subject === subjectFilter);
   }, [analysis, filter, subjectFilter]);
+
+  // Reopening a re-attempt must show questions already saved to the revision
+  // notebook as such, not offer to add them again (REQ-8.2).
+  useEffect(() => {
+    if (!attempt || queue.length === 0) return;
+    let cancelled = false;
+
+    void Promise.all(
+      queue.map(async (row) => {
+        const entry = await getMistake(
+          mistakeId(attempt.testId, row.qId),
+        ).catch(() => undefined);
+        return [
+          row.qId,
+          entry?.notebookIds?.includes(DEFAULT_REVISION_NOTEBOOK) ?? false,
+        ] as const;
+      }),
+    ).then((entries) => {
+      if (cancelled) return;
+      // A click made while loading wins over the stored flag.
+      setNotebook((prev) => ({ ...Object.fromEntries(entries), ...prev }));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [queue, attempt]);
 
   const current = queue[Math.min(index, Math.max(queue.length - 1, 0))];
 
