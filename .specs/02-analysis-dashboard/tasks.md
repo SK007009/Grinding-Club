@@ -8,7 +8,8 @@ file named in `.specs/02-analysis-dashboard/design.md` §4.
 
 Harness: `vitest@^3.2.7`, jsdom, `@testing-library/react`, globals OFF.
 Existing gate baseline: **6 files / 79 tests**, `npm run build` exit 0.
-Batch 2A status: Tasks 2.1–2.3 are `[x]`; the suite is now **8 files / 91 tests** (`src/lib/analytics.test.ts` 9, `src/routes/AnalysisDashboard.test.tsx` 3).
+Batch 2A status: Tasks 2.1–2.3 are `[x]`.
+Batch 2B status: Tasks 2.4–2.6 are `[x]`; the suite is now **9 files / 102 tests** (`src/lib/attempts.test.ts` 17, `src/lib/analytics.test.ts` 9, `src/routes/AnalysisDashboard.test.tsx` 4, `src/routes/ReattemptMode.test.tsx` 2).
 
 Task order follows the gap severity: storage consistency → math → URL →
 pure timing → interval marks → painful → charts → benchmarks → steering.
@@ -36,26 +37,28 @@ pure timing → interval marks → painful → charts → benchmarks → steerin
 - [x] **Verify:** `npx vitest run` → **8 files / 91 passed**; `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
 - Covers REQ-2.3 (G-2.3).
 
-## Task 2.4 — One attempt-read path (`getAttemptRecord`) in Re-Attempt
+## Task 2.4 — One attempt-read path (`getAttemptRecord`) in Re-Attempt — DONE
 
-- [ ] **Test first:** `src/lib/attempts.test.ts` — `parseAttemptHistory` tolerates `null`/bad JSON/non-array; `findAttemptRecord` returns the match or `null`; `listAttemptRecords` keeps newest-first. `src/routes/ReattemptMode.test.tsx` — with `lib/attempts` mocked, the route calls `getAttemptRecord` and never reads `localStorage` itself; an unknown id shows the recovery card.
-- [ ] **Implement:** add `parseAttemptHistory`/`findAttemptRecord` to `src/lib/attempts.ts` and delegate `listAttemptRecords:249` and `getAttemptRecord:264` to them; in `src/routes/ReattemptMode.tsx` delete the inline `JSON.parse(localStorage…)` block (`:93-103`) and use `getAttemptRecord(attemptId)`.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/attempts.test.ts` — `parseAttemptHistory` tolerates `null`/bad JSON/non-array and keeps newest-first; `findAttemptRecord` returns the match or `null`; `listAttemptRecords`/`getAttemptRecord` read the store. `src/routes/ReattemptMode.test.tsx` — with `lib/attempts` mocked, the route calls `getAttemptRecord` and never reads `localStorage` itself; an unknown id shows the recovery card. Failing first: 4 failed / 11 passed (`parseAttemptHistory is not a function`).
+- [x] **Implement:** add `parseAttemptHistory`/`findAttemptRecord` to `src/lib/attempts.ts` and delegate `listAttemptRecords` and `getAttemptRecord` to them; `src/routes/ReattemptMode.tsx` deletes the inline `JSON.parse(localStorage…)` block and uses `getAttemptRecord(attemptId)`.
+- [x] **Verify:** `npx vitest run` → **9 files / 97 passed**; `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
 - Covers REQ-1.1 (G-1.1).
+- Deviation: the new `ReattemptMode` suite mocks `lib/difficulty` with `{...actual}` because the real `analytics` module imports `resolveDifficulty`/`DIFFICULTIES` from it.
 
-## Task 2.5 — Recovery state links `/pyqs` **and** `/analytics`
+## Task 2.5 — Recovery state links `/pyqs` **and** `/analytics` — DONE
 
-- [ ] **Test first:** `src/routes/AnalysisDashboard.test.tsx` — an unknown `:attemptId` renders the recovery card with `href`s to `/pyqs` and `/analytics`; `ReattemptMode`'s unknown-id card links to `/analysis/:attemptId` **and** `/pyqs`.
-- [ ] **Implement:** `src/routes/AnalysisDashboard.tsx` `AnalysisMessage` (`:1310-1334`) gains the `/analytics` link next to `Browse PYQ bank`; `src/routes/ReattemptMode.tsx` error card (`:230-250`) gains the `/pyqs` link.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/routes/AnalysisDashboard.test.tsx` — an unknown `:attemptId` renders the recovery card with `href`s to `/pyqs` and `/analytics`; `ReattemptMode`'s unknown-id card links to `/analysis/:attemptId` **and** `/pyqs`. Failing first: 2 failed / 4 passed (both new links missing).
+- [x] **Implement:** `src/routes/AnalysisDashboard.tsx` `AnalysisMessage` gains an `Open analytics` link next to `Browse PYQ bank`; `src/routes/ReattemptMode.tsx`'s error card wraps both links in a flex row and gains `Browse PYQ bank` targeting `/pyqs`.
+- [x] **Verify:** `npx vitest run` → **9 files / 98 passed**; `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
 - Covers REQ-1.2 (G-1.2).
 
-## Task 2.6 — Legacy attempt normalization (`intervalMarks`, `p99`)
+## Task 2.6 — Legacy attempt normalization (`intervalMarks`, `p99`) — DONE
 
-- [ ] **Test first:** `src/lib/attempts.test.ts` — `normalizeAttemptRecord` fills a missing `intervalMarks` with six zero buckets + a total derived from `questionMetrics`, keeps an existing object untouched (same reference), and coerces absent `p99Score` to `null`; `listAttemptRecords` returns normalized records.
-- [ ] **Implement:** add `normalizeAttemptRecord` to `src/lib/attempts.ts` (reuse `buildIntervalMarks:130`), apply it inside `parseAttemptHistory`.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/attempts.test.ts` — `normalizeAttemptRecord` fills a missing `intervalMarks` with six ordered buckets + a total derived from `questionMetrics`, keeps an existing object untouched (same reference), and coerces absent `p99Score`/`p95Score`/`p90Score` to `null`; `listAttemptRecords` returns normalized records. Failing first: 4 failed / 13 passed (`normalizeAttemptRecord is not a function`, then a missing `intervalMarks`).
+- [x] **Implement:** `normalizeAttemptRecord` added to `src/lib/attempts.ts`, reusing `buildIntervalMarks(record.questionMetrics ?? [])` only when `intervalMarks` is absent/incomplete; `parseAttemptHistory` maps every validated record through it.
+- [x] **Verify:** `npx vitest run` → **9 files / 102 passed**; `npm run build` → **0** (only the pre-existing >500 kB chunk warning).
 - Covers REQ-1.4 (G-1.4).
+- Note: normalization allocates a new record object (so absent 99%ile fields can become explicit `null`), but keeps the original `intervalMarks` object by reference.
 
 ## Task 2.7 — Timing classification as pure analytics (`classifyTiming`, `timingRows`)
 

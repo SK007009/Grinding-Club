@@ -246,24 +246,67 @@ function isAttemptRecord(value: unknown): value is AttemptRecord {
   );
 }
 
-export function listAttemptRecords(): AttemptRecord[] {
-  if (typeof localStorage === "undefined") return [];
+/**
+ * Legacy records saved before Slice 1 carry no `intervalMarks`. Derive the six
+ * windows from `questionMetrics` instead, and normalize absent 99%ile fields
+ * to `null` so the analysis UI never has to tell `undefined` from missing
+ * (REQ-1.4). An existing, complete `intervalMarks` is kept by reference.
+ */
+export function normalizeAttemptRecord(record: AttemptRecord): AttemptRecord {
+  const marks = record.intervalMarks as IntervalMarks | undefined;
+  const intervalMarks =
+    Array.isArray(marks?.buckets) &&
+    marks.buckets.length === INTERVAL_COUNT &&
+    marks.total
+      ? marks
+      : buildIntervalMarks(record.questionMetrics ?? []);
+
+  return {
+    ...record,
+    intervalMarks,
+    p99Score: record.p99Score ?? null,
+    p95Score: record.p95Score ?? null,
+    p90Score: record.p90Score ?? null,
+  };
+}
+
+/**
+ * The one parse/validate step for stored attempts (REQ-1.1): both routes read
+ * through this module, so no component ever parses `cbt_attempts_history`.
+ * Bad JSON, a non-array payload or a malformed record is dropped, never thrown.
+ */
+export function parseAttemptHistory(
+  raw: string | null | undefined,
+): AttemptRecord[] {
+  if (!raw) return [];
   try {
-    const raw = localStorage.getItem(ATTEMPTS_HISTORY_KEY);
-    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed
       .filter(isAttemptRecord)
+      .map(normalizeAttemptRecord)
       .sort((a, b) => b.submittedAt - a.submittedAt);
   } catch {
     return [];
   }
 }
 
-export function getAttemptRecord(attemptId: string | undefined): AttemptRecord | null {
+/** Pure lookup over an already-parsed list, shared by both analysis routes. */
+export function findAttemptRecord(
+  records: readonly AttemptRecord[],
+  attemptId: string | undefined,
+): AttemptRecord | null {
   if (!attemptId) return null;
-  return listAttemptRecords().find((record) => record.attemptId === attemptId) ?? null;
+  return records.find((record) => record.attemptId === attemptId) ?? null;
+}
+
+export function listAttemptRecords(): AttemptRecord[] {
+  if (typeof localStorage === "undefined") return [];
+  return parseAttemptHistory(localStorage.getItem(ATTEMPTS_HISTORY_KEY));
+}
+
+export function getAttemptRecord(attemptId: string | undefined): AttemptRecord | null {
+  return findAttemptRecord(listAttemptRecords(), attemptId);
 }
 
 export function latestAttemptRecord(): AttemptRecord | null {

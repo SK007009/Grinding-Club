@@ -1323,6 +1323,9 @@ function AnalysisMessage({ title, message }: { title: string; message: string })
           <Link to="/pyqs" className="cbt-btn-secondary px-3 py-1.5 text-[12px]">
             Browse PYQ bank
           </Link>
+          <Link to="/analytics" className="cbt-btn-secondary px-3 py-1.5 text-[12px]">
+            Open analytics
+          </Link>
         </div>
       </div>
     </PageShell>

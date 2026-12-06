@@ -13,6 +13,7 @@ import {
 import { getDifficultyOverrides } from "../lib/difficulty";
 import { isCorrectAnswer, QUESTION_MARKING } from "../lib/scoring";
 import {
+  getAttemptRecord,
   updateAttemptRecord,
   type AttemptRecord,
   type ReattemptAnswer,
@@ -87,17 +88,8 @@ export default function ReattemptMode() {
         return;
       }
 
-      const record = (() => {
-        try {
-          return JSON.parse(
-            localStorage.getItem("cbt_attempts_history") ?? "[]",
-          ).find((entry: AttemptRecord) => entry.attemptId === attemptId) as
-            | AttemptRecord
-            | undefined;
-        } catch {
-          return undefined;
-        }
-      })();
+      // One read path (REQ-1.1): never parse `cbt_attempts_history` here.
+      const record = getAttemptRecord(attemptId);
 
       if (!record) {
         setError(
@@ -212,12 +204,20 @@ export default function ReattemptMode() {
           <p className="mt-2 text-[12.5px] leading-6 text-twilight-muted">
             {error}
           </p>
-          <Link
-            to={attemptId ? `/analysis/${attemptId}` : "/dashboard"}
-            className="cbt-btn-primary mt-5 inline-flex px-3 py-1.5 text-[12px]"
-          >
-            Back to analysis
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              to={attemptId ? `/analysis/${attemptId}` : "/dashboard"}
+              className="cbt-btn-primary px-3 py-1.5 text-[12px]"
+            >
+              Back to analysis
+            </Link>
+            <Link
+              to="/pyqs"
+              className="cbt-btn-secondary px-3 py-1.5 text-[12px]"
+            >
+              Browse PYQ bank
+            </Link>
+          </div>
         </div>
       </PageShell>
     );

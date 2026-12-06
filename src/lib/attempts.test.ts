@@ -4,6 +4,11 @@ import {
   buildAttemptRecord,
   buildIntervalMarks,
   buildQuestionMetrics,
+  findAttemptRecord,
+  getAttemptRecord,
+  listAttemptRecords,
+  normalizeAttemptRecord,
+  parseAttemptHistory,
   persistAttemptRecord,
   type AttemptRecord,
   type AttemptWriters,
@@ -155,6 +160,128 @@ describe("buildAttemptRecord — interval marks next to the journey", () => {
     expect(record.intervalMarks.buckets).toHaveLength(6);
     expect(record.intervalMarks.buckets[1].correct).toBe(1);
     expect(record.intervalMarks.total.positiveScore).toBe(4);
+  });
+});
+
+/**
+ * Task 2.4 — one attempt-read path (REQ-1.1): the registry parses the stored
+ * history once, and both routes look attempts up through this module.
+ */
+describe("parseAttemptHistory / findAttemptRecord — one read path", () => {
+  function recordAt(submittedAt: number): AttemptRecord {
+    const session = createSession(PAPER, 1_000_000);
+    const record = buildAttemptRecord(
+      PAPER,
+      session,
+      evaluate(PAPER, session),
+    );
+    return { ...record, submittedAt };
+  }
+
+  it("tolerates null, bad JSON and non-array payloads", () => {
+    expect(parseAttemptHistory(null)).toEqual([]);
+    expect(parseAttemptHistory(undefined)).toEqual([]);
+    expect(parseAttemptHistory("")).toEqual([]);
+    expect(parseAttemptHistory("not json")).toEqual([]);
+    expect(parseAttemptHistory("{}")).toEqual([]);
+    expect(parseAttemptHistory("null")).toEqual([]);
+  });
+
+  it("keeps only valid records, newest first", () => {
+    const older = recordAt(1_000);
+    const newer = recordAt(2_000);
+    const broken = { ...older, attemptId: undefined };
+
+    const parsed = parseAttemptHistory(
+      JSON.stringify([older, broken, newer]),
+    );
+
+    expect(parsed.map((record) => record.submittedAt)).toEqual([2_000, 1_000]);
+  });
+
+  it("finds one record by id and returns null for a miss", () => {
+    const records = [recordAt(2_000), recordAt(1_000)];
+    const target = records[1].attemptId;
+
+    expect(findAttemptRecord(records, target)?.submittedAt).toBe(1_000);
+    expect(findAttemptRecord(records, "missing")).toBeNull();
+    expect(findAttemptRecord(records, undefined)).toBeNull();
+  });
+
+  it("reads the registry through localStorage and finds the stored attempt", () => {
+    localStorage.clear();
+    const record = recordAt(3_000);
+    localStorage.setItem("cbt_attempts_history", JSON.stringify([record]));
+
+    expect(listAttemptRecords()).toHaveLength(1);
+    expect(getAttemptRecord(record.attemptId)?.submittedAt).toBe(3_000);
+    expect(getAttemptRecord("missing")).toBeNull();
+
+    localStorage.clear();
+  });
+});
+
+/**
+ * Task 2.6 — legacy attempt normalization (REQ-1.4): a record saved before
+ * Slice 1 has no `intervalMarks`, so the parser must derive six zero buckets
+ * plus a total from `questionMetrics` instead of leaving the field undefined.
+ */
+describe("normalizeAttemptRecord — legacy fallbacks", () => {
+  function record(): AttemptRecord {
+    const session = {
+      ...createSession(PAPER, 1_000_000),
+      answers: { q1: "A" },
+      answeredAtElapsedSec: { q1: 1900 },
+    };
+    return buildAttemptRecord(PAPER, session, evaluate(PAPER, session));
+  }
+
+  function withoutMarks(source: AttemptRecord): AttemptRecord {
+    const legacy: Partial<AttemptRecord> = { ...source };
+    delete legacy.intervalMarks;
+    return legacy as AttemptRecord;
+  }
+
+  it("fills a missing `intervalMarks` from the question metrics", () => {
+    const normalized = normalizeAttemptRecord(withoutMarks(record()));
+
+    expect(normalized.intervalMarks.buckets).toHaveLength(6);
+    expect(normalized.intervalMarks.buckets.map((bucket) => bucket.bucket)).toEqual(
+      [0, 1, 2, 3, 4, 5],
+    );
+    expect(normalized.intervalMarks.buckets[1].correct).toBe(1);
+    expect(normalized.intervalMarks.total.positiveScore).toBe(4);
+    expect(normalized.intervalMarks.buckets[0].netScore).toBe(0);
+  });
+
+  it("keeps the existing `intervalMarks` reference", () => {
+    const source = record();
+    const normalized = normalizeAttemptRecord(source);
+
+    expect(normalized.intervalMarks).toBe(source.intervalMarks);
+  });
+
+  it("coerces absent 99%ile fields to null", () => {
+    const normalized = normalizeAttemptRecord(record());
+
+    expect(normalized.p99Score).toBeNull();
+    expect(normalized.p95Score).toBeNull();
+    expect(normalized.p90Score).toBeNull();
+  });
+
+  it("is applied by `parseAttemptHistory`", () => {
+    localStorage.clear();
+    localStorage.setItem(
+      "cbt_attempts_history",
+      JSON.stringify([withoutMarks(record())]),
+    );
+
+    const [parsed] = listAttemptRecords();
+
+    expect(parsed.intervalMarks.buckets).toHaveLength(6);
+    expect(parsed.intervalMarks.total.positiveScore).toBe(4);
+
+    localStorage.clear();
   });
 });
 

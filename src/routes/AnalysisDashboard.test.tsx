@@ -246,4 +246,19 @@ describe("AnalysisDashboard — URL tab routing (REQ-3.3)", () => {
     // 1 correct + 1 incorrect on a +4/-1 engine: positive +4, lost -1.
     expect(await screen.findByText("Positive: +4 | Lost: -1")).toBeTruthy();
   });
+
+  it("links the recovery card to the PYQ bank and analytics", async () => {
+    mocks.getAttemptRecord.mockReturnValue(null);
+    mocks.getTestAttempt.mockResolvedValue(null);
+
+    renderAt("/analysis/missing");
+
+    expect(await screen.findByText("Analysis unavailable")).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Browse PYQ bank" }).getAttribute("href"),
+    ).toBe("/pyqs");
+    expect(
+      screen.getByRole("link", { name: "Open analytics" }).getAttribute("href"),
+    ).toBe("/analytics");
+  });
 });
