@@ -65,12 +65,16 @@ Tailwind is **v3** (`tailwind.config.js` + `postcss.config.js` with `tailwindcss
 | `hydrateSession`, `parseFreshFlag`, `stripFreshFlag`, `bootExam`, `canTick`, `shouldAutoSubmit`, `flushActiveQuestion`, `shouldPersistSession`, `finalizeSession` | `src/lib/session.ts` | pure boot/`?fresh=1`/clock/persist/submit decisions |
 | `ScoreSplit`, `splitScore`, `scoreIdentityHolds` | `src/lib/scoring.ts` | positive / lost / net split (REQ-6.2) |
 | `IntervalMarkBucket`, `IntervalMarks`, `buildIntervalMarks`, `AttemptWriters`, `persistAttemptRecord` | `src/lib/attempts.ts` | per-window marks (REQ-7.2) and local-first + IndexedDB persistence (REQ-8.1); `AttemptRecord` now carries `intervalMarks` next to `intervalJourney` |
+| `MIN_AUDIT_SOLUTION_COVERAGE`, `SolutionCoverage`, `checkAuditSolutionCoverage` | `src/lib/difficulty.ts` | the 80% non-empty-trimmed-solution gate that must pass before a permanent PYQ difficulty audit can run (REQ-13); external sidecar resolves by question id then question number |
+| `HOSTED_SOLUTION_FILES`, `QuestionSolution`, `normalizeSolutionDiagramPath`, `normalizePaperSolutions`, `resolveQuestionSolution`, `loadPaperSolutions` | `src/lib/hostedPapers.ts` | optional external Solutions JSON (`/papers/solutions/<shift>.json`) with screenshot diagrams; lazy + cached, 404/network → `null`, inline `question.solution` fallback (REQ-8.3) |
+| `clampP99`, `benchmarkFromPayload`, `benchmarkFromRow`, `normalizeCachedBenchmark` | `src/lib/benchmarks.ts` (also owns the verified `OFFICIAL_2026_SHIFT_MATRICES` tables behind `getOfficialShiftBenchmark` / `estimateShiftPercentile`) | 99%ile bounds (literal `[100, 280]` at 300 marks, proportional `0.33–0.94 × max` otherwise), payload/row validation and cache normalization (REQ-5.4); mirrored in `api/fetch-p99.js` |
 | `parseAttemptHistory`, `findAttemptRecord`, `normalizeAttemptRecord` | `src/lib/attempts.ts` | one parse/validate/lookup path for stored attempts (REQ-1.1/1.4); legacy records without `intervalMarks` get six derived buckets and absent 99%ile fields become `null` |
 | `paperMatchesTestId` | `src/lib/papers.ts` | route guard so a cached paper never renders under another `testId` |
 | `globalQuestionNumbers` | `src/lib/sections.ts` | single global 1..N number per question id (REQ-4.7) |
 | `DashboardTabId`, `DASHBOARD_TAB_IDS`, `parseTabId` | `src/lib/analytics.ts` | `?tab=` whitelist so an unknown tab falls back to Overview (REQ-3.3) |
 | `scoreSplit`, `analysisScoreIdentityHolds`, `AnalysisSnapshot.scoreSplit` | `src/lib/analytics.ts` | earned-marks split reused from `scoring.ts` so `positiveScore - marksLost === netScore` (REQ-2.2) |
 | `percentOrZero` | `src/lib/analytics.ts` | zero-safe percentages; an empty paper reports `0`, never `100` or `NaN` (REQ-2.3) |
+| `formatTileDuration` | `src/lib/analytics.ts` | exact per-question duration for heatmap tiles and the gauge mini-tiles (`0s`, `42s`, `1m 15s`, `2m`), never flooring sub-minute times to `0m` (REQ-4.1) |
 | `classifyTiming`, `timingRows`, `TimingRow`, `IDEAL_SECONDS`, `TIMING_CATEGORIES` | `src/lib/analytics.ts` | pure six-way timing classification (REQ-6.1): Chemistry ≤90s / Physics ≤120s / Mathematics ≤150s / default 120s, `<30s` rushed or smart skip, `>120s` overtime; `AnalysisSnapshot.timing` sums to `questions.length` |
 | `intervalRows` | `src/lib/analytics.ts` | 30-minute rows merging `session.intervalStats` elapsed time with `attempt.intervalMarks` marks (`positiveScore`/`marksLost`/`netScore`), `answeredBucket` count fallback for legacy records (REQ-6.3) |
 | `solutionBlocks`, `SolutionBlock` | `src/lib/analytics.ts` | splits a solution into prose + GFM tables; `|` inside `$...$` never splits a cell, malformed tables fall back to text (REQ-8.3) |
@@ -79,7 +83,8 @@ Tailwind is **v3** (`tailwind.config.js` + `postcss.config.js` with `tailwindcss
 
 - The runner now persists at most every 5 s (`shouldPersistSession`) plus forced saves on answer/navigation/mark/clear/`pagehide`/submit, flushes real wall-clock seconds (`flushActiveQuestion` + `takeClock()`), and writes attempts through `persistAttemptRecord` (local first, IndexedDB best-effort).
 - Baseline suite: `src/lib/scoring.test.ts` — **11** tests pinning `+4 / -1 / 0`, the zero-attempt `0` score / `0` accuracy (no `NaN`), and `positiveScore - marksLost === totalScore` (now exposed as `splitScore` / `scoreIdentityHolds`).
-- **Suite (all green): 9 files / 130 tests** — `src/lib/scoring.test.ts` (11), `src/lib/session.test.ts` (36), `src/lib/attempts.test.ts` (17), `src/lib/sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (17 component), `src/routes/TestRunner.test.tsx` (2 route), plus slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (29), `src/routes/AnalysisDashboard.test.tsx` (10 route; mocks `lib/attempts`, `lib/papers`, `lib/indexedDb`, `lib/supabase`, `lib/mistakesStore`, `lib/fullscreen`, `AuthContext`, `ThemeContext`, `lib/tex`, `SiteHeader`, `AccountQuotaCard`, `ScoreTrendChart`) and `src/routes/ReattemptMode.test.tsx` (4 route; mocks `lib/attempts` record lookup, `lib/papers`, `lib/indexedDb`, `lib/difficulty`, `lib/mistakesStore`, `lib/tex`, `SiteHeader`).
+- **Suite (all green): 15 files / 278 tests** — `src/lib/scoring.test.ts` (11), `src/lib/session.test.ts` (36), `src/lib/attempts.test.ts` (17), `src/lib/sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19 component), `src/routes/TestRunner.test.tsx` (2 route), slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16; `isOfficialPyqPaper`, `normalizeAuditTags`, `mergeDifficultyMaps`, `checkAuditSolutionCoverage`, `fetchPyqDifficultyAudit`, `runPyqDifficultyAudit`), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22 route; mocks `lib/attempts`, `lib/papers`, `lib/indexedDb`, `lib/supabase`, `lib/mistakesStore`, `lib/difficulty`, `lib/fullscreen`, `AuthContext`, `ThemeContext`, `lib/tex`, `SiteHeader`, `AccountQuotaCard`, `ScoreTrendChart`) and `src/routes/ReattemptMode.test.tsx` (5 route; mocks `lib/attempts` record lookup, `lib/papers`, `lib/indexedDb`, `lib/difficulty`, `lib/mistakesStore`, `lib/tex`, `SiteHeader`), plus slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (55; intake/batch/JSON/answer-key/normalisation/warnings/config/provenance/pointer/IndexedDB reconstruction, `MAX_EXTRACT_PAGES === 30`, printed answers/solutions and tail-key merge) and `src/routes/UploadPdf.test.tsx` (15 route; mocks `lib/pdfRender`, `lib/indexedDb`, `lib/localPapers`, `lib/supabase`, `AuthContext`, `ThemeContext`, `PaywallProvider`, `lib/tex`; stubs `fetch`).
+- **Slice 03 contracts:** PDF intake is validated (`validatePdfFile`), batches respect `MAX_BATCH_BASE64 = 3_500_000`, and the model response goes through `parseExtractionJson` → `normalizeExtraction`. `MAX_EXTRACT_PAGES = 30` (client) and `MAX_PAGES = 30` (`api/parse-pdf.js`) let one extraction cover a full 75-question paper while requests stay 2 pages / ≤ 3.5 MB base64. `src/lib/pdfRender.ts` loads the pdf.js worker through Vite's `?worker` import and creates one `PdfWorker` per `renderPdfToJpeg` call (`GlobalWorkerOptions.workerPort`), destroying the document and terminating the port in `finally`; `PasswordException` maps to a friendly encrypted-PDF message. Answer keys are type-aware (`normalizeAnswerKeyAnswer`); the model may return only what a page prints (`sourceNumber`, `correctOption`, `solution`) and never solves or guesses. Tail/standalone Answer-Key pages return an `answerKey` map that the client merges through `mergeExtractedAnswerKeys` (sourceNumber first, then the sequential draft number, never overwriting an inline answer). `DraftEditor` renders a live KaTeX preview for any MCQ option containing `$` or `\`. `api/parse-pdf.js` is stateless-atomic: only `isFinalBatch: true` increments `pdf_parses_used`, a blank tail with `hasPriorQuestions` returns `200 { questions: [] }`, and 429/timeouts map to `429 rate_limited` / `502 upstream_timeout`. Custom papers persist `source: "custom"`, duration, marking and questions in IndexedDB; `localStorage` holds only `{ paperId, title, questionCount }`, and `loadPaperById` falls back to `getPaper(id)` when that pointer is the only local entry.
 - Because `globals` are OFF, component/route tests call `cleanup()` in `afterEach`; renderer tests also call `localStorage.clear()` in `beforeEach`, otherwise a stored `cbt_active_*` resume slot changes the boot path. `src/components/cbt/TestRunner.test.tsx` mocks `lib/attempts`, `lib/supabase`, `lib/indexedDb`, `lib/mistakesStore`, `lib/fullscreen`, `lib/tex` and `AuthContext`; `src/routes/TestRunner.test.tsx` mocks `lib/papers` (including a mirror of `paperMatchesTestId`) and `CbtTestRunner`.
 - Install noise that is safe to ignore: npm reports 9 vulnerabilities in the pre-existing tree and asks to approve install scripts for `esbuild@0.21.5` and `canvas@3.2.3` (pulled by jsdom). Tests pass without approving them.
 
@@ -104,12 +109,13 @@ No `lint` and no `format` script exists.
 ## 3. `vite.config.ts` (dev middleware + env bridge)
 
 - **Plugins:** `react()` and a locally defined `apiDevMiddleware()` plugin (no other plugins).
-- `apiDevMiddleware()` serves exactly **two** handlers in dev:
+- `apiDevMiddleware()` serves exactly **three** handlers in dev:
 
   | Dev URL | Handler file |
   | --- | --- |
   | `/api/parse-pdf` | `api/parse-pdf.js` |
   | `/api/fetch-p99` | `api/fetch-p99.js` |
+  | `/api/audit-difficulty` | `api/audit-difficulty.js` |
 
   `/api/health` is **not** mapped, so it is unavailable under `npm run dev` (dev-only gap; it works on Vercel).
 - It patches `res.status()` / `res.json()` onto Node's response to imitate Vercel, imports the handler with a cache-busted `pathToFileURL(...)` dynamic import, and answers `500 {"error":"Unexpected API error."}` if the handler throws.
@@ -130,7 +136,7 @@ No `lint` and no `format` script exists.
 
 ## 5. API inventory — `/api/*.js`
 
-All three are Vercel-style `export default async function handler(req, res)` with **no framework, no router and no shared helper module**: `readJsonBody()`, `HttpError` and the CORS preflight block are duplicated verbatim in `fetch-p99.js` and `parse-pdf.js`.
+All four are Vercel-style `export default async function handler(req, res)` with **no framework, no router and no shared helper module**: `readJsonBody()`, `HttpError` and the CORS preflight block are duplicated in `fetch-p99.js`, `parse-pdf.js` and `audit-difficulty.js`.
 
 ### `api/health.js` — GET /api/health
 
@@ -156,6 +162,24 @@ All three are Vercel-style `export default async function handler(req, res)` wit
 | Errors | 400, 405, 502 (upstream), 503 (no key) |
 | `config` | `bodyParser.sizeLimit: "1mb"` |
 
+### `api/audit-difficulty.js` — GET/POST /api/audit-difficulty
+
+| Item | Value |
+| --- | --- |
+| Methods | `GET`/`POST` → 200, `OPTIONS` → 204, else 405 (`Allow: GET, POST, OPTIONS`) |
+| Auth | none; writes use the server `service_role` key, never the browser |
+| `GET` query | `?paperId=<id>` — 400 when missing; returns `{ locked: true, paperId, tags, auditedAt }` or `{ locked: false, paperId, tags: null }` |
+| `POST` body | `{ paperId, isPyq: true, questions: [{ id, questionNumber?, subject, type, prompt, solution? }] }` — 400 for a non-PYQ, missing `paperId`, empty/duplicate ids, or >400 questions |
+| Response | `{ locked: true, alreadyAudited, paperId, tags, auditedAt }`; an existing audit returns `alreadyAudited: true` without calling Gemini |
+| Env read | `GEMINI_API_KEY` (503 when unset), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `SUPABASE_URL` ∥ `VITE_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (503 when unset) |
+| Upstream | Gemini `generateContent` with `responseMimeType: "application/json"`, `temperature: 0.1`, `maxOutputTokens: 8192`, 60 s timeout, at most 25 questions per call |
+| Rubric | 4 factors (concept count, solution length, solution depth, calculation length) → `Easy` / `Medium` / `Hard` |
+| Solutions gate | Fewer than 80% non-empty trimmed solutions → **422** `{ error, coveredCount, totalCount }` before Gemini and before any write (checked after the idempotent read) |
+| Atomicity | Any failed batch or missing/invalid question id → 502 and **no write**; the single insert uses `ignoreDuplicates` so a concurrent audit is never overwritten |
+| Storage | Supabase `pyq_difficulty_audits` (`paper_id` PK, `tags_json`, `audited_at`) |
+| Errors | 400, 405, 422 (solution coverage), 500, 502, 503 |
+| `config` | `bodyParser.sizeLimit: "4mb"` |
+
 ### `api/parse-pdf.js` — POST /api/parse-pdf
 
 | Item | Value |
@@ -163,7 +187,7 @@ All three are Vercel-style `export default async function handler(req, res)` wit
 | Methods | `POST` → 200, `OPTIONS` → 204, else 405 |
 | Auth | **required**: `Authorization: Bearer <supabase access token>` → 401 if missing/invalid (`admin.auth.getUser`); 503 if `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` are unset |
 | Request body | `{ images: [{ page: number, data: string /* base64 JPEG */ }], isFirstBatch?: boolean (default `true`), fileName?: string }` |
-| Limits | `MAX_PAGES = 12`; `MAX_TOTAL_BASE64 = 4_000_000`; images must be base64 JPEG (`0xFF 0xD8`) else 415 |
+| Limits | `MAX_PAGES = 30`; `MAX_TOTAL_BASE64 = 4_000_000`; images must be base64 JPEG (`0xFF 0xD8`) else 415 |
 | Response | `{ questions, meta: { pages, provider, model, batches, extractedCount, isFirstBatch }, quota: { used, limit, tier } }` |
 | Env read | `SUPABASE_URL` ∥ `VITE_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISION_PROVIDER` (`gemini` default, `groq`), `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `GROQ_API_KEY`, `GROQ_VISION_MODEL` (default `llama-3.2-11b-vision-preview`) |
 | Batching | Gemini: 3 pages per call; Groq: 1 page per call. Timeouts: Gemini 45 s, Groq 25 s |
@@ -211,6 +235,7 @@ Single multi-tenant project. Tenancy is isolated by RLS on `auth.uid()`, **never
 | `mistake_entries` | PK `(user_id, id)`; `question_id`, `test_id`, `test_title`, `subject`, `chapter`, `difficulty`, `question_snapshot` (object), `wrong_count ≥ 1`, `last_status`, `error_tag`, `mastery_status`, `notebook_ids text[]`, `personal_note`, `updated_at` |
 | `revision_notebooks` | `id`, `user_id`, `name`, `subject`, `created_at`, `updated_at` |
 | `shift_benchmarks` | PK `shift_key`, `paper_title`, `p99_score`, `p95_score`, `p90_score`, `source_title`, `source_url`, `is_estimated`, `updated_at` |
+| `pyq_difficulty_audits` | PK `paper_id`, `tags_json` (id → `Easy`/`Medium`/`Hard`), `audited_at`; created by `supabase/migrations/20261207_pyq_difficulty_audits.sql`, server-written, public read |
 
 **Functions / triggers**
 
@@ -228,6 +253,7 @@ Single multi-tenant project. Tenancy is isolated by RLS on `auth.uid()`, **never
 | `mistake_entries` | `select`/`insert`/`update`/`delete` own |
 | `revision_notebooks` | `select`/`insert`/`update`/`delete` own |
 | `shift_benchmarks` | `select` to `anon, authenticated` with `using (true)` (public read; writes are server/`service_role` only) |
+| `pyq_difficulty_audits` | `select` to `anon, authenticated` with `using (true)`; no client write grants (server/`service_role` only) |
 
 **Grants (column-level hardening):** all `anon` access revoked; `profiles` = `select` + `insert (id, email)` + `update (email)`; explicit `revoke update` on `plan_tier` / `pdf_parse_limit` / `pdf_parses_used`; `test_attempts` & `custom_tests` = `select, insert, update` (no delete); `mistake_entries` & `revision_notebooks` = `select, insert, update, delete`; `shift_benchmarks` = `select` only; `execute` on `consume_pdf_parse()` for `authenticated` only; trigger functions revoked from `public, anon, authenticated`.
 

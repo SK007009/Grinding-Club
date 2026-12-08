@@ -646,7 +646,7 @@ export function CbtTestRunner({
       Math.round((resumeCandidate.endsAt - Date.now()) / 1000),
     );
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F8FA] p-6">
+      <div className="flex min-h-screen items-center justify-center bg-white p-6">
         <div className="w-full max-w-md rounded-sm border border-[#D0D7DE] bg-white p-6 shadow-sm">
           <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#1976D2]">
             Session found
@@ -685,7 +685,7 @@ export function CbtTestRunner({
 
   if (phase === "loading" || !session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F8FA] p-6 text-[13px] text-slate-600">
+      <div className="flex min-h-screen items-center justify-center bg-white p-6 text-[13px] text-slate-600">
         Loading test…
       </div>
     );
@@ -693,7 +693,7 @@ export function CbtTestRunner({
 
   if (phase === "submitting" || phase === "submitted") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F8FA] p-6 text-[13px] text-slate-600">
+      <div className="flex min-h-screen items-center justify-center bg-white p-6 text-[13px] text-slate-600">
         Saving your attempt and opening the analysis…
       </div>
     );
@@ -701,7 +701,7 @@ export function CbtTestRunner({
 
   if (!currentQuestion || !currentSection) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F8FA] p-6 text-[13px] text-slate-600">
+      <div className="flex min-h-screen items-center justify-center bg-white p-6 text-[13px] text-slate-600">
         This paper has no questions yet.
       </div>
     );
@@ -710,7 +710,7 @@ export function CbtTestRunner({
   const secondsLeft = timeLeft ?? session.remainingSeconds;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F8FA]">
+          <div className="flex min-h-screen flex-col bg-white">
       {/* Top bar */}
       <header style={{ backgroundColor: HEADER_BG }} className="text-white">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-3 px-4 py-3">
@@ -892,8 +892,8 @@ export function CbtTestRunner({
       </div>
 
       {/* Body */}
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-3 p-3 lg:flex-row lg:items-start">
-        <main className="min-w-0 flex-1">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-3 bg-white p-3 lg:flex-row lg:items-start">
+        <main className="min-w-0 flex-1 bg-white">
           <section className="rounded-sm border border-[#D0D7DE] bg-white shadow-sm">
             {/* Question type / marking */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D0D7DE] px-3 py-2 text-[11.5px] text-[#444]">
@@ -1114,7 +1114,7 @@ export function CbtTestRunner({
           </section>
         </main>
 
-        <div className="w-full lg:sticky lg:top-3 lg:w-80 lg:shrink-0">
+        <div className="w-full bg-white lg:sticky lg:top-3 lg:w-80 lg:shrink-0">
           <QuestionPalette
             candidateName={candidateName}
             rollNumber={rollNumber}

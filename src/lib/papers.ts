@@ -1,6 +1,7 @@
 import type { Paper } from "../types";
 import { SAMPLE_PAPER } from "./pyq";
 import { getLocalPaper } from "./localPapers";
+import { getPaper } from "./indexedDb";
 import { mapHostedPaper, type HostedPaperJson } from "./hostedPapers";
 
 /**
@@ -48,9 +49,32 @@ export function getPaperById(testId: string | undefined): Paper | null {
   return getLocalPaper(testId);
 }
 
+/** Reconstructs a runnable paper from an IndexedDB record. */
+export interface LocalPaperRecord {
+  id: string;
+  title: string;
+  questions: Paper["questions"];
+  questionCount: number;
+  durationMinutes?: number;
+  marking?: Paper["marking"];
+  source?: "pyq" | "custom";
+}
+
+export function paperFromLocalRecord(record: LocalPaperRecord): Paper {
+  return {
+    paperId: record.id,
+    title: record.title,
+    durationMinutes: record.durationMinutes ?? 180,
+    marking: record.marking ?? { correct: 4, incorrect: -1, unattempted: 0 },
+    source: record.source ?? "custom",
+    questions: record.questions,
+  };
+}
+
 /**
- * Resolves any test id: synchronous local papers first, then the hosted
- * actual paper fetched from `/papers/` and mapped into the runner schema.
+ * Resolves any test id: synchronous local papers first, then the IndexedDB
+ * record behind a pointer (or after quota-rejected pointer writes), then the
+ * hosted actual paper fetched from `/papers/` and mapped for the runner.
  */
 export async function loadPaperById(
   testId: string | undefined,
@@ -59,6 +83,9 @@ export async function loadPaperById(
 
   const local = getPaperById(testId);
   if (local) return local;
+
+  const record = await getPaper(testId).catch(() => undefined);
+  if (record) return paperFromLocalRecord(record);
 
   if (testId !== FEATURED_PAPER.paperId) return null;
 

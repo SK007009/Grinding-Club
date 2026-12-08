@@ -85,7 +85,7 @@ pure timing → interval marks → painful → charts → benchmarks → steerin
 - Covers REQ-7.2 (G-7.2).
 - Correction: the earlier illustrative `highEffort 4 / total 18` contradicted the `correctMark - marks` formula (a slow wrong answer recovers +5). The design matrix now reads `highEffort 5 / total 19`.
 
-## Task 2.10 — Section toggle wording and radial/heatmap regression lock
+## Task 2.10 — Section toggle wording and radial/heatmap regression lock — DONE
 
 - [x] **Test first:** `src/routes/AnalysisDashboard.test.tsx` — Overview shows `All Present Sections` (never `All 6 Sections`) for a two-question Physics paper, the gauge shows `Productive Time` and toggles to `Overall Accuracy`, and every heatmap tile label matches `/^Q\d+$/` with no `jm_` id. Failing first: the toggle assertion (the gauge/heatmap locks already held).
 - [x] **Implement:** `src/components/analysis/BentoCharts.tsx` section toggle label → `All Present Sections`; no other behaviour change.
@@ -108,32 +108,86 @@ pure timing → interval marks → painful → charts → benchmarks → steerin
 - [x] **Verify:** `npx vitest run` → **9 files / 130 passed**; `npm run build` → **0**.
 - Covers REQ-8.2 notebook clause (G-8.2).
 
-## Task 2.13 — Score trend mode filtering + 99%ile normalization (`Full Mocks (300)` / `All Tests (%)`)
+## Task 2.13 — Score trend mode filtering + 99%ile normalization (`Full Mocks (300)` / `All Tests (%)`) — DONE
 
-- [ ] **Test first:** `src/lib/analytics.test.ts` — `trendSeries(list, "full")` keeps only attempts with `(maxScore || 300) === 300` and `"percent"` keeps every attempt; `defaultTrendMode` is `"full"` for a 300-mark open attempt and `"percent"` for a 100-mark one (so a custom PDF never opens on an empty 300 axis); `trendValue` percent normalizes a 100- and a 300-mark paper onto the same 0–100 axis; `trendBenchmarkValue(189, 300, "percent") === 63`, `trendBenchmarkValue(null, 300, "percent") === null`, full mode keeps raw `189`/`null`; `trendWindow(records, "last10")` keeps ≤10 newest, `"all"` keeps everything. `src/components/analysis/ScoreTrendChart.test.tsx` — both toggles render; with a 100-mark + a 300-mark attempt, `Full Mocks (300)` hides the 100-mark point while `All Tests (%)` shows both, and the 99%ile line uses the same normalized scale as the score.
-- [ ] **Implement:** add `trendSeries`/`defaultTrendMode`/`trendValue`/`trendMax`/`trendBenchmarkValue`/`trendWindow` to `src/lib/analytics.ts`; `src/components/analysis/ScoreTrendChart.tsx` adds the two toggles, seeds `mode` from `defaultTrendMode(active attempt)`, filters points through `trendSeries`, and plots **both** the score and each paper's `p99Score` through `trendValue`/`trendBenchmarkValue` so `percent` mode normalizes the student and the cutoff identically.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/lib/analytics.test.ts` — `trendSeries` full keeps only `(maxScore || 300) === 300`, percent keeps all; `defaultTrendMode` full for a 300-mark open attempt, percent for 100/null; `trendValue`/`trendMax`/`trendBenchmarkValue` normalize score and cutoff identically (189/300 → 63, raw 189 in full, null stays null); `trendWindow` keeps the newest 10 / everything / an explicit limit. `src/components/analysis/ScoreTrendChart.test.tsx` — both mode and range toggles render, `Full Mocks (300)` hides a 100-mark paper while `All Tests (%)` shows it, default mode follows the open attempt, and the dashed cutoff lands on the same y as a 60/100 score. Failing first: 8 failed (`trendSeries is not a function`, no toggles).
+- [x] **Implement:** `TrendMode`/`TrendRange` + `trendSeries`/`defaultTrendMode`/`trendValue`/`trendMax`/`trendBenchmarkValue`/`trendWindow` in `src/lib/analytics.ts`; `ScoreTrendChart` seeds `mode` from `defaultTrendMode(open attempt)`, filters through `trendSeries`/`trendWindow`, and plots score and 99%ile through the same normalization.
+- [x] **Verify:** `npx vitest run` → **10 files / 138 passed**; `npm run build` → **0**.
 - Covers REQ-5.1 mode filtering, normalization and range (G-5.1).
+- Note: `trendWindow` documents the input as newest-first; the chart sorts newest-first for windowing, then ascending for plotting.
 
-## Task 2.14 — Score trend click-through + single-attempt fallback
+## Task 2.14 — Score trend click-through + single-attempt fallback — DONE
 
-- [ ] **Test first:** `src/components/analysis/ScoreTrendChart.test.tsx` — clicking a dot calls `navigate('/analysis/:otherAttemptId')`; with one attempt the card renders the fallback message plus the dashed target line instead of an empty plot; the current attempt keeps its highlight ring.
-- [ ] **Implement:** `src/components/analysis/ScoreTrendChart.tsx` — `onClick` on the dot group (`:500-545`) navigates via `useNavigate`, and the `points.length === 1` branch (`:236-259`) renders the message + target line instead of returning the bare chart.
-- [ ] **Verify:** both gates exit 0; mark `[x]`.
+- [x] **Test first:** `src/components/analysis/ScoreTrendChart.test.tsx` — clicking another attempt's dot calls `navigate('/analysis/<id>')`; with one attempt the card shows a fallback message, the plotted dot and the dashed target line; the active attempt keeps its ring (`data-active`, three circles vs two). Failing first: 2 failed (no click handler, no fallback message) after temporarily reverting the wiring added with 2.13.
+- [x] **Implement:** the dot group has `onClick={() => navigate(`/analysis/${id}`)}` via `useNavigate`; `points.length === 1` renders the message above the chart (dot + dashed 99%ile line were already plotted).
+- [x] **Verify:** `npx vitest run` → **10 files / 141 passed**; `npm run build` → **0**.
 - Covers REQ-5.1 click/fallback (G-5.1).
 
-## Task 2.15 — Proportional `clampP99` bounds (client **and** cached rows)
+## Task 2.15 — Proportional `clampP99` bounds (client **and** cached rows) — DONE
 
-- [ ] **Test first:** `src/lib/benchmarks.test.ts` — 300-mark papers keep the literal band: `clampP99(320, 300) === null`, `clampP99(99, 300) === null`, `clampP99(175, 300) === 175`; every other paper is proportional (`low = max(1, round(0.33 * maxScore))`, `high = min(maxScore, round(0.94 * maxScore))`): `clampP99(60, 100) === 60`, `clampP99(30, 100) === null`, `clampP99(95, 100) === null`, and `clampP99(round(0.63 * maxScore), maxScore)` is never null for `maxScore ∈ {100, 120, 180, 250, 300}`; `benchmarkFromRow` clamps an out-of-band stored row; `benchmarkFromPayload` throws on `p99Score: 0`, nulls an inverted `p95 > p99`, trims `sourceTitle`; `normalizeShiftKey("January 24th Shift 2")` → `jee-main-<year>-01-24-shift-2`; `saveCachedBenchmark`/`getCachedBenchmark` round-trip and ignore a corrupt cache entry.
-- [ ] **Implement:** add `clampP99` (proportional band above, `[100, 280]` implied at `maxScore === 300`)/`benchmarkFromPayload`/`benchmarkFromRow`/`normalizeCachedBenchmark` to `src/lib/benchmarks.ts`, delegating from `fetchShiftBenchmark:196` and `getCachedBenchmark:175`; `api/fetch-p99.js` `cachedResponse` (`:60-72`) re-clamps with the **same proportional formula** before answering.
-- [ ] **Verify:** both gates exit 0; mark `[x]` (server change verified by reading + build only — Node is outside the Vitest include glob, stated as a limitation).
+- [x] **Test first:** `src/lib/benchmarks.test.ts` — 300-mark band `[100, 280]` (`320`/`99` → null, `175` kept); proportional band for every other paper (`60/100` kept, `30`/`95` → null, `33`/`94` kept) and `0.63 × max` accepted for `{100, 120, 180, 250, 300}`; `benchmarkFromPayload` throws on 0/missing/out-of-band, nulls an inverted p95, trims the title/URL; `benchmarkFromRow` re-clamps a stored row; `normalizeCachedBenchmark` normalizes/drops entries; cache round-trip + corrupt cache → null; `normalizeShiftKey` day-month-shift. Failing first: 7 failed (helpers not exported).
+- [x] **Implement:** `clampP99`, `benchmarkFromPayload`, `benchmarkFromRow`, `normalizeCachedBenchmark` in `src/lib/benchmarks.ts`; `fetchShiftBenchmark` delegates to `benchmarkFromPayload`, `readCache` to `normalizeCachedBenchmark`; `api/fetch-p99.js` `cachedResponse(row, maxScore)` mirrors `clampP99` and falls back to `estimateResponse` when the row is out of band.
+- [x] **Verify:** `npx vitest run` → **11 files / 152 passed**; `npm run build` → **0**; `node --check api/fetch-p99.js` → **0**. `api/` is outside Vitest's include glob, so the server change is verified by inspection, syntax check and build only.
 - Covers REQ-5.4, REQ-5.2/5.3 mapping (G-5.4).
+- Note: cache normalization validates shape only (it has no paper to clamp against); server rows are clamped by `benchmarkFromRow`/`cachedResponse`.
 
-## Task 2.16 — Steering sync + slice gate
+## Task 2.16 — Steering sync + slice gate — DONE
 
-- [ ] Update `.specs/steering/structure.md` (five new test files, route-notes) and `.specs/steering/tech.md` (new pure helpers in `analytics`/`benchmarks`/`attempts`, new suite counts, no new dependencies).
-- [ ] **Verify:** `npx vitest run` and `npm run build` exit 0; every task 2.1–2.15 is `[x]`.
+- [x] Update `.specs/steering/structure.md` and `.specs/steering/tech.md`: five new slice-2 test files (`analytics.test.ts`, `AnalysisDashboard.test.tsx`, `ReattemptMode.test.tsx`, `ScoreTrendChart.test.tsx`, `benchmarks.test.ts`) and the new pure helpers in `analytics`/`benchmarks`/`attempts`; suite total **11 files / 152 tests**; no new dependencies and no duplicate route/component.
+- [x] **Verify:** `npx vitest run` → **11 files / 152 passed**; `npm run build` → **0**; Tasks 2.1–2.15 all `[x]` (grep: no unchecked task box remains).
 - Covers the knowledge.md rule "update steering docs in the same task".
+
+## Task 2.17 — External Solutions JSON & solution diagram screenshots — DONE
+
+- [x] **Test first:** new `src/lib/hostedPapers.test.ts` (14) — keyed-map + array (`solutions`/`questions`) normalization, `id` beats `questionNumber`, bare filename → `/diagrams/<shift>/…`, root-relative paths preserved, empty rejected, inline fallback, `loadPaperSolutions` 404/network → `null`, manifest-less paper never fetches, repeat call cached. `src/routes/AnalysisDashboard.test.tsx` — Solutions tab renders loaded text + Markdown table + `keyConcept` pill + `<img loading="lazy" src="/diagrams/…">`, and falls back to inline text on `null`. `src/routes/ReattemptMode.test.tsx` — external text/diagram absent before `Skip / Reveal`, present after. Failing first: 1 dashboard + 1 re-attempt + 14 loader failures.
+- [x] **Implement:** `HOSTED_SOLUTION_FILES`, `QuestionSolution`, `normalizeSolutionDiagramPath`, `normalizePaperSolutions`, `resolveQuestionSolution`, `loadPaperSolutions` (in-memory cache, 404/throw → `null`) in `src/lib/hostedPapers.ts`; Solutions tab lazy-loads `paper.paperId` with a fetching note and renders external text/tables/key concept/diagram frames on a white backing; `ReattemptMode` lazy-loads after the paper resolves and renders inside the `revealed` branch only.
+- [x] **Verify:** `npx vitest run` → **12 files / 169 passed**; `npm run build` → **0**.
+- Covers REQ-8.3 extension, REQ-8.1 blind gate.
+- Note: solutions never touch `cbt_attempts_history` or the runner bundle (the runner only imports `mapHostedPaper`); a text-node note means the pill reads `Key idea · <concept>`.
+
+## Task 2.18 — `ScoreTrendChart` empty-filter state — DONE
+
+- [x] **Test first:** `src/components/analysis/ScoreTrendChart.test.tsx` — a single 100-mark custom attempt defaults to `All Tests (%)` with one dot; clicking `Full Mocks (300)` keeps the card mounted (both toggle pairs still in the DOM), shows `No 300-mark full mocks attempted yet`, and clicking `All Tests (%)` re-plots the dot; zero attempts render nothing. Failing first: 1 failed (`Full Mocks (300)` disappeared with the card).
+- [x] **Implement:** `src/components/analysis/ScoreTrendChart.tsx` — `return null` only when `attempts.length === 0`; `points.length === 0` renders the normal card/header/toggles plus a themed inline empty box (`isLight` tokens) in place of the SVG.
+- [x] **Verify:** `npx vitest run` → **12 files / 171 passed**; `npm run build` → **0**.
+- Covers REQ-5.1 empty-filter state.
+
+## Task 2.19 — Official 2026 shift matrix + notebook & timing fixes — DONE
+
+- [x] **Test first:** `src/lib/benchmarks.test.ts` — all 18 shifts resolve exact `p99/p95/p90`, titles normalize, official rows beat an empty cache, `estimateShiftPercentile` exact/interpolated/monotonic (`2026-04-02-shift-1` @175 → 99; April 4 S1 96/95.5), `null` for unknown and non-300. `src/components/analysis/ScoreTrendChart.test.tsx` — one 2026-04-02-shift-1 attempt plots `trend-benchmark-line` at 175 with `fetchShiftBenchmark` rejecting. `src/routes/AnalysisDashboard.test.tsx` — notebook add with `getMistake → undefined` persists and hydrates on remount; each timing row has exactly one `timing-progress`. Failing first: 4 failed / 37 passed across the three files (band edges + cache shadowing).
+- [x] **Implement:** `src/lib/benchmarks.ts` (`OFFICIAL_2026_PERCENTILE_BANDS`, `OFFICIAL_2026_SHIFT_MATRICES`, `getOfficialShiftBands`, `getOfficialShiftBenchmark`, `estimateShiftPercentile`, official-first `getCachedBenchmark`); `src/components/analysis/ScoreTrendChart.tsx` (official-first resolution, full-width dashed line + label, copy, legend wrap); `src/routes/AnalysisDashboard.tsx` (official percentile hero + band table, `RevisionNotebookSeed` and hydrating button); `src/lib/mistakesStore.ts` (create-on-first-add); `src/components/analysis/BentoCharts.tsx` (one bar per row).
+- [x] **Verify:** `npx vitest run` → **12 files / 180 passed**; `npm run build` → **0**.
+- Covers REQ-10.1–10.4.
+
+## Task 2.20 — Hero polish, green/red gauge, sub-minute durations, pacing flags — DONE
+
+- [x] **Test first:** `src/routes/AnalysisDashboard.test.tsx` — hero cards have gradient classes, no `🏆`, and `text-5xl font-extrabold sm:text-6xl`; 25 s/25 s renders `25s` twice with no `0m` in the gauge card; every `gauge-tick` is `#10B981` (active) or `#EF4444` (remaining), never `#38BDF8`; `?tab=pacing` contains no `PACING FLAGS`. Failing first: 3 failed (trophy + flat gradient, `0m` + cyan ticks, pacing banner).
+- [x] **Implement:** `src/routes/AnalysisDashboard.tsx` (multi-stop gradients, larger type, trophy deleted, `pacing.flags` card removed); `src/components/analysis/BentoCharts.tsx` (`formatGaugeDuration`, green/red/grey tick rule, `gauge-tick` test hooks).
+- [x] **Verify:** `npx vitest run` → **12 files / 183 passed**; `npm run build` → **0**.
+- Covers REQ-11.1–11.4.
+
+## Task 2.21 — One-time AI PYQ difficulty audit + permanent lock — DONE
+
+- [x] **Test first:** new `src/lib/difficulty.test.ts` (13) — `isOfficialPyqPaper` accepts `jee-main-…` / `source: "pyq"` and rejects `pdf-…` / `source: "custom_pdf"`; `normalizeAuditTags` is strict (invalid label, empty map, incomplete id set → `null`, unknown ids dropped); `mergeDifficultyMaps` prefers the override; `fetchPyqDifficultyAudit` caches a locked GET and reports unaudited/failed papers; `runPyqDifficultyAudit` posts every question with its resolved solution, accepts `alreadyAudited`, and throws + caches nothing on a partial or failed batch. `src/routes/AnalysisDashboard.test.tsx` (3 new) — a `pdf-…` paper hides the control, an unaudited PYQ audit flips to disabled `Tags Locked` and recomputes the split, and an already-audited PYQ mounts frozen with zero POSTs. Failing first: **15 failed / 18 passed** (12 of 13 difficulty helpers, 3 dashboard) — the helpers did not exist.
+- [x] **Implement:** `src/lib/difficulty.ts` (`PyqDifficultyAudit`, `isOfficialPyqPaper`, `normalizeAuditTags`, `mergeDifficultyMaps`, `fetchPyqDifficultyAudit`, `runPyqDifficultyAudit`, `pyq_difficulty_audits_v1` cache); `src/routes/AnalysisDashboard.tsx` (mount-time audit load only for a PYQ, merged overrides into `buildAnalysis`, `Tag Questions` → `Auditing...` → permanent disabled `Tags Locked`, inline error retry, lazy `loadPaperSolutions`); `api/audit-difficulty.js` (GET + POST, idempotent read-first, 25-question Gemini batches on the 4-factor rubric, strict all-ids validation, one `ignoreDuplicates` insert); `supabase/migrations/20261207_pyq_difficulty_audits.sql` (table + RLS + public read-only policy).
+- [x] **Verify:** `node --check api/audit-difficulty.js` → **0**; `npx vitest run` → **13 files / 199 passed**; `npm run build` → **0**.
+- Covers REQ-12.1–12.6.
+- Note: `api/` and `supabase/` are outside Vitest's include glob, so the endpoint and migration are verified by syntax check, review and build only (no live Gemini/Supabase call was made).
+
+## Task 2.22 — Require solutions before a PYQ difficulty audit — DONE
+
+- [x] **Test first:** `src/lib/difficulty.test.ts` (3 new) — `checkAuditSolutionCoverage` is not ready for zero questions, 0/5 and 3/5, is ready at the exact 4/5 (`0.8`) boundary, ignores whitespace-only solutions, and counts a sidecar keyed by `questionNumber` (or `id`) when inline solutions are empty. `src/routes/AnalysisDashboard.test.tsx` (1 new + 2 strengthened) — an unlocked PYQ with `loadPaperSolutions → null` renders disabled `Solutions Required to Tag` (`title` + note `Upload solutions first (0/2 available)`) and clicking makes no audit call; a sidecar covering the paper enables `Tag Questions` and audits with that map; an already-locked PYQ stays disabled `Tags Locked` with null solutions. Failing first: **4 failed / 33 passed** (`checkAuditSolutionCoverage` missing; no solutions gate in the header).
+- [x] **Implement:** `src/lib/difficulty.ts` (`MIN_AUDIT_SOLUTION_COVERAGE`, `SolutionCoverage`, `checkAuditSolutionCoverage`); `src/routes/AnalysisDashboard.tsx` (difficulty/solutions-tab sidecar load with a loading flag, coverage-driven four-state button, audit posts `externalSolutions` directly); `api/audit-difficulty.js` (HTTP `422` with `coveredCount`/`totalCount` before Gemini and before any write when coverage is under 80%).
+- [x] **Verify:** `node --check api/audit-difficulty.js` → **0**; `npx vitest run` → **13 files / 203 passed**; `npm run build` → **0**.
+- Covers REQ-13.1–13.3.
+- Note: the server gate runs after the idempotent read, so an already-frozen paper still returns its stored tags without requiring solutions; no live Gemini/Supabase call was made and the UI was not visually inspected.
+
+## Task 2.23 — Heatmap size, typography & exact seconds — DONE
+
+- [x] **Test first:** `src/lib/analytics.test.ts` (2 new) — `formatTileDuration` returns `0s` for `0`/`-5`/`NaN`, `7s`, `59s`, `1m`, `1m 15s`, `2m 5s`, and rounds the nearest second first (`7.4 → 7s`, `59.6 → 1m`). `src/routes/AnalysisDashboard.test.tsx` (1 new) — a 3-question attempt with 42 s / 75 s / 0 s tiles renders `42s`, `1m 15s`, `0s` (never `0m`) with `Q1..Q3`, `overflow-hidden` + `min-h-[68px]`, a `lg:grid-cols-10 gap-2.5` grid, `text-sm sm:text-base` labels, and a tile click still opens `Solutions & Mistakes`. Failing first: **3 failed / 54 passed** (`formatTileDuration` missing; tiles still showed `Q11m`).
+- [x] **Implement:** `src/lib/analytics.ts` (`formatTileDuration`); `src/components/analysis/BentoCharts.tsx` (10-per-row responsive grid, `min-h-[68px]` tiles, larger `Q{n}`/duration type, `formatTileDuration` in the tile and its `title`, `formatGaugeDuration` delegates to the shared formatter).
+- [x] **Verify:** `npx vitest run` → **13 files / 206 passed**; `npm run build` → **0**.
+- Covers REQ-4.1 (heatmap sizing, typography and exact seconds).
 
 ---
 

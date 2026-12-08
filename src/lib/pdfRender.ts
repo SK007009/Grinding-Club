@@ -1,9 +1,13 @@
 import * as pdfjs from "pdfjs-dist";
-import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import type { PDFDocumentProxy } from "pdfjs-dist";
+// Vite bundles the worker for both `npm run dev` and `npm run build`. The
+// import itself is side-effect free; a real Worker is only constructed inside
+// `renderPdfToJpeg`, so jsdom/Vitest imports never touch Worker APIs.
+import PdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?worker";
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
+import { MAX_PDF_BYTES } from "./pdfExtraction";
 
-export const MAX_PDF_BYTES = 15 * 1024 * 1024;
+export { MAX_PDF_BYTES };
 /** 1.5× the PDF's native points — readable for the vision model, small enough to upload. */
 export const RENDER_SCALE = 1.5;
 /** Cap the long side before JPEG encoding so uploads stay under serverless limits. */
@@ -25,6 +29,12 @@ export interface RenderedPdf {
   pageCount: number;
 }
 
+function isPasswordProtected(error: unknown): boolean {
+  // pdfjs's typed exports omit `PasswordException`, but its BaseException
+  // sets `name` to exactly this string.
+  return error instanceof Error && error.name === "PasswordException";
+}
+
 /**
  * Every page is rasterised in the browser, so the server never parses or
  * renders the PDF (no RAM/CPU cost, no PDF library on the backend).
@@ -38,11 +48,17 @@ export async function renderPdfToJpeg(
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const pdfDocument = await pdfjs.getDocument({ data: bytes }).promise;
-  const pageCount = pdfDocument.numPages;
-  const pages: RenderedPage[] = [];
+  // A fresh port per render: pdfjs terminates its worker on destroy, so a
+  // cached port would fail every upload after the first one.
+  const port = new PdfWorker();
+  pdfjs.GlobalWorkerOptions.workerPort = port;
+  let pdfDocument: PDFDocumentProxy | undefined;
 
   try {
+    pdfDocument = await pdfjs.getDocument({ data: bytes }).promise;
+    const pageCount = pdfDocument.numPages;
+    const pages: RenderedPage[] = [];
+
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       const page = await pdfDocument.getPage(pageNumber);
       const baseViewport = page.getViewport({ scale: 1 });
@@ -76,9 +92,19 @@ export async function renderPdfToJpeg(
       // Let the UI paint between pages on large documents.
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
-  } finally {
-    await pdfDocument.destroy();
-  }
 
-  return { pages, pageCount };
+    return { pages, pageCount };
+  } catch (error) {
+    if (isPasswordProtected(error)) {
+      throw new Error(
+        "This PDF is password-protected. Remove the password and try again.",
+      );
+    }
+    throw error;
+  } finally {
+    await pdfDocument?.destroy();
+    port.terminate();
+    // Never leave a terminated port behind for the next upload.
+    pdfjs.GlobalWorkerOptions.workerPort = null;
+  }
 }

@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -7,16 +8,23 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { enterFullscreen } from "../lib/fullscreen";
-import {
-  MAX_PDF_BYTES,
-  renderPdfToJpeg,
-  type RenderedPage,
-} from "../lib/pdfRender";
+import { renderPdfToJpeg, type RenderedPage } from "../lib/pdfRender";
 import {
   MAX_EXTRACT_PAGES,
+  OPTION_IDS,
+  batchPageImages,
   buildPaper,
   draftsFromExtraction,
+  draftsFromPaper,
+  estimateDurationMinutes,
+  flaggedQuestionNumbers,
+  mergeExtractedAnswerKeys,
+  normalizeAnswerKeyAnswer,
   parseAnswerKey,
+  parseExtractionJson,
+  resolvePaperConfig,
+  reviewWarnings,
+  validatePdfFile,
   type DraftQuestion,
   type ExtractedQuestion,
 } from "../lib/pdfExtraction";
@@ -27,12 +35,18 @@ import {
   type PdfQuota,
 } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
-import { savePaperFromQuestions } from "../lib/indexedDb";
+import {
+  deletePaper,
+  getPaper,
+  listPaperSummaries,
+  savePaperFromQuestions,
+  type PaperSummary,
+} from "../lib/indexedDb";
 import { registerLocalPaper } from "../lib/localPapers";
 import { usePaywall } from "../components/paywall/PaywallProvider";
 import { DiagramCropper } from "../components/upload/DiagramCropper";
 import { DraftEditor } from "../components/upload/DraftEditor";
-import { ThemeToggle } from "../components/layout/ThemeToggle";
+import { SiteHeader } from "../components/layout/SiteHeader";
 
 interface ApiQuota {
   used?: number;
@@ -77,15 +91,36 @@ export default function UploadPdf() {
   const [scanProgress, setScanProgress] = useState<string | null>(null);
 
   const [drafts, setDrafts] = useState<DraftQuestion[] | null>(null);
+  const [paperTitle, setPaperTitle] = useState("");
+  const [durationMinutes, setDurationMinutes] = useState(0);
+  const [markingCorrect, setMarkingCorrect] = useState(4);
+  const [markingIncorrect, setMarkingIncorrect] = useState(-1);
   const [selectedDraftId, setSelectedDraftId] = useState<string | null>(null);
   const [cropPage, setCropPage] = useState(1);
   const [answerKeyInput, setAnswerKeyInput] = useState("");
   const [keyMessage, setKeyMessage] = useState<string | null>(null);
   const [launching, setLaunching] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [storageWarning, setStorageWarning] = useState<string | null>(null);
+  const [savedPapers, setSavedPapers] = useState<PaperSummary[]>([]);
+  const [editingPaperId, setEditingPaperId] = useState<string | null>(null);
 
   const quota = quotaFromProfile(profile);
   const isPro = profile?.plan_tier === "pro";
+
+  useEffect(() => {
+    let active = true;
+    listPaperSummaries()
+      .then((rows) => {
+        if (active) setSavedPapers(rows);
+      })
+      .catch(() => {
+        if (active) setSavedPapers([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const clampedStart = Math.min(Math.max(rangeStart, 1), pageCount || 1);
   const clampedEnd = Math.min(Math.max(rangeEnd, clampedStart), pageCount || 1);
@@ -107,15 +142,9 @@ export default function UploadPdf() {
     setPageCount(0);
     setFile(null);
 
-    if (selected.size > MAX_PDF_BYTES) {
-      setError("This PDF is larger than 15 MB. Compress it and try again.");
-      return;
-    }
-    if (
-      selected.type !== "application/pdf" &&
-      !selected.name.toLowerCase().endsWith(".pdf")
-    ) {
-      setError("Please choose a PDF file.");
+    const validation = validatePdfFile(selected);
+    if (!validation.ok) {
+      setError(validation.message);
       return;
     }
 
@@ -185,13 +214,17 @@ export default function UploadPdf() {
 
     try {
       const collected: ExtractedQuestion[] = [];
+      const collectedKeys: Record<string, string> = {};
 
       // Two pages per request keeps every function invocation under the
       // serverless body limit while still halving the number of round trips.
-      for (let start = 0; start < rangePages.length; start += 2) {
-        const batch = rangePages.slice(start, start + 2);
-        const firstPage = batch[0].pageNumber;
-        const lastPage = batch[batch.length - 1].pageNumber;
+      // The batcher also enforces the base64 budget before any POST.
+      const requestBatches = batchPageImages(rangePages);
+      for (let index = 0; index < requestBatches.length; index += 1) {
+        const batch = requestBatches[index];
+        const isFinalBatch = index === requestBatches.length - 1;
+        const firstPage = batch[0].page;
+        const lastPage = batch[batch.length - 1].page;
         const pagesLabel =
           batch.length === 1
             ? `page ${firstPage}`
@@ -206,18 +239,20 @@ export default function UploadPdf() {
           },
           body: JSON.stringify({
             fileName: file.name,
-            pages: batch.map((page) => page.pageNumber),
-            images: batch.map((page) => ({
-              page: page.pageNumber,
-              data: page.dataUrl.split(",")[1] ?? "",
-            })),
-            isFirstBatch: start === 0,
+            pages: batch.map((image) => image.page),
+            images: batch,
+            isFinalBatch,
+            hasPriorQuestions: collected.length > 0,
           }),
         });
 
-        const payload = (await response.json().catch(() => ({}))) as {
+        const parsedJson = parseExtractionJson(await response.text());
+        const payload = (Array.isArray(parsedJson)
+          ? { questions: parsedJson }
+          : parsedJson ?? {        }) as {
           error?: string;
           questions?: ExtractedQuestion[];
+          answerKey?: Record<string, string>;
           quota?: ApiQuota;
         };
 
@@ -235,29 +270,45 @@ export default function UploadPdf() {
           );
         }
         if (!payload.questions?.length) {
-          throw new Error(
-            `No questions were extracted from ${pagesLabel}.`,
-          );
+          // A blank final page is fine when earlier pages already produced
+          // questions; only an overall empty scan is an error.
+          const blankTail = isFinalBatch && collected.length > 0;
+          if (!blankTail) {
+            throw new Error(`No questions were extracted from ${pagesLabel}.`);
+          }
         }
 
-        collected.push(...payload.questions);
-        if (start === 0) consumedQuota = true;
+        collected.push(...(payload.questions ?? []));
+        // Tail answer-key pages return `questions: []` plus this map; keep
+        // accumulating it so standalone keys merge after the last batch.
+        Object.assign(collectedKeys, payload.answerKey ?? {});
+        // The server only burns one credit on the final successful batch; the
+        // badge must refresh under exactly the same condition.
+        if (isFinalBatch) consumedQuota = true;
       }
 
       if (collected.length === 0) {
         throw new Error("No questions were extracted from those pages.");
       }
 
-      const nextDrafts = draftsFromExtraction(collected);
+      const nextDrafts = mergeExtractedAnswerKeys(
+        draftsFromExtraction(collected),
+        collectedKeys,
+      );
       setDrafts(nextDrafts);
+      setEditingPaperId(null);
+      setPaperTitle(file.name.replace(/\.pdf$/i, ""));
+      setDurationMinutes(estimateDurationMinutes(nextDrafts.length));
       setSelectedDraftId(nextDrafts[0]?.id ?? null);
       setCropPage(clampedStart);
       setAnswerKeyInput("");
       setKeyMessage(null);
+      setStorageWarning(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Extraction failed.");
     } finally {
-      // One PDF consumes one parse; the server increments only the first batch.
+      // One PDF consumes one parse; the server increments only after the
+      // final batch succeeds, so a failed batch never refreshes the badge.
       if (consumedQuota) {
         try {
           await refreshProfile();
@@ -276,6 +327,69 @@ export default function UploadPdf() {
     );
   };
 
+  const editSavedPaper = async (id: string) => {
+    const record = await getPaper(id).catch(() => undefined);
+    if (!record) {
+      setError("That saved paper could not be loaded from this browser.");
+      return;
+    }
+    const nextDrafts = draftsFromPaper(record.questions);
+    setDrafts(nextDrafts);
+    setSelectedDraftId(nextDrafts[0]?.id ?? null);
+    setPaperTitle(record.title);
+    setDurationMinutes(record.durationMinutes ?? 180);
+    setMarkingCorrect(record.marking?.correct ?? 4);
+    setMarkingIncorrect(record.marking?.incorrect ?? -1);
+    setEditingPaperId(record.id);
+    setAnswerKeyInput("");
+    setKeyMessage(null);
+    setStorageWarning(null);
+    setError(null);
+    setCropPage(1);
+  };
+
+  const deleteSavedPaper = async (id: string) => {
+    try {
+      await deletePaper(id);
+      setSavedPapers((prev) => prev.filter((paper) => paper.id !== id));
+      if (editingPaperId === id) setEditingPaperId(null);
+    } catch {
+      setError("Could not delete that saved paper from this browser.");
+    }
+  };
+
+  const deleteDraft = (id: string) => {
+    if (!drafts) return;
+    const remaining = drafts
+      .filter((draft) => draft.id !== id)
+      .map((draft, index) => ({ ...draft, qNum: index + 1 }));
+    setDrafts(remaining);
+    if (!remaining.some((draft) => draft.id === selectedDraftId)) {
+      setSelectedDraftId(remaining[0]?.id ?? null);
+    }
+  };
+
+  const addDraft = () => {
+    if (!drafts) return;
+    const id = `draft-${crypto.randomUUID()}`;
+    const blank: DraftQuestion = {
+      id,
+      qNum: drafts.length + 1,
+      subject: "Physics",
+      type: "mcq",
+      chapter: "Custom PDF",
+      difficulty: "medium",
+      statementLatex: "",
+      options: OPTION_IDS.map(() => ""),
+      hasDiagram: false,
+      diagramPage: null,
+      answer: "",
+      solution: "",
+    };
+    setDrafts([...drafts, blank]);
+    setSelectedDraftId(id);
+  };
+
   const attachDiagram = (dataUrl: string) => {
     if (!selectedDraft) return;
     updateDraft(selectedDraft.id, {
@@ -290,27 +404,47 @@ export default function UploadPdf() {
 
   const applyAnswerKey = () => {
     const answers = parseAnswerKey(answerKeyInput);
-    const count = Object.keys(answers).length;
-    if (count === 0) {
+    const entryCount = Object.keys(answers).length;
+    if (entryCount === 0) {
       setKeyMessage('No entries found. Use a format like "1:A, 2:C, 3:42".');
       return;
     }
+
+    // Validate against each question's type; prompts are never touched.
+    const byQuestion = new Map<number, string>();
+    let rejected = 0;
+    for (const draft of drafts ?? []) {
+      const raw = answers[draft.qNum];
+      if (raw === undefined) continue;
+      const answer = normalizeAnswerKeyAnswer(raw, draft.type);
+      if (answer === null) rejected += 1;
+      else byQuestion.set(draft.qNum, answer);
+    }
+
+    if (byQuestion.size === 0) {
+      setKeyMessage(
+        "No valid entries for these questions. Check that MCQ keys are A–D and numerical keys are numbers.",
+      );
+      return;
+    }
+
     setDrafts((prev) =>
       prev
-        ? prev.map((draft) =>
-            answers[draft.qNum] !== undefined
-              ? { ...draft, answer: answers[draft.qNum] }
-              : draft,
-          )
+        ? prev.map((draft) => {
+            const answer = byQuestion.get(draft.qNum);
+            return answer === undefined ? draft : { ...draft, answer };
+          })
         : prev,
     );
     setKeyMessage(
-      `Applied ${count} answer${count === 1 ? "" : "s"} by question number.`,
+      `Applied ${byQuestion.size} answer${byQuestion.size === 1 ? "" : "s"} by question number.${
+        rejected ? ` Skipped ${rejected} invalid.` : ""
+      }`,
     );
   };
 
   const launch = async () => {
-    if (!drafts?.length || !file) return;
+    if (!drafts?.length) return;
     setError(null);
     // Fullscreen must start inside the click gesture, before any awaiting.
     void enterFullscreen();
@@ -323,10 +457,35 @@ export default function UploadPdf() {
 
     setLaunching(true);
     try {
-      const paper = buildPaper(drafts, file.name.replace(/\.pdf$/i, ""));
+      const fallbackName =
+        file?.name ??
+        (paperTitle.trim() ? `${paperTitle.trim()}.pdf` : "Custom Paper.pdf");
+      const config = resolvePaperConfig(drafts, fallbackName, {
+        ...(paperTitle.trim() ? { title: paperTitle } : {}),
+        ...(durationMinutes > 0 ? { durationMinutes } : {}),
+        marking: {
+          correct: markingCorrect,
+          incorrect: markingIncorrect,
+          unattempted: 0,
+        },
+      });
+      const paper = buildPaper(
+        drafts,
+        fallbackName,
+        config,
+        editingPaperId ?? undefined,
+      );
       // Free tier: IndexedDB only. Pro additionally syncs to Supabase.
-      await savePaperFromQuestions(paper, file.name);
-      registerLocalPaper(paper);
+      await savePaperFromQuestions(paper, file?.name ?? fallbackName);
+      const pointerStored = registerLocalPaper(paper);
+      if (!pointerStored) {
+        // IndexedDB has the paper; the tiny localStorage pointer was refused
+        // (quota/private mode). Tell the user, then still launch.
+        setStorageWarning(
+          "Saved to this browser's IndexedDB, but the quick-access pointer could not be written (storage is full). The test will still open.",
+        );
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+      }
 
       if (profile?.plan_tier === "pro") {
         try {
@@ -361,18 +520,12 @@ export default function UploadPdf() {
 
   return (
     <div className="min-h-screen bg-twilight-bg">
-      <header className="bg-twilight-obsidian text-twilight-ink">
-        <div className="mx-auto flex w-full max-w-[1400px] items-center gap-3 px-4 py-2.5">
-          <Link
-            to="/"
-            aria-label="Back to dashboard"
-            className="rounded-sm border border-twilight-edge px-2 py-1 text-[12px] text-twilight-body hover:bg-twilight-surface hover:text-twilight-ink"
-          >
-            ‹
-          </Link>
+      <SiteHeader />
+      <div className="border-b border-twilight-line bg-twilight-obsidian text-twilight-ink">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-2 px-4 py-2">
           <div className="min-w-0">
-            <h1 className="truncate text-[14px] font-semibold">
-              Custom PDF Test Generator
+            <h1 className="truncate text-[13.5px] font-semibold">
+              PDF → CBT Extractor
             </h1>
             <p className="text-[10.5px] uppercase tracking-[0.14em] text-twilight-faint">
               Upload · Extract · Review · Launch CBT
@@ -380,7 +533,6 @@ export default function UploadPdf() {
           </div>
 
           <div className="ml-auto flex items-center gap-2 text-[11px]">
-            <ThemeToggle />
             <span className="hidden text-twilight-muted sm:inline">
               {isPro ? "Pro plan" : user ? "Free plan" : "Sign in required"}
             </span>
@@ -393,7 +545,7 @@ export default function UploadPdf() {
             </span>
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="mx-auto w-full max-w-[1400px] px-3 py-3">
         {error && (
@@ -437,7 +589,16 @@ export default function UploadPdf() {
             </div>
           </section>
         ) : drafts ? (
-          <ReviewStep
+          <>
+            {storageWarning && (
+              <p
+                role="status"
+                className="mb-3 rounded-sm border border-twilight-gold/40 bg-twilight-gold/5 px-3 py-2 text-[12px] text-twilight-body"
+              >
+                {storageWarning}
+              </p>
+            )}
+            <ReviewStep
             drafts={drafts}
             selectedDraft={selectedDraft}
             rangePages={rangePages.length ? rangePages : pages}
@@ -447,6 +608,16 @@ export default function UploadPdf() {
             onAttachDiagram={attachDiagram}
             onSelectDraft={setSelectedDraftId}
             onUpdateDraft={updateDraft}
+            onAddDraft={addDraft}
+            onDeleteDraft={deleteDraft}
+            paperTitle={paperTitle}
+            onPaperTitleChange={setPaperTitle}
+            durationMinutes={durationMinutes}
+            onDurationChange={setDurationMinutes}
+            markingCorrect={markingCorrect}
+            onMarkingCorrectChange={setMarkingCorrect}
+            markingIncorrect={markingIncorrect}
+            onMarkingIncorrectChange={setMarkingIncorrect}
             answerKeyInput={answerKeyInput}
             onAnswerKeyInput={setAnswerKeyInput}
             onApplyAnswerKey={applyAnswerKey}
@@ -459,9 +630,13 @@ export default function UploadPdf() {
               setAnswerKeyInput("");
               setKeyMessage(null);
               setError(null);
+              setStorageWarning(null);
+              setEditingPaperId(null);
             }}
           />
+          </>
         ) : (
+          <>
           <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div className="space-y-3">
               <div className="rounded-sm border border-twilight-line bg-twilight-surface p-4 shadow-cbt">
@@ -634,6 +809,70 @@ export default function UploadPdf() {
               </div>
             </aside>
           </section>
+
+          <section className="mt-3 rounded-sm border border-twilight-line bg-twilight-surface p-4 shadow-cbt">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-twilight-gold">
+                Saved Custom Papers
+              </h2>
+              <span className="text-[11px] text-twilight-muted">
+                {savedPapers.length} saved
+              </span>
+            </div>
+            {savedPapers.length === 0 ? (
+              <p className="mt-1 text-[11.5px] text-twilight-muted">
+                No saved custom papers yet. Extract a PDF and launch it once to
+                keep it here.
+              </p>
+            ) : (
+              <ul className="mt-2 divide-y divide-twilight-line">
+                {savedPapers.map((paper) => (
+                  <li
+                    key={paper.id}
+                    className="flex flex-wrap items-center gap-2 py-2"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[12.5px] font-medium text-twilight-ink">
+                        {paper.title}
+                      </p>
+                      <p className="text-[10.5px] text-twilight-faint">
+                        {paper.questionCount} question
+                        {paper.questionCount === 1 ? "" : "s"} · saved{" "}
+                        {new Date(paper.createdAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <div className="ml-auto flex gap-1.5">
+                      <button
+                        type="button"
+                        aria-label={`Open ${paper.title}`}
+                        onClick={() => navigate(`/test/${paper.id}?fresh=1`)}
+                        className="cbt-btn-secondary px-2.5 py-1 text-[11.5px]"
+                      >
+                        Open
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Edit ${paper.title}`}
+                        onClick={() => void editSavedPaper(paper.id)}
+                        className="cbt-btn-secondary px-2.5 py-1 text-[11.5px]"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Delete ${paper.title}`}
+                        onClick={() => void deleteSavedPaper(paper.id)}
+                        className="rounded-sm border border-twilight-edge px-2.5 py-1 text-[11.5px] font-medium text-state-not-answered hover:border-state-not-answered/50"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          </>
         )}
       </main>
     </div>
@@ -650,6 +889,16 @@ interface ReviewStepProps {
   onAttachDiagram: (dataUrl: string) => void;
   onSelectDraft: (id: string) => void;
   onUpdateDraft: (id: string, patch: Partial<DraftQuestion>) => void;
+  onAddDraft: () => void;
+  onDeleteDraft: (id: string) => void;
+  paperTitle: string;
+  onPaperTitleChange: (value: string) => void;
+  durationMinutes: number;
+  onDurationChange: (value: number) => void;
+  markingCorrect: number;
+  onMarkingCorrectChange: (value: number) => void;
+  markingIncorrect: number;
+  onMarkingIncorrectChange: (value: number) => void;
   answerKeyInput: string;
   onAnswerKeyInput: (value: string) => void;
   onApplyAnswerKey: () => void;
@@ -669,6 +918,16 @@ function ReviewStep({
   onAttachDiagram,
   onSelectDraft,
   onUpdateDraft,
+  onAddDraft,
+  onDeleteDraft,
+  paperTitle,
+  onPaperTitleChange,
+  durationMinutes,
+  onDurationChange,
+  markingCorrect,
+  onMarkingCorrectChange,
+  markingIncorrect,
+  onMarkingIncorrectChange,
   answerKeyInput,
   onAnswerKeyInput,
   onApplyAnswerKey,
@@ -677,7 +936,13 @@ function ReviewStep({
   onLaunch,
   onStartOver,
 }: ReviewStepProps) {
+  const [onlyFlagged, setOnlyFlagged] = useState(false);
   const answered = drafts.filter((draft) => draft.answer.trim() !== "").length;
+  const warnings = reviewWarnings(drafts);
+  const flaggedNumbers = flaggedQuestionNumbers(warnings);
+  const visibleDrafts = onlyFlagged
+    ? drafts.filter((draft) => flaggedNumbers.includes(draft.qNum))
+    : drafts;
   const cropPageData =
     pages.find((page) => page.pageNumber === cropPage) ?? rangePages[0] ?? null;
   const pageOptions = (rangePages.length ? rangePages : pages).map(
@@ -696,6 +961,28 @@ function ReviewStep({
         <span className="text-[11px] text-twilight-muted">
           {answered}/{drafts.length} answers set
         </span>
+        <span
+          className={`text-[11px] font-medium ${
+            warnings.length ? "text-state-not-answered" : "text-twilight-muted"
+          }`}
+        >
+          {warnings.length
+            ? `${flaggedNumbers.length} flagged question${flaggedNumbers.length === 1 ? "" : "s"} · ${warnings.length} warning${warnings.length === 1 ? "" : "s"}`
+            : "No warnings"}
+        </span>
+        <button
+          type="button"
+          onClick={() => setOnlyFlagged((value) => !value)}
+          disabled={flaggedNumbers.length === 0}
+          aria-pressed={onlyFlagged}
+          className={`rounded-sm border px-2 py-0.5 text-[11px] font-medium disabled:opacity-40 ${
+            onlyFlagged
+              ? "border-twilight-gold bg-twilight-gold/10 text-twilight-gold"
+              : "border-twilight-edge text-twilight-body hover:border-twilight-gold/60"
+          }`}
+        >
+          Only flagged
+        </button>
         <button
           type="button"
           onClick={onStartOver}
@@ -703,6 +990,62 @@ function ReviewStep({
         >
           Start over
         </button>
+
+        <div className="mt-1 flex w-full flex-wrap items-end gap-2 border-t border-twilight-line pt-2">
+          <label className="text-[11px] font-medium text-twilight-body">
+            Title
+            <input
+              value={paperTitle}
+              onChange={(event) => onPaperTitleChange(event.target.value)}
+              aria-label="Paper title"
+              className="ml-1.5 w-56 rounded-sm border border-twilight-edge px-2 py-1 text-[12px] focus:border-twilight-gold focus:outline-none"
+            />
+          </label>
+          <label className="text-[11px] font-medium text-twilight-body">
+            Duration (min)
+            <input
+              type="number"
+              min={30}
+              max={180}
+              value={durationMinutes}
+              onChange={(event) => {
+                const value = Number(event.target.value);
+                if (Number.isFinite(value)) onDurationChange(value);
+              }}
+              aria-label="Duration in minutes"
+              className="ml-1.5 w-20 rounded-sm border border-twilight-edge px-2 py-1 text-[12px] focus:border-twilight-gold focus:outline-none"
+            />
+          </label>
+          <label className="text-[11px] font-medium text-twilight-body">
+            +Correct
+            <input
+              type="number"
+              value={markingCorrect}
+              onChange={(event) => {
+                const value = Number(event.target.value);
+                if (Number.isFinite(value)) onMarkingCorrectChange(value);
+              }}
+              aria-label="Marks for a correct answer"
+              className="ml-1.5 w-16 rounded-sm border border-twilight-edge px-2 py-1 text-[12px] focus:border-twilight-gold focus:outline-none"
+            />
+          </label>
+          <label className="text-[11px] font-medium text-twilight-body">
+            −Incorrect
+            <input
+              type="number"
+              value={markingIncorrect}
+              onChange={(event) => {
+                const value = Number(event.target.value);
+                if (Number.isFinite(value)) onMarkingIncorrectChange(value);
+              }}
+              aria-label="Marks for an incorrect answer"
+              className="ml-1.5 w-16 rounded-sm border border-twilight-edge px-2 py-1 text-[12px] focus:border-twilight-gold focus:outline-none"
+            />
+          </label>
+          <span className="text-[10.5px] text-twilight-faint">
+            Auto duration: {estimateDurationMinutes(drafts.length)} min
+          </span>
+        </div>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
@@ -767,15 +1110,31 @@ function ReviewStep({
         </div>
 
         <div className="space-y-2">
-          {drafts.map((draft) => (
+          {visibleDrafts.map((draft) => (
             <DraftEditor
               key={draft.id}
               draft={draft}
               selected={draft.id === selectedDraft?.id}
+              warnings={warnings.filter(
+                (warning) => warning.questionNumber === draft.qNum,
+              )}
               onSelect={() => onSelectDraft(draft.id)}
               onChange={(patch) => onUpdateDraft(draft.id, patch)}
+              onDelete={() => onDeleteDraft(draft.id)}
             />
           ))}
+          <button
+            type="button"
+            onClick={onAddDraft}
+            className="w-full rounded-sm border border-dashed border-twilight-edge px-3 py-2 text-[12px] font-medium text-twilight-body hover:border-twilight-gold/60 hover:text-twilight-gold"
+          >
+            Add question
+          </button>
+          {onlyFlagged && visibleDrafts.length === 0 && (
+            <p className="rounded-sm border border-twilight-line bg-twilight-surface px-3 py-2 text-[12px] text-twilight-muted">
+              No flagged questions.
+            </p>
+          )}
         </div>
       </div>
 

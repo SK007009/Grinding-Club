@@ -11,6 +11,11 @@ import {
   type AnalysisQuestion,
 } from "../lib/analytics";
 import { getDifficultyOverrides } from "../lib/difficulty";
+import {
+  loadPaperSolutions,
+  resolveQuestionSolution,
+  type QuestionSolution,
+} from "../lib/hostedPapers";
 import { isCorrectAnswer, QUESTION_MARKING } from "../lib/scoring";
 import {
   getAttemptRecord,
@@ -80,6 +85,10 @@ export default function ReattemptMode() {
   const [selection, setSelection] = useState("");
   const [elapsed, setElapsed] = useState<Record<string, number>>({});
   const [notebook, setNotebook] = useState<Record<string, boolean>>({});
+  const [solutions, setSolutions] = useState<Record<
+    string,
+    QuestionSolution
+  > | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -140,6 +149,11 @@ export default function ReattemptMode() {
 
       setAttempt(record);
       setPaper(resolved);
+
+      // External solutions are lazy and never required for the blind gate.
+      void loadPaperSolutions(resolved.paperId).then((map) => {
+        if (!cancelled) setSolutions(map);
+      });
     };
 
     void resolve();
@@ -203,6 +217,13 @@ export default function ReattemptMode() {
   }, [queue, attempt]);
 
   const current = queue[Math.min(index, Math.max(queue.length - 1, 0))];
+  const resolvedSolution = current
+    ? resolveQuestionSolution(solutions, {
+        id: current.qId,
+        questionNumber: current.number,
+        solution: current.question?.solution ?? "",
+      })
+    : null;
 
   // Per-question stopwatch: fresh eyes only until the answer is revealed.
   useEffect(() => {
@@ -698,17 +719,46 @@ export default function ReattemptMode() {
                 </div>
               )}
 
-              {solved?.revealed && current.question?.solution && (
-                <details className="rounded border border-twilight-line bg-twilight-surface">
-                  <summary className="cursor-pointer list-none px-3 py-2 text-[11px] font-semibold text-twilight-ink">
-                    Show solution
-                  </summary>
-                  <MathText
-                    text={current.question.solution}
-                    className="border-t border-twilight-line px-3 py-2 text-[12.5px] leading-[1.8] text-twilight-body"
-                  />
-                </details>
-              )}
+              {solved?.revealed &&
+                resolvedSolution &&
+                (resolvedSolution.solution ||
+                  resolvedSolution.solutionDiagrams.length > 0) && (
+                  <details className="rounded border border-twilight-line bg-twilight-surface">
+                    <summary className="cursor-pointer list-none px-3 py-2 text-[11px] font-semibold text-twilight-ink">
+                      Show solution
+                    </summary>
+                    <div className="border-t border-twilight-line px-3 py-2">
+                      {resolvedSolution.keyConcept && (
+                        <p className="mb-2 inline-flex rounded-full border border-twilight-gold/35 bg-twilight-gold/10 px-2 py-0.5 text-[9.5px] font-semibold text-twilight-gold">
+                          Key idea · {resolvedSolution.keyConcept}
+                        </p>
+                      )}
+                      <MathText
+                        text={resolvedSolution.solution}
+                        className="text-[12.5px] leading-[1.8] text-twilight-body"
+                      />
+                      {resolvedSolution.solutionDiagrams.length > 0 && (
+                        <div className="mt-2 space-y-2">
+                          {resolvedSolution.solutionDiagrams.map(
+                            (src, diagramIndex) => (
+                              <figure
+                                key={`${src}-${diagramIndex}`}
+                                className="rounded-lg border border-twilight-line bg-white p-2"
+                              >
+                                <img
+                                  src={src}
+                                  alt={`Solution diagram ${diagramIndex + 1} for Q${current.number}`}
+                                  loading="lazy"
+                                  className="max-h-[420px] w-auto max-w-full object-contain"
+                                />
+                              </figure>
+                            ),
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                )}
 
               <div className="flex flex-wrap items-center gap-2 border-t border-twilight-line pt-3">
                 <button

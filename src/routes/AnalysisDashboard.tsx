@@ -39,20 +39,37 @@ import {
 import { ScoreTrendChart } from "../components/analysis/ScoreTrendChart";
 import {
   DIFFICULTIES,
+  checkAuditSolutionCoverage,
+  fetchPyqDifficultyAudit,
   getDifficultyOverrides,
   isDifficultyTagged,
+  isOfficialPyqPaper,
+  mergeDifficultyMaps,
+  runPyqDifficultyAudit,
   setDifficultyOverride,
   type Difficulty,
+  type PyqDifficultyAudit,
+  type SolutionCoverage,
 } from "../lib/difficulty";
 import { SUBJECTS } from "../lib/scoring";
-import type { Paper, Subject } from "../types";
+import type { Paper, Question, Subject } from "../types";
 import {
+  DEFAULT_REVISION_NOTEBOOK,
   addToRevisionNotebook,
   getMistake,
   mistakeId,
   updateMistake,
   type MistakeErrorTag,
 } from "../lib/mistakesStore";
+import {
+  estimateShiftPercentile,
+  getOfficialShiftBands,
+} from "../lib/benchmarks";
+import {
+  loadPaperSolutions,
+  resolveQuestionSolution,
+  type QuestionSolution,
+} from "../lib/hostedPapers";
 
 type DashboardView =
   | { status: "loading" }
@@ -225,10 +242,77 @@ function ReadyDashboard({
   setTab: (tab: TabId) => void;
   onTag: (questionId: string, difficulty: Difficulty) => void;
 }) {
+  const officialPyq = isOfficialPyqPaper(paper);
+  const [aiAudit, setAiAudit] = useState<PyqDifficultyAudit | null>(null);
+  const [externalSolutions, setExternalSolutions] = useState<Record<
+    string,
+    QuestionSolution
+  > | null>(null);
+  const [solutionsLoading, setSolutionsLoading] = useState(false);
+
+  // One-time frozen audit: official PYQs load their locked tags on mount so the
+  // Easy / Medium / Hard split and Painful Questions reflect the real audit.
+  useEffect(() => {
+    if (!officialPyq) {
+      setAiAudit(null);
+      return;
+    }
+
+    let cancelled = false;
+    void fetchPyqDifficultyAudit(paper.paperId)
+      .then((audit) => {
+        if (!cancelled && audit?.locked) setAiAudit(audit);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [officialPyq, paper.paperId]);
+
+  // An audit locks permanently, so the sidecar is loaded before tagging can be
+  // offered; `loadPaperSolutions` keeps it in memory for tab switches.
+  useEffect(() => {
+    if (!officialPyq || aiAudit?.locked) {
+      setSolutionsLoading(false);
+      return;
+    }
+    if (activeTab !== "difficulty" && activeTab !== "solutions") return;
+
+    let cancelled = false;
+    setSolutionsLoading(true);
+
+    void loadPaperSolutions(paper.paperId)
+      .then((map) => {
+        if (cancelled) return;
+        setExternalSolutions(map);
+        setSolutionsLoading(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setExternalSolutions(null);
+        setSolutionsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [officialPyq, aiAudit?.locked, activeTab, paper.paperId]);
+
+  const solutionCoverage = useMemo(
+    () => checkAuditSolutionCoverage(paper.questions, externalSolutions),
+    [paper.questions, externalSolutions],
+  );
+
+  const mergedOverrides = useMemo(
+    () => mergeDifficultyMaps(aiAudit?.tags, overrides),
+    [aiAudit, overrides],
+  );
+
   const analysis = useMemo(
-    () => buildAnalysis(paper, attempt, overrides),
+    () => buildAnalysis(paper, attempt, mergedOverrides),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [paper, attempt, overrides, overridesVersion],
+    [paper, attempt, mergedOverrides, overridesVersion],
   );
   const { theme } = useTheme();
   const isLight = theme === "light";
@@ -258,9 +342,23 @@ function ReadyDashboard({
   // so a custom PDF whose marking is not literally +4/-1 cannot drift.
   const correctMarks = analysis.scoreSplit.positiveScore;
   const negativeMarks = analysis.scoreSplit.marksLost;
+  // Verified JEE Main 2026 shift matrix first; every other paper keeps the
+  // generic score/maxScore curve (Task 2.19).
+  const shiftPercentile = estimateShiftPercentile(
+    analysis.score,
+    paper.title,
+    analysis.maxScore,
+  );
+  const officialBands = getOfficialShiftBands(paper.title, analysis.maxScore);
   const percentile = Math.max(
     1,
-    Math.min(99.9, Math.round((analysis.score / Math.max(1, analysis.maxScore)) * 1000) / 10),
+    Math.min(
+      99.9,
+      Math.round(
+        (shiftPercentile ??
+          (analysis.score / Math.max(1, analysis.maxScore)) * 100) * 10,
+      ) / 10,
+    ),
   );
   const pool = 1200000;
   const percentileHigh = Math.min(99.9, percentile + 5);
@@ -316,70 +414,65 @@ function ReadyDashboard({
 
         {/* Tier 1 — Hero score and percentile */}
         <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <article className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#1E40AF] p-6 text-white shadow-[0_24px_60px_-24px_rgba(37,99,235,0.55)] md:p-7">
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
-                Total Score
-              </p>
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-[18px]">
-                🏆
-              </span>
-            </div>
+          <article className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-6 text-white shadow-[0_24px_60px_-24px_rgba(37,99,235,0.55)] md:p-7">
+            <p className="text-sm font-semibold uppercase tracking-wider text-white/80">
+              Total Score
+            </p>
             <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-5xl font-bold tracking-tight sm:text-[54px]">
+              <span className="text-5xl font-extrabold tracking-tight sm:text-6xl">
                 {analysis.score}
               </span>
-              <span className="text-lg font-semibold text-white/65">
+              <span className="text-xl font-semibold text-white/70 sm:text-2xl">
                 / {analysis.maxScore}
               </span>
             </p>
-            <div className="mt-6 flex flex-wrap gap-1.5">
+            <div className="mt-6 flex flex-wrap gap-2">
               {presentSubjects.includes("Physics") && (
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90 backdrop-blur">
                   Phy {subjectScores.Physics}
                 </span>
               )}
               {presentSubjects.includes("Chemistry") && (
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90 backdrop-blur">
                   Chem {subjectScores.Chemistry}
                 </span>
               )}
               {presentSubjects.includes("Mathematics") && (
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+                <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90 backdrop-blur">
                   Math {subjectScores.Mathematics}
                 </span>
               )}
-              <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
+              <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90 backdrop-blur">
                 Positive: +{correctMarks} | Lost: -{negativeMarks}
               </span>
               {!analysisScoreIdentityHolds(analysis) && (
-                <span className="rounded-full bg-amber-300/25 px-2.5 py-1 text-[11px] font-semibold text-amber-50 backdrop-blur">
+                <span className="rounded-full bg-amber-300/25 px-3 py-1 text-sm font-semibold text-amber-50 backdrop-blur">
                   Score check mismatch
                 </span>
               )}
             </div>
           </article>
 
-          <article className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#4338CA] p-6 text-white shadow-[0_24px_60px_-24px_rgba(79,70,229,0.55)] md:p-7">
+          <article className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-6 text-white shadow-[0_24px_60px_-24px_rgba(79,70,229,0.55)] md:p-7">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
+              <p className="text-sm font-semibold uppercase tracking-wider text-white/80">
                 Est. Percentile
               </p>
               <button
                 type="button"
                 onClick={() => setPercentileOpen(true)}
-                className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold text-white/90 backdrop-blur transition-colors hover:bg-white/25"
+                className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur transition-colors hover:bg-white/25"
               >
                 View &gt;
               </button>
             </div>
             <p className="mt-4 flex items-baseline gap-1.5">
-              <span className="text-5xl font-bold tracking-tight sm:text-[54px]">
+              <span className="text-5xl font-extrabold tracking-tight sm:text-6xl">
                 {percentile.toFixed(1)}
               </span>
-              <span className="text-lg font-semibold text-white/70">%ile</span>
+              <span className="text-xl font-semibold text-white/70 sm:text-2xl">%ile</span>
             </p>
-            <div className="mt-6 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur">
+            <div className="mt-6 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white/90 backdrop-blur">
               Rank ~#{bestRank.toLocaleString()}–#{worstRank.toLocaleString()} · Attempted{" "}
               {analysis.attempted}/{analysis.questions.length}
             </div>
@@ -443,14 +536,55 @@ function ReadyDashboard({
               }`}
             >
               <h3 className="text-[14px] font-bold">Estimated Percentile Band</h3>
-              <p className="mt-2 text-[12px] leading-6 text-twilight-muted">
-                Based on your score of {analysis.score}/{analysis.maxScore}, your
-                estimated percentile band is{" "}
-                <strong className="text-twilight-gold">
-                  {percentileLow.toFixed(1)} – {percentileHigh.toFixed(1)}
-                </strong>
-                . This is an approximation, not an official NTA result.
-              </p>
+              {officialBands ? (
+                <>
+                  <p className="mt-2 text-[12px] leading-6 text-twilight-muted">
+                    Your score of {analysis.score}/{analysis.maxScore} maps to{" "}
+                    <strong className="text-twilight-gold">
+                      {percentile.toFixed(1)}%ile
+                    </strong>{" "}
+                    on this shift's verified JEE Main 2026 marks table.
+                  </p>
+                  <table className="mt-3 w-full text-[11px]">
+                    <thead>
+                      <tr className="text-twilight-muted">
+                        <th className="py-1 text-left font-semibold">%ile</th>
+                        <th className="py-1 text-right font-semibold">Marks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {officialBands
+                        .filter((band) =>
+                          [99.9, 99.5, 99, 98, 95, 90].includes(band.percentile),
+                        )
+                        .map((band) => (
+                          <tr
+                            key={band.percentile}
+                            className="border-t border-twilight-line"
+                          >
+                            <td className="py-1">{band.percentile}%ile</td>
+                            <td className="py-1 text-right font-mono">
+                              {band.marks}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                  <p className="mt-2 text-[10px] text-twilight-faint">
+                    Official-style shift matrix, not an NTA percentile
+                    certificate.
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-[12px] leading-6 text-twilight-muted">
+                  Based on your score of {analysis.score}/{analysis.maxScore}, your
+                  estimated percentile band is{" "}
+                  <strong className="text-twilight-gold">
+                    {percentileLow.toFixed(1)} – {percentileHigh.toFixed(1)}
+                  </strong>
+                  . This is an approximation, not an official NTA result.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => setPercentileOpen(false)}
@@ -524,6 +658,12 @@ function ReadyDashboard({
             attempt={attempt}
             onTag={onTag}
             overridesVersion={overridesVersion}
+            officialPyq={officialPyq}
+            aiAudit={aiAudit}
+            solutionsLoading={solutionsLoading}
+            solutionCoverage={solutionCoverage}
+            externalSolutions={externalSolutions}
+            onAudit={(audit) => setAiAudit(audit)}
           />
         )}
         {activeTab === "pacing" && (
@@ -533,7 +673,11 @@ function ReadyDashboard({
           <ReattemptTab attemptId={attempt.attemptId} analysis={analysis} />
         )}
         {activeTab === "solutions" && (
-          <SolutionsTab analysis={analysis} attempt={attempt} />
+          <SolutionsTab
+            analysis={analysis}
+            attempt={attempt}
+            paperId={paper.paperId}
+          />
         )}
 
         <AccountQuotaCard attempt={toNewTestAttempt(attempt)} />
@@ -707,18 +851,6 @@ function TimeAnalysisTab({
         <SubjectTimeChart analysis={analysis} />
       </div>
       <IntervalJourneyChart analysis={analysis} />
-      {analysis.pacing.flags.length > 0 && (
-        <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-500">
-            Pacing flags
-          </p>
-          <ul className="mt-2 space-y-1 text-[11px] text-twilight-body">
-            {analysis.pacing.flags.map((flag) => (
-              <li key={flag}>· {flag}</li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 }
@@ -729,6 +861,12 @@ function DifficultyTab({
   paper,
   attempt,
   onTag,
+  officialPyq,
+  aiAudit,
+  solutionsLoading,
+  solutionCoverage,
+  externalSolutions,
+  onAudit,
 }: {
   analysis: AnalysisSnapshot;
   taggable: boolean;
@@ -736,8 +874,38 @@ function DifficultyTab({
   attempt: AttemptRecord;
   onTag: (questionId: string, difficulty: Difficulty) => void;
   overridesVersion: number;
+  officialPyq: boolean;
+  aiAudit: PyqDifficultyAudit | null;
+  solutionsLoading: boolean;
+  solutionCoverage: SolutionCoverage;
+  externalSolutions: Record<string, QuestionSolution> | null;
+  onAudit: (audit: PyqDifficultyAudit) => void;
 }) {
   const [tagging, setTagging] = useState(false);
+  const [auditing, setAuditing] = useState(false);
+  const [auditError, setAuditError] = useState<string | null>(null);
+  const locked = aiAudit?.locked === true;
+  const coverageNote = `Upload solutions first (${solutionCoverage.coveredCount}/${solutionCoverage.totalCount} available)`;
+
+  const startAudit = async () => {
+    if (locked || auditing || solutionsLoading || !solutionCoverage.ready) return;
+    setAuditing(true);
+    setAuditError(null);
+    try {
+      // Solutions give Gemini the full 4-factor rubric (concepts, length,
+      // depth, calculation); the sidecar is optional.
+      const audit = await runPyqDifficultyAudit(paper, externalSolutions);
+      onAudit(audit);
+    } catch (error) {
+      setAuditError(
+        error instanceof Error
+          ? error.message
+          : "Difficulty audit failed. Please try again.",
+      );
+    } finally {
+      setAuditing(false);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -746,14 +914,66 @@ function DifficultyTab({
           index="01"
           title="Difficulty Analysis"
           action={
-            <span className="text-[10.5px] text-twilight-muted">
-              Easy marks left on the table:{" "}
-              <strong className="font-mono text-twilight-gold">
-                +{analysis.easyMarksLeft}
-              </strong>
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-[10.5px] text-twilight-muted">
+                Easy marks left on the table:{" "}
+                <strong className="font-mono text-twilight-gold">
+                  +{analysis.easyMarksLeft}
+                </strong>
+              </span>
+              {officialPyq && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => void startAudit()}
+                    disabled={
+                      locked || auditing || solutionsLoading || !solutionCoverage.ready
+                    }
+                    aria-disabled={
+                      locked || auditing || solutionsLoading || !solutionCoverage.ready
+                    }
+                    title={
+                      !locked && !solutionsLoading && !solutionCoverage.ready
+                        ? coverageNote
+                        : undefined
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10.5px] font-semibold transition-colors ${
+                      locked
+                        ? "cursor-default border-twilight-line bg-twilight-sunken text-twilight-muted"
+                        : "border-twilight-gold/40 bg-twilight-gold/10 text-twilight-gold hover:bg-twilight-gold/20 disabled:cursor-not-allowed disabled:opacity-70"
+                    }`}
+                  >
+                    {locked && (
+                      <span
+                        aria-hidden
+                        className="h-1.5 w-1.5 rounded-full bg-current opacity-70"
+                      />
+                    )}
+                    {locked
+                      ? "Tags Locked"
+                      : solutionsLoading
+                        ? "Checking solutions..."
+                        : auditing
+                          ? "Auditing..."
+                          : solutionCoverage.ready
+                            ? "Tag Questions"
+                            : "Solutions Required to Tag"}
+                  </button>
+                  {!locked && !solutionsLoading && !solutionCoverage.ready && (
+                    <span className="text-[10px] text-twilight-faint">
+                      {coverageNote}
+                    </span>
+                  )}
+                </>
+              )}
+            </div>
           }
         />
+        {auditError && (
+          <p className="border-b border-twilight-line bg-state-not-answered/10 px-5 py-2 text-[11px] text-state-not-answered">
+            {auditError}
+          </p>
+        )}
         <div className="space-y-4 p-5">
           {taggable && (
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-twilight-gold/25 bg-twilight-gold/5 px-4 py-2.5">
@@ -979,16 +1199,46 @@ function ReattemptTab({
 function SolutionsTab({
   analysis,
   attempt,
+  paperId,
 }: {
   analysis: AnalysisSnapshot;
   attempt: AttemptRecord;
+  paperId: string;
 }) {
   const [filter, setFilter] = useState<"all" | "correct" | "incorrect" | "unattempted" | "bookmarked">(
     "all",
   );
   const [subject, setSubject] = useState<"all" | Subject>("all");
   const [page, setPage] = useState(0);
+  const [solutions, setSolutions] = useState<Record<
+    string,
+    QuestionSolution
+  > | null>(null);
+  const [solutionsLoading, setSolutionsLoading] = useState(true);
   const pageSize = 8;
+
+  // Lazy: the sidecar is only requested once this tab is actually open.
+  useEffect(() => {
+    let cancelled = false;
+    setSolutionsLoading(true);
+
+    void loadPaperSolutions(paperId)
+      .then((map) => {
+        if (cancelled) return;
+        setSolutions(map);
+        setSolutionsLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSolutions(null);
+          setSolutionsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [paperId]);
 
   const filtered = useMemo(() => {
     let rows = analysis.questions;
@@ -1042,9 +1292,20 @@ function SolutionsTab({
         </select>
       </div>
 
+      {solutionsLoading && (
+        <p className="text-[10.5px] text-twilight-faint">
+          Loading worked solutions…
+        </p>
+      )}
+
       <div className="space-y-2.5">
         {pageRows.map((row) => (
-          <SolutionCard key={row.qId} row={row} attempt={attempt} />
+          <SolutionCard
+            key={row.qId}
+            row={row}
+            attempt={attempt}
+            solutions={solutions}
+          />
         ))}
         {pageRows.length === 0 && (
           <p className="glass-card p-4 text-[12px] text-twilight-muted">
@@ -1083,9 +1344,11 @@ function SolutionsTab({
 function SolutionCard({
   row,
   attempt,
+  solutions,
 }: {
   row: AnalysisQuestion;
   attempt: AttemptRecord;
+  solutions: Record<string, QuestionSolution> | null;
 }) {
   const question = row.question;
   if (!question) {
@@ -1095,6 +1358,8 @@ function SolutionCard({
       </p>
     );
   }
+
+  const resolved = resolveQuestionSolution(solutions, question);
 
   return (
     <article
@@ -1202,7 +1467,7 @@ function SolutionCard({
         )}
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <ErrorTagSelector questionId={question.id} attempt={attempt} />
+          <ErrorTagSelector question={question} attempt={attempt} />
           <Link
             to="/mistakes"
             className="cbt-btn-secondary px-3 py-1.5 text-[11.5px]"
@@ -1211,13 +1476,18 @@ function SolutionCard({
           </Link>
         </div>
 
-        {question.solution && (
+        {(resolved.solution || resolved.solutionDiagrams.length > 0) && (
           <details className="mt-2 rounded border border-twilight-line bg-twilight-surface">
             <summary className="cursor-pointer list-none px-3 py-2 text-[11px] font-semibold text-twilight-ink">
               Show solution
             </summary>
             <div className="border-t border-twilight-line px-3 py-2 text-[12.5px] leading-[1.8] text-twilight-body">
-              {solutionBlocks(question.solution).map((block, index) =>
+              {resolved.keyConcept && (
+                <p className="mb-2 inline-flex rounded-full border border-twilight-gold/35 bg-twilight-gold/10 px-2 py-0.5 text-[9.5px] font-semibold text-twilight-gold">
+                  Key idea · {resolved.keyConcept}
+                </p>
+              )}
+              {solutionBlocks(resolved.solution).map((block, index) =>
                 block.kind === "text" ? (
                   <MathText key={`text-${index}`} text={block.text} />
                 ) : (
@@ -1253,6 +1523,23 @@ function SolutionCard({
                   </div>
                 ),
               )}
+              {resolved.solutionDiagrams.length > 0 && (
+                <div className="mt-2 space-y-2">
+                  {resolved.solutionDiagrams.map((src, index) => (
+                    <figure
+                      key={`${src}-${index}`}
+                      className="rounded-lg border border-twilight-line bg-white p-2"
+                    >
+                      <img
+                        src={src}
+                        alt={`Solution diagram ${index + 1} for Q${row.number}`}
+                        loading="lazy"
+                        className="max-h-[420px] w-auto max-w-full object-contain"
+                      />
+                    </figure>
+                  ))}
+                </div>
+              )}
             </div>
           </details>
         )}
@@ -1262,10 +1549,10 @@ function SolutionCard({
 }
 
 function ErrorTagSelector({
-  questionId,
+  question,
   attempt,
 }: {
-  questionId: string;
+  question: Question;
   attempt: AttemptRecord;
 }) {
   const tags: MistakeErrorTag[] = [
@@ -1276,15 +1563,22 @@ function ErrorTagSelector({
     "Misread Question",
   ];
   const [active, setActive] = useState<MistakeErrorTag | null>(null);
-  const id = mistakeId(attempt.testId, questionId);
+  const [inNotebook, setInNotebook] = useState(false);
+  const id = mistakeId(attempt.testId, question.id);
 
-  // Hydrate the saved tag on mount; a click always wins if it lands first.
+  // Hydrate the saved tag and notebook flag on mount; a click always wins if
+  // it lands first.
   useEffect(() => {
     let cancelled = false;
     void getMistake(id)
       .then((entry) => {
         if (cancelled) return;
         setActive((prev) => (prev === null ? (entry?.errorTag ?? null) : prev));
+        setInNotebook(
+          Boolean(
+            entry?.notebookIds?.includes(DEFAULT_REVISION_NOTEBOOK),
+          ),
+        );
       })
       .catch(() => {});
     return () => {
@@ -1295,6 +1589,27 @@ function ErrorTagSelector({
   const select = (tag: MistakeErrorTag) => {
     setActive(tag);
     void updateMistake(id, { errorTag: tag }).catch(() => null);
+  };
+
+  // Works for correct answers too: the seed lets the store create the entry.
+  const addToNotebook = () => {
+    setInNotebook(true);
+    void addToRevisionNotebook(id, {
+      questionId: question.id,
+      testId: attempt.testId,
+      testTitle: attempt.testTitle,
+      subject: question.subject,
+      chapter: question.chapter,
+      difficulty: question.difficulty,
+      questionSnapshot: {
+        statement: question.question,
+        options: Array.isArray(question.options) ? question.options : [],
+        correctAnswer: question.correctAnswer,
+        diagramRef: question.diagram?.src ?? null,
+      },
+    })
+      .then((entry) => setInNotebook(Boolean(entry)))
+      .catch(() => setInNotebook(false));
   };
 
   return (
@@ -1319,12 +1634,12 @@ function ErrorTagSelector({
       ))}
       <button
         type="button"
-        onClick={() => {
-          void addToRevisionNotebook(id).catch(() => null);
-        }}
-        className="cbt-btn-secondary px-2.5 py-0.5 text-[9.5px]"
+        onClick={addToNotebook}
+        disabled={inNotebook}
+        aria-pressed={inNotebook}
+        className="cbt-btn-secondary px-2.5 py-0.5 text-[9.5px] disabled:cursor-default disabled:opacity-70"
       >
-        + Add to Revision Notebook
+        {inNotebook ? "Added to Revision Notebook" : "+ Add to Revision Notebook"}
       </button>
     </div>
   );

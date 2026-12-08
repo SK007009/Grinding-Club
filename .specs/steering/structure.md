@@ -10,10 +10,11 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 
 ```
 .                          # repo root
-├── api/                   # 3 Vercel serverless handlers (plain .js, no TS)
+├── api/                   # 4 Vercel serverless handlers (plain .js, no TS)
 │   ├── health.js
 │   ├── fetch-p99.js
-│   └── parse-pdf.js
+│   ├── parse-pdf.js
+│   └── audit-difficulty.js # one-time PYQ difficulty audit (GET + POST)
 ├── public/                # served statically on Vercel
 │   ├── papers/
 │   │   └── jee_main_2026_02apr_shift1.json
@@ -50,12 +51,12 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   └── ThemeContext.tsx
 │   ├── data/samplePyq.json          # bundled sample paper (lib/pyq.ts)
 │   ├── lib/
-│   │   ├── analytics.ts             # pure analysis derivation + `parseTabId`/`scoreSplit`/`percentOrZero`
+│   │   ├── analytics.ts             # pure analysis derivation + `parseTabId`/`scoreSplit`/`percentOrZero`/`formatTileDuration`
 │   │   ├── analytics.test.ts        # 9 tests (tab whitelist, split identity, zero-safe %)
 │   │   ├── attempts.ts              # attempt records, interval marks, persistAttemptRecord
 │   │   ├── attempts.test.ts         # 9 tests (interval marks + local-first persistence)
 │   │   ├── benchmarks.ts            # live 99%ile fetch + localStorage cache
-│   │   ├── difficulty.ts            # per-question difficulty overrides
+│   │   ├── difficulty.ts            # overrides + frozen PYQ audit + 80% solution gate
 │   │   ├── format.ts
 │   │   ├── fullscreen.ts
 │   │   ├── hostedPapers.ts          # hosted JSON → Paper mapper
@@ -63,7 +64,8 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── localPapers.ts           # localStorage pointer to imported PDF papers
 │   │   ├── mistakesStore.ts         # `jee-cbt-mistakes` DB + Pro Supabase mirror
 │   │   ├── papers.ts                # test registry (sync + async resolution)
-│   │   ├── pdfExtraction.ts         # DraftQuestion model for the upload flow
+│   │   ├── pdfExtraction.ts         # intake/batch/JSON/normalise/warnings/config + pointer
+│   │   ├── pdfExtraction.test.ts    # 48 tests (slice 03 pure logic)
 │   │   ├── pdfRender.ts             # pdfjs-dist page rasterization
 │   │   ├── pyq.ts                   # SAMPLE_PAPER + CDN base resolution
 │   │   ├── scoring.ts               # pure +4/-1/0 evaluation + splitScore
@@ -85,8 +87,10 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       ├── AnalysisDashboard.tsx     # ~1,364 lines
 │       ├── AnalysisDashboard.test.tsx # 3 route tests (mocks attempts/papers/theme/supabase)
 │       ├── ReattemptMode.tsx
-│       └── UploadPdf.tsx
-├── supabase/schema.sql    # the only DB definition (tables, RLS, grants, RPCs)
+│       ├── UploadPdf.tsx            # extract · review · saved-paper library
+│       └── UploadPdf.test.tsx       # 12 route tests (review/library/theme/quota)
+├── supabase/schema.sql    # the main DB definition (tables, RLS, grants, RPCs)
+├── supabase/migrations/   # additive migrations (e.g. 20261207_pyq_difficulty_audits.sql)
 ├── pyq data/              # source material, NOT served by the app
 │   ├── 134230-... physics ... .pdf
 │   ├── 134256-... maths ... .pdf
@@ -107,7 +111,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Suite total: **9 files / 130 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (17), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (29), `src/routes/AnalysisDashboard.test.tsx` (10), `src/routes/ReattemptMode.test.tsx` (4). `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Suite total: **15 files / 268 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (48) and `src/routes/UploadPdf.test.tsx` (12). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
 
 ---
 
@@ -146,6 +150,7 @@ No route is defined for a phone/`.env` doc; `dist/` is not routed.
 | `cbt_active_<testId>` | `src/lib/session.ts` (`STORAGE_PREFIX`) | `lib/session.ts`; the runner persists only live, unexpired runs |
 | `jee-cbt:guest-pdf-parses` | `src/lib/supabase.ts` (`GUEST_QUOTA_KEY`) | `lib/supabase.ts` (signed-out quota fallback) |
 | `jee-cbt:local-paper:<paperId>` | `src/lib/localPapers.ts` (`KEY_PREFIX`) | `lib/localPapers.ts` (via `lib/papers.ts`) |
+| `pyq_difficulty_audits_v1` | `src/lib/difficulty.ts` (locked audit cache) | `lib/difficulty.ts` (repeat visits serve the frozen audit without a request) |
 
 ### `IndexedDB`
 
@@ -163,6 +168,7 @@ No route is defined for a phone/`.env` doc; `dist/` is not routed.
 | `custom_tests` | `insert`, `select` (Pro only) | `lib/supabase.ts` |
 | `mistake_entries` | `upsert` (`onConflict: user_id,id`, Pro only, fire-and-forget) | `lib/mistakesStore.ts` |
 | `shift_benchmarks` | read/write from **server only** (`api/fetch-p99.js`); browser only caches the response | `lib/benchmarks.ts` + API |
+| `pyq_difficulty_audits` | read/write from **server only** (`api/audit-difficulty.js`, public read policy); browser caches the locked result | `lib/difficulty.ts` + API |
 | `revision_notebooks` | **none** (schema only) | — |
 | RPC `consume_pdf_parse()` | `rpc` (atomic quota reserve) | `lib/supabase.ts` |
 
@@ -197,7 +203,7 @@ Ordering guarantee in code: attempts are persisted to `localStorage` **first**, 
 
 ### Rules violations found
 
-12. **Unguarded division** — `src/components/upload/DiagramCropper.tsx:136-139` computes `${(selection.x / page.width) * 100}%` (and `y / page.height`, `w / page.width`, `h / page.height`) with no zero guard; a zero-width render would emit `NaN%`. Every other percent/accuracy site is guarded (`Math.max(1, …)` or a ternary), verified in `lib/analytics.ts`, `lib/scoring.ts`, `AnalysisDashboard.tsx`, `BentoCharts.tsx`, `ReattemptMode.tsx`, `UploadPdf.tsx`, `AccountQuotaCard.tsx`, `QuotaPaywallModal.tsx`.
+12. **Unguarded division — fixed in slice 03:** `src/components/upload/DiagramCropper.tsx` now computes overlay percentages against `pageWidth` / `pageHeight` clamped with `Math.max(1, …)`, so a zero-width render cannot emit `NaN%`. Every other percent/accuracy site is guarded (`Math.max(1, …)` or a ternary), verified in `lib/analytics.ts`, `lib/scoring.ts`, `AnalysisDashboard.tsx`, `BentoCharts.tsx`, `ReattemptMode.tsx`, `UploadPdf.tsx`, `AccountQuotaCard.tsx`, `QuotaPaywallModal.tsx`.
 13. **`q.id` / question ids are not rendered as visible labels**: ids appear only as React `key`s (`key={question.id}`, `key={option.id}`) and as option letters (`{option.id}` where `OptionId = "A" | "B" | "C" | "D"`), plus one anchor `id={`solution-${question.id}`}`. No `Q`-number is emitted from `q.id`.
 14. **KaTeX `throwOnError: false`** is configured in exactly one place, `src/lib/tex.tsx` (the only `katex.renderToString` call site). No other KaTeX usage exists to configure.
 15. **Not verified in this read-only pass** (do not claim them either way): the `?fresh=1` session wipe, deletion of `cbt_active_<testId>` on submit, and the equality `Positive Score − Marks Lost === Overall Score` at runtime.

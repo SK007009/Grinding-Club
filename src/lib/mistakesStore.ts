@@ -168,17 +168,62 @@ export async function recordReattemptOutcome(
 /** "+ Add to Revision Notebook": tags the entry for the default notebook. */
 export const DEFAULT_REVISION_NOTEBOOK = "revision";
 
+/**
+ * Enough question context to create a notebook entry for a question that was
+ * never captured by `saveMistakesFromAttempt` (e.g. a correctly answered one).
+ */
+export interface RevisionNotebookSeed {
+  questionId: string;
+  testId: string;
+  testTitle: string;
+  subject: Subject;
+  chapter: string;
+  difficulty: string;
+  questionSnapshot: MistakeSnapshot;
+}
+
+/**
+ * Adds `DEFAULT_REVISION_NOTEBOOK` to an entry, creating it first when the
+ * question is not in the Mistakes Hub yet. Before Task 2.19 a missing record
+ * made this return `null`, so the button looked dead on every correct answer.
+ */
 export async function addToRevisionNotebook(
   id: string,
+  seed?: RevisionNotebookSeed,
 ): Promise<MistakeEntry | null> {
   const existing = await getMistake(id);
-  if (!existing) return null;
-  if (existing.notebookIds.includes(DEFAULT_REVISION_NOTEBOOK)) {
-    return existing;
+  if (existing) {
+    if (existing.notebookIds.includes(DEFAULT_REVISION_NOTEBOOK)) {
+      return existing;
+    }
+    return updateMistake(id, {
+      notebookIds: [...existing.notebookIds, DEFAULT_REVISION_NOTEBOOK],
+    });
   }
-  return updateMistake(id, {
-    notebookIds: [...existing.notebookIds, DEFAULT_REVISION_NOTEBOOK],
-  });
+
+  if (!seed) return null;
+
+  const created: MistakeEntry = {
+    id,
+    questionId: seed.questionId,
+    testId: seed.testId,
+    testTitle: seed.testTitle,
+    subject: seed.subject,
+    chapter: seed.chapter || "Uncategorized",
+    difficulty: seed.difficulty || "untagged",
+    questionSnapshot: seed.questionSnapshot,
+    wrongCount: 0,
+    lastStatus: "unattempted",
+    errorTag: null,
+    masteryStatus: "active",
+    notebookIds: [DEFAULT_REVISION_NOTEBOOK],
+    personalNote: "",
+    updatedAt: Date.now(),
+  };
+
+  const db = await getDb();
+  await db.put("mistakes", created);
+  return created;
 }
 
 /** Edit a mistake from the hub; synced for Pro users on the next submit. */

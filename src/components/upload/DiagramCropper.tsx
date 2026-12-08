@@ -35,7 +35,7 @@ export function DiagramCropper({ page, targetLabel, onAttach }: DiagramCropperPr
 
   if (!page) {
     return (
-      <p className="rounded-sm border border-dashed border-slate-300 px-3 py-6 text-center text-[12px] text-slate-400">
+      <p className="rounded-sm border border-dashed border-twilight-edge px-3 py-6 text-center text-[12px] text-twilight-faint">
         Render a PDF first to crop diagrams.
       </p>
     );
@@ -111,9 +111,13 @@ export function DiagramCropper({ page, targetLabel, onAttach }: DiagramCropperPr
     }
   };
 
+  // Guard against a zero-sized page so overlay percentages stay finite.
+  const pageWidth = Math.max(1, page.width);
+  const pageHeight = Math.max(1, page.height);
+
   return (
     <div>
-      <div className="relative select-none overflow-hidden rounded-sm border border-slate-300 bg-white">
+      <div className="relative select-none overflow-hidden rounded-sm border border-twilight-edge bg-white">
         <img
           ref={imageRef}
           src={page.dataUrl}
@@ -131,12 +135,12 @@ export function DiagramCropper({ page, targetLabel, onAttach }: DiagramCropperPr
         >
           {selection && (
             <div
-              className="pointer-events-none absolute border-2 border-nta-accent bg-nta-accent/15"
+              className="pointer-events-none absolute border-2 border-twilight-gold bg-twilight-gold/15"
               style={{
-                left: `${(selection.x / page.width) * 100}%`,
-                top: `${(selection.y / page.height) * 100}%`,
-                width: `${(selection.w / page.width) * 100}%`,
-                height: `${(selection.h / page.height) * 100}%`,
+                left: `${(selection.x / pageWidth) * 100}%`,
+                top: `${(selection.y / pageHeight) * 100}%`,
+                width: `${(selection.w / pageWidth) * 100}%`,
+                height: `${(selection.h / pageHeight) * 100}%`,
               }}
             />
           )}
@@ -160,7 +164,7 @@ export function DiagramCropper({ page, targetLabel, onAttach }: DiagramCropperPr
         >
           Clear
         </button>
-        <p className="text-[10.5px] text-slate-500">Drag on the page to select a figure.</p>
+        <p className="text-[10.5px] text-twilight-muted">Drag on the page to select a figure.</p>
       </div>
     </div>
   );

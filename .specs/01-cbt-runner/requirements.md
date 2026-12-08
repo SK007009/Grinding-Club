@@ -36,6 +36,8 @@ Eliminate intermittent test-skipping, stale session hydration, and broken post-s
 7. WHEN rendering question numbers anywhere in the header or palette, THE SYSTEM SHALL display integer `questionNumber` (`1..N`) and NEVER raw string IDs (`jm_2026_...`).
 8. WHEN rendering Numerical questions, THE SYSTEM SHALL provide the interactive `NumericKeypad` supporting digits, decimal point, negative sign, Backspace, and Clear.
 9. THE SYSTEM SHALL maintain sufficient bottom action bar spacing (`z-30`) so host platform watermarks never obscure `"Mark for Review & Next"` or `"Clear Response"`.
+10. THE CURRENT QUESTION PALETTE TILE SHALL be identified by `aria-current="step"` and a muted / greyed-off tint applied to the question badge shape itself (`filter: saturate(0.45) brightness(0.88)`). The tile SHALL carry NO circular ring, border, outline or `box-shadow`, and the wrapper button SHALL NOT be `rounded-full`.
+11. THE ENTIRE `.nta-exam-scope` root, main workspace wrapper, left question column and right sidebar column (including the empty space beneath the Question Palette card down to the bottom action bar) SHALL be pure white (`#ffffff` / `bg-white`), with no grey canvas strips (`bg-slate-50`, `bg-gray-50`, `bg-gray-100`, `#F6F8FA`) around or underneath the cards.
 
 ### REQ-5: Official 5-State NTA Question Palette & Navigation
 1. THE SYSTEM SHALL track all 5 official NTA question states accurately:

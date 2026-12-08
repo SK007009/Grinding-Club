@@ -86,11 +86,43 @@ function estimateResponse(maxScore) {
   };
 }
 
-function cachedResponse(row) {
+/**
+ * Mirrors `clampP99` in `src/lib/benchmarks.ts`: a 300-mark mock keeps the
+ * literal [100, 280] band, every other paper scales it proportionally.
+ */
+function clampP99(score, maxScore) {
+  if (!Number.isFinite(score) || !Number.isFinite(maxScore) || maxScore <= 0) {
+    return null;
+  }
+
+  const rounded = Math.round(score);
+  const low =
+    maxScore === 300 ? 100 : Math.max(1, Math.round(maxScore * 0.33));
+  const high =
+    maxScore === 300
+      ? 280
+      : Math.min(maxScore, Math.round(maxScore * 0.94));
+
+  return rounded < low || rounded > high ? null : rounded;
+}
+
+function lowerPercentile(value, p99Score) {
+  const score = integerOrNull(value);
+  return score !== null && score <= p99Score ? score : null;
+}
+
+/**
+ * A cached row outside the requested paper's band is not trusted: re-clamp it,
+ * and fall back to the estimate when the stored score is unusable.
+ */
+function cachedResponse(row, maxScore) {
+  const p99Score = clampP99(integerOrNull(row.p99_score) ?? Number.NaN, maxScore);
+  if (p99Score === null) return estimateResponse(maxScore);
+
   return {
-    p99Score: row.p99_score,
-    p95Score: row.p95_score ?? null,
-    p90Score: row.p90_score ?? null,
+    p99Score,
+    p95Score: lowerPercentile(row.p95_score, p99Score),
+    p90Score: lowerPercentile(row.p90_score, p99Score),
     sourceTitle: row.source_title ?? null,
     sourceUrl: row.source_url ?? null,
     isEstimated: Boolean(row.is_estimated),
@@ -276,7 +308,7 @@ export default async function handler(req, res) {
           .maybeSingle();
 
         if (error) throw error;
-        if (data) return res.status(200).json(cachedResponse(data));
+        if (data) return res.status(200).json(cachedResponse(data, maxScore));
       } catch (error) {
         // A cache read failure must not block the live lookup.
         console.error("fetch-p99: cache read failed:", error);

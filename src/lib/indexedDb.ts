@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
-import type { Paper, Question } from "../types";
+import type { Paper, PaperMarking, Question } from "../types";
 
 /**
  * Free-tier storage. Custom PDF tests are parsed in the browser and kept in
@@ -13,6 +13,10 @@ export interface LocalPaper {
   createdAt: number;
   questionCount: number;
   questions: Question[];
+  /** Additive user configuration; absent on records written before 03. */
+  durationMinutes?: number;
+  marking?: PaperMarking;
+  source?: "pyq" | "custom";
   /** `local` until the Pro tier syncs it; cloud records keep the same id. */
   origin: "local" | "cloud";
 }
@@ -82,6 +86,9 @@ export async function savePaperFromQuestions(
     createdAt: Date.now(),
     questionCount: paper.questions.length,
     questions: paper.questions,
+    durationMinutes: paper.durationMinutes,
+    marking: paper.marking,
+    source: paper.source ?? "custom",
     origin: "local",
   };
 
@@ -92,6 +99,24 @@ export async function savePaperFromQuestions(
 export async function getPaper(id: string): Promise<LocalPaper | undefined> {
   const db = await getDb();
   return db.get("papers", id);
+}
+
+export interface PaperSummary {
+  id: string;
+  title: string;
+  questionCount: number;
+  createdAt: number;
+}
+
+/** Lightweight rows for the saved-papers library (newest first). */
+export async function listPaperSummaries(): Promise<PaperSummary[]> {
+  const papers = await listPapers();
+  return papers.map((paper) => ({
+    id: paper.id,
+    title: paper.title,
+    questionCount: paper.questionCount,
+    createdAt: paper.createdAt,
+  }));
 }
 
 export async function listPapers(): Promise<LocalPaper[]> {

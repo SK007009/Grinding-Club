@@ -9,6 +9,218 @@ import type {
   Subject,
 } from "../types";
 
+/* ----------------------- External solutions sidecar ----------------------- */
+
+/** Optional per-paper solutions file and the folder its screenshots live in. */
+export interface HostedSolutionsEntry {
+  solutionsPath: string;
+  diagramBasePath?: string;
+}
+
+/**
+ * Solutions are published separately from the exam paper, so the CBT runner
+ * never bundles them and attempts never store them (REQ-8.3).
+ */
+export const HOSTED_SOLUTION_FILES: Record<string, HostedSolutionsEntry> = {
+  "jee-main-2026-04-02-shift-1": {
+    solutionsPath: "/papers/solutions/jee_main_2026_02apr_shift1.json",
+    diagramBasePath: "/diagrams/2026-04-02-s1",
+  },
+};
+
+export interface QuestionSolution {
+  solution: string;
+  solutionDiagrams: string[];
+  keyConcept?: string;
+}
+
+/**
+ * Root-relative `/diagrams/...` path for a solution screenshot: an already
+ * absolute or remote path is kept, a bare filename gets `diagramBasePath`,
+ * and an empty reference is rejected as `""`.
+ */
+export function normalizeSolutionDiagramPath(
+  ref: string,
+  diagramBasePath?: string,
+): string {
+  const value = typeof ref === "string" ? ref.trim() : "";
+  if (!value) return "";
+  if (/^(?:https?:|data:|blob:)/i.test(value)) return value;
+  if (value.startsWith("/")) return value;
+
+  const base = (diagramBasePath ?? "").trim().replace(/\/+$/, "");
+  const path = value.replace(/^\/+/, "");
+  if (!base) return `/${path}`;
+  return `${base.startsWith("/") ? base : `/${base}`}/${path}`;
+}
+
+function normalizeSolutionDiagrams(
+  value: unknown,
+  base?: string,
+): string[] {
+  const list = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? [value]
+      : [];
+  const paths: string[] = [];
+
+  for (const item of list) {
+    if (typeof item !== "string") continue;
+    const path = normalizeSolutionDiagramPath(item, base);
+    if (path) paths.push(path);
+  }
+
+  return paths;
+}
+
+function normalizeSolutionEntry(
+  value: unknown,
+  base?: string,
+): QuestionSolution | null {
+  if (typeof value === "string") {
+    return value.trim() ? { solution: value, solutionDiagrams: [] } : null;
+  }
+  if (!value || typeof value !== "object") return null;
+
+  const row = value as Record<string, unknown>;
+  const solution =
+    typeof row.solution === "string"
+      ? row.solution
+      : typeof row.text === "string"
+        ? row.text
+        : "";
+  const solutionDiagrams = normalizeSolutionDiagrams(
+    row.solutionDiagrams ?? row.diagramRefs ?? row.diagramRef,
+    base,
+  );
+  const keyConcept =
+    typeof row.keyConcept === "string" && row.keyConcept.trim()
+      ? row.keyConcept.trim()
+      : undefined;
+
+  if (!solution.trim() && solutionDiagrams.length === 0 && !keyConcept) {
+    return null;
+  }
+
+  const entry: QuestionSolution = { solution, solutionDiagrams };
+  if (keyConcept) entry.keyConcept = keyConcept;
+  return entry;
+}
+
+/**
+ * Normalizes either a keyed map (`{ solutions: { [id]: … } }`) or an array
+ * (`solutions` / `questions`) into id-keyed solutions. Never throws: unknown
+ * shapes are skipped so a malformed sidecar can only degrade to inline text.
+ */
+export function normalizePaperSolutions(
+  raw: unknown,
+  fallbackDiagramBase?: string,
+): Record<string, QuestionSolution> {
+  const result: Record<string, QuestionSolution> = {};
+  if (!raw || typeof raw !== "object") return result;
+
+  const root = raw as Record<string, unknown>;
+  const base =
+    typeof root.diagramBasePath === "string"
+      ? root.diagramBasePath
+      : fallbackDiagramBase;
+  const source = Array.isArray(raw)
+    ? raw
+    : (root.solutions ?? root.questions);
+  if (!source) return result;
+
+  if (Array.isArray(source)) {
+    source.forEach((item, index) => {
+      if (!item || typeof item !== "object") return;
+      const entry = normalizeSolutionEntry(item, base);
+      if (!entry) return;
+
+      const row = item as Record<string, unknown>;
+      const keys = new Set<string>();
+      for (const candidate of [
+        row.id,
+        row.qId,
+        row.questionId,
+        row.questionNumber,
+        row.question_number,
+        row.number,
+      ]) {
+        if (typeof candidate === "string" && candidate.trim()) {
+          keys.add(candidate.trim());
+        } else if (
+          typeof candidate === "number" &&
+          Number.isFinite(candidate)
+        ) {
+          keys.add(String(candidate));
+        }
+      }
+      if (keys.size === 0) keys.add(String(index + 1));
+
+      for (const key of keys) result[key] = entry;
+    });
+    return result;
+  }
+
+  if (typeof source === "object") {
+    for (const [key, value] of Object.entries(
+      source as Record<string, unknown>,
+    )) {
+      const entry = normalizeSolutionEntry(value, base);
+      if (entry) result[key] = entry;
+    }
+  }
+
+  return result;
+}
+
+/** `question.id` first, then the stringified number, then inline text. */
+export function resolveQuestionSolution(
+  map: Record<string, QuestionSolution> | null | undefined,
+  question: Pick<Question, "id" | "questionNumber" | "solution">,
+): QuestionSolution {
+  const byId = map?.[question.id];
+  if (byId) return byId;
+
+  if (typeof question.questionNumber === "number") {
+    const byNumber = map?.[String(question.questionNumber)];
+    if (byNumber) return byNumber;
+  }
+
+  return { solution: question.solution ?? "", solutionDiagrams: [] };
+}
+
+const solutionsCache = new Map<string, Record<string, QuestionSolution>>();
+
+/**
+ * Lazy, cached sidecar load. A paper without a solutions file, a 404 or a
+ * network failure all resolve to `null` so callers fall back to inline text.
+ */
+export async function loadPaperSolutions(
+  paperId: string,
+): Promise<Record<string, QuestionSolution> | null> {
+  if (!paperId) return null;
+  const entry = HOSTED_SOLUTION_FILES[paperId];
+  if (!entry) return null;
+
+  const cached = solutionsCache.get(paperId);
+  if (cached) return cached;
+
+  try {
+    const response = await fetch(entry.solutionsPath, { cache: "force-cache" });
+    if (!response.ok) return null;
+
+    const normalized = normalizePaperSolutions(
+      (await response.json()) as unknown,
+      entry.diagramBasePath,
+    );
+    solutionsCache.set(paperId, normalized);
+    return normalized;
+  } catch {
+    return null;
+  }
+}
+
 /** Shape of `/papers/jee_main_2026_02apr_shift1.json` (authored data). */
 export interface HostedPaperJson {
   examId: string;

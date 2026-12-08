@@ -24,16 +24,31 @@ export const config = {
   api: { bodyParser: { sizeLimit: "8mb" } },
 };
 
-const MAX_PAGES = 12;
+const MAX_PAGES = 30;
 const MAX_TOTAL_BASE64 = 4_000_000; // ~3 MB of JPEG — keep under serverless body limits
 const SUBJECTS = ["Physics", "Chemistry", "Mathematics"];
 
 class HttpError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code) {
     super(message);
     this.name = "HttpError";
     this.status = status;
+    this.code = code;
   }
+}
+
+/** One PDF costs one parse; only the final request of the paper bumps it. */
+async function incrementParseQuota(admin, userId, used) {
+  const nextUsed = used + 1;
+  const { error } = await admin
+    .from("profiles")
+    .update({ pdf_parses_used: nextUsed })
+    .eq("id", userId);
+  if (error) {
+    console.error("parse-pdf: quota increment failed:", error.message);
+    return used;
+  }
+  return nextUsed;
 }
 
 async function readJsonBody(req) {
@@ -81,10 +96,10 @@ function buildPrompt({ pages, startNumber }) {
   return `You are an exam question extraction engine for JEE Main papers.
 The attached images are pages ${pages.join(", ")} of a question paper (Physics, Chemistry, Mathematics).
 
-Extract EVERY numbered question visible in these images, starting at question ${startNumber} if the number is unreadable.
+Extract EVERY numbered question visible in these images, starting at question ${startNumber} if the printed number is unreadable. A page may instead (or also) contain a standalone Answer Key table or list.
 
 Return ONLY JSON of this exact shape:
-{"questions":[{"qNum":1,"subject":"Physics","type":"mcq","chapter":"Kinematics","difficulty":"medium","statementLatex":"The value of $x$ is","options":["$1$","$2$","$3$","$4$"],"hasDiagram":false,"diagramPage":null,"correctOption":null}]}
+{"questions":[{"qNum":1,"sourceNumber":1,"subject":"Physics","type":"mcq","chapter":"Kinematics","difficulty":"medium","statementLatex":"The value of $x$ is","options":["$1$","$2$","$3$","$4$"],"hasDiagram":false,"diagramPage":null,"correctOption":null,"solution":""}],"answerKey":{"1":"B"}}
 
 Rules:
 - subject is exactly "Physics", "Chemistry" or "Mathematics".
@@ -95,7 +110,10 @@ Rules:
 - statementLatex holds the complete question text; wrap every mathematical expression in $...$ (inline) or $$...$$ (block). Escape backslashes for JSON.
 - options must contain exactly 4 strings for MCQs, with LaTeX wrapped in $...$ where needed.
 - hasDiagram is true only when the question references a figure, circuit, graph or image. diagramPage is the page number containing it.
-- correctOption must always be null. Never include answers or solutions.
+- sourceNumber is the printed question number on the page when visible (e.g. 1, 21, 30); otherwise null. Never invent it.
+- correctOption is the explicitly printed answer beside the question only (e.g. "Correct Option: D", "Ans. (2)", "Answer: 42"). Use null when no answer is printed. NEVER solve, infer or guess a question.
+- solution is the full worked "Solution:" / "Sol." block printed beneath the question, converted to clean $...$ LaTeX. Use "" when no solution is printed. NEVER invent a solution.
+- answerKey holds standalone answer-key tables/lists on the page: map each printed question number as a string to its printed answer token, e.g. {"1":"D","2":"B","21":"42"}. Use {} when the page has no answer-key table, and do not duplicate a question's inline correctOption here.
 - Do not invent questions, and skip anything cut off at a page edge.`;
 }
 
@@ -136,6 +154,13 @@ async function callGemini({ model, images, prompt }) {
     payload = {};
   }
   if (!response.ok) {
+    if (response.status === 429) {
+      throw new HttpError(
+        429,
+        "The vision model is rate-limited right now. Wait a moment and retry; no credit was used.",
+        "rate_limited",
+      );
+    }
     // Surface Google's own message verbatim so model/config errors are obvious.
     throw new HttpError(
       502,
@@ -185,6 +210,13 @@ async function callGroq({ model, images, prompt }) {
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 429) {
+      throw new HttpError(
+        429,
+        "The vision model is rate-limited right now. Wait a moment and retry; no credit was used.",
+        "rate_limited",
+      );
+    }
     throw new HttpError(
       502,
       payload?.error?.message || `Groq request failed (HTTP ${response.status}).`,
@@ -200,36 +232,40 @@ async function callGroq({ model, images, prompt }) {
 // Output normalisation — the model is untrusted input
 // ---------------------------------------------------------------------------
 
+/** Tolerates the trailing commas vision models add before `}` / `]`. */
+function parseJsonLoose(candidate) {
+  try {
+    return JSON.parse(candidate);
+  } catch {
+    try {
+      return JSON.parse(candidate.replace(/,\s*([}\]])/g, "$1"));
+    } catch {
+      return undefined;
+    }
+  }
+}
+
 function parseModelJson(text) {
   const cleaned = String(text ?? "")
     .replace(/```json/gi, "```")
     .replace(/```/g, "")
     .trim();
 
-  try {
-    return JSON.parse(cleaned);
-  } catch {
-    // Fall through to extracting the outermost object/array.
-  }
+  const whole = parseJsonLoose(cleaned);
+  if (whole !== undefined) return whole;
 
   const objectStart = cleaned.indexOf("{");
   const objectEnd = cleaned.lastIndexOf("}");
   if (objectStart !== -1 && objectEnd > objectStart) {
-    try {
-      return JSON.parse(cleaned.slice(objectStart, objectEnd + 1));
-    } catch {
-      // ignore
-    }
+    const parsed = parseJsonLoose(cleaned.slice(objectStart, objectEnd + 1));
+    if (parsed !== undefined) return parsed;
   }
 
   const arrayStart = cleaned.indexOf("[");
   const arrayEnd = cleaned.lastIndexOf("]");
   if (arrayStart !== -1 && arrayEnd > arrayStart) {
-    try {
-      return JSON.parse(cleaned.slice(arrayStart, arrayEnd + 1));
-    } catch {
-      // ignore
-    }
+    const parsed = parseJsonLoose(cleaned.slice(arrayStart, arrayEnd + 1));
+    if (parsed !== undefined) return parsed;
   }
 
   throw new HttpError(502, "Vision model returned invalid JSON.");
@@ -253,6 +289,46 @@ function normaliseDifficulty(value) {
   return "medium";
 }
 
+/** Removes a leading `(A)`, `B)`, `3.` or `Option D:` label from option text. */
+function stripOptionLabel(value) {
+  return String(value ?? "")
+    .replace(/^option\s+[A-Da-d1-4]\s*[:.)-]?\s+/i, "")
+    .replace(/^\(?([A-Da-d])[).:]\s+/, "")
+    .replace(/^([1-4])[).:]\s+/, "")
+    .trim();
+}
+
+/** `(A)` / `Option A` / `a` / `1` → A..D for MCQ; numeric strings for numerical. */
+function normaliseAnswerToken(value, type) {
+  const text = String(value ?? "").trim();
+  if (!text) return null;
+  if (type === "numerical") {
+    return /^-?\d+(?:\.\d+)?$/.test(text) ? text : null;
+  }
+  const compact = text
+    .replace(/^option\s+/i, "")
+    .replace(/[().]/g, "")
+    .trim()
+    .toUpperCase();
+  if (/^[A-D]$/.test(compact)) return compact;
+  if (/^[1-4]$/.test(compact)) return "ABCD"[Number(compact) - 1];
+  return null;
+}
+
+/** Standalone answer-key tables keyed by printed number: {"1":"D"}. */
+function normaliseAnswerKeyMap(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const result = {};
+  for (const [key, value] of Object.entries(raw)) {
+    const label = String(key ?? "").trim();
+    if (!/^\d{1,3}$/.test(label)) continue;
+    const answer = String(value ?? "").trim();
+    if (!answer) continue;
+    result[String(Number(label))] = answer;
+  }
+  return result;
+}
+
 function normaliseQuestions(raw, offset) {
   const list = Array.isArray(raw)
     ? raw
@@ -270,24 +346,31 @@ function normaliseQuestions(raw, offset) {
     const options =
       type === "mcq"
         ? Array.from({ length: 4 }, (_, index) =>
-            String(item?.options?.[index] ?? "").trim(),
+            stripOptionLabel(item?.options?.[index]),
           )
         : [];
 
     const diagramPage = Number(item?.diagramPage);
+    const sourceNumber = Number(item?.sourceNumber);
+    const solution = typeof item?.solution === "string" ? item.solution.trim() : "";
     questions.push({
       qNum: offset + questions.length + 1,
       subject: normaliseSubject(item?.subject),
       type,
       chapter: normaliseChapter(item?.chapter),
       difficulty: normaliseDifficulty(item?.difficulty),
+      sourceNumber:
+        Number.isFinite(sourceNumber) && sourceNumber > 0
+          ? Math.round(sourceNumber)
+          : null,
       statementLatex,
       options,
       hasDiagram: Boolean(item?.hasDiagram),
       diagramPage:
         Number.isFinite(diagramPage) && diagramPage > 0 ? Math.round(diagramPage) : null,
-      // The answer key always comes from the user, never the model.
-      correctOption: null,
+      // Only an explicitly printed answer is kept; blank stays null.
+      correctOption: normaliseAnswerToken(item?.correctOption, type),
+      solution,
     });
   }
 
@@ -392,9 +475,10 @@ export default async function handler(req, res) {
 
     const { admin, userId } = await authenticate(req);
     const body = await readJsonBody(req);
-    // Missing flag means first batch for older clients. Newer clients send
-    // isFirstBatch: false for every batch after the first.
-    const isFirstBatch = body?.isFirstBatch !== false;
+    // Missing flag means a single/legacy caller, which may increment. Newer
+    // clients send isFinalBatch: false for every non-final batch.
+    const isFinalBatch = body?.isFinalBatch !== false;
+    const hasPriorQuestions = body?.hasPriorQuestions === true;
 
     const { data: profile, error: profileError } = await admin
       .from("profiles")
@@ -406,11 +490,8 @@ export default async function handler(req, res) {
     if (!profile) throw new HttpError(403, "No profile exists for this account.");
 
     const isPro = profile.plan_tier === "pro";
-    if (
-      isFirstBatch &&
-      !isPro &&
-      profile.pdf_parses_used >= profile.pdf_parse_limit
-    ) {
+    // Every batch of a multi-request paper re-checks the quota.
+    if (!isPro && profile.pdf_parses_used >= profile.pdf_parse_limit) {
       return res.status(402).json({
         error: "Your free PDF extraction limit is used up. Upgrade to Pro for unlimited imports.",
         code: "pdf_limit",
@@ -434,6 +515,7 @@ export default async function handler(req, res) {
     // handles a few pages per request and saves round trips.
     const batchSize = provider === "gemini" ? 3 : 1;
     const questions = [];
+    const answerKey = {};
     let batches = 0;
 
     for (let start = 0; start < images.length; start += batchSize) {
@@ -448,42 +530,45 @@ export default async function handler(req, res) {
           ? await callGemini({ model, images: batch, prompt })
           : await callGroq({ model, images: batch, prompt });
 
-      questions.push(...normaliseQuestions(parseModelJson(text), questions.length));
+      const parsed = parseModelJson(text);
+      questions.push(...normaliseQuestions(parsed, questions.length));
+      // Standalone answer-key pages carry no statements; merge their map.
+      Object.assign(answerKey, normaliseAnswerKeyMap(parsed?.answerKey));
       batches += 1;
     }
 
-    if (questions.length === 0) {
+    // A blank tail page must not discard the earlier batches. It is only a
+    // failure when this request found neither questions nor an answer key.
+    const hasAnswerKey = Object.keys(answerKey).length > 0;
+    if (questions.length === 0 && !hasPriorQuestions && !hasAnswerKey) {
       throw new HttpError(
         422,
         "No numbered questions were detected. Try a clearer scan or a different page range.",
       );
     }
 
-    // One PDF costs one parse: only the first batch increments the counter.
-    // Later batches for the same PDF skip both the limit check and increment.
+    // Stateless atomic quota: never increment a non-final batch, and only
+    // increment after the extraction above succeeded.
     let quotaUsed = profile.pdf_parses_used;
-    if (isFirstBatch) {
-      const nextUsed = profile.pdf_parses_used + 1;
-      const { error: bumpError } = await admin
-        .from("profiles")
-        .update({ pdf_parses_used: nextUsed })
-        .eq("id", userId);
-      if (bumpError) {
-        console.error("parse-pdf: quota increment failed:", bumpError.message);
-      } else {
-        quotaUsed = nextUsed;
-      }
+    if (isFinalBatch) {
+      quotaUsed = await incrementParseQuota(
+        admin,
+        userId,
+        profile.pdf_parses_used,
+      );
     }
 
     return res.status(200).json({
       questions,
+      answerKey,
       meta: {
         pages: images.map((image) => image.page),
         provider,
         model,
         batches,
         extractedCount: questions.length,
-        isFirstBatch,
+        isFinalBatch,
+        hasPriorQuestions,
       },
       quota: {
         used: quotaUsed,
@@ -493,7 +578,16 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     if (error instanceof HttpError) {
-      return res.status(error.status).json({ error: error.message });
+      return res.status(error.status).json({
+        error: error.message,
+        ...(error.code ? { code: error.code } : {}),
+      });
+    }
+    if (error?.name === "AbortError" || error?.name === "TimeoutError") {
+      return res.status(502).json({
+        error: "The vision model timed out. Try fewer pages or retry.",
+        code: "upstream_timeout",
+      });
     }
     console.error("parse-pdf failed:", error);
     return res

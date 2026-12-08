@@ -19,6 +19,7 @@ import {
 import {
   fetchShiftBenchmark,
   getCachedBenchmark,
+  getOfficialShiftBenchmark,
   normalizeShiftKey,
   saveCachedBenchmark,
   type ShiftBenchmark,
@@ -144,13 +145,17 @@ export function ScoreTrendChart({
 
     for (const attempt of records) {
       const shiftKey = shiftKeyFor(attempt);
-      const cached = getCachedBenchmark(shiftKey);
+      // Verified 2026 tables resolve first: no cache read, no /api/fetch-p99.
+      const official = getOfficialShiftBenchmark(shiftKey, attempt.maxScore);
+      const cached = official
+        ? null
+        : getCachedBenchmark(shiftKey, attempt.maxScore);
       const stored = benchmarkFromRecord(attempt, shiftKey);
-      const benchmark = cached ?? stored;
+      const benchmark = official ?? cached ?? stored;
 
       if (benchmark) {
         nextBenchmarks[shiftKey] = benchmark;
-        if (!cached) saveCachedBenchmark(benchmark);
+        if (!official && !cached) saveCachedBenchmark(benchmark);
         applyBenchmarkToAttempts(records, shiftKey, benchmark);
         continue;
       }
@@ -259,7 +264,9 @@ export function ScoreTrendChart({
     }
   };
 
-  if (points.length === 0) return null;
+  // Only a truly empty history hides the card; a filter that matches nothing
+  // must keep the toggles reachable so the user can switch back (REQ-5.1).
+  if (attempts.length === 0) return null;
 
   const chartW = 760;
   const chartH = 300;
@@ -276,6 +283,11 @@ export function ScoreTrendChart({
       point.attempt.maxScore,
       mode,
     );
+
+  // A single attempt has no segment to draw, so plot a full-width dashed line
+  // at the shift cutoff plus its label (Task 2.19).
+  const singleBenchmarkValue =
+    points.length === 1 ? benchmarkValueOf(points[0]) : null;
 
   const rawMax = Math.max(
     100,
@@ -438,19 +450,36 @@ export function ScoreTrendChart({
             ↻
           </button>
         </span>
-        <span className="ml-auto text-twilight-faint">
+        <span className="text-twilight-faint">
           Dashed line = shift cutoff
         </span>
       </div>
 
       {points.length === 1 && (
         <p className="mt-2 text-[10px] text-twilight-muted" role="status">
-          Only one attempt so far — the dot is this paper's 99%ile target.
-          Take another test to see a trend.
+          Only one attempt so far — the dashed line shows this paper's 99%ile
+          cutoff. Take another test to see a trend.
         </p>
       )}
 
       <div className="relative mt-2">
+        {points.length === 0 ? (
+          <div
+            className={`rounded-xl border px-4 py-6 text-center ${
+              isLight
+                ? "border-[#0E74B8]/15 bg-white/70"
+                : "border-white/8 bg-white/5"
+            }`}
+          >
+            <p className="text-[11.5px] font-semibold text-twilight-ink">
+              No 300-mark full mocks attempted yet
+            </p>
+            <p className="mt-1 text-[10.5px] text-twilight-muted">
+              Switch to All Tests (%) to view custom tests.
+            </p>
+          </div>
+        ) : (
+          <>
         {hoveredPoint && (
           <div
             className={`absolute top-1 z-20 w-56 -translate-x-1/2 rounded-xl border p-2.5 text-[10px] shadow-xl ${
@@ -561,6 +590,30 @@ export function ScoreTrendChart({
             strokeLinejoin="round"
           />
 
+          {singleBenchmarkValue !== null && (
+            <g data-testid="trend-benchmark-line">
+              <line
+                x1={padL}
+                x2={chartW - padR}
+                y1={yFor(singleBenchmarkValue)}
+                y2={yFor(singleBenchmarkValue)}
+                stroke={GOLD_COLOR}
+                strokeWidth="2"
+                strokeDasharray="6 5"
+              />
+              <text
+                x={chartW - padR}
+                y={yFor(singleBenchmarkValue) - 6}
+                textAnchor="end"
+                fontSize="9"
+                fontWeight="700"
+                fill={GOLD_COLOR}
+              >
+                {`99%ile: ${singleBenchmarkValue}`}
+              </text>
+            </g>
+          )}
+
           {benchmarkSegments.map((benchmarkSegment) => {
             const path = benchmarkSegment
               .map(
@@ -653,6 +706,8 @@ export function ScoreTrendChart({
             );
           })}
         </svg>
+          </>
+        )}
       </div>
 
       {error && (

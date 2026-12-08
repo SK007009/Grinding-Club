@@ -692,3 +692,55 @@ describe("canonical NTA section order — Mathematics → Physics → Chemistry"
     expect(rowLabels).toEqual(CANONICAL_TABS);
   });
 });
+
+describe("active palette tile + white exam canvas (Task 1.18)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("marks the current tile with aria-current=step and a muted shape, never a ring", async () => {
+    renderRunner();
+    await screen.findByRole("button", { name: "Submit" });
+
+    const current = document.querySelector(
+      'button[aria-current="step"]',
+    ) as HTMLButtonElement | null;
+    expect(current).not.toBeNull();
+
+    const className = current?.className ?? "";
+    expect(className).not.toMatch(/amber|orange|ring-|rounded-full/);
+    expect(className).not.toContain("ring-offset");
+    expect(current?.getAttribute("style") ?? "").not.toMatch(/ring|box-shadow|outline/);
+
+    const mutedShape = current?.querySelector(".palette-active-muted") as HTMLElement | null;
+    expect(mutedShape).not.toBeNull();
+    expect(mutedShape?.getAttribute("style") ?? "").toContain("saturate(0.45)");
+
+    // Only the current tile is muted.
+    const mutedShapes = document.querySelectorAll(".palette-active-muted");
+    expect(mutedShapes).toHaveLength(1);
+  });
+
+  it("paints the exam shell, workspace columns and palette container pure white", async () => {
+    const view = renderRunner();
+    await screen.findByRole("button", { name: "Submit" });
+
+    const shell = view.container.firstElementChild as HTMLElement;
+    expect(shell.className).toContain("bg-white");
+    expect(shell.className).not.toContain("bg-[#F6F8FA]");
+
+    const palette = screen.getByText("Choose a Question").closest("aside") as HTMLElement;
+    const paletteColumn = palette.parentElement as HTMLElement;
+    const workspace = paletteColumn.parentElement as HTMLElement;
+    const main = screen.getByText(/Question Type:/).closest("main") as HTMLElement;
+
+    for (const container of [paletteColumn, workspace, main]) {
+      expect(container.className).toContain("bg-white");
+      expect(container.className).not.toMatch(/bg-slate-50|bg-gray-50|bg-gray-100|bg-\[#F6F8FA\]/);
+    }
+  });
+});

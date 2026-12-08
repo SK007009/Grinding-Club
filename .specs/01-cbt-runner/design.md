@@ -374,3 +374,29 @@ There is **no `finally`**. On success `submittingRef.current` stays `true` and `
 - Add optional `questionNumber?: number` to `Question` in `src/types.ts`, and map it from the hosted JSON's `questionNumber` in `src/lib/hostedPapers.ts` (the JSON already carries one per question and `mapHostedPaper` already sorts by it).
 - Add pure `globalQuestionNumbers(questions: Question[]): Map<string, number>` to `src/lib/sections.ts`: it prefers `question.questionNumber` and falls back to `index + 1` over the section-ordered list, so bundled/custom PDFs and `samplePyq.json` (which carry no numbers) still number from 1..N.
 - Render `Question No. {numbers.get(currentQuestion.id)}` and delete the redundant `#q{localIndex + 1}` badge. The number is the **global** 1..N position in `orderedQuestions`, matching the Analysis heatmap `Q1`–`Q75` and staying 1-to-1 with `QuestionMetric.questionNumber` even when section tabs reorder subjects.
+
+## 6. Task 1.18 — muted active palette tile + pure white canvas
+
+`QuestionPalette.tsx` deletes the orange circle entirely: the active button is
+the plain `h-9 w-9` wrapper with `aria-current="step"` (no `rounded-full`, no
+`ring-2 ring-[#FF9800] ring-offset-2`), and `StatusShape` gains `muted` so the
+badge shape itself gets `.palette-active-muted` plus
+`filter: saturate(0.45) brightness(0.88)` (merged with the shape's own
+`clipPath`). Only the current tile is muted.
+
+`TestRunner.tsx` switches every page-level canvas from `bg-[#F6F8FA]` to
+`bg-white` (loading, error, no-questions and no-paper screens plus the exam
+shell) and adds `bg-white` to the workspace wrapper, `<main>` and the palette
+column. `.nta-exam-scope` already sets `background-color: #ffffff`, so the CSS
+isolation file is untouched. The palette card keeps its authentic NTA blue tint;
+the white column behind it removes every grey strip around and below the card.
+
+### 6.1 Test matrix
+
+| Requirement | Test file | Test case |
+| --- | --- | --- |
+| REQ-4.10 | `src/components/cbt/TestRunner.test.tsx` | exactly one `button[aria-current="step"]`; its classes contain no `amber`/`orange`/`ring-`/`ring-offset`/`rounded-full`, its inline style contains no ring/outline/box-shadow, and its badge carries `.palette-active-muted` with `saturate(0.45)` |
+| REQ-4.11 | `src/components/cbt/TestRunner.test.tsx` | the exam shell, workspace wrapper, `<main>` and palette column all carry `bg-white` and none carries `bg-[#F6F8FA]`/`bg-slate-50`/`bg-gray-50`/`bg-gray-100` |
+
+No route, component or dependency is added; `index.css` and `.nta-exam-scope`
+are unchanged.

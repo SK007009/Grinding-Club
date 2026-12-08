@@ -66,6 +66,8 @@ export interface PaperSection {
 export interface Paper {
   paperId: string;
   title: string;
+  /** Explicit provenance; `pdf-…` ids imply custom for older records. */
+  source?: "pyq" | "custom";
   /** One chunk of a PYQ bank, hosted as static JSON on R2/CDN. */
   durationMinutes: number;
   marking: PaperMarking;

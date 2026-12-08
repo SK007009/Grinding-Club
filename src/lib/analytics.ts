@@ -179,6 +179,21 @@ export function percentOrZero(part: number, total: number): number {
 }
 
 /**
+ * Exact per-question duration for a heatmap tile. Sub-minute times keep their
+ * seconds (`42s`) instead of flooring to `0m`; whole minutes drop the `0s`.
+ */
+export function formatTileDuration(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0s";
+
+  const total = Math.round(seconds);
+  if (total < 60) return `${total}s`;
+
+  const minutes = Math.floor(total / 60);
+  const remainder = total % 60;
+  return remainder === 0 ? `${minutes}m` : `${minutes}m ${remainder}s`;
+}
+
+/**
  * The hero's positive / lost marks come from the earned marks themselves, not
  * from `paper.marking.correct × correctCount`, so a custom PDF whose marking
  * is not literally +4/-1 can never drift from the score (REQ-2.2). `ScoreSplit`

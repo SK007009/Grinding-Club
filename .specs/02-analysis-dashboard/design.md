@@ -63,6 +63,19 @@ Every line number below was read from the current file, not from a previous doc.
 | 5.3 Custom PDF / failed fetch → `Math.round(maxScore * 0.63)` labelled `Estimated` | **PASS** | Server `isOfficialJeeShift` (`api/fetch-p99.js:106-125`) → `estimateResponse` (`:77-89`, `Math.round((maxScore \|\| 300) * 0.63)`, `isEstimated: true`), also on lookup failure (`:297`); badge `Estimated` in the tooltip (`ScoreTrendChart.tsx:400-410`); errors never unhandled (`:164-186`). | — |
 | 5.4 `p99` bounds `100..280` (300-mark), cache-before-Gemini unless `forceRefresh`, no server secrets | **PARTIAL** | Server bound `Math.min(280, Math.max(100, maxScore \|\| 300))` with `p99 < 100 \|\| p99 > upperBound` → reject (`api/fetch-p99.js:214-215`); `shift_benchmarks` read first and `forceRefresh` bypasses it (`:260-283`); upsert only on a grounded hit (`:301-315`); `GEMINI_API_KEY` read only server-side (`:150-152`). Cached rows are served without re-clamping (`cachedResponse`, `:60-72`). | Client `fetchShiftBenchmark` (`benchmarks.ts:196-260`) accepts **any** positive `p99` (`:229-232`) and overwrites the local cache, so a stale/corrupt Supabase row (or a custom-PDF `maxScore`) can paint an out-of-range dashed line; no band guard on the client or on cached rows. Fix target = **proportional** band (design §3.2): `[100, 280]` is the `maxScore === 300` shape only; every other paper scales, so a 100-mark PDF accepts `33..94` and the `0.63 × maxScore` estimate always passes. |
 
+#### REQ-5.1 empty-filter state (Task 2.18)
+
+`return null` is reserved for `attempts.length === 0`. When `points.length === 0`
+after filtering (for example `Full Mocks (300)` while every attempt is a
+100-mark custom PDF), the card wrapper, title and both toggle pairs stay
+mounted and interactive, and the plot area renders:
+
+> No 300-mark full mocks attempted yet. Switch to All Tests (%) to view custom tests.
+
+The empty box uses the same `isLight` tokens as the rest of the card, and the
+toggles only set `mode`/`range`, so switching back to `All Tests (%)` re-plots
+immediately with no reload.
+
 ### REQ-6 — Time Analysis & stamina suite
 
 | # | Verdict | Evidence | Gap |
@@ -84,6 +97,51 @@ Every line number below was read from the current file, not from a previous doc.
 | --- | --- | --- | --- |
 | 8.1 Previous answer, key and solution hidden until submit/Reveal (inline tab **and** route) | **PASS** | Route: `FreshSolve.revealed` (`ReattemptMode.tsx:53-60`) gates the answer field, `Check Answer`/`Skip / Reveal` (`:516-540`), comparison block and solution (`:600-700`); stopwatch stops on reveal (`:186-199`). Inline `ReattemptTab` (`AnalysisDashboard.tsx:921-965`) is a CTA only — it renders no question text, so nothing leaks. | — |
 | 8.2 After reveal: Original vs New, error tag, `+ Add to Revision Notebook`, persisted through `attempts.ts` + `mistakesStore.ts` | **PARTIAL** | Route: Original/Clean cards (`ReattemptMode.tsx:605-660`), five error tags (`:34-40`, `:665-700`), `+ Add to Revision Notebook` (`:352-360`) → `addToRevisionNotebook` (`mistakesStore.ts:236-247`), progress persisted with `updateAttemptRecord` (`ReattemptMode.tsx:240-318`) + `recordReattemptOutcome`. `ErrorTagSelector` in `SolutionsTab` (`AnalysisDashboard.tsx:1218-1266`) only calls local `setActive` — never `updateMistake`. | Solutions-tab error tags are cosmetic (not persisted); `ReattemptMode` never restores `notebookIds` (state `{}` at `:79`, set only on click at `:358`), so an already-tagged question still shows the add button, and resume does not reflect the saved notebook flag. |
+#### REQ-8.3 extension — External Solutions JSON & screenshot diagrams
+
+Hosted PYQ papers may ship a solutions sidecar; it is optional by design.
+
+```ts
+/* src/lib/hostedPapers.ts */
+export interface HostedSolutionsEntry {
+  solutionsPath: string;      // "/papers/solutions/<shift>.json"
+  diagramBasePath?: string;   // "/diagrams/<shift>"
+}
+export const HOSTED_SOLUTION_FILES: Record<string, HostedSolutionsEntry>;
+
+export interface QuestionSolution {
+  solution: string;
+  solutionDiagrams: string[];
+  keyConcept?: string;
+}
+
+/** Root-relative `/diagrams/...`; bare filenames get `diagramBasePath`; "" rejected. */
+export function normalizeSolutionDiagramPath(ref: string, diagramBasePath?: string): string;
+
+/** Keyed map (`{solutions:{id:…}}`) or array (`{solutions:[…]}` / `{questions:[…]}`); never throws. */
+export function normalizePaperSolutions(raw: unknown, fallbackDiagramBase?: string): Record<string, QuestionSolution>;
+
+/** `question.id` → `String(question.questionNumber)` → inline `question.solution` (no diagrams). */
+export function resolveQuestionSolution(
+  map: Record<string, QuestionSolution> | null | undefined,
+  question: Pick<Question, "id" | "questionNumber" | "solution">,
+): QuestionSolution;
+
+/** In-memory cached fetch; 404/network failure → `null`, never throws. */
+export function loadPaperSolutions(paperId: string): Promise<Record<string, QuestionSolution> | null>;
+```
+
+- `normalizePaperSolutions` accepts `solutionDiagrams`, `diagramRefs` and a single
+  `diagramRef`, plus string-only entries; unknown shapes are skipped.
+- The CBT runner never imports the solutions path, and attempts never persist
+  it: only `paperId` reaches the analysis routes, which lazy-load on demand.
+- `ReattemptMode` may prefetch after the paper resolves but renders resolved
+  text/diagrams only inside the `solved.revealed` branch (REQ-8.1 preserved).
+- A missing file (sample paper, custom PDF, unpublished shift) returns `null`
+  and the UI uses the inline solution exactly as before.
+
+| # | Verdict | Evidence | Gap |
+| --- | --- | --- | --- |
 | 8.3 Solutions filters, safe KaTeX, Markdown tables, question + option `diagramRef`, never raw `q.id` | **PARTIAL** | Filters `All/Correct/Incorrect/Unattempted/Bookmarked` + subject select (`AnalysisDashboard.tsx:1000-1055`), pagination (`:1057-1069`); KaTeX `throwOnError: false` (`tex.tsx:9-13`); question diagram `<img>` (`:1098-1110`), option diagram `<img src={option.diagramRef}>` (`:1150-1165`, same in `ReattemptMode.tsx:540-560`); labels use `row.number` (`:1094`, `Q${row.number}`). | **No Markdown rendering exists**: `MathText` renders KaTeX + plain text only (`tex.tsx:1-40`), so `| … |` tables inside a solution print as raw pipes. |
 
 ### REQ-9 — Theme fidelity & brand compliance
@@ -292,6 +350,7 @@ Existing files edited (no new page, route, component or lib module — rules §1
 
 | File | Change | Tasks |
 | --- | --- | --- |
+| `src/lib/hostedPapers.ts` | `HOSTED_SOLUTION_FILES`, `QuestionSolution`, `normalizeSolutionDiagramPath`, `normalizePaperSolutions`, `resolveQuestionSolution`, `loadPaperSolutions` (lazy, cached, 404 → null) | 2.17 |
 | `src/lib/analytics.ts` | `parseTabId`/`DASHBOARD_TAB_IDS`, `percentOrZero`, `scoreSplit`/`analysisScoreIdentityHolds`, `classifyTiming`/`timingRows`/`IDEAL_SECONDS`/`TIMING_CATEGORIES` (moved out of `BentoCharts`), `intervalRows` (time **and** marks merged), `painfulSwing`, `solutionBlocks` (math-span aware), `trendSeries`/`defaultTrendMode`/`trendValue`/`trendMax`/`trendBenchmarkValue`/`trendWindow`; `buildAnalysis` gains `scoreSplit`/`swing`/`timing` fields | 2.1, 2.2, 2.3, 2.7, 2.8, 2.9, 2.11, 2.13 |
 | `src/lib/benchmarks.ts` | `clampP99` (proportional band), `benchmarkFromPayload`, `benchmarkFromRow`, `normalizeCachedBenchmark`; `fetchShiftBenchmark` and `getCachedBenchmark` delegate | 2.15 |
 | `src/lib/attempts.ts` | `parseAttemptHistory`, `normalizeAttemptRecord`, `findAttemptRecord`; `listAttemptRecords`/`getAttemptRecord` delegate | 2.4, 2.6 |
@@ -340,10 +399,20 @@ route notes) and `.specs/steering/tech.md` (new pure helpers, suite counts).
 | REQ-2.2 (G-2.2) | `src/routes/AnalysisDashboard.test.tsx` | a mixed attempt renders `Positive: +X \| Lost: -Y` from `scoreSplit`, not from `marking.correct × count` |
 | REQ-4.1 (G-4.1) | `src/routes/AnalysisDashboard.test.tsx` | Overview section toggle reads `All Present Sections`; heatmap tiles read `Q1…QN` and never `jm_` ids |
 | REQ-8.3 (G-8.3) | `src/routes/AnalysisDashboard.test.tsx` | a solution with a pipe table renders `<table>`; option `diagramRef` renders an `<img>`; no `[Diagram Option A]` text |
-| REQ-5.1 (G-5.1) | `src/components/analysis/ScoreTrendChart.test.tsx` | `All Tests (%)` rescales a 100-mark paper to the same 0–100 axis as a 300-mark paper; `Last 10` drops older attempts; clicking a dot navigates to `/analysis/:id`; a single attempt renders the fallback message + target line instead of nothing |
+| REQ-5.1 (G-5.1) | `src/components/analysis/ScoreTrendChart.test.tsx` | `All Tests (%)` rescales a 100-mark paper to the same 0–100 axis as a 300-mark paper; `Last 10` drops older attempts; clicking a dot navigates to `/analysis/:id`; a single attempt renders the fallback message + target line instead of nothing; a filtered-empty mode keeps the card/toggles mounted and shows the empty state, then replots on `All Tests (%)`; zero attempts renders nothing |
 | REQ-1.1 (G-1.1) | `src/routes/ReattemptMode.test.tsx` | with `cbt_attempts_history` seeded and `lib/attempts` mocked, the route resolves through `getAttemptRecord` (spy called) and never reads `localStorage` directly |
 | REQ-8.1 (G-8.1) | `src/routes/ReattemptMode.test.tsx` | the original answer, correct answer and solution stay absent until `Check Answer`; after reveal the original-vs-new block appears |
 | REQ-8.2 (G-8.2) | `src/routes/ReattemptMode.test.tsx` | an entry with `notebookIds: ["revision"]` starts with the button already reading `Added to Revision Notebook` |
+| REQ-8.3 external solutions (G-8.3) | `src/lib/hostedPapers.test.ts` | keyed-map and array JSON normalize; `id` lookup beats `questionNumber`; bare `q32_sol.webp` → `/diagrams/<shift>/q32_sol.webp` (already-root paths preserved, empty rejected); inline fallback; 404/network → `null`; second call is cached |
+| REQ-8.3 external solutions (G-8.3) | `src/routes/AnalysisDashboard.test.tsx` | `Solutions & Mistakes` renders loaded solution text, a Markdown table, the `keyConcept` pill and `<img src="/diagrams/…">`; `loadPaperSolutions → null` falls back to the inline solution |
+| REQ-8.1 blind gate (G-8.1) | `src/routes/ReattemptMode.test.tsx` | external solution text and diagram are absent before `Skip / Reveal` and appear after |
+| REQ-10.1 (G-10.1) | `src/lib/benchmarks.test.ts` | all 18 keys resolve exact `p99/p95/p90` (`2026-04-02-shift-1` → `175/125/95`, `2026-01-22-shift-1` → `186/129/97`, `2026-04-05-shift-1` → `190/137/103`); titles normalize; `getCachedBenchmark` returns the official row with an empty cache; `estimateShiftPercentile(175, "2026-04-02-shift-1") === 99`, exact bands, monotonic April 4 S1 (96/95.5), 0–90 and 99.9–99.99 extrapolation, `null` for unknown/non-300 |
+| REQ-10.2 (G-10.2) | `src/components/analysis/ScoreTrendChart.test.tsx` | one 2026-04-02-shift-1 attempt renders `trend-benchmark-line` at the 175 cutoff with `/api/fetch-p99` rejecting, label `99%ile: 175`, updated one-attempt copy |
+| REQ-10.3 (G-10.3) | `src/routes/AnalysisDashboard.test.tsx` | `+ Add to Revision Notebook` with `getMistake → undefined` calls the store with the question seed, flips the button to `Added to Revision Notebook`, persists the entry and stays flipped after remount |
+| REQ-10.4 (G-10.4) | `src/routes/AnalysisDashboard.test.tsx` | `Rushed Wrong` and `On-Pace Miss` rows each contain exactly one `timing-progress` bar |
+| REQ-11.1 (G-11.1) | `src/routes/AnalysisDashboard.test.tsx` | both hero articles carry `bg-gradient-to-br` (`from-blue-600` / `from-indigo-600`), the document contains no `🏆`, and the score uses `text-5xl font-extrabold sm:text-6xl` |
+| REQ-11.2/11.3 (G-11.2) | `src/routes/AnalysisDashboard.test.tsx` | 25 s productive + 25 s wasted gives `25s` in both mini-tiles and no `0m` in the gauge card; active `gauge-tick` strokes are `#10B981`, remaining are `#EF4444`, and no tick is `#38BDF8` |
+| REQ-11.4 (G-11.4) | `src/routes/AnalysisDashboard.test.tsx` | `?tab=pacing` renders no `PACING FLAGS` text |
 
 Existing suites must stay green: `scoring.test.ts` (11), `session.test.ts` (36),
 `attempts.test.ts` (9, grows), `sections.test.ts` (4),
@@ -358,6 +427,218 @@ and mock `lib/attempts`, `lib/papers`, `lib/indexedDb`, `lib/supabase`,
 and `lib/mistakesStore`; `ScoreTrendChart` mocks `lib/benchmarks` and
 `useNavigate`; no network, no IndexedDB, no timers left running
 (`vi.useRealTimers()` in `afterEach` wherever fake timers are used).
+
+---
+
+## 7. Task 2.19 — official 2026 matrix & reliability fixes
+
+### 7.1 Matrix helpers (`src/lib/benchmarks.ts`)
+
+`OFFICIAL_2026_PERCENTILE_BANDS` (16 bands: 99.9 … 90) plus
+`OFFICIAL_2026_SHIFT_MATRICES` keyed by `jee-main-2026-MM-DD-shift-N` (10
+January + 8 April shifts). `getOfficialShiftBands(keyOrTitle, maxScore = 300)`
+returns `[{percentile, marks}]` or `null` (unknown key, or `maxScore !== 300`).
+`getOfficialShiftBenchmark` projects band rows 2/10/15 to
+`p99/p95/p90`, `sourceTitle: "JEE Main 2026 Shift Matrix"`,
+`isEstimated: false`. Keys may already be canonical or a title normalized by
+`normalizeShiftKey` (`JEE Main 2026 - 2nd April Shift 1`, `January 24th Shift
+2`). `getCachedBenchmark(shiftKey, maxScore)` checks the official row first.
+
+`estimateShiftPercentile(score, keyOrTitle, maxScore)` interpolates between the
+adjacent bands; a flat/inverted pair (April 4 S1: 130 @ 96, 131 @ 95.5) keeps the
+higher band so percentiles never rise as marks fall; below the 90 row it scales
+linearly to 0, above 99.9 it tapers to 99.99. Unknown shifts return `null`, so
+`AnalysisDashboard` keeps its generic `score / maxScore` curve.
+
+### 7.2 Chart and dashboard wiring
+
+`ScoreTrendChart` effect resolution: `getOfficialShiftBenchmark` → local cache →
+record fields → `/api/fetch-p99`; official rows are neither cached nor refetched.
+With one point the SVG draws a full-width dashed `<line>` at
+`trendBenchmarkValue(...)` plus a `99%ile: <value>` label; the legend container
+keeps `flex-wrap` with no `ml-auto` hint. `AnalysisDashboard` computes the hero
+`percentile` from `estimateShiftPercentile ?? score/maxScore`, and the breakdown
+modal renders the 99.9 / 99.5 / 99 / 98 / 95 / 90 rows from
+`getOfficialShiftBands` when present.
+
+### 7.3 Revision notebook
+
+Root cause: `addToRevisionNotebook(id)` returned `null` whenever the question
+had no Mistakes Hub entry (every correctly answered question), and
+`ErrorTagSelector` ignored the returned value, so the button never changed.
+The store now accepts `RevisionNotebookSeed` and creates the entry with
+`notebookIds: [DEFAULT_REVISION_NOTEBOOK]`; `ErrorTagSelector` passes the
+question snapshot, flips to `Added to Revision Notebook` optimistically and
+reconciles with the result, and hydrates from `getMistake` on mount.
+
+### 7.4 Bento timing rows
+
+The second `h-1` time-burned track is removed, leaving one `timing-progress`
+bar per category (`count / maxCount`), with count + minutes on the right.
+
+---
+
+## 8. Task 2.20 — hero polish, gauge colours, duration format, pacing flags
+
+Hero cards (`AnalysisDashboard.tsx`) use `bg-gradient-to-br from-blue-600 via-blue-700
+to-indigo-800` (score) and `from-indigo-600 via-violet-600 to-purple-700`
+(percentile), `p-6 md:p-7`, title `text-sm font-semibold uppercase
+tracking-wider`, digits `text-5xl font-extrabold tracking-tight sm:text-6xl`,
+denominators `text-xl sm:text-2xl`, pills `text-sm px-3 py-1`, rank caption
+`text-sm`. The trophy badge (`🏆` + wrapper) is deleted.
+
+`RadialGaugeCard` (`BentoCharts.tsx`) replaces the SKY→GREEN fill with
+`hasData = mode === "productive" ? analysis.time.totalSec > 0 :
+analysis.attempted > 0`; ticks are `GREEN` when `index < activeSegments` and
+`#EF4444` otherwise, or the theme neutral when `!hasData`. Each `<line>` carries
+`data-testid="gauge-tick"` + `data-active` for the test. Mini-tiles use the new
+`formatGaugeDuration` (`0s`, `24s`, `1m 12s`, `5m`), while `formatMinutes` is
+unchanged for the other charts.
+
+The Time Analysis `analysis.pacing.flags` card is removed; the pure helper still
+returns `flags` for future use, so no analytics tests change. `TestRunner.tsx`
+and `.nta-exam-scope` are untouched.
+
+---
+
+## 9. Task 2.21 — one-time AI PYQ difficulty audit + permanent lock
+
+### 9.1 Pure helpers (`src/lib/difficulty.ts`)
+
+`PyqDifficultyAudit { paperId, locked, tags, auditedAt? }` is the frozen
+contract. `isOfficialPyqPaper` accepts `source === "pyq"` or a `jee-main-…`
+`paperId`, and rejects `source === "custom_pdf"` plus the `pdf-…` / `custom-…`
+ids minted by the upload flow (`pdfExtraction.ts:115`).
+`normalizeAuditTags(raw, validQuestionIds?)` is strict: any value outside
+`Easy | Medium | Hard`, an empty map, or (when ids are supplied) one missing
+question returns `null`, so a partial payload can never lock the UI. Unknown
+extra ids are dropped. `mergeDifficultyMaps(ai, overrides)` is
+`{ ...ai, ...overrides }`, preserving the existing `resolveDifficulty`
+precedence. `fetchPyqDifficultyAudit` serves a locally cached lock
+(`pyq_difficulty_audits_v1`) without a request and falls back to `null` on any
+failure; `runPyqDifficultyAudit` posts `{ paperId, isPyq, questions }` with the
+resolved external solution folded in, re-validates the complete tag map, then
+caches the lock. A failed/partial response throws and caches nothing.
+
+### 9.2 Serverless endpoint (`api/audit-difficulty.js`)
+
+Same Vercel handler shape, env and CORS block as `api/fetch-p99.js`, plus a
+`GET`. `GET ?paperId=` reads `pyq_difficulty_audits` and returns the frozen row
+or `{ locked: false, tags: null }`. `POST` requires `isPyq === true`, a
+`paperId` and 1–400 well-formed, uniquely identified questions; it re-reads the
+row first (idempotent `alreadyAudited: true`, no Gemini call), then audits in
+batches of 25 with `GEMINI_MODEL || "gemini-3.5-flash-lite"` and
+`responseMimeType: "application/json"`. `normalizeBatchTags` accepts an array
+or map but demands a valid tag for every id in the batch; any failure raises
+`502` before the write. The insert is
+`upsert(..., { onConflict: "paper_id", ignoreDuplicates: true })` followed by a
+re-read and `alreadyAudited: false`, so a concurrent winner is returned rather
+than overwritten. `supabase/migrations/20261207_pyq_difficulty_audits.sql`
+creates the table with RLS + a public `select` policy and no client write.
+
+### 9.3 Dashboard wiring (`src/routes/AnalysisDashboard.tsx`)
+
+`ReadyDashboard` computes `officialPyq = isOfficialPyqPaper(paper)`, loads
+`fetchPyqDifficultyAudit(paper.paperId)` on mount only for a PYQ, and feeds
+`mergeDifficultyMaps(aiAudit?.tags, overrides)` into `buildAnalysis`, so the
+Difficulty table and Painful Questions recompute as soon as a lock arrives.
+`DifficultyTab` shows the control only when `officialPyq` is true: an active
+`Tag Questions` button (label `Auditing...`, disabled, while running) that loads
+`loadPaperSolutions(paper.paperId)` first and then
+`runPyqDifficultyAudit(paper, solutions)`; on error an inline message and a
+re-enabled button. Once `aiAudit.locked` the button is permanently disabled,
+`aria-disabled`, and reads `Tags Locked` with a subtle dot indicator — never
+clickable again for that `paperId`. Custom PDFs render no control at all.
+
+### 9.4 Test matrix
+
+| Requirement | Test file | Test case |
+| --- | --- | --- |
+| REQ-12.1 | `src/lib/difficulty.test.ts` | `isOfficialPyqPaper` true for `jee-main-…` and `source: "pyq"`, false for `pdf-…` and `source: "custom_pdf"` |
+| REQ-12.3 | `src/lib/difficulty.test.ts` | `normalizeAuditTags` accepts complete valid maps, rejects invalid labels, incomplete sets and empty maps, drops unknown ids |
+| REQ-12.4 | `src/lib/difficulty.test.ts` | `mergeDifficultyMaps` prefers user overrides and fills the rest from the AI audit |
+| REQ-12.2/12.5 | `src/lib/difficulty.test.ts` | `fetchPyqDifficultyAudit` caches a locked GET (single request), reports unaudited, nulls malformed/failed; `runPyqDifficultyAudit` posts every question with its resolved solution, accepts `alreadyAudited`, throws + caches nothing on incomplete/502/network |
+| REQ-12.1 | `src/routes/AnalysisDashboard.test.tsx` | a `pdf-…` paper renders neither `Tag Questions` nor `Tags Locked` and never fetches an audit |
+| REQ-12.2/12.3/12.4 | `src/routes/AnalysisDashboard.test.tsx` | clicking `Tag Questions` calls `runPyqDifficultyAudit(paper, null)`, flips to disabled `Tags Locked`, recomputes both Easy rows as Hard, and a second click makes no call |
+| REQ-12.2/12.4 | `src/routes/AnalysisDashboard.test.tsx` | an already-audited PYQ mounts with disabled `Tags Locked`, calls `fetchPyqDifficultyAudit(paperId)`, applies the frozen tags immediately and issues zero audit POSTs |
+
+API/SQL are outside Vitest's include glob: verified by `node --check`, the
+migration review and `npm run build`.
+
+---
+
+## 10. Task 2.22 — solutions required before a permanent difficulty audit
+
+### 10.1 Coverage helper (`src/lib/difficulty.ts`)
+
+`MIN_AUDIT_SOLUTION_COVERAGE = 0.8` and `SolutionCoverage { ready, coveredCount,
+totalCount, ratio }`. `checkAuditSolutionCoverage(questions, solutionsMap?,
+minCoverage)` resolves each solution as
+`solutionsMap[q.id]?.solution ?? solutionsMap[String(q.questionNumber)]?.solution
+?? q.solution` (no circular import into `hostedPapers.ts`), counts only
+non-empty **trimmed** strings, returns `ready: false` for zero questions, and
+otherwise `ready = coveredCount / totalCount >= minCoverage` (4/5 passes exactly).
+
+### 10.2 Server gate (`api/audit-difficulty.js`)
+
+After the idempotency read (an existing audit always returns) and before
+`runAudit`, the handler counts non-empty trimmed `solution` values. A ratio
+below `0.8` returns HTTP `422`
+`{ error, coveredCount, totalCount }` — Gemini is never called and nothing is
+written, so a prompt-only paper can never acquire an irreversible lock.
+
+### 10.3 Dashboard wiring (`src/routes/AnalysisDashboard.tsx`)
+
+`ReadyDashboard` keeps `externalSolutions` + `solutionsLoading` and loads
+`loadPaperSolutions(paper.paperId)` whenever the paper is an unlocked official
+PYQ and the active tab is `difficulty` or `solutions` (the loader's module cache
+makes tab switches free). `solutionCoverage =
+checkAuditSolutionCoverage(paper.questions, externalSolutions)` drives the four
+button states, in priority order:
+
+1. `aiAudit.locked` → disabled `Tags Locked` (skip the solutions fetch entirely).
+2. `solutionsLoading` → disabled `Checking solutions...`.
+3. `!solutionCoverage.ready` → disabled `Solutions Required to Tag`, `title` and
+   a visible note `Upload solutions first (<covered>/<total> available)`.
+4. otherwise active `Tag Questions`, which posts `externalSolutions` directly
+   (no second load) and freezes to `Tags Locked` on success.
+
+### 10.4 Test matrix
+
+| Requirement | Test file | Test case |
+| --- | --- | --- |
+| REQ-13.1 | `src/lib/difficulty.test.ts` | `checkAuditSolutionCoverage([])` → not ready/0/0/0; 0/5 and 3/5 (`0.6`) not ready; 4/5 (`0.8`) ready; whitespace-only ignored; external maps keyed by `questionNumber` or `id` count; the constant is `0.8` |
+| REQ-13.2 | `src/routes/AnalysisDashboard.test.tsx` | unlocked PYQ with `loadPaperSolutions → null` renders disabled `Solutions Required to Tag`, `title` `0/2 available`, helper note, and a click makes zero `runPyqDifficultyAudit` calls; with sidecar solutions for both questions `Tag Questions` is enabled, runs the audit with that map, and freezes |
+| REQ-13.2 | `src/routes/AnalysisDashboard.test.tsx` | an already-locked PYQ renders disabled `Tags Locked` even when `loadPaperSolutions → null` |
+
+API is outside Vitest's glob: verified by `node --check`, review and build.
+
+---
+
+## 11. Task 2.23 — heatmap size, typography and exact seconds
+
+`formatTileDuration(seconds)` in `src/lib/analytics.ts` is the single
+per-question duration formatter: non-finite or `<= 0` → `0s`; round to whole
+seconds; under 60 → `Ns`; exact minutes → `Nm`; otherwise `Nm Ss` (`1m 15s`).
+`BentoCharts.tsx` delegates `formatGaugeDuration` to it (so both surfaces agree
+and `NaN` can never render as `NaNs`), while `formatMinutes` stays for the
+larger minute summaries.
+
+`QuestionHeatmap` replaces the `auto-fill minmax(58px,1fr)` grid with
+`grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5`, and every
+tile is `min-h-[68px] px-2.5 py-3 flex flex-col items-center justify-center gap-1
+rounded-xl overflow-hidden`. The `Q{n}` label is `text-sm sm:text-base font-bold
+leading-tight`; the duration is `text-xs sm:text-sm font-semibold tabular-nums
+whitespace-nowrap` and renders `formatTileDuration(row.timeSec)`. Status tones,
+the `onClick → jumpToQuestion(row.qId)` navigation and the `title` tooltip
+(now with exact seconds) are unchanged.
+
+### 11.1 Test matrix
+
+| Requirement | Test file | Test case |
+| --- | --- | --- |
+| REQ-4.1 duration | `src/lib/analytics.test.ts` | `formatTileDuration` → `0s` for `0` / `-5` / `NaN`, `7s`, `59s`, `1m`, `1m 15s`, `2m 5s`, and nearest-second rounding (`7.4 → 7s`, `59.6 → 1m`) |
+| REQ-4.1 heatmap | `src/routes/AnalysisDashboard.test.tsx` | three tiles read `42s`, `1m 15s`, `0s` (never `0m`) in both text and `title`, keep `Q1..Q3`, carry `overflow-hidden` + `min-h-[68px]`, sit in a `lg:grid-cols-10 gap-2.5` grid with `text-sm sm:text-base` labels, and clicking a tile opens `Solutions & Mistakes` focused on that question |
 
 ---
 

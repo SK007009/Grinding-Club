@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
 import {
   classifyTiming,
+  formatTileDuration,
   timingRows,
   type AnalysisQuestion,
   type AnalysisSnapshot,
@@ -10,6 +11,7 @@ import {
 
 const GREEN = "#10B981";
 const ROSE = "#F43F5E";
+const RED_GAUGE = "#EF4444";
 const AMBER = "#F59E0B";
 const SKY = "#38BDF8";
 const ORANGE = "#F97316";
@@ -18,6 +20,14 @@ const SLATE = "#64748B";
 
 export function formatMinutes(seconds: number): string {
   return `${Math.max(0, Math.round(seconds / 60))}m`;
+}
+
+/**
+ * Sub-minute aware duration for the gauge mini-tiles: `24s`, `1m 12s`, `5m`.
+ * `formatMinutes` still rounds to minutes for larger summaries.
+ */
+export function formatGaugeDuration(seconds: number): string {
+  return formatTileDuration(seconds);
 }
 
 function accuracyOf(correct: number, attempted: number): number {
@@ -377,6 +387,10 @@ export function RadialGaugeCard({ analysis }: { analysis: AnalysisSnapshot }) {
   const startAngle = 150;
   const sweep = 240;
   const activeSegments = Math.round((value / 100) * segments);
+  // Green = filled, red = remaining. Grey only when the mode has no data.
+  const hasData =
+    mode === "productive" ? analysis.time.totalSec > 0 : analysis.attempted > 0;
+  const neutralColor = isLight ? "#CBD5E1" : "#334155";
 
   return (
     <div className={cardClass(isLight)}>
@@ -420,16 +434,16 @@ export function RadialGaugeCard({ analysis }: { analysis: AnalysisSnapshot }) {
             const angle =
               ((startAngle + (index * sweep) / segments) * Math.PI) / 180;
             const active = index < activeSegments;
-            const color = active
-              ? index / segments < 0.45
-                ? SKY
-                : GREEN
-              : isLight
-                ? "#CBD5E1"
-                : "#334155";
+            const color = hasData
+              ? active
+                ? GREEN
+                : RED_GAUGE
+              : neutralColor;
             return (
               <line
                 key={index}
+                data-testid="gauge-tick"
+                data-active={active ? "true" : "false"}
                 x1={120 + Math.cos(angle) * 96}
                 y1={120 + Math.sin(angle) * 96}
                 x2={120 + Math.cos(angle) * 78}
@@ -437,7 +451,7 @@ export function RadialGaugeCard({ analysis }: { analysis: AnalysisSnapshot }) {
                 stroke={color}
                 strokeWidth="6.5"
                 strokeLinecap="round"
-                opacity={active ? 1 : 0.6}
+                opacity={hasData ? (active ? 1 : 0.85) : 0.6}
               />
             );
           })}
@@ -464,7 +478,7 @@ export function RadialGaugeCard({ analysis }: { analysis: AnalysisSnapshot }) {
             Productive Time
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-[18px] font-bold text-twilight-ink">
-            {formatMinutes(analysis.time.productiveSec)}
+            {formatGaugeDuration(analysis.time.productiveSec)}
             <span
               className="rounded-full px-1.5 py-0.5 text-[8px] font-bold"
               style={{ backgroundColor: `${GREEN}22`, color: GREEN }}
@@ -484,7 +498,7 @@ export function RadialGaugeCard({ analysis }: { analysis: AnalysisSnapshot }) {
             Wasted Time
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-[18px] font-bold text-twilight-ink">
-            {formatMinutes(analysis.time.unproductiveSec)}
+            {formatGaugeDuration(analysis.time.unproductiveSec)}
             <span
               className="rounded-full px-1.5 py-0.5 text-[8px] font-bold"
               style={{ backgroundColor: `${ROSE}22`, color: ROSE }}
@@ -535,7 +549,6 @@ export function TimingClassificationChart({
   );
 
   const maxCount = Math.max(1, ...rows.map((row) => row.count));
-  const maxMinutes = Math.max(1, ...rows.map((row) => row.minutes));
   const activeRow = rows.find((row) => row.key === active) ?? null;
 
   return (
@@ -577,20 +590,15 @@ export function TimingClassificationChart({
                   {row.label}
                 </p>
               </div>
-              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-twilight-sunken">
+              {/* One bar per category, scaled by question count (Task 2.19). */}
+              <div
+                data-testid="timing-progress"
+                className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-twilight-sunken"
+              >
                 <div
                   className="h-full rounded-full"
                   style={{
                     width: `${(row.count / maxCount) * 100}%`,
-                    backgroundColor: row.color,
-                  }}
-                />
-              </div>
-              <div className="mt-1 h-1 overflow-hidden rounded-full bg-twilight-sunken">
-                <div
-                  className="h-full rounded-full opacity-60"
-                  style={{
-                    width: `${(row.minutes / maxMinutes) * 100}%`,
                     backgroundColor: row.color,
                   }}
                 />
@@ -1162,7 +1170,7 @@ export function QuestionHeatmap({
           Click any tile to open its solution
         </span>
       </div>
-      <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(58px,1fr))] gap-2">
+      <div className="mt-3 grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
         {analysis.questions.map((row, index) => {
           const label = `Q${row.number ?? index + 1}`;
           const tone =
@@ -1181,17 +1189,17 @@ export function QuestionHeatmap({
             <button
               key={row.qId}
               type="button"
-              title={`${label} (${row.subject}) • ${formatMinutes(
+              title={`${label} (${row.subject}) • ${formatTileDuration(
                 row.timeSec,
               )} • ${row.status}`}
               onClick={() => jumpToQuestion(row.qId)}
-              className={`flex min-h-[56px] flex-col items-center justify-center overflow-hidden rounded-xl border px-1 py-1.5 text-center transition-transform hover:-translate-y-0.5 ${tone}`}
+              className={`flex min-h-[68px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border px-2.5 py-3 text-center transition-transform hover:-translate-y-0.5 ${tone}`}
             >
-              <span className="font-mono text-[11px] font-bold leading-none">
+              <span className="text-sm font-bold leading-tight sm:text-base">
                 {label}
               </span>
-              <span className="mt-1 font-mono text-[9px] leading-none opacity-60">
-                {formatMinutes(row.timeSec)}
+              <span className="whitespace-nowrap text-xs font-semibold tabular-nums opacity-70 sm:text-sm">
+                {formatTileDuration(row.timeSec)}
               </span>
             </button>
           );

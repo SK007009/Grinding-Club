@@ -7,6 +7,7 @@ import {
   analysisScoreIdentityHolds,
   buildAnalysis,
   classifyTiming,
+  formatTileDuration,
   intervalRows,
   painfulSwing,
   parseTabId,
@@ -741,5 +742,28 @@ describe("buildAnalysis — zero-question safety (REQ-2.3)", () => {
     expect(analysis.accuracy).toBe(0);
     expect(analysis.time.productivePct).toBe(0);
     expect(analysis.time.zeroPct).toBe(0);
+  });
+});
+
+/**
+ * Task 2.23 — the heatmap must show exact seconds, never floor a sub-minute
+ * question to `0m`. `formatMinutes` is still used by the larger summaries.
+ */
+describe("formatTileDuration — exact per-question durations", () => {
+  it("formats every duration class without losing seconds", () => {
+    expect(formatTileDuration(0)).toBe("0s");
+    expect(formatTileDuration(-5)).toBe("0s");
+    expect(formatTileDuration(Number.NaN)).toBe("0s");
+    expect(formatTileDuration(7)).toBe("7s");
+    expect(formatTileDuration(59)).toBe("59s");
+    expect(formatTileDuration(60)).toBe("1m");
+    expect(formatTileDuration(75)).toBe("1m 15s");
+    expect(formatTileDuration(125)).toBe("2m 5s");
+  });
+
+  it("rounds to the nearest whole second first", () => {
+    expect(formatTileDuration(7.4)).toBe("7s");
+    expect(formatTileDuration(59.6)).toBe("1m");
+    expect(formatTileDuration(60.4)).toBe("1m");
   });
 });

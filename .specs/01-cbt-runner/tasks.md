@@ -137,6 +137,14 @@ Harness status: `vitest@^3.2.7`, `jsdom`, `@testing-library/react`, `@testing-li
 - Note: test-only fixes inside the new block — `localStorage.clear()` per test (a stored `cbt_active_*` slot otherwise opened the resume screen), and `tabButtons()` selects the strip by its `title` tooltip because the instruction card's collapse toggle also starts with the same section label.
 - Covers REQ-4.2.
 
+## Task 1.18 — Remove active tile circle; muted active shape; pure white exam canvas
+
+- [x] **Test first:** `src/components/cbt/TestRunner.test.tsx` — exactly one palette tile has `aria-current="step"`; its classes carry no `amber`/`orange`/`ring-`/`ring-offset`/`rounded-full` and its inline style no ring/outline/box-shadow, while its badge carries `.palette-active-muted` + `saturate(0.45)` (and only that badge is muted); the exam shell, workspace wrapper, `<main>` and palette column all carry `bg-white` with no `bg-[#F6F8FA]` / `bg-slate-50` / `bg-gray-50` / `bg-gray-100`. Failing first: **2 failed / 17 passed** (the active tile still had the orange ring and the shell was `bg-[#F6F8FA]`).
+- [x] **Implement:** `src/components/cbt/QuestionPalette.tsx` (delete the active `ring-2 ring-[#FF9800] ring-offset-2` and `rounded-full` wrapper; `aria-current="step"`; `StatusShape` gains `muted` → `.palette-active-muted` + `filter: saturate(0.45) brightness(0.88)` merged with the shape `clipPath`); `src/components/cbt/TestRunner.tsx` (all page canvases `bg-[#F6F8FA]` → `bg-white`, plus `bg-white` on the workspace wrapper, `<main>` and palette column). `src/index.css` / `.nta-exam-scope` untouched (already `#ffffff`).
+- [x] **Verify:** `npx vitest run` → **13 files / 208 passed**; `npm run build` → **0**.
+- Covers REQ-4.10, REQ-4.11.
+- Note: the palette card keeps its NTA blue tint; only the columns behind/below it are pure white. No route, component or dependency was added.
+
 ---
 
 ## Definition of Done (per task)

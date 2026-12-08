@@ -121,19 +121,290 @@ export function normalizeShiftKey(paperTitle: string): string {
   return slugify(paperTitle);
 }
 
+/**
+ * Verified JEE Main 2026 percentile bands (Task 2.19). Every 2026 shift below
+ * reports the marks at exactly these percentiles, so the chart and the
+ * dashboard can resolve a cutoff instantly instead of calling Gemini.
+ */
+export const OFFICIAL_2026_PERCENTILE_BANDS = [
+  99.9, 99.5, 99, 98.5, 98, 97.5, 97, 96.5, 96, 95.5, 95, 94, 93, 92, 91, 90,
+] as const;
+
+/** Marks at `OFFICIAL_2026_PERCENTILE_BANDS`, shift by canonical shift key. */
+export const OFFICIAL_2026_SHIFT_MATRICES: Record<string, readonly number[]> = {
+  "jee-main-2026-01-21-shift-1": [
+    224, 189, 158, 143, 132, 125, 119, 113, 108, 104, 100, 93, 87, 82, 78, 74,
+  ],
+  "jee-main-2026-01-21-shift-2": [
+    230, 200, 174, 162, 153, 145, 139, 133, 128, 124, 121, 113, 106, 100, 95, 91,
+  ],
+  "jee-main-2026-01-22-shift-1": [
+    243, 212, 186, 173, 163, 156, 149, 143, 138, 134, 129, 121, 114, 108, 102, 97,
+  ],
+  "jee-main-2026-01-22-shift-2": [
+    219, 184, 154, 140, 130, 122, 116, 110, 105, 101, 97, 89, 83, 78, 74, 70,
+  ],
+  "jee-main-2026-01-23-shift-1": [
+    227, 193, 166, 152, 141, 134, 127, 121, 116, 112, 108, 100, 94, 88, 82, 78,
+  ],
+  "jee-main-2026-01-23-shift-2": [
+    224, 188, 158, 144, 134, 126, 120, 114, 108, 104, 100, 92, 86, 81, 76, 72,
+  ],
+  "jee-main-2026-01-24-shift-1": [
+    232, 200, 174, 160, 149, 141, 134, 128, 123, 119, 115, 107, 101, 96, 91, 87,
+  ],
+  "jee-main-2026-01-24-shift-2": [
+    236, 205, 178, 164, 154, 146, 138, 132, 127, 123, 119, 112, 105, 99, 94, 89,
+  ],
+  "jee-main-2026-01-28-shift-1": [
+    242, 213, 188, 173, 162, 154, 146, 140, 134, 130, 125, 117, 110, 104, 99, 94,
+  ],
+  "jee-main-2026-01-28-shift-2": [
+    237, 207, 180, 165, 155, 148, 140, 134, 129, 124, 119, 112, 105, 100, 95, 91,
+  ],
+  "jee-main-2026-04-02-shift-1": [
+    233, 200, 175, 161, 151, 143, 137, 132, 128, 128, 125, 117, 110, 104, 99, 95,
+  ],
+  "jee-main-2026-04-02-shift-2": [
+    221, 189, 165, 151, 141, 134, 128, 123, 119, 118, 118, 110, 104, 99, 95, 91,
+  ],
+  "jee-main-2026-04-04-shift-1": [
+    230, 199, 175, 164, 153, 146, 140, 135, 130, 131, 130, 121, 114, 108, 103, 98,
+  ],
+  "jee-main-2026-04-04-shift-2": [
+    229, 198, 174, 161, 151, 144, 138, 132, 128, 124, 124, 116, 109, 104, 99, 95,
+  ],
+  "jee-main-2026-04-05-shift-1": [
+    252, 218, 190, 175, 165, 156, 149, 143, 138, 137, 137, 128, 121, 114, 108, 103,
+  ],
+  "jee-main-2026-04-05-shift-2": [
+    231, 200, 175, 161, 151, 143, 137, 132, 128, 128, 125, 117, 110, 104, 99, 95,
+  ],
+  "jee-main-2026-04-06-shift-1": [
+    218, 184, 160, 146, 136, 129, 123, 118, 113, 105, 105, 97, 91, 87, 83, 80,
+  ],
+  "jee-main-2026-04-06-shift-2": [
+    241, 209, 183, 168, 158, 150, 144, 138, 134, 131, 131, 122, 115, 109, 104, 99,
+  ],
+};
+
+const OFFICIAL_2026_SOURCE_TITLE = "JEE Main 2026 Shift Matrix";
+
+function officialShiftKey(value: string): string | null {
+  const text = String(value ?? "").trim();
+  if (!text) return null;
+  const direct = text.toLowerCase();
+  if (direct in OFFICIAL_2026_SHIFT_MATRICES) return direct;
+  const normalized = normalizeShiftKey(text);
+  return normalized in OFFICIAL_2026_SHIFT_MATRICES ? normalized : null;
+}
+
+/**
+ * The matrix is a 300-mark full-mock table; custom papers keep their own
+ * proportional estimate. Exposed so the dashboard can render the band table.
+ */
+export function getOfficialShiftBands(
+  shiftKeyOrTitle: string,
+  maxScore = 300,
+): Array<{ percentile: number; marks: number }> | null {
+  if (maxScore !== 300) return null;
+  const key = officialShiftKey(shiftKeyOrTitle);
+  if (!key) return null;
+  const marks = OFFICIAL_2026_SHIFT_MATRICES[key];
+  return OFFICIAL_2026_PERCENTILE_BANDS.map((percentile, index) => ({
+    percentile,
+    marks: marks[index],
+  }));
+}
+
+/**
+ * Verified 2026 benchmark, resolved before any cache or network lookup. A
+ * non-300-mark paper returns null so the existing estimate path still runs.
+ */
+export function getOfficialShiftBenchmark(
+  shiftKeyOrTitle: string,
+  maxScore = 300,
+): ShiftBenchmark | null {
+  const bands = getOfficialShiftBands(shiftKeyOrTitle, maxScore);
+  if (!bands) return null;
+
+  const key = officialShiftKey(shiftKeyOrTitle);
+  if (!key) return null;
+
+  return {
+    shiftKey: key,
+    p99Score: bands[2].marks,
+    p95Score: bands[10].marks,
+    p90Score: bands[15].marks,
+    sourceTitle: OFFICIAL_2026_SOURCE_TITLE,
+    sourceUrl: null,
+    isEstimated: false,
+    cached: false,
+  };
+}
+
+/**
+ * Exact / interpolated percentile for a known 2026 shift. `null` means the
+ * shift is unknown, so callers keep the generic score/maxScore curve.
+ *
+ * Non-monotonic official rows (e.g. April 4 Shift 1 reports 96 at 130 and 95.5
+ * at 131) never produce a backward jump: the flat/inverted pair keeps the
+ * higher percentile. Below the 90%ile row the curve extrapolates linearly to
+ * 0, above 99.9 it tapers to 99.99 over the remaining marks.
+ */
+export function estimateShiftPercentile(
+  score: number,
+  shiftKeyOrTitle: string,
+  maxScore = 300,
+): number | null {
+  if (!Number.isFinite(score) || score < 0) return null;
+  const bands = getOfficialShiftBands(shiftKeyOrTitle, maxScore);
+  if (!bands) return null;
+
+  const round2 = (value: number) => Math.round(value * 100) / 100;
+  const top = bands[0];
+  const last = bands[bands.length - 1];
+
+  if (score >= top.marks) {
+    const headroom = Math.max(1, 300 - top.marks);
+    const bump = Math.min(0.09, ((score - top.marks) / headroom) * 0.09);
+    return round2(top.percentile + bump);
+  }
+  if (score <= last.marks) {
+    return round2(Math.max(0, (score / Math.max(1, last.marks)) * last.percentile));
+  }
+
+  for (let index = 0; index < bands.length - 1; index += 1) {
+    const high = bands[index];
+    const low = bands[index + 1];
+    if (score > high.marks) continue;
+
+    // Flat or inverted adjacent rows: never jump backward to the lower band.
+    if (low.marks >= high.marks) return high.percentile;
+    if (score >= low.marks) {
+      const t = (high.marks - score) / (high.marks - low.marks);
+      const percentile =
+        high.percentile - t * (high.percentile - low.percentile);
+      return round2(
+        Math.min(high.percentile, Math.max(low.percentile, percentile)),
+      );
+    }
+  }
+
+  return last.percentile;
+}
+
 function integerOrNull(value: unknown): number | null {
   if (value === null || value === undefined || value === "") return null;
   const number = Number(value);
   return Number.isFinite(number) ? Math.round(number) : null;
 }
 
-function isStoredBenchmark(value: unknown): value is Partial<ShiftBenchmark> {
-  const row = value as Partial<ShiftBenchmark> | null;
-  return Boolean(
-    row &&
-      typeof row.p99Score === "number" &&
-      Number.isFinite(row.p99Score),
+/**
+ * Bounds for a source-reported 99%ile (REQ-5.4). A 300-mark mock keeps the
+ * literal [100, 280] band; every other paper scales the same band, so a
+ * 100-mark custom PDF accepts 60 instead of treating it as "below 100".
+ * Mirrored by `api/fetch-p99.js` so cached rows are re-clamped the same way.
+ */
+export function clampP99(score: number, maxScore: number): number | null {
+  if (!Number.isFinite(score) || !Number.isFinite(maxScore) || maxScore <= 0) {
+    return null;
+  }
+
+  const rounded = Math.round(score);
+  const low =
+    maxScore === 300 ? 100 : Math.max(1, Math.round(maxScore * 0.33));
+  const high =
+    maxScore === 300
+      ? 280
+      : Math.min(maxScore, Math.round(maxScore * 0.94));
+
+  return rounded < low || rounded > high ? null : rounded;
+}
+
+function textOrNull(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+/** A p95/p90 is only useful when it sits below the reported 99%ile. */
+function lowerPercentile(value: unknown, p99Score: number): number | null {
+  const score = integerOrNull(value);
+  return score !== null && score <= p99Score ? score : null;
+}
+
+/**
+ * Validates a server payload into a benchmark, throwing when the reported
+ * 99%ile is missing, non-positive or outside the paper's band.
+ */
+export function benchmarkFromPayload(
+  payload: FetchP99Response,
+  maxScore: number,
+  shiftKey: string,
+): ShiftBenchmark {
+  const p99Score = clampP99(integerOrNull(payload.p99Score) ?? Number.NaN, maxScore);
+  if (p99Score === null) {
+    throw new Error(
+      "The benchmark response did not include a valid, in-band score.",
+    );
+  }
+
+  return {
+    shiftKey,
+    p99Score,
+    p95Score: lowerPercentile(payload.p95Score, p99Score),
+    p90Score: lowerPercentile(payload.p90Score, p99Score),
+    sourceTitle: textOrNull(payload.sourceTitle),
+    sourceUrl: textOrNull(payload.sourceUrl),
+    isEstimated: Boolean(payload.isEstimated),
+    cached: Boolean(payload.cached),
+  };
+}
+
+/** A cached Supabase row, re-clamped against the paper that asked for it. */
+export function benchmarkFromRow(
+  row: Record<string, unknown>,
+  maxScore: number,
+  shiftKey: string,
+): ShiftBenchmark | null {
+  const p99Score = clampP99(
+    integerOrNull(row.p99_score) ?? Number.NaN,
+    maxScore,
   );
+  if (p99Score === null) return null;
+
+  return {
+    shiftKey,
+    p99Score,
+    p95Score: lowerPercentile(row.p95_score, p99Score),
+    p90Score: lowerPercentile(row.p90_score, p99Score),
+    sourceTitle: textOrNull(row.source_title),
+    sourceUrl: textOrNull(row.source_url),
+    isEstimated: Boolean(row.is_estimated),
+    cached: true,
+  };
+}
+
+/** Validates one stored cache entry (shape only: the row already has a paper). */
+export function normalizeCachedBenchmark(
+  value: unknown,
+  shiftKey: string,
+): ShiftBenchmark | null {
+  const row = value as Partial<ShiftBenchmark> | null;
+  if (!row || typeof row !== "object") return null;
+
+  const p99Score = integerOrNull(row.p99Score);
+  if (p99Score === null || p99Score <= 0) return null;
+
+  return {
+    shiftKey,
+    p99Score,
+    p95Score: lowerPercentile(row.p95Score, p99Score),
+    p90Score: lowerPercentile(row.p90Score, p99Score),
+    sourceTitle: textOrNull(row.sourceTitle),
+    sourceUrl: textOrNull(row.sourceUrl),
+    isEstimated: Boolean(row.isEstimated),
+    cached: true,
+  };
 }
 
 function readCache(): Record<string, ShiftBenchmark> {
@@ -152,18 +423,8 @@ function readCache(): Record<string, ShiftBenchmark> {
     for (const [key, value] of Object.entries(
       parsed as Record<string, unknown>,
     )) {
-      if (!isStoredBenchmark(value)) continue;
-      cache[key] = {
-        shiftKey: key,
-        p99Score: Math.round(value.p99Score as number),
-        p95Score: integerOrNull(value.p95Score),
-        p90Score: integerOrNull(value.p90Score),
-        sourceTitle:
-          typeof value.sourceTitle === "string" ? value.sourceTitle : null,
-        sourceUrl: typeof value.sourceUrl === "string" ? value.sourceUrl : null,
-        isEstimated: Boolean(value.isEstimated),
-        cached: true,
-      };
+      const normalized = normalizeCachedBenchmark(value, key);
+      if (normalized) cache[key] = normalized;
     }
 
     return cache;
@@ -174,8 +435,9 @@ function readCache(): Record<string, ShiftBenchmark> {
 
 export function getCachedBenchmark(
   shiftKey: string,
+  maxScore = 300,
 ): ShiftBenchmark | null {
-  return readCache()[shiftKey] ?? null;
+  return getOfficialShiftBenchmark(shiftKey, maxScore) ?? readCache()[shiftKey] ?? null;
 }
 
 export function saveCachedBenchmark(benchmark: ShiftBenchmark): void {
@@ -220,27 +482,7 @@ export function fetchShiftBenchmark({
       );
     }
 
-    const p99Score = integerOrNull(payload.p99Score);
-    if (p99Score === null || p99Score <= 0) {
-      throw new Error("The benchmark response did not include a valid score.");
-    }
-
-    const benchmark: ShiftBenchmark = {
-      shiftKey,
-      p99Score,
-      p95Score: integerOrNull(payload.p95Score),
-      p90Score: integerOrNull(payload.p90Score),
-      sourceTitle:
-        typeof payload.sourceTitle === "string" && payload.sourceTitle.trim()
-          ? payload.sourceTitle.trim()
-          : null,
-      sourceUrl:
-        typeof payload.sourceUrl === "string" && payload.sourceUrl.trim()
-          ? payload.sourceUrl.trim()
-          : null,
-      isEstimated: Boolean(payload.isEstimated),
-      cached: Boolean(payload.cached),
-    };
+    const benchmark = benchmarkFromPayload(payload, maxScore, shiftKey);
 
     saveCachedBenchmark(benchmark);
     return benchmark;

@@ -39,10 +39,13 @@ const SHAPES: Record<
 function StatusShape({
   status,
   size = "sm",
+  muted = false,
   children,
 }: {
   status: QuestionStatus;
   size?: "sm" | "lg";
+  /** Current-question tint: the shape itself dims, with no ring or circle. */
+  muted?: boolean;
   children?: ReactNode;
 }) {
   const shape = SHAPES[status];
@@ -52,8 +55,15 @@ function StatusShape({
       <span
         className={`inline-flex items-center justify-center ${shape.className} ${
           size === "sm" ? "h-4 w-4" : "h-8 w-8 text-[11.5px] font-semibold"
-        }`}
-        style={shape.style}
+        } ${muted ? "palette-active-muted" : ""}`}
+        style={
+          muted
+            ? {
+                ...shape.style,
+                filter: "saturate(0.45) brightness(0.88)",
+              }
+            : shape.style
+        }
       >
         {children}
       </span>
@@ -168,12 +178,10 @@ export function QuestionPalette({
                   type="button"
                   onClick={() => onJump(section.startIndex + index)}
                   aria-label={`Question ${index + 1}: ${STATUS_META[status].label}`}
-                  aria-current={isCurrent ? "true" : undefined}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:-translate-y-px ${
-                    isCurrent ? "ring-2 ring-[#FF9800] ring-offset-2 ring-offset-[#E6F3FA]" : ""
-                  }`}
+                  aria-current={isCurrent ? "step" : undefined}
+                  className="flex h-9 w-9 items-center justify-center transition-transform hover:-translate-y-px"
                 >
-                  <StatusShape status={status} size="lg">
+                  <StatusShape status={status} size="lg" muted={isCurrent}>
                     {index + 1}
                   </StatusShape>
                 </button>

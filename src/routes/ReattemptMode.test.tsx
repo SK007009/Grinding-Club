@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import type { AttemptRecord } from "../lib/attempts";
 import { buildAttemptRecord } from "../lib/attempts";
@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   recordReattemptOutcome: vi.fn(),
   addToRevisionNotebook: vi.fn(),
   getMistake: vi.fn(),
+  loadPaperSolutions: vi.fn(),
 }));
 
 vi.mock("../lib/attempts", async (importOriginal) => {
@@ -45,6 +46,11 @@ vi.mock("../lib/mistakesStore", () => ({
   recordReattemptOutcome: mocks.recordReattemptOutcome,
   getMistake: mocks.getMistake,
 }));
+
+vi.mock("../lib/hostedPapers", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../lib/hostedPapers")>();
+  return { ...actual, loadPaperSolutions: mocks.loadPaperSolutions };
+});
 
 vi.mock("../lib/tex", () => ({
   MathText: ({ text }: { text: string }) => <>{text}</>,
@@ -149,6 +155,8 @@ describe("ReattemptMode — attempt hydration (REQ-1.1)", () => {
     mocks.addToRevisionNotebook.mockResolvedValue(null);
     mocks.getMistake.mockReset();
     mocks.getMistake.mockResolvedValue(undefined);
+    mocks.loadPaperSolutions.mockReset();
+    mocks.loadPaperSolutions.mockResolvedValue(null);
   });
 
   afterEach(() => {
@@ -172,6 +180,34 @@ describe("ReattemptMode — attempt hydration (REQ-1.1)", () => {
     expect(
       getItem.mock.calls.filter(([key]) => key === "cbt_attempts_history"),
     ).toHaveLength(0);
+  });
+
+  it("keeps the external solution hidden until Reveal, then shows text and diagram", async () => {
+    const paper = makePaper();
+    const attempt = makeAttempt(paper);
+    mocks.getAttemptRecord.mockReturnValue(attempt);
+    mocks.getPaperById.mockReturnValue(paper);
+    mocks.loadPaperSolutions.mockResolvedValue({
+      q1: {
+        solution: "External reattempt solution",
+        solutionDiagrams: ["/diagrams/2026-04-02-s1/q1_sol.webp"],
+      },
+    });
+
+    renderAt(`/analysis/${attempt.attemptId}/reattempt`);
+
+    expect(await screen.findByText("JEE Main 2026 - Test A")).toBeTruthy();
+    expect(screen.queryByText(/External reattempt solution/)).toBeNull();
+    expect(
+      document.querySelector('img[src="/diagrams/2026-04-02-s1/q1_sol.webp"]'),
+    ).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Skip / Reveal" }));
+
+    expect(await screen.findByText(/External reattempt solution/)).toBeTruthy();
+    expect(
+      document.querySelector('img[src="/diagrams/2026-04-02-s1/q1_sol.webp"]'),
+    ).not.toBeNull();
   });
 
   it("restores a saved revision-notebook flag as disabled", async () => {

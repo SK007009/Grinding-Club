@@ -18,6 +18,7 @@ const SERVER_ENV_KEYS = [
 const API_ROUTES: Record<string, string> = {
   "/api/parse-pdf": "parse-pdf.js",
   "/api/fetch-p99": "fetch-p99.js",
+  "/api/audit-difficulty": "audit-difficulty.js",
 };
 
 /**
