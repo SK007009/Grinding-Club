@@ -1467,7 +1467,12 @@ function SolutionCard({
         )}
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <ErrorTagSelector question={question} attempt={attempt} />
+          <ErrorTagSelector
+            question={question}
+            attempt={attempt}
+            questionNumber={row.number}
+            solution={resolved.solution}
+          />
           <Link
             to="/mistakes"
             className="cbt-btn-secondary px-3 py-1.5 text-[11.5px]"
@@ -1551,9 +1556,13 @@ function SolutionCard({
 function ErrorTagSelector({
   question,
   attempt,
+  questionNumber,
+  solution,
 }: {
   question: Question;
   attempt: AttemptRecord;
+  questionNumber: number;
+  solution: string;
 }) {
   const tags: MistakeErrorTag[] = [
     "Conceptual Gap",
@@ -1606,6 +1615,8 @@ function ErrorTagSelector({
         options: Array.isArray(question.options) ? question.options : [],
         correctAnswer: question.correctAnswer,
         diagramRef: question.diagram?.src ?? null,
+        questionNumber,
+        solution,
       },
     })
       .then((entry) => setInNotebook(Boolean(entry)))

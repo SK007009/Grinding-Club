@@ -14,6 +14,7 @@
  *   SUPABASE_SERVICE_ROLE_KEY
  *   VISION_PROVIDER=gemini|groq
  *   GEMINI_API_KEY / GEMINI_MODEL
+ *   GEMINI_FALLBACK_MODELS (optional comma-separated Gemini chain)
  *   GROQ_API_KEY   / GROQ_VISION_MODEL
  */
 import { createClient } from "@supabase/supabase-js";
@@ -88,6 +89,113 @@ function activeProvider() {
   return provider === "groq" ? "groq" : "gemini";
 }
 
+const DEFAULT_GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen",
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
+];
+const DEFAULT_GROQ_VISION_MODEL =
+  "meta-llama/llama-4-scout-17b-16e-instruct";
+// 404 is included deliberately: an unavailable/renamed model slug should
+// cascade to the next model, while 400 (bad payload) still fails fast.
+const RETRYABLE_UPSTREAM_STATUS = new Set([404, 429, 500, 502, 503, 504]);
+
+/** Ordered, deduplicated chain: primary, configured fallbacks, then defaults. */
+function geminiModelChain() {
+  const primary = String(process.env.GEMINI_MODEL || "").trim();
+  const fallbackEnv = String(process.env.GEMINI_FALLBACK_MODELS || "").trim();
+  const fallbacks = fallbackEnv
+    ? fallbackEnv
+        .split(",")
+        .map((model) => model.trim())
+        .filter(Boolean)
+    : DEFAULT_GEMINI_MODELS;
+  const chain = primary ? [primary, ...fallbacks] : fallbacks;
+  return [...new Set(chain)];
+}
+
+/** Capacity, rate-limit and timeout failures may cascade; 4xx may not. */
+function isRetryableUpstream(error) {
+  if (!error) return false;
+  if (error.name === "AbortError" || error.name === "TimeoutError") return true;
+  return RETRYABLE_UPSTREAM_STATUS.has(Number(error.status));
+}
+
+function summariseUpstreamFailure(failures) {
+  const timedOut = failures.some(
+    ({ error }) =>
+      error?.name === "AbortError" ||
+      error?.name === "TimeoutError" ||
+      Number(error?.status) === 504,
+  );
+  const rateLimited = failures.some(
+    ({ error }) => Number(error?.status) === 429,
+  );
+
+  if (timedOut) {
+    return new HttpError(
+      502,
+      "The vision model timed out after trying every available model. Try fewer pages or retry.",
+      "upstream_timeout",
+    );
+  }
+  if (rateLimited) {
+    return new HttpError(
+      429,
+      "Every vision model is rate-limited right now. Wait a moment and retry; no credit was used.",
+      "rate_limited",
+    );
+  }
+  return new HttpError(
+    503,
+    "All vision models are temporarily overloaded. Try again in a moment; no credit was used.",
+    "model_overloaded",
+  );
+}
+
+/**
+ * Runs one page batch through the ordered Gemini chain, then Groq when a key
+ * is configured. Returns parsed JSON plus the model that produced it; it never
+ * touches the quota counter, so a failed chain never burns a credit.
+ */
+async function extractBatch({ images, prompt, provider, geminiModels, groqModel }) {
+  if (provider === "groq") {
+    const text = await callGroq({ model: groqModel, images, prompt });
+    return { parsed: parseModelJson(text), model: groqModel };
+  }
+
+  const failures = [];
+
+  for (const model of geminiModels) {
+    try {
+      const text = await callGemini({ model, images, prompt });
+      return { parsed: parseModelJson(text), model };
+    } catch (error) {
+      if (!isRetryableUpstream(error)) throw error;
+      failures.push({ model, error });
+      console.warn(
+        `parse-pdf: ${model} unavailable (${error.status || error.name}); trying next model.`,
+      );
+    }
+  }
+
+  if (process.env.GROQ_API_KEY) {
+    try {
+      const text = await callGroq({ model: groqModel, images, prompt });
+      return { parsed: parseModelJson(text), model: groqModel };
+    } catch (error) {
+      failures.push({ model: groqModel, error });
+      if (!isRetryableUpstream(error)) throw error;
+      console.warn(
+        `parse-pdf: ${groqModel} unavailable (${error.status || error.name}).`,
+      );
+    }
+  }
+
+  throw summariseUpstreamFailure(failures);
+}
+
 // ---------------------------------------------------------------------------
 // Model prompts and calls
 // ---------------------------------------------------------------------------
@@ -142,7 +250,8 @@ async function callGemini({ model, images, prompt }) {
           maxOutputTokens: 8192,
         },
       }),
-      signal: AbortSignal.timeout(45_000),
+      // 18 s per attempt so a stalled chain still fits the 60 s function limit.
+      signal: AbortSignal.timeout(18_000),
     },
   );
 
@@ -161,7 +270,15 @@ async function callGemini({ model, images, prompt }) {
         "rate_limited",
       );
     }
-    // Surface Google's own message verbatim so model/config errors are obvious.
+    // Other 4xx payload errors (e.g. 400) are not capacity problems: fail
+    // fast instead of walking the fallback chain. 404 is retryable (above).
+    if (response.status >= 400 && response.status < 500) {
+      throw new HttpError(
+        response.status,
+        payload?.error?.message ||
+          `Gemini rejected the request (HTTP ${response.status}).`,
+      );
+    }
     throw new HttpError(
       502,
       payload?.error?.message ||
@@ -203,9 +320,9 @@ async function callGroq({ model, images, prompt }) {
       response_format: { type: "json_object" },
       messages: [{ role: "user", content }],
     }),
-    // Two Groq calls run sequentially for one two-page request, so keep each
-    // call short enough to stay inside the 60-second function budget.
-    signal: AbortSignal.timeout(25_000),
+    // Groq is the last fallback: 15 s keeps a stalled attempt inside the
+    // 60-second function budget after the Gemini attempts.
+    signal: AbortSignal.timeout(15_000),
   });
 
   const payload = await response.json().catch(() => ({}));
@@ -215,6 +332,13 @@ async function callGroq({ model, images, prompt }) {
         429,
         "The vision model is rate-limited right now. Wait a moment and retry; no credit was used.",
         "rate_limited",
+      );
+    }
+    if (response.status >= 400 && response.status < 500) {
+      throw new HttpError(
+        response.status,
+        payload?.error?.message ||
+          `Groq rejected the request (HTTP ${response.status}).`,
       );
     }
     throw new HttpError(
@@ -505,17 +629,16 @@ export default async function handler(req, res) {
 
     const images = readImages(body);
     const provider = activeProvider();
-    const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-    const model =
-      provider === "gemini"
-        ? GEMINI_MODEL
-        : process.env.GROQ_VISION_MODEL || "llama-3.2-11b-vision-preview";
+    const geminiModels = geminiModelChain();
+    const groqModel =
+      process.env.GROQ_VISION_MODEL || DEFAULT_GROQ_VISION_MODEL;
 
     // Groq's vision preview is most reliable with one image per call; Gemini
     // handles a few pages per request and saves round trips.
     const batchSize = provider === "gemini" ? 3 : 1;
     const questions = [];
     const answerKey = {};
+    const modelsUsed = [];
     let batches = 0;
 
     for (let start = 0; start < images.length; start += batchSize) {
@@ -525,15 +648,20 @@ export default async function handler(req, res) {
         startNumber: questions.length + 1,
       });
 
-      const text =
-        provider === "gemini"
-          ? await callGemini({ model, images: batch, prompt })
-          : await callGroq({ model, images: batch, prompt });
+      // Gemini chain → Groq fallback; a thrown error here skips the quota
+      // increment below, so a failed paper never burns a credit.
+      const result = await extractBatch({
+        images: batch,
+        prompt,
+        provider,
+        geminiModels,
+        groqModel,
+      });
 
-      const parsed = parseModelJson(text);
-      questions.push(...normaliseQuestions(parsed, questions.length));
+      modelsUsed.push(result.model);
+      questions.push(...normaliseQuestions(result.parsed, questions.length));
       // Standalone answer-key pages carry no statements; merge their map.
-      Object.assign(answerKey, normaliseAnswerKeyMap(parsed?.answerKey));
+      Object.assign(answerKey, normaliseAnswerKeyMap(result.parsed?.answerKey));
       batches += 1;
     }
 
@@ -564,7 +692,8 @@ export default async function handler(req, res) {
       meta: {
         pages: images.map((image) => image.page),
         provider,
-        model,
+        model: modelsUsed[modelsUsed.length - 1] ?? null,
+        modelsUsed: [...new Set(modelsUsed)],
         batches,
         extractedCount: questions.length,
         isFinalBatch,

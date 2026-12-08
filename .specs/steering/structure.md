@@ -87,6 +87,8 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       ├── AnalysisDashboard.tsx     # ~1,364 lines
 │       ├── AnalysisDashboard.test.tsx # 3 route tests (mocks attempts/papers/theme/supabase)
 │       ├── ReattemptMode.tsx
+│       ├── MistakesHub.tsx          # /mistakes hub · filters · cards · blind drill
+│       ├── MistakesHub.test.tsx     # 20 route tests (summary/filters/cards/blind drill/pages)
 │       ├── UploadPdf.tsx            # extract · review · saved-paper library
 │       └── UploadPdf.test.tsx       # 12 route tests (review/library/theme/quota)
 ├── supabase/schema.sql    # the main DB definition (tables, RLS, grants, RPCs)
@@ -111,7 +113,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Suite total: **15 files / 268 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (48) and `src/routes/UploadPdf.test.tsx` (12). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Suite total: **17 files / 323 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (55) and `src/routes/UploadPdf.test.tsx` (15); slice `04-mistakes-hub`: `src/lib/mistakesStore.test.ts` (25) and `src/routes/MistakesHub.test.tsx` (20). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
 
 ---
 
@@ -127,6 +129,7 @@ Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `sr
 | `/analysis/:attemptId` | `src/routes/AnalysisDashboard.tsx` | loads by persisted `attemptId`, not `location.state` |
 | `/analysis/:attemptId/reattempt` | `src/routes/ReattemptMode.tsx` | Clean Re-Attempt Mode |
 | `/upload-pdf` | `src/routes/UploadPdf.tsx` | **mounted** (import at `App.tsx:9`, route at `App.tsx:28`); linked from `SiteHeader`, `Dashboard`, `PyqBank`, `AccountQuotaCard` |
+| `/mistakes` | `src/routes/MistakesHub.tsx` | **mounted**; summary, 5-axis filters + custom notebooks, paginated cards, lazy solutions, blind revision drill; linked from `SiteHeader` (`MISTAKES`) and `AnalysisDashboard` |
 | `/test/:testId/analysis` | inline `LegacyAnalysis` in `src/App.tsx` | redirect-only: newest attempt, else `/test/:testId` |
 | `*` | inline `NotFound` in `src/App.tsx` | |
 
@@ -192,7 +195,7 @@ Ordering guarantee in code: attempts are persisted to `localStorage` **first**, 
 
 ### Missing route vs. `specs/steering/product.md`
 
-7. Product slice **`04-mistakes-hub`** specifies a `/mistakes` route with Chapter-wise / Test-wise views and Revision Notebooks. **`App.tsx` defines no `/mistakes` route.** The data layer exists and is already fed: `components/cbt/TestRunner.tsx` calls `saveMistakesFromAttempt` on submit, `AnalysisDashboard` calls `addToRevisionNotebook` (dynamic import), `ReattemptMode` calls `recordReattemptOutcome` / `addToRevisionNotebook`. Only the hub screen is missing — do not build a second data store when implementing it.
+7. Product slice **`04-mistakes-hub`** owns the `/mistakes` route (`src/routes/MistakesHub.tsx`) with summary metrics, five-axis filters, custom notebooks, paginated cards, lazy external solutions and the blind revision drill. The data layer is shared: `components/cbt/TestRunner.tsx` calls `saveMistakesFromAttempt` on submit, `AnalysisDashboard` calls `addToRevisionNotebook` (dynamic import), `ReattemptMode` calls `recordReattemptOutcome` / `addToRevisionNotebook`. Do not build a second data store.
 
 ### Deprecated model strings / legacy brand
 

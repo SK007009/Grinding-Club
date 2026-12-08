@@ -190,10 +190,18 @@ export interface MistakeSnapshot {
   solution?: string;
 }
 
-/** Entry additions: `questionNumber` is persisted, never derived from id. */
+/**
+ * `questionNumber` stays OPTIONAL on the interface so locked Slice 1–3 test
+ * mocks (`AnalysisDashboard.test.tsx`, `ReattemptMode.test.tsx`,
+ * `TestRunner.test.tsx`) keep compiling untouched. Every writer/normaliser
+ * (`collectMistakeEntries`, `addToRevisionNotebook`, `normalizeMistakeEntry`)
+ * populates a positive integer, defaulting legacy rows to `1`.
+ */
 export interface MistakeEntry {
   /* …existing fields… */
-  questionNumber: number;
+  questionNumber?: number;
+  reattemptCount?: number;
+  correctStreak?: number;
 }
 
 export interface MistakeFilters {
@@ -236,7 +244,21 @@ export function toggleNotebookMembership(
 ): MistakeEntry;
 export function notebookCounts(
   entries: readonly MistakeEntry[],
-): Record<string, number>; // includes "revision": 0 when empty
+  notebookIds?: readonly string[], // zeros seeded for these, default ["revision"]
+): Record<string, number>; // always includes "revision": 0 when empty
+
+/** Lightweight custom notebooks, localStorage-only (no Supabase query). */
+export const CUSTOM_NOTEBOOKS_KEY = "gc_custom_notebooks_v1";
+export interface CustomNotebook {
+  id: string;
+  name: string;
+  createdAt: number;
+}
+export function listNotebooks(): CustomNotebook[]; // corrupt/absent → []
+export function createCustomNotebook(name: string): CustomNotebook | null;
+// trimmed name; null for blank/duplicate name or refused storage
+export async function deleteCustomNotebook(id: string): Promise<boolean>;
+// DEFAULT_REVISION_NOTEBOOK is undeletable; removes the id from every entry
 
 /** Canonical merge used by `upsertMistakes` (dedupe by `id`). */
 export function mergeMistakeEntry(
@@ -261,7 +283,7 @@ export function paginateMistakes<T>(
 Async additions in the same module (kept thin, no React):
 
 ```ts
-export async function deleteMistake(id: string): Promise<void>;
+export async function deleteMistake(id: string): Promise<boolean>; // false on storage failure
 export async function removeNotebookMembership(
   id: string,
   notebookId?: string,

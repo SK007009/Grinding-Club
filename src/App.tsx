@@ -5,6 +5,7 @@ import Dashboard from "./routes/Dashboard";
 import Analytics from "./routes/Analytics";
 import TestRunner from "./routes/TestRunner";
 import AnalysisDashboard from "./routes/AnalysisDashboard";
+import MistakesHub from "./routes/MistakesHub";
 import ReattemptMode from "./routes/ReattemptMode";
 import UploadPdf from "./routes/UploadPdf";
 import { latestAttemptForTest } from "./lib/attempts";
@@ -26,6 +27,7 @@ export default function App() {
         {/* Legacy bookmarks: resolve to the newest attempt for that paper. */}
         <Route path="/test/:testId/analysis" element={<LegacyAnalysis />} />
         <Route path="/upload-pdf" element={<UploadPdf />} />
+        <Route path="/mistakes" element={<MistakesHub />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

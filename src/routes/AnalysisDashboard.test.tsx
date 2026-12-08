@@ -510,6 +510,11 @@ describe("AnalysisDashboard — URL tab routing (REQ-3.3)", () => {
       "paper-1::q1",
       expect.objectContaining({ questionId: "q1", testId: "paper-1" }),
     );
+    const seed = mocks.addToRevisionNotebook.mock.calls[0]?.[1] as {
+      questionSnapshot?: { questionNumber?: number; solution?: string };
+    };
+    expect(seed.questionSnapshot?.questionNumber).toBe(1);
+    expect(seed.questionSnapshot?.solution).toBe("");
 
     view.unmount();
     renderAt("/analysis/attempt-1?tab=solutions");

@@ -299,6 +299,39 @@ library **Edit**, empty-MIME intake, `3_500_000` batch budget, and no default
       `npm run build` exit 0; `node --check api/parse-pdf.js` exit 0.
 - Covers REQ-1.3, REQ-3.1, REQ-4.1.
 
+## Task 3.15 — Multi-model Gemini + Groq vision fallback chain — [x]
+
+- [x] **Inspect first:** confirmed the old handler called one model
+      (`GEMINI_MODEL`, or Groq when `VISION_PROVIDER=groq`), mapped any
+      non-429 Gemini/Groq failure to `502`, and incremented quota after the
+      whole batch loop only (so a failed request already skipped the
+      increment). `callGemini`/`callGroq` now preserve a non-transient `4xx`
+      status instead of flattening it to `502`.
+- [x] **Implement:** `api/parse-pdf.js` gained
+      `DEFAULT_GEMINI_MODELS` (`gemini-3.5-flash-lite`, `gemini-4-hydrogen`,
+      `gemini-3.8-flash`, `gemini-3.1-flash-lite`),
+      `DEFAULT_GROQ_VISION_MODEL`
+      (`meta-llama/llama-4-scout-17b-16e-instruct`), `geminiModelChain()`
+      (`GEMINI_MODEL` → `GEMINI_FALLBACK_MODELS` or defaults, deduplicated),
+      `isRetryableUpstream()` (`429/500/502/503/504`, `TimeoutError`,
+      `AbortError`) and `extractBatch()`, which walks the Gemini chain, warns
+      and continues on retryable failures, falls back to Groq when
+      `GROQ_API_KEY` is set, and otherwise throws
+      `summariseUpstreamFailure()` (`429 rate_limited`, `502 upstream_timeout`,
+      `503 model_overloaded`). The handler uses `extractBatch`, reports
+      `meta.model` + deduplicated `meta.modelsUsed`, and still increments quota
+      only after a successful final batch. `VISION_PROVIDER=groq` keeps the
+      direct Groq path.
+- [x] **Verify:** `node --check api/parse-pdf.js` exit 0; `npx vitest run`
+      15 files / 278 tests; `npm run build` exit 0.
+- [x] **Hardening follow-up:** upstream `404` from a model endpoint is now in
+      `RETRYABLE_UPSTREAM_STATUS`, so an unavailable/renamed model slug
+      cascades to the next model (`400` invalid payload still fails fast).
+      Per-attempt timeouts tightened to **18 000 ms** Gemini and **15 000 ms**
+      Groq so several stalled attempts still fit Vercel's 60 s function
+      limit. `node --check` 0, `npx vitest run` 16 files / 303 tests, build 0.
+- Covers REQ-2.3, REQ-2.4.
+
 ---
 
 ## Definition of Done (per task)

@@ -380,6 +380,51 @@ preserves `sourceNumber`, normalizes `correctOption` through
 answers, trying `String(sourceNumber)` first then `String(qNum)`, validating
 the token against the draft type, and never touching prompts or options.
 
+### 4.8 Multi-model vision fallback chain (Task 3.15)
+
+Normative amendments:
+
+- **REQ-2.3 (extended):** one extraction batch walks an ordered, deduplicated
+  Gemini chain; a retryable upstream failure (`404`, `429`, `500`, `502`, `503`,
+  `504`, `TimeoutError`, `AbortError`) moves to the next model, then to Groq
+  when `GROQ_API_KEY` exists (per-attempt timeouts: 18 s Gemini, 15 s Groq). Every model failing leaves `pdf_parses_used`
+  untouched; the counter increments only after a successful final batch.
+- **REQ-2.4 (extended):** a non-transient `4xx` (e.g. `400`) fails fast and
+  never exhausts the chain. Exhaustion returns `429 rate_limited`,
+  `502 upstream_timeout` or `503 model_overloaded`; responses never include
+  keys or upstream stack traces.
+
+```js
+const DEFAULT_GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen",
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
+];
+const DEFAULT_GROQ_VISION_MODEL =
+  "meta-llama/llama-4-scout-17b-16e-instruct";
+
+// GEMINI_MODEL first, then GEMINI_FALLBACK_MODELS (comma-separated) or defaults;
+// `new Set` removes duplicates.
+function geminiModelChain() { /* … */ }
+
+// Retryable sets/precedence:
+// 429 → rate_limited · 504/timeout → upstream_timeout · otherwise model_overloaded
+async function extractBatch({ images, prompt, provider, geminiModels, groqModel }) {
+  // VISION_PROVIDER=groq keeps the old single-provider path.
+  // else: for each Gemini model → callGemini → parseModelJson → return;
+  //       retryable error → warn + next model;
+  //       non-retryable → throw immediately;
+  //       then Groq when GROQ_API_KEY is set;
+  //       else throw summariseUpstreamFailure(failures).
+}
+```
+
+`meta` now reports the successful `model` plus a deduplicated `modelsUsed`
+array. The prompt, `normaliseQuestions` and `normaliseAnswerKeyMap` pipeline is
+identical for every model, so printed-answer/solution and tail-key behaviour
+stays unchanged.
+
 ---
 
 ## 5. Exact file modification plan (no duplicates)
@@ -394,7 +439,7 @@ the token against the draft type, and never touching prompts or options.
 | `src/lib/localPapers.ts` | Pointer-only storage, refuse-with-signal semantics | 3.9 |
 | `src/lib/papers.ts` | IndexedDB fallback in `loadPaperById`, record→Paper reconstruction | 3.9 |
 | `src/lib/indexedDb.ts` | Paper summaries for the library view; additive `durationMinutes`/`marking`/`source` fields | 3.9, 3.10 |
-| `api/parse-pdf.js` | 429/timeout mapping, trailing-comma tolerance, option-key normalisation, stateless `isFinalBatch` quota contract, `MAX_PAGES = 30`; printed answers/solutions, `sourceNumber`, `answerKey` map | 3.3, 3.4, 3.8, 3.13, 3.14 |
+| `api/parse-pdf.js` | 429/timeout mapping, trailing-comma tolerance, option-key normalisation, stateless `isFinalBatch` quota contract, `MAX_PAGES = 30`; printed answers/solutions, `sourceNumber`, `answerKey` map; ordered Gemini chain + Groq fallback | 3.3, 3.4, 3.8, 3.13, 3.14, 3.15 |
 | `src/App.tsx` | **No change** (route already exists at line 28) | — |
 | New test files only | `src/lib/pdfExtraction.test.ts`, `src/routes/UploadPdf.test.tsx` | all |
 

@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: "PYQ BANK", to: "/pyqs" },
   { label: "PDF TO CBT", to: "/upload-pdf" },
   { label: "ANALYTICS", to: "/analytics" },
+  { label: "MISTAKES", to: "/mistakes" },
 ];
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {

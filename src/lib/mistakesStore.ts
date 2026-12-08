@@ -1,6 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Paper, QuestionOption, Subject } from "../types";
 import type { AttemptRecord, QuestionMetric } from "./attempts";
+import { SUBJECT_SECTION_ORDER } from "./sections";
 import { isSupabaseConfigured, supabase, type Profile } from "./supabase";
 
 /**
@@ -25,6 +26,10 @@ export interface MistakeSnapshot {
   options: QuestionOption[];
   correctAnswer: string;
   diagramRef: string | null;
+  /** Printed/global number used for the `Q{n}` label. */
+  questionNumber?: number;
+  /** Inline worked solution, so custom-PDF mistakes render without a sidecar. */
+  solution?: string;
 }
 
 export interface MistakeEntry {
@@ -43,6 +48,14 @@ export interface MistakeEntry {
   notebookIds: string[];
   personalNote: string;
   updatedAt: number;
+  /**
+   * Optional on the interface so locked Slice 1–3 test mocks keep compiling;
+   * every writer/normaliser populates a positive integer (legacy rows → 1).
+   */
+  questionNumber?: number;
+  /** Blind-drill counters maintained by `recordReattemptOutcome`. */
+  reattemptCount?: number;
+  correctStreak?: number;
 }
 
 /** Seconds after which an unattempted question counts as time pressure. */
@@ -74,6 +87,10 @@ function getDb(): Promise<IDBPDatabase<MistakesDb>> {
       const store = db.createObjectStore("mistakes", { keyPath: "id" });
       store.createIndex("by-updatedAt", "updatedAt");
     },
+  }).catch((error) => {
+    // A failed open must not poison every later call.
+    dbPromise = null;
+    throw error;
   });
 
   return dbPromise;
@@ -98,16 +115,24 @@ export function tracksMistake(metric: QuestionMetric): boolean {
 }
 
 export async function listMistakes(): Promise<MistakeEntry[]> {
-  const db = await getDb();
-  const entries = await db.getAllFromIndex("mistakes", "by-updatedAt");
-  return entries.reverse();
+  try {
+    const db = await getDb();
+    const entries = await db.getAllFromIndex("mistakes", "by-updatedAt");
+    return normalizeMistakeEntries(entries).reverse();
+  } catch {
+    return [];
+  }
 }
 
 export async function getMistake(
   id: string,
 ): Promise<MistakeEntry | undefined> {
-  const db = await getDb();
-  return db.get("mistakes", id);
+  try {
+    const db = await getDb();
+    return normalizeMistakeEntry(await db.get("mistakes", id)) ?? undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Insert or merge, keeping the student's own tagging and notes intact. */
@@ -123,22 +148,7 @@ export async function upsertMistakes(
 
   for (const entry of entries) {
     const existing = await store.get(entry.id);
-    const merged: MistakeEntry = existing
-      ? {
-          ...existing,
-          // A fresh snapshot replaces a stale one (diagram URLs can change).
-          questionSnapshot: entry.questionSnapshot,
-          chapter: entry.chapter || existing.chapter,
-          difficulty: entry.difficulty || existing.difficulty,
-          lastStatus: entry.lastStatus,
-          wrongCount: existing.wrongCount + 1,
-          masteryStatus:
-            existing.masteryStatus === "mastered"
-              ? "reattempted"
-              : existing.masteryStatus,
-          updatedAt: entry.updatedAt,
-        }
-      : entry;
+    const merged = mergeMistakeEntry(existing, entry);
 
     await store.put(merged);
     saved.push(merged);
@@ -158,11 +168,20 @@ export async function recordReattemptOutcome(
   correct: boolean,
   errorTag: MistakeErrorTag | null = null,
 ): Promise<MistakeEntry | null> {
-  const patch: Parameters<typeof updateMistake>[1] = {
-    masteryStatus: correct ? "mastered" : "reattempted",
-  };
-  if (errorTag) patch.errorTag = errorTag;
-  return updateMistake(id, patch);
+  try {
+    const existing = await getMistake(id);
+    if (!existing) return null;
+
+    const patch: Parameters<typeof updateMistake>[1] = {
+      masteryStatus: correct ? "mastered" : "reattempted",
+      reattemptCount: (existing.reattemptCount ?? 0) + 1,
+      correctStreak: correct ? (existing.correctStreak ?? 0) + 1 : 0,
+    };
+    if (errorTag) patch.errorTag = errorTag;
+    return await updateMistake(id, patch);
+  } catch {
+    return null;
+  }
 }
 
 /** "+ Add to Revision Notebook": tags the entry for the default notebook. */
@@ -203,6 +222,10 @@ export async function addToRevisionNotebook(
 
   if (!seed) return null;
 
+  const questionNumber = toPositiveInteger(
+    seed.questionSnapshot.questionNumber,
+    1,
+  );
   const created: MistakeEntry = {
     id,
     questionId: seed.questionId,
@@ -211,7 +234,12 @@ export async function addToRevisionNotebook(
     subject: seed.subject,
     chapter: seed.chapter || "Uncategorized",
     difficulty: seed.difficulty || "untagged",
-    questionSnapshot: seed.questionSnapshot,
+    questionNumber,
+    questionSnapshot: {
+      ...seed.questionSnapshot,
+      questionNumber,
+      solution: asTrimmedString(seed.questionSnapshot.solution),
+    },
     wrongCount: 0,
     lastStatus: "unattempted",
     errorTag: null,
@@ -232,7 +260,12 @@ export async function updateMistake(
   patch: Partial<
     Pick<
       MistakeEntry,
-      "errorTag" | "masteryStatus" | "notebookIds" | "personalNote"
+      | "errorTag"
+      | "masteryStatus"
+      | "notebookIds"
+      | "personalNote"
+      | "reattemptCount"
+      | "correctStreak"
     >
   >,
 ): Promise<MistakeEntry | null> {
@@ -321,6 +354,13 @@ export function collectMistakeEntries(
     if (!tracksMistake(metric)) continue;
     const question = questions.get(metric.qId);
     const options = question?.options ?? [];
+    const paperIndex = paper.questions.findIndex(
+      (paperQuestion) => paperQuestion.id === metric.qId,
+    );
+    const questionNumber = toPositiveInteger(
+      metric.questionNumber,
+      paperIndex >= 0 ? paperIndex + 1 : entries.length + 1,
+    );
 
     entries.push({
       id: mistakeId(attempt.testId, metric.qId),
@@ -330,11 +370,14 @@ export function collectMistakeEntries(
       subject: metric.subject,
       chapter: metric.chapter || question?.chapter || "Uncategorized",
       difficulty: metric.difficulty || "untagged",
+      questionNumber,
       questionSnapshot: {
         statement: question?.question ?? "",
         options: Array.isArray(options) ? options : [],
         correctAnswer: metric.correctAnswer || question?.correctAnswer || "",
         diagramRef: question?.diagram?.src ?? null,
+        questionNumber,
+        solution: (question?.solution ?? "").trim(),
       },
       wrongCount: 1,
       lastStatus: metric.status,
@@ -347,4 +390,506 @@ export function collectMistakeEntries(
   }
 
   return entries;
+}
+
+// ---------------------------------------------------------------------------
+// Pure normalisation, filtering, summary, notebooks and pagination
+// ---------------------------------------------------------------------------
+
+/** Canonical tags, shared by the hub and the analysis/re-attempt selectors. */
+export const ERROR_TAGS: MistakeErrorTag[] = [
+  "Conceptual Gap",
+  "Formula Forgotten",
+  "Silly Mistake",
+  "Time Pressure",
+  "Misread Question",
+];
+
+/** Canonical Mathematics → Physics → Chemistry order for filter controls. */
+export const MISTAKE_SUBJECTS: Subject[] = [...SUBJECT_SECTION_ORDER];
+
+function toPositiveInteger(value: unknown, fallback = 1): number {
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0
+    ? Math.round(number)
+    : fallback;
+}
+
+function asTrimmedString(value: unknown, fallback = ""): string {
+  return typeof value === "string" ? value.trim() : fallback;
+}
+
+function normalizeSnapshot(
+  raw: unknown,
+  fallbackNumber: number,
+): MistakeSnapshot {
+  const item =
+    raw && typeof raw === "object" && !Array.isArray(raw)
+      ? (raw as Record<string, unknown>)
+      : {};
+  const rawOptions = Array.isArray(item.options) ? item.options : [];
+  const options: QuestionOption[] = [];
+  for (const option of rawOptions) {
+    if (!option || typeof option !== "object" || Array.isArray(option)) continue;
+    const row = option as Record<string, unknown>;
+    if (row.id !== "A" && row.id !== "B" && row.id !== "C" && row.id !== "D") {
+      continue;
+    }
+    options.push({ id: row.id, text: asTrimmedString(row.text) });
+  }
+
+  return {
+    statement: asTrimmedString(item.statement),
+    options,
+    correctAnswer: asTrimmedString(item.correctAnswer),
+    diagramRef:
+      typeof item.diagramRef === "string" && item.diagramRef.trim()
+        ? item.diagramRef.trim()
+        : null,
+    questionNumber: toPositiveInteger(item.questionNumber, fallbackNumber),
+    solution: asTrimmedString(item.solution),
+  };
+}
+
+/** Corrupt/legacy rows → canonical entry (or `null`); never throws. */
+export function normalizeMistakeEntry(raw: unknown): MistakeEntry | null {
+  try {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const item = raw as Record<string, unknown>;
+    const id = asTrimmedString(item.id);
+    if (!id) return null;
+
+    const snapshot = normalizeSnapshot(item.questionSnapshot, 1);
+    const questionNumber = toPositiveInteger(
+      item.questionNumber,
+      snapshot.questionNumber ?? 1,
+    );
+    snapshot.questionNumber = questionNumber;
+
+    const masteryStatus: MistakeMastery =
+      item.masteryStatus === "reattempted" || item.masteryStatus === "mastered"
+        ? item.masteryStatus
+        : "active";
+    const lastStatus: MistakeStatus =
+      item.lastStatus === "correct" || item.lastStatus === "incorrect"
+        ? item.lastStatus
+        : "unattempted";
+    const subject: Subject =
+      item.subject === "Mathematics" || item.subject === "Chemistry"
+        ? item.subject
+        : "Physics";
+    const errorTag = ERROR_TAGS.includes(item.errorTag as MistakeErrorTag)
+      ? (item.errorTag as MistakeErrorTag)
+      : null;
+    const notebookIds = Array.isArray(item.notebookIds)
+      ? [
+          ...new Set(
+            item.notebookIds
+              .filter(
+                (value): value is string =>
+                  typeof value === "string" && value.trim() !== "",
+              )
+              .map((value) => value.trim()),
+          ),
+        ]
+      : [];
+
+    const wrongCount = Number(item.wrongCount);
+    const updatedAt = Number(item.updatedAt);
+    const reattemptCount = Number(item.reattemptCount);
+    const correctStreak = Number(item.correctStreak);
+
+    return {
+      id,
+      questionId: asTrimmedString(item.questionId),
+      testId: asTrimmedString(item.testId),
+      testTitle: asTrimmedString(item.testTitle),
+      subject,
+      chapter: asTrimmedString(item.chapter) || "Uncategorized",
+      difficulty: asTrimmedString(item.difficulty) || "untagged",
+      questionNumber,
+      questionSnapshot: snapshot,
+      wrongCount:
+        Number.isFinite(wrongCount) && wrongCount >= 0
+          ? Math.round(wrongCount)
+          : 0,
+      lastStatus,
+      errorTag,
+      masteryStatus,
+      notebookIds,
+      personalNote: asTrimmedString(item.personalNote),
+      updatedAt: Number.isFinite(updatedAt) ? updatedAt : 0,
+      ...(Number.isFinite(reattemptCount) && reattemptCount > 0
+        ? { reattemptCount: Math.round(reattemptCount) }
+        : {}),
+      ...(Number.isFinite(correctStreak) && correctStreak > 0
+        ? { correctStreak: Math.round(correctStreak) }
+        : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function normalizeMistakeEntries(raw: unknown): MistakeEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const entries: MistakeEntry[] = [];
+  for (const item of raw) {
+    const entry = normalizeMistakeEntry(item);
+    if (entry) entries.push(entry);
+  }
+  return entries;
+}
+
+/** Canonical dedupe merge: keeps the student's tagging, notes and history. */
+export function mergeMistakeEntry(
+  existing: MistakeEntry | undefined,
+  incoming: MistakeEntry,
+): MistakeEntry {
+  if (!existing) return incoming;
+
+  return {
+    ...existing,
+    // A fresh snapshot replaces a stale one (diagram URLs can change).
+    questionSnapshot: incoming.questionSnapshot,
+    chapter: incoming.chapter || existing.chapter,
+    difficulty: incoming.difficulty || existing.difficulty,
+    questionNumber:
+      existing.questionNumber ??
+      incoming.questionNumber ??
+      incoming.questionSnapshot.questionNumber ??
+      1,
+    lastStatus: incoming.lastStatus,
+    wrongCount: existing.wrongCount + 1,
+    masteryStatus:
+      existing.masteryStatus === "mastered"
+        ? "reattempted"
+        : existing.masteryStatus,
+    updatedAt: incoming.updatedAt,
+  };
+}
+
+export interface MistakeFilters {
+  subject: "all" | Subject;
+  errorTag: "all" | "untagged" | MistakeErrorTag;
+  mastery: "all" | "pending" | "mastered";
+  notebook: "all" | "untagged" | string;
+  search: string;
+}
+
+export const EMPTY_MISTAKE_FILTERS: MistakeFilters = {
+  subject: "all",
+  errorTag: "all",
+  mastery: "all",
+  notebook: "all",
+  search: "",
+};
+
+export function hasActiveMistakeFilters(filters: MistakeFilters): boolean {
+  return (
+    filters.subject !== "all" ||
+    filters.errorTag !== "all" ||
+    filters.mastery !== "all" ||
+    filters.notebook !== "all" ||
+    filters.search.trim() !== ""
+  );
+}
+
+/** Union of prompt, chapter, paper title and note, lower-cased. */
+export function mistakeSearchText(entry: MistakeEntry): string {
+  return [
+    entry.questionSnapshot.statement,
+    entry.chapter,
+    entry.testTitle,
+    entry.personalNote,
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+export function filterMistakes(
+  entries: readonly MistakeEntry[],
+  filters: MistakeFilters,
+): MistakeEntry[] {
+  const query = filters.search.trim().toLowerCase();
+
+  return entries.filter((entry) => {
+    if (filters.subject !== "all" && entry.subject !== filters.subject) {
+      return false;
+    }
+    if (filters.errorTag === "untagged") {
+      if (entry.errorTag !== null) return false;
+    } else if (
+      filters.errorTag !== "all" &&
+      entry.errorTag !== filters.errorTag
+    ) {
+      return false;
+    }
+    if (filters.mastery === "mastered" && entry.masteryStatus !== "mastered") {
+      return false;
+    }
+    if (filters.mastery === "pending" && entry.masteryStatus === "mastered") {
+      return false;
+    }
+    if (filters.notebook === "untagged") {
+      if (entry.notebookIds.length > 0) return false;
+    } else if (
+      filters.notebook !== "all" &&
+      !entry.notebookIds.includes(filters.notebook)
+    ) {
+      return false;
+    }
+    if (query && !mistakeSearchText(entry).includes(query)) return false;
+    return true;
+  });
+}
+
+export interface MistakeSummary {
+  total: number;
+  mastered: number;
+  pending: number;
+  inNotebook: number;
+  byTag: Array<{ tag: MistakeErrorTag | "Untagged"; count: number }>;
+  topTag: MistakeErrorTag | "Untagged" | null;
+}
+
+const TAG_ORDER: Array<MistakeErrorTag | "Untagged"> = [
+  ...ERROR_TAGS,
+  "Untagged",
+];
+
+export function mistakeSummary(
+  entries: readonly MistakeEntry[],
+): MistakeSummary {
+  let mastered = 0;
+  let inNotebook = 0;
+  const counts = new Map<MistakeErrorTag | "Untagged", number>();
+
+  for (const entry of entries) {
+    if (entry.masteryStatus === "mastered") mastered += 1;
+    if (hasNotebook(entry)) inNotebook += 1;
+    const tag = entry.errorTag ?? "Untagged";
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+
+  const byTag = [...counts.entries()]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort(
+      (a, b) =>
+        b.count - a.count || TAG_ORDER.indexOf(a.tag) - TAG_ORDER.indexOf(b.tag),
+    );
+
+  return {
+    total: entries.length,
+    mastered,
+    pending: Math.max(0, entries.length - mastered),
+    inNotebook,
+    byTag,
+    topTag: byTag[0]?.tag ?? null,
+  };
+}
+
+export function hasNotebook(
+  entry: MistakeEntry,
+  notebookId: string = DEFAULT_REVISION_NOTEBOOK,
+): boolean {
+  return entry.notebookIds.includes(notebookId);
+}
+
+export function toggleNotebookMembership(
+  entry: MistakeEntry,
+  notebookId: string = DEFAULT_REVISION_NOTEBOOK,
+  now: number = entry.updatedAt,
+): MistakeEntry {
+  const has = entry.notebookIds.includes(notebookId);
+  return {
+    ...entry,
+    notebookIds: has
+      ? entry.notebookIds.filter((id) => id !== notebookId)
+      : [...entry.notebookIds, notebookId],
+    updatedAt: now,
+  };
+}
+
+export function notebookCounts(
+  entries: readonly MistakeEntry[],
+  notebookIds: readonly string[] = [DEFAULT_REVISION_NOTEBOOK],
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const id of notebookIds) counts[id] = 0;
+  counts[DEFAULT_REVISION_NOTEBOOK] ??= 0;
+
+  for (const entry of entries) {
+    for (const id of entry.notebookIds) {
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+  }
+
+  return counts;
+}
+
+// ---------------------------------------------------------------------------
+// Lightweight custom notebooks — localStorage only, always try/catch guarded
+// ---------------------------------------------------------------------------
+
+export const CUSTOM_NOTEBOOKS_KEY = "gc_custom_notebooks_v1";
+
+export interface CustomNotebook {
+  id: string;
+  name: string;
+  createdAt: number;
+}
+
+function readCustomNotebooks(): CustomNotebook[] {
+  try {
+    if (typeof localStorage === "undefined") return [];
+    const raw = localStorage.getItem(CUSTOM_NOTEBOOKS_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    const notebooks: CustomNotebook[] = [];
+    for (const item of parsed) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+      const row = item as Record<string, unknown>;
+      const id = asTrimmedString(row.id);
+      const name = asTrimmedString(row.name);
+      if (!id || !name || id === DEFAULT_REVISION_NOTEBOOK) continue;
+      const createdAt = Number(row.createdAt);
+      notebooks.push({
+        id,
+        name,
+        createdAt: Number.isFinite(createdAt) ? createdAt : 0,
+      });
+    }
+    return notebooks;
+  } catch {
+    return [];
+  }
+}
+
+function writeCustomNotebooks(notebooks: CustomNotebook[]): boolean {
+  try {
+    if (typeof localStorage === "undefined") return false;
+    localStorage.setItem(CUSTOM_NOTEBOOKS_KEY, JSON.stringify(notebooks));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function listNotebooks(): CustomNotebook[] {
+  return readCustomNotebooks();
+}
+
+export function createCustomNotebook(name: string): CustomNotebook | null {
+  const trimmed = String(name ?? "").trim();
+  if (!trimmed) return null;
+
+  const notebooks = readCustomNotebooks();
+  if (
+    notebooks.some(
+      (notebook) => notebook.name.toLowerCase() === trimmed.toLowerCase(),
+    )
+  ) {
+    return null;
+  }
+
+  const created: CustomNotebook = {
+    id: `notebook-${crypto.randomUUID()}`,
+    name: trimmed,
+    createdAt: Date.now(),
+  };
+  return writeCustomNotebooks([...notebooks, created]) ? created : null;
+}
+
+/**
+ * Removes a custom notebook and strips its id from every mistake. Mistake rows
+ * are never deleted, and `DEFAULT_REVISION_NOTEBOOK` can never be removed.
+ */
+export async function deleteCustomNotebook(id: string): Promise<boolean> {
+  if (id === DEFAULT_REVISION_NOTEBOOK) return false;
+
+  const notebooks = readCustomNotebooks();
+  if (!notebooks.some((notebook) => notebook.id === id)) return false;
+  if (!writeCustomNotebooks(notebooks.filter((notebook) => notebook.id !== id))) {
+    return false;
+  }
+
+  try {
+    const entries = await listMistakes();
+    for (const entry of entries) {
+      if (!entry.notebookIds.includes(id)) continue;
+      await updateMistake(entry.id, {
+        notebookIds: entry.notebookIds.filter((notebookId) => notebookId !== id),
+      });
+    }
+  } catch {
+    // The notebook is gone; record cleanup is best effort.
+  }
+
+  return true;
+}
+
+/** Deletes one mistake row; `false` when storage is unavailable. */
+export async function deleteMistake(id: string): Promise<boolean> {
+  try {
+    const db = await getDb();
+    await db.delete("mistakes", id);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function removeNotebookMembership(
+  id: string,
+  notebookId: string = DEFAULT_REVISION_NOTEBOOK,
+): Promise<MistakeEntry | null> {
+  try {
+    const existing = await getMistake(id);
+    if (!existing) return null;
+    if (!existing.notebookIds.includes(notebookId)) return existing;
+    return await updateMistake(id, {
+      notebookIds: existing.notebookIds.filter((value) => value !== notebookId),
+    });
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Pagination
+// ---------------------------------------------------------------------------
+
+export const MISTAKE_PAGE_SIZE = 12;
+
+export interface MistakePage<T> {
+  items: T[];
+  page: number;
+  pageCount: number;
+  total: number;
+}
+
+export function paginateMistakes<T>(
+  items: readonly T[],
+  page: number,
+  pageSize: number = MISTAKE_PAGE_SIZE,
+): MistakePage<T> {
+  const size =
+    Number.isFinite(pageSize) && pageSize > 0
+      ? Math.max(1, Math.floor(pageSize))
+      : MISTAKE_PAGE_SIZE;
+  const total = items.length;
+  const pageCount = Math.max(1, Math.ceil(total / size));
+  const requested = Number.isFinite(page) ? Math.floor(page) : 1;
+  const current = Math.min(Math.max(requested, 1), pageCount);
+  const start = (current - 1) * size;
+
+  return {
+    items: items.slice(start, start + size),
+    page: current,
+    pageCount,
+    total,
+  };
 }

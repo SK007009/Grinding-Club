@@ -23,7 +23,7 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
 
 ---
 
-## Task 4.1 — Persist the display identity: `questionNumber` + inline solution — [ ]
+## Task 4.1 — Persist the display identity: `questionNumber` + inline solution — [x]
 
 - [ ] **Test first:** `src/lib/mistakesStore.test.ts` —
       `normalizeMistakeEntry` keeps `questionNumber`/`solution` and
@@ -32,15 +32,22 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       `questionNumber: metric.questionNumber` (e.g. 7) and
       `questionSnapshot.solution` from the paper question, never a `jm_…` id.
 - [ ] **Implement:** add optional `questionNumber`/`solution` to
-      `MistakeSnapshot` and a required `questionNumber` to `MistakeEntry`
-      (`src/lib/mistakesStore.ts:23-47`); write both in
-      `collectMistakeEntries` (`:310-349`) and `addToRevisionNotebook` seed
-      (`:190-227`); add the two normalisers with a 1-based fallback for legacy
-      rows.
+      `MistakeSnapshot` and OPTIONAL `questionNumber?: number` to
+      `MistakeEntry` (so locked Slice 1–3 mocks compile untouched); write a
+      positive integer in `collectMistakeEntries` (from
+      `metric.questionNumber`, else the paper 1-based index)
+      (`src/lib/mistakesStore.ts:23-47`, `:310-349`) and
+      `addToRevisionNotebook` (`:190-227`); add `normalizeMistakeEntry` /
+      `normalizeMistakeEntries` (null/corrupt/non-array safe, legacy number →
+      `1`) and guard `listMistakes` / `getMistake` so unavailable storage
+      resolves to `[]` / `undefined`.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
 - Covers REQ-1.2, REQ-2.3, REQ-4.1.
+- [x] **Batch 4A verify:** failed first (missing exports); now green in
+      `mistakesStore.test.ts`; full `npx vitest run` 16 files / 303 tests;
+      `npm run build` 0.
 
-## Task 4.2 — Canonical dedupe merge, extracted and tested — [ ]
+## Task 4.2 — Canonical dedupe merge + reattempt counters — [x]
 
 - [ ] **Test first:** `src/lib/mistakesStore.test.ts` — `mergeMistakeEntry` on
       an existing row preserves `errorTag`, `notebookIds`, `personalNote`,
@@ -49,12 +56,18 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       row returns the incoming entry unchanged.
 - [ ] **Implement:** extract the merge body of `upsertMistakes`
       (`src/lib/mistakesStore.ts:114-151`) into pure
-      `mergeMistakeEntry(existing, incoming)` and call it from the transaction;
-      identical persisted behaviour for `saveMistakesFromAttempt`.
+      `mergeMistakeEntry(existing, incoming)` (preserves `errorTag`,
+      `notebookIds`, `personalNote`, `questionNumber`; increments `wrongCount`;
+      `mastered → reattempted`) and call it from the transaction. Add optional
+      `reattemptCount` / `correctStreak` to `MistakeEntry`, incremented/reset
+      correctly inside `recordReattemptOutcome` (`:156-166`).
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
 - Covers REQ-1.3.
+- [x] **Batch 4A verify:** merge/counter tests failed first; green after
+      implementation (`upsertMistakes` now delegates to
+      `mergeMistakeEntry`).
 
-## Task 4.3 — Multi-axis, case-insensitive filtering — [ ]
+## Task 4.3 — Multi-axis, case-insensitive filtering — [x]
 
 - [ ] **Test first:** `src/lib/mistakesStore.test.ts` — `ERROR_TAGS` has the
       five canonical tags in order; `filterMistakes` matches on subject,
@@ -69,8 +82,10 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       selector order (no new module).
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
 - Covers REQ-3.1.
+- [x] **Batch 4A verify:** `ERROR_TAGS` / `MistakeFilters` / `filterMistakes`
+      green; search matches prompt, chapter, title and note case-insensitively.
 
-## Task 4.4 — Zero-safe summary metrics — [ ]
+## Task 4.4 — Zero-safe summary metrics — [x]
 
 - [ ] **Test first:** `src/lib/mistakesStore.test.ts` — `mistakeSummary([])`
       returns `{ total: 0, mastered: 0, pending: 0, inNotebook: 0, byTag: [],
@@ -81,8 +96,10 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       `src/lib/mistakesStore.ts` (integer counts only, no division).
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
 - Covers REQ-3.2.
+- [x] **Batch 4A verify:** empty summary is all zeros with `topTag: null`;
+      mixed counts and tag ordering asserted.
 
-## Task 4.5 — Notebook membership helpers, delete and remove — [ ]
+## Task 4.5 — Notebook helpers, custom notebooks, delete and remove — [x]
 
 - [ ] **Test first:** `src/lib/mistakesStore.test.ts` —
       `toggleNotebookMembership` adds then removes `"revision"` (custom ids
@@ -91,13 +108,21 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       `deleteMistake(id)` removes exactly that row; `removeNotebookMembership`
       deletes the id from `notebookIds` and keeps the mistake.
 - [ ] **Implement:** `hasNotebook`, `toggleNotebookMembership`,
-      `notebookCounts` (pure) plus `deleteMistake`, `removeNotebookMembership`
-      (thin IndexedDB wrappers) in `src/lib/mistakesStore.ts`; `updateMistake`
-      is reused for the remove path.
+      `notebookCounts` (pure) plus `deleteMistake` (`Promise<boolean>`),
+      `removeNotebookMembership` (thin IndexedDB wrappers) in
+      `src/lib/mistakesStore.ts`; `updateMistake` is reused for the remove path.
+      Add localStorage custom notebooks (`CustomNotebook`, `listNotebooks`,
+      `createCustomNotebook`, `deleteCustomNotebook`) under key
+      `"gc_custom_notebooks_v1"` with `try/catch`; the default `"revision"` is
+      undeletable and deleting a custom id strips it from every
+      `notebookIds` while keeping the mistake rows.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
 - Covers REQ-1.4, REQ-2.1, REQ-2.2, REQ-4.2.
+- [x] **Batch 4A verify:** default toggle, counts, delete/remove and the
+      `gc_custom_notebooks_v1` lifecycle green; deleting a custom notebook
+      strips its id and keeps the row; `"revision"` is undeletable.
 
-## Task 4.6 — Bounded page slices — [ ]
+## Task 4.6 — Bounded page slices — [x]
 
 - [ ] **Test first:** `src/lib/mistakesStore.test.ts` — `MISTAKE_PAGE_SIZE` is
       a positive integer; `paginateMistakes` clamps page `0`, negative, `NaN`
@@ -107,8 +132,10 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       in `src/lib/mistakesStore.ts`.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
 - Covers REQ-6.1.
+- [x] **Batch 4A verify:** `MISTAKE_PAGE_SIZE = 12`; 30 rows → 3 pages with
+      invalid pages clamped and `pageCount >= 1`.
 
-## Task 4.7 — Mount `/mistakes` with summary header and true empty state — [ ]
+## Task 4.7 — Mount `/mistakes` with summary header and true empty state — [x]
 
 - [ ] **Test first:** `src/routes/MistakesHub.test.tsx` — rendering
       `/mistakes` inside `MemoryRouter` shows `SiteHeader`'s `Grinder's Club`
@@ -122,9 +149,12 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       `NAV_LINKS` in `src/components/layout/SiteHeader.tsx`.
 - [ ] **Verify:** `npx vitest run`, `npm run build`; the previously dead link
       at `AnalysisDashboard.tsx:1472` now resolves.
+- [x] **Batch 4B verify:** the 3 route tests failed first (no route); summary
+      counts, IndexedDB rejection → empty state, and `/pyqs` + `/upload-pdf`
+      links now green. Full suite 17 files / 315 tests; build 0.
 - Covers REQ-1.1, REQ-1.2, REQ-3.4, REQ-7.2.
 
-## Task 4.8 — Filter bar, search and `Reset Filters` — [ ]
+## Task 4.8 — 5-axis filter bar, custom notebooks, search and `Reset Filters` — [x]
 
 - [ ] **Test first:** `src/routes/MistakesHub.test.tsx` — Subject options
       render in canonical `Mathematics → Physics → Chemistry` order inside an
@@ -136,9 +166,12 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       `filterMistakes` / `hasActiveMistakeFilters`, notebook counts from
       `notebookCounts`, and `page` reset on any filter change.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
+- [x] **Batch 4B verify:** canonical `All → Mathematics → Physics →
+      Chemistry`, combined subject + tag + search narrowing, custom notebook
+      create/delete, and `Reset Filters` from a zero-match state all green.
 - Covers REQ-2.2 (filter), REQ-3.1, REQ-3.3.
 
-## Task 4.9 — Mistake card identity plus tag/note/mastered/delete edits — [ ]
+## Task 4.9 — Mistake card identity plus tag/note/mastered/delete edits — [x]
 
 - [ ] **Test first:** `src/routes/MistakesHub.test.tsx` — a card shows `Q7`
       (never `jm_…`), subject/chapter, paper title, current tag and notebook
@@ -153,9 +186,14 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       `syncMistakeEntries([updated], profile)` for Pro, and local row-state
       updates after each successful write.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
+- [x] **Batch 4B verify:** `Q{n}` labels (no `jm_…` ids), tag update +
+      `syncMistakeEntries`, note save, mastery toggle, Revision Notebook
+      toggle, delete removal and inline warnings on failure all green.
+      `AnalysisDashboard` now seeds `questionSnapshot.questionNumber` and
+      `.solution`; its existing notebook test asserts both.
 - Covers REQ-1.4, REQ-4.1, REQ-4.2.
 
-## Task 4.10 — Safe prompt/option/solution rendering — [ ]
+## Task 4.10 — Safe prompt/option/solution rendering — [x]
 
 - [ ] **Test first:** `src/routes/MistakesHub.test.tsx` — the prompt renders
       through `MathText`; a pipe-table solution renders a real `<table>` from
@@ -170,9 +208,13 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       text), `solutionBlocks` prose/table renderer, `<img>` for both diagram
       levels, and a `bg-white` figure frame inside the dark card.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
+- [x] **Batch 4C verify:** 3 tests failed first; `MathText` prompt/options,
+      question + option diagrams in `bg-white` figures, lazy
+      `loadPaperSolutions(testId)` once, `solutionBlocks` `<table>`,
+      `solutionDiagrams` and the inline fallback are green.
 - Covers REQ-4.3.
 
-## Task 4.11 — Blind revision drill with a strict reveal gate — [ ]
+## Task 4.11 — Blind revision drill with a strict reveal gate — [x]
 
 - [ ] **Test first:** `src/routes/MistakesHub.test.tsx` — `Revise filtered set`
       and a card's `Revise` both open the blind panel for the current slice;
@@ -186,9 +228,13 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
       scoring, `recordReattemptOutcome` for persistence, and the same
       tag/notebook controls as the card.
 - [ ] **Verify:** `npx vitest run`, `npm run build`.
+- [x] **Batch 4C verify:** 2 tests failed first; pre-reveal DOM carries no
+      key, solution or diagram, `Check Answer`/`Reveal Solution` score and
+      call `recordReattemptOutcome`, tag/notebook edits persist, and the queue
+      completes with `Exit Revision`.
 - Covers REQ-5.1, REQ-5.2, REQ-5.3.
 
-## Task 4.12 — Pagination wiring, theme/brand regression, steering sync — [ ]
+## Task 4.12 — Pagination wiring, theme/brand regression, steering sync — [x]
 
 - [ ] **Test first:** `src/routes/MistakesHub.test.tsx` — 30 stored mistakes
       render at most `MISTAKE_PAGE_SIZE` cards; `Next page` shows the remaining
@@ -205,6 +251,12 @@ New test files (both missing today): `src/lib/mistakesStore.test.ts`,
 - [ ] **Verify:** `npx vitest run` (all previous 15 files still green),
       `npm run build` exit 0, and grep confirms no legacy brand string and no
       `.nta-exam-scope` in `MistakesHub.tsx`.
+- [x] **Batch 4C verify:** 2 of 3 tests failed first (light-theme/brand was
+      already clean); 30 rows render 12 per page, `Next page` advances,
+      filtering resets to page 1, deleting the tail row clamps the page, and
+      `Revise filtered set` still queues the full 11-row filtered set.
+      `bg-white` appears only on diagram `<figure>`s; no legacy brand string
+      or `.nta-exam-scope`. Full suite 17 files / 323 tests; build 0.
 - Covers REQ-6.1, REQ-7.1, REQ-7.2 and the `knowledge.md` steering rule.
 
 ---
