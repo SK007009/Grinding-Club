@@ -34,6 +34,8 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("../lib/supabase", () => ({
   isSupabaseConfigured: false,
+  isProProfile: (profile: { plan_tier?: string } | null) =>
+    profile?.plan_tier === "pro",
   supabase: {},
 }));
 

@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import {
+  AUTH_RETURN_PATH_KEY,
+  isProProfile,
+  sanitizeAuthReturnPath,
+} from "../../lib/supabase";
 import { usePaywall } from "../paywall/PaywallProvider";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -14,7 +19,29 @@ const NAV_LINKS = [
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const { user, profile, openAuthModal } = useAuth();
   const { showPaywall } = usePaywall();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(!overlay);
+
+  // One-time post-auth restore. The key is cleared even for unsafe values so a
+  // stale entry can never redirect later, and redundant navigation is skipped
+  // when OAuth already landed on the saved route.
+  useEffect(() => {
+    if (!user) return;
+
+    let raw: string | null = null;
+    try {
+      raw = window.sessionStorage.getItem(AUTH_RETURN_PATH_KEY);
+      window.sessionStorage.removeItem(AUTH_RETURN_PATH_KEY);
+    } catch {
+      raw = null;
+    }
+
+    const saved = sanitizeAuthReturnPath(raw);
+    if (!saved) return;
+
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (saved !== current) navigate(saved, { replace: true });
+  }, [user, navigate]);
 
   useEffect(() => {
     if (!overlay) {
@@ -29,7 +56,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
   const name =
     profile?.full_name?.trim() || user?.email?.split("@")[0] || "Student";
-  const isPro = profile?.plan_tier === "pro";
+  const isPro = isProProfile(profile);
 
   return (
     <header
@@ -64,7 +91,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           ))}
           <button
             type="button"
-            onClick={() => showPaywall("cloud_sync")}
+            onClick={() => showPaywall("pricing")}
             className="text-sm font-bold uppercase tracking-[0.18em] text-twilight-muted transition-colors hover:text-twilight-ink md:text-base"
           >
             PRICING

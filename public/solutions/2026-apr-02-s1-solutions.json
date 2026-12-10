@@ -1,0 +1,474 @@
+{
+  "paperId": "2026-apr-02-s1",
+  "solutions": {
+    "jm_2026_apr02_s1_q01": {
+      "questionNumber": 1,
+      "keyConcept": "Sum & Difference of Roots with Summation",
+      "solution": "Rewrite the sum as $\\sum_{k=0}^{n-1} (x+k)(x+k+2) = 4n$. Note that $(x+k)(x+k+2) = (x+k+1)^2 - 1$, so:\\n\\n$$\\sum_{k=1}^{n} (x+k)^2 - n = 4n \\implies nx^2 + n(n+1)x + \\frac{n(n+1)(2n+1)}{6} = 5n$$\\n\\nDividing by $n$: $x^2 + (n+1)x + \\frac{(n+1)(2n+1)}{6} - 5 = 0$.\\n\\nSince the roots are $\\alpha$ and $\\alpha+2$, their difference is $2 = \\sqrt{D} \\implies D = 4$:\\n\\n$$(n+1)^2 - 4\\left[\\frac{(n+1)(2n+1)}{6} - 5\\right] = 4 \\implies 3(n+1)^2 - 2(n+1)(2n+1) + 48 = 0 \\implies n^2 = 49 \\implies n = 7$$\\n\\nFrom sum of roots: $2\\alpha + 2 = -(n+1) = -8 \\implies \\alpha = -5$. Hence $n + \\alpha = 7 - 5 = 2$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q02": {
+      "questionNumber": 2,
+      "keyConcept": "Equality of Complex Numbers",
+      "solution": "Rationalising the denominators:\\n\\n$$50\\left(\\frac{2x(1-3i)}{10} - \\frac{y(1+2i)}{5}\\right) = 31 + 17i \\implies (10x - 10y) + (-30x - 20y)i = 31 + 17i$$\\n\\nEquating real and imaginary parts gives $10(x-y) = 31$ and $-30x - 20y = 17$. Solving yields $x = \\frac{9}{10}$ and $y = -\\frac{11}{5}$.\\n\\nTherefore, $10(x - 3y) = 10\\left(\\frac{9}{10} + \\frac{33}{5}\\right) = 9 + 66 = 75$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q03": {
+      "questionNumber": 3,
+      "keyConcept": "Inconsistent System of Linear Equations",
+      "solution": "For no solution, $\\Delta = 0$:\\n\\n$$\\begin{vmatrix} 1 & 2 & 1 \\\\ 2 & 1 & \\alpha \\\\ 8 & 4 & \\beta \\end{vmatrix} = 0 \\implies 1(\\beta - 4\\alpha) - 2(2\\beta - 8\\alpha) + 1(8 - 8) = 0$$\\n\\n$$\\implies 12\\alpha - 3\\beta = 0 \\implies \\frac{\\beta}{\\alpha} = 4$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q04": {
+      "questionNumber": 4,
+      "keyConcept": "Cayley-Hamilton Theorem & Adjoint Determinant",
+      "solution": "By Cayley–Hamilton theorem, $A^2 - \\operatorname{tr}(A)A + \\det(A)I = O$:\\n\\n- From $A^2 - 4A + I = O$, $\\operatorname{tr}(A) = 1 + \\alpha = 4 \\implies \\alpha = 3$, so $A = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}$.\\n- From $B^2 - 5B - 6I = O$, $\\det(B) = 6 - 3\\beta = -6 \\implies \\beta = 4$, so $B = \\begin{bmatrix} 3 & 3 \\\\ 4 & 2 \\end{bmatrix}$.\\n\\nNow $B - A = \\begin{bmatrix} 2 & 1 \\\\ 3 & -1 \\end{bmatrix}$ and $B + A = \\begin{bmatrix} 4 & 5 \\\\ 5 & 5 \\end{bmatrix}$, so:\\n\\n$$(B-A)(B+A) = \\begin{bmatrix} 13 & 15 \\\\ 7 & 10 \\end{bmatrix} \\implies [(B-A)(B+A)]^T = \\begin{bmatrix} 13 & 7 \\\\ 15 & 10 \\end{bmatrix}$$\\n\\nThus **(S1) is incorrect**. For a $2\\times 2$ matrix, $\\det(\\operatorname{adj}(A+B)) = \\det(A+B) = 20 - 25 = -5$, so **(S2) is correct**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q05": {
+      "questionNumber": 5,
+      "keyConcept": "Common Terms of Two Arithmetic Progressions",
+      "solution": "$A = \\{1, 6, 11, 16, \\dots, 501\\}$ and $B = \\{9, 16, 23, 30, \\dots, 499\\}$.\\n\\nThe first common term is $16$ and the common difference of $A \\cap B$ is $\\operatorname{LCM}(5, 7) = 35$.\\n\\n$$16 + (k-1)35 \\le 499 \\implies k \\le 14.8 \\implies k = 14$$\\n\\nThe $14$ common terms are $\\{16, 51, 86, 121, 156, 191, 226, 261, 296, 331, 366, 401, 436, 471\\}$. Those divisible by $3$ are $\\{51, 156, 261, 366, 471\\}$ — a total of **$5$** terms.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q06": {
+      "questionNumber": 6,
+      "keyConcept": "Distribution / Multinomial Counting",
+      "solution": "To form a $7$-digit number using all $5$ distinct digits $\\{1, 2, 3, 5, 7\\}$ at least once, there are two frequency partitions:\\n\\n- **Case 1** $(3, 1, 1, 1, 1)$: ${}^5C_1 \\times \\frac{7!}{3!} = 5 \\times 840 = 4200$.\\n- **Case 2** $(2, 2, 1, 1, 1)$: ${}^5C_2 \\times \\frac{7!}{2!\\,2!} = 10 \\times 1260 = 12600$.\\n\\nTotal numbers $= 4200 + 12600 = 16800$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q07": {
+      "questionNumber": 7,
+      "keyConcept": "Binomial Coefficient Ratio",
+      "solution": "Using ${}^{36}C_{r+1} = \\frac{36}{r+1}\\,{}^{35}C_r$ (for $0 \\le r \\le 35$):\\n\\n$$\\frac{36}{r+1} = \\frac{6}{k^2 - 3} \\implies k^2 - 3 = \\frac{r+1}{6} \\implies k^2 = \\frac{r+19}{6}$$\\n\\nFor $0 \\le r \\le 35$, $\\frac{19}{6} \\le k^2 \\le 9$, so the integer square values are $k^2 = 4$ ($r = 5, k = \\pm 2$) and $k^2 = 9$ ($r = 35, k = \\pm 3$).\\n\\nThus there are **$4$** ordered pairs: $(5, 2), (5, -2), (35, 3), (35, -3)$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q08": {
+      "questionNumber": 8,
+      "keyConcept": "Mean of Grouped Frequency Distribution",
+      "solution": "Class marks are $\\frac{15}{2}, \\frac{25}{2}, \\frac{35}{2}, \\frac{45}{2}, \\frac{55}{2}, \\frac{65}{2}$ and total frequency is $N = 90 + 2k$.\\n\\n$$\\bar{x} = \\frac{\\frac{15}{2}(2) + \\frac{25}{2}(k) + \\frac{35}{2}(28) + \\frac{45}{2}(54) + \\frac{55}{2}(k+1) + \\frac{65}{2}(5)}{90 + 2k} = 21$$\\n\\n$$\\implies 40k + 1910 = 21(90 + 2k) = 1890 + 42k \\implies 2k = 20 \\implies k = 10$$\\n\\nChecking the quadratics, $x = 10$ satisfies $2x^2 - 19x - 10 = 200 - 190 - 10 = 0$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q09": {
+      "questionNumber": 9,
+      "keyConcept": "Vertices from Midpoints & Incentre Formula",
+      "solution": "From the midpoints of the sides, $x_1 + x_2 = 8$, $x_2 + x_3 = 5$, $x_3 + x_1 = 5$ and $y_1 + y_2 = 10$, $y_2 + y_3 = 14$, $y_3 + y_1 = 6$.\\n\\nSolving gives $A = (4, 1)$, $B = (4, 9)$, and $C = (1, 5)$. The side lengths are $c = AB = 8$, $a = BC = 5$, and $b = CA = 5$.\\n\\n$$\\text{Incentre }(h, k) = \\left(\\frac{5(4) + 5(4) + 8(1)}{18},\\; \\frac{5(1) + 5(9) + 8(5)}{18}\\right) = \\left(\\frac{8}{3},\\; 5\\right)$$\\n\\nTherefore, $3h + k = 8 + 5 = 13$.",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q09_sol_triangle.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q10": {
+      "questionNumber": 10,
+      "keyConcept": "Standard Vertical Ellipse & Latus Rectum",
+      "solution": "Since $a < b$, the eccentricity satisfies $e^2 = 1 - \\frac{a^2}{b^2} = \\frac{5}{9} \\implies \\frac{a^2}{b^2} = \\frac{4}{9}$.\\n\\nSince $(4, 3)$ lies on the ellipse, $\\frac{16}{a^2} + \\frac{9}{b^2} = 1$. Substituting $a^2 = \\frac{4}{9}b^2$ gives $\\frac{36}{b^2} + \\frac{9}{b^2} = 1 \\implies b^2 = 45$ and $a^2 = 20$.\\n\\n$$\\text{Length of latus rectum} = \\frac{2a^2}{b} = \\frac{40}{3\\sqrt{5}} = \\frac{8\\sqrt{5}}{3}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q11": {
+      "questionNumber": 11,
+      "keyConcept": "Triple-Angle Sine Identity",
+      "solution": "Using $\\sin\\theta \\sin(60^\\circ - \\theta)\\sin(60^\\circ + \\theta) = \\frac{1}{4}\\sin(3\\theta)$ with $\\theta = \\frac{\\pi}{18}$:\\n\\n$$K = \\sin\\left(\\frac{\\pi}{18}\\right)\\sin\\left(\\frac{\\pi}{3} - \\frac{\\pi}{18}\\right)\\sin\\left(\\frac{\\pi}{3} + \\frac{\\pi}{18}\\right) = \\frac{1}{4}\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{8}$$\\n\\nHence $\\sin\\left(\\frac{10K\\pi}{3}\\right) = \\sin\\left(\\frac{5\\pi}{12}\\right) = \\frac{\\sqrt{3} + 1}{2\\sqrt{2}}$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q12": {
+      "questionNumber": 12,
+      "keyConcept": "Range & Solutions of Trigonometric Equations",
+      "solution": "Let $E = \\sin^2 x + \\sin x\\cos x = \\frac{1}{2} + \\frac{1}{2}(\\sin 2x - \\cos 2x)$.\\n\\nSince $\\sin 2x - \\cos 2x \\in [-\\sqrt{2}, \\sqrt{2}]$, we have $E \\in \\left[\\frac{1}{2} - \\frac{1}{\\sqrt{2}}, \\frac{1}{2} + \\frac{1}{\\sqrt{2}}\\right]$, so integer $a \\in \\{0, 1\\}$.\\n\\n- **For $a = 0$:** $\\sin x(\\sin x + \\cos x) = 0 \\implies \\sin x = 0$ or $\\tan x = -1 \\implies x \\in \\left\\{-\\pi, -\\frac{\\pi}{4}, 0, \\frac{3\\pi}{4}, \\pi\\right\\}$ ($5$ solutions).\\n- **For $a = 1$:** $\\sin x\\cos x = \\cos^2 x \\implies \\cos x(\\sin x - \\cos x) = 0 \\implies x \\in \\left\\{-\\frac{3\\pi}{4}, -\\frac{\\pi}{2}, \\frac{\\pi}{4}, \\frac{\\pi}{2}\\right\\}$ ($4$ solutions).\\n\\nTotal elements $n(S) = 5 + 4 = 9$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q13": {
+      "questionNumber": 13,
+      "keyConcept": "Intersection of 3D Lines on Coordinate Plane",
+      "solution": "Any point on $L_1$ is $(3\\lambda - 1,\\; 5\\lambda - a,\\; 7\\lambda - b - 1)$ and on $L_2$ is $(\\mu + 2,\\; 4\\mu + b,\\; 7\\mu + 2a)$.\\n\\nSince they intersect on the $xy$-plane ($z = 0$): $7\\lambda = b + 1$, $7\\mu = -2a$, $3\\lambda - 1 = \\mu + 2$, and $5\\lambda - a = 4\\mu + b$.\\n\\nSolving these four linear equations yields $\\lambda = \\frac{5}{7}$, $\\mu = -\\frac{6}{7}$, $a = 3$, and $b = 4$. Hence $a + b = 7$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q14": {
+      "questionNumber": 14,
+      "keyConcept": "Vector Norm & Cauchy-Schwarz / Trigonometric Maximization",
+      "solution": "Let $\\theta$ be the angle between $\\vec{a}$ and $\\vec{b}$. With $|\\vec{a}| = 2$ and $|\\vec{b}| = 3$, $9|\\vec{a}|^2 = 4|\\vec{b}|^2 = 36$:\\n\\n$$|3\\vec{a} + 2\\vec{b}| = \\sqrt{72 + 72\\cos\\theta} = 12\\left|\\cos\\frac{\\theta}{2}\\right|, \\qquad |3\\vec{a} - 2\\vec{b}| = \\sqrt{72 - 72\\cos\\theta} = 12\\left|\\sin\\frac{\\theta}{2}\\right|$$\\n\\nTherefore, $3|3\\vec{a}+2\\vec{b}| + 4|3\\vec{a}-2\\vec{b}| = 36\\left|\\cos\\frac{\\theta}{2}\\right| + 48\\left|\\sin\\frac{\\theta}{2}\\right|$, whose maximum value is $\\sqrt{36^2 + 48^2} = 60$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q15": {
+      "questionNumber": 15,
+      "keyConcept": "Foot of Perpendicular from Origin onto a 3D Line",
+      "solution": "Direction vector of $L$ is $\\vec{d} = (2\\hat{i}+2\\hat{j}+\\hat{k}) \\times (\\hat{i}+2\\hat{j}+2\\hat{k}) = 2\\hat{i} - 3\\hat{j} + 2\\hat{k}$.\\n\\nAny point on $L$ is $P(2\\lambda + 1,\\; -3\\lambda + 1,\\; 2\\lambda + 1)$. Since $\\overrightarrow{OP} \\perp \\vec{d}$:\\n\\n$$2(2\\lambda + 1) - 3(-3\\lambda + 1) + 2(2\\lambda + 1) = 0 \\implies 17\\lambda + 1 = 0 \\implies \\lambda = -\\frac{1}{17}$$\\n\\nThus $a + b + c = \\lambda + 3 = \\frac{50}{17}$, giving $34(a + b + c) = 100$.",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q15_sol_foot.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q16": {
+      "questionNumber": 16,
+      "keyConcept": "0/0 Indeterminate Form & L'Hopital's Rule",
+      "solution": "As $x \\to 2$, the denominator behaves like $\\frac{x-2}{2}\\cdot(x-2) = \\frac{(x-2)^2}{2}$. For the limit to be finite, the cubic $P(x) = x^3 - 5x^2 + ax + b$ must have $(x-2)^2$ as a factor:\\n\\n- $P(2) = 8 - 20 + 2a + b = 0 \\implies 2a + b = 12$.\\n- $P'(2) = 12 - 20 + a = 0 \\implies a = 8$, and hence $b = -4$.\\n\\nThen $m = 2\\lim_{x\\to 2}\\frac{P(x)}{(x-2)^2} = 2\\cdot\\frac{P''(2)}{2} = 6(2) - 10 = 2$. Therefore $a + b + m = 8 - 4 + 2 = 6$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q17": {
+      "questionNumber": 17,
+      "keyConcept": "Variable-Separable Differential Equation",
+      "solution": "Separating variables and integrating:\\n\\n$$\\int \\frac{dy}{y} = \\int (2 + \\ln x)\\,dx \\implies \\ln|y| = 2x + (x\\ln x - x) + C = x + x\\ln x + C$$\\n\\nUsing $(1, e)$: $1 = 1 + 0 + C \\implies C = 0$. At $x = e$: $\\ln y = e + e(1) = 2e \\implies f(e) = e^{2e}$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q18": {
+      "questionNumber": 18,
+      "keyConcept": "Critical Points & Non-Differentiability of |sin x / x|",
+      "solution": "Critical points occur where $f'(x) = 0$ or $f'(x)$ does not exist:\\n\\n- At $x = 0$: $f'(0^+) = f'(0^-) = 0 \\implies x = 0$ is a critical point ($1$ point).\\n- At $x = \\pm\\pi$: $\\frac{\\sin x}{x}$ crosses zero with non-zero slope $\\mp\\frac{1}{\\pi}$, so $\\left|\\frac{\\sin x}{x}\\right|$ has sharp corners and is non-differentiable at $x = \\pi, -\\pi$ ($2$ points).\\n- Elsewhere: $f'(x) = 0 \\iff x\\cos x - \\sin x = 0 \\iff \\tan x = x$, which has $2$ non-zero roots in $(-2\\pi, 2\\pi)$ near $x \\approx \\pm 4.49$ ($2$ points).\\n\\nTotal critical points $= 1 + 2 + 2 = 5$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q19": {
+      "questionNumber": 19,
+      "keyConcept": "Piecewise Integration with Greatest Integer Function",
+      "solution": "Splitting the interval $[0, 3]$ at integers where $[x]!$ changes:\\n\\n$$I = \\int_0^1 \\frac{e^x+e^{-x}}{0!}\\,dx + \\int_1^2 \\frac{e^x+e^{-x}}{1!}\\,dx + \\int_2^3 \\frac{e^x+e^{-x}}{2!}\\,dx$$\\n\\n$$= \\left[e^x - e^{-x}\\right]_0^2 + \\frac{1}{2}\\left[e^x - e^{-x}\\right]_2^3 = \\left(e^2 - e^{-2}\\right) + \\frac{1}{2}\\left(e^3 - e^{-3} - e^2 + e^{-2}\\right) = \\frac{1}{2}\\left(e^2 + e^3 - \\frac{1}{e^2} - \\frac{1}{e^3}\\right)$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q20": {
+      "questionNumber": 20,
+      "keyConcept": "Exact Differential Equation",
+      "solution": "Rewrite as $(1 + \\sin x)\\,dy + (y + 1)\\cos x\\,dx = 0 \\implies d\\big((1 + \\sin x)(y + 1)\\big) = 0$.\\n\\nIntegrating gives $(1 + \\sin x)(y + 1) = C$. Using $y(0) = 0 \\implies C = 1$.\\n\\nSubstituting $\\left(\\alpha, -\\frac{1}{2}\\right)$: $(1 + \\sin\\alpha)\\left(\\frac{1}{2}\\right) = 1 \\implies \\sin\\alpha = 1 \\implies \\alpha = \\frac{\\pi}{2}$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q21": {
+      "questionNumber": 21,
+      "keyConcept": "Domain of Composite Logarithmic-Radical Function",
+      "solution": "For $f(x)$ to be real, we require: (i) $\\log_{0.6}\\left(\\left|\\frac{2x-5}{x^2-4}\\right|\\right) \\ge 0 \\iff \\left|\\frac{2x-5}{x^2-4}\\right| \\le 1$, (ii) $2x - 5 \\neq 0$, and (iii) $x^2 - 4 \\neq 0$.\\n\\nFrom $(2x-5)^2 \\le (x^2-4)^2 \\implies (x-1)^2\\big((x+1)^2 - 10\\big) \\ge 0$, we obtain $x \\in (-\\infty, -1-\\sqrt{10}] \\cup \\{1\\} \\cup [-1+\\sqrt{10}, \\infty)$.\\n\\nExcluding $x = \\pm 2$ (already outside) and $x = \\frac{5}{2} \\in [-1+\\sqrt{10}, \\infty)$ gives:\\n\\n$$\\text{Domain} = (-\\infty, -1-\\sqrt{10}] \\cup \\{1\\} \\cup \\left[-1+\\sqrt{10}, \\frac{5}{2}\\right) \\cup \\left(\\frac{5}{2}, \\infty\\right)$$\\n\\nHence $a + b + c + d + e = (-1-\\sqrt{10}) + 1 + (-1+\\sqrt{10}) + \\frac{5}{2} + \\frac{5}{2} = 4$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q22": {
+      "questionNumber": 22,
+      "keyConcept": "General Term from Partial Sums",
+      "solution": "Given $S_n = 6n^3$, we have $a_n = S_n - S_{n-1} = 6n^3 - 6(n-1)^3$ and $a_{n+1} = 6(n+1)^3 - 6n^3$.\\n\\n$$a_{n+1} - a_n = 6\\big[(n+1)^3 + (n-1)^3 - 2n^3\\big] = 6(6n) = 36n$$\\n\\nTherefore, $\\sum_{k=1}^{6} \\left(\\frac{a_{k+1} - a_k}{36}\\right)^2 = \\sum_{k=1}^{6} k^2 = \\frac{6 \\times 7 \\times 13}{6} = 91$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q23": {
+      "questionNumber": 23,
+      "keyConcept": "Positive Definite Quadratic & Discrete Probability",
+      "solution": "Since $a > 0$, $ax^2 + 2\\sqrt{2}bx + c > 0\\;\\forall x \\in \\mathbb{R} \\iff D < 0 \\iff 8b^2 - 4ac < 0 \\iff ac > 2b^2$.\\n\\nTotal triples $(a,b,c) = 4^3 = 64$. Counting favourable cases:\\n\\n- $b = 1 \\implies ac > 2$: all $16$ pairs except $(1,1), (1,2), (2,1)$ $\\implies 13$ triples.\\n- $b = 2 \\implies ac > 8$: pairs $(3,3), (3,4), (4,3), (4,4)$ $\\implies 4$ triples.\\n- $b = 3, 4 \\implies ac > 18, 32$: $0$ triples.\\n\\nProbability $= \\frac{17}{64} = \\frac{m}{n} \\implies m + n = 17 + 64 = 81$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q24": {
+      "questionNumber": 24,
+      "keyConcept": "Circle Passing Through Origin with Equal Axis Intercepts",
+      "solution": "Intersecting the axes at exactly $3$ points with equal intercepts means the circle passes through $(0, 0)$ with centre $(l, l)$ in the first quadrant and radius $R = l\\sqrt{2}$.\\n\\nDistance from centre $(l, l)$ to chord $x + y - 1 = 0$ is $d = \\frac{|2l - 1|}{\\sqrt{2}}$. Using $d^2 + \\left(\\frac{\\text{chord}}{2}\\right)^2 = R^2$:\\n\\n$$\\frac{(2l - 1)^2}{2} + \\frac{14}{4} = 2l^2 \\implies 2(4l^2 - 4l + 1) + 14 = 8l^2 \\implies 8l = 16 \\implies l = 2$$\\n\\nHence $R^2 = 2l^2 = 8$.",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q24_sol_circle.webp",
+        "/diagrams/2026-apr-02-s1/q24_sol_chord.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q25": {
+      "questionNumber": 25,
+      "keyConcept": "Definite Integral of Inverse Functions",
+      "solution": "Let $f(x) = \\log_2(x^2 + 4)$ for $x \\ge 0$. Then $y = \\log_2(x^2 + 4) \\implies x = \\sqrt{2^y - 4} = f^{-1}(y)$, with $f(0) = 2$ and $f(2\\sqrt{3}) = \\log_2(16) = 4$.\\n\\nUsing the inverse-function identity $\\int_a^b f(x)\\,dx + \\int_{f(a)}^{f(b)} f^{-1}(x)\\,dx = b f(b) - a f(a)$:\\n\\n$$\\alpha = (2\\sqrt{3})(4) - 0(2) = 8\\sqrt{3} \\implies \\alpha^2 = 64 \\times 3 = 192$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q26": {
+      "questionNumber": 26,
+      "keyConcept": "Dimensions of Electrostatic Energy Density",
+      "solution": "$\\frac{1}{2}\\epsilon_0 E^2$ is the electrostatic energy density (energy per unit volume):\\n\\n$$\\left[\\frac{1}{2}\\epsilon_0 E^2\\right] = \\frac{[ML^2T^{-2}]}{[L^3]} = M^1 L^{-1} T^{-2}$$\\n\\nComparing with $M^a L^b T^c$ gives $a = 1$, $b = -1$, $c = -2$, so $2a - b + c = 2(1) - (-1) + (-2) = 1$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q27": {
+      "questionNumber": 27,
+      "keyConcept": "Error Propagation in Young's Modulus",
+      "solution": "$Y = \\frac{Fl}{\\pi r^2 \\Delta l} = \\frac{100 \\times 1.5}{\\pi \\times (4\\times 10^{-4})^2 \\times 5\\times 10^{-3}} \\approx 5.97 \\times 10^{10}\\text{ N/m}^2$.\\n\\nFractional error:\\n\\n$$\\frac{\\Delta Y}{Y} = \\frac{\\Delta l}{l} + 2\\frac{\\Delta d}{d} + \\frac{\\Delta(\\Delta l)}{\\Delta l} = \\frac{0.1}{150} + 2\\left(\\frac{0.001}{0.080}\\right) + \\frac{0.001}{0.500} = \\frac{1}{1500} + \\frac{2}{80} + \\frac{1}{500} = \\frac{0.332}{12}$$\\n\\nTherefore $\\Delta Y = \\frac{0.332}{12} \\times 59.7 \\times 10^9 \\approx 1.65 \\times 10^9\\text{ N/m}^2 \\implies \\alpha = 1.65$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q28": {
+      "questionNumber": 28,
+      "keyConcept": "Acceleration from Velocity Field v(x,y,z)",
+      "solution": "Given $v_x = -x$, $v_y = 2y$, $v_z = -z$, at $(1, 2, 4)$ we have $v_x = -1$, $v_y = 4$, $v_z = -4$.\\n\\nDifferentiating with respect to time:\\n\\n$$\\vec{a} = -v_x\\hat{i} + 2v_y\\hat{j} - v_z\\hat{k} = -(-1)\\hat{i} + 2(4)\\hat{j} - (-4)\\hat{k} = \\hat{i} + 8\\hat{j} + 4\\hat{k}$$\\n\\nThus $|\\vec{a}| = \\sqrt{1^2 + 8^2 + 4^2} = \\sqrt{81} = 9\\text{ m/s}^2$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q29": {
+      "questionNumber": 29,
+      "keyConcept": "Linear Momentum, Force, Angular Momentum & Torque",
+      "solution": "At $t = 1\\text{ s}$ with $m = 0.1\\text{ kg}$:\\n\\n- $\\vec{r} = 10\\hat{i} + 5\\hat{j}\\text{ m}$, $\\vec{v} = 20t\\hat{i} + 15t^2\\hat{j} = 20\\hat{i} + 15\\hat{j}\\text{ m/s}$, $\\vec{a} = 20\\hat{i} + 30t\\hat{j} = 20\\hat{i} + 30\\hat{j}\\text{ m/s}^2$.\\n- **A:** $\\vec{p} = m\\vec{v} = (2\\hat{i} + 1.5\\hat{j})\\text{ kg}\\cdot\\text{m/s}$ (True).\\n- **B:** $\\vec{F} = m\\vec{a} = (2\\hat{i} + 3\\hat{j})\\text{ N}$ (True).\\n- **C:** $\\vec{L} = \\vec{r} \\times \\vec{p} = (10\\hat{i} + 5\\hat{j}) \\times (2\\hat{i} + 1.5\\hat{j}) = 5\\hat{k}\\text{ J}\\cdot\\text{s} \\neq 15\\hat{k}$ (False).\\n- **D:** $\\vec{\\tau} = \\vec{r} \\times \\vec{F} = (10\\hat{i} + 5\\hat{j}) \\times (2\\hat{i} + 3\\hat{j}) = 20\\hat{k}\\text{ N}\\cdot\\text{m}$ (True).\\n\\nHence **A, B and D only** are correct.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q30": {
+      "questionNumber": 30,
+      "keyConcept": "Kepler's Third Law for Different Central Masses",
+      "solution": "Using $T = \\frac{2\\pi}{\\sqrt{GM}} r^{3/2}$:\\n\\n$$\\frac{T_2}{T_1} = \\sqrt{\\frac{M_1}{M_2}}\\left(\\frac{r_2}{r_1}\\right)^{3/2} = \\sqrt{\\frac{2M}{4M}}\\cdot 2^{3/2} = \\frac{2\\sqrt{2}}{\\sqrt{2}} = 2$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q31": {
+      "questionNumber": 31,
+      "keyConcept": "Angular Acceleration from Angular Position",
+      "solution": "Differentiating $\\theta = \\frac{5t^4}{40} - \\frac{t^3}{3}$ twice with respect to $t$:\\n\\n$$\\alpha = \\frac{d^2\\theta}{dt^2} = \\frac{5 \\times 12 t^2}{40} - 2t = \\frac{3}{2}t^2 - 2t$$\\n\\nAt $t = 10\\text{ s}$: $\\alpha = \\frac{3}{2}(100) - 20 = 130\\text{ rad/s}^2$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q32": {
+      "questionNumber": 32,
+      "keyConcept": "Series Dielectric Slab in a Parallel-Plate Capacitor",
+      "solution": "With thickness $d/2$ of dielectric $K = 5$ and $d/2$ of air ($K = 1$) in series:\\n\\n$$C_{\\text{new}} = \\frac{\\epsilon_0 A}{\\frac{d/2}{5} + \\frac{d/2}{1}} = \\frac{\\epsilon_0 A}{\\frac{d}{10} + \\frac{d}{2}} = \\frac{5}{3}\\frac{\\epsilon_0 A}{d} = \\frac{5}{3}C$$\\n\\n$$\\text{Percentage increase} = \\frac{\\frac{5}{3}C - C}{C} \\times 100\\% = 66.67\\%$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q33": {
+      "questionNumber": 33,
+      "keyConcept": "Isobaric Process for a Diatomic Gas",
+      "solution": "At constant pressure for a diatomic gas ($C_p = \\frac{7}{2}R$, $C_v = \\frac{5}{2}R$):\\n\\n$$\\Delta Q : \\Delta U : \\Delta W = nC_p\\Delta T : nC_v\\Delta T : nR\\Delta T = \\frac{7}{2} : \\frac{5}{2} : 1 = 7 : 5 : 2$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q34": {
+      "questionNumber": 34,
+      "keyConcept": "Equipotential Conducting Spheres & Surface Electric Field",
+      "solution": "When connected by a wire, both spheres attain the same potential $V_1 = V_2 \\implies \\frac{Q_1}{R_1} = \\frac{Q_2}{R_2}$.\\n\\nSince surface field $E = \\frac{V}{R}$:\\n\\n$$\\frac{E_{S1}}{E_{S2}} = \\frac{R_2}{R_1} = \\frac{18}{8} = \\frac{9}{4}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q35": {
+      "questionNumber": 35,
+      "keyConcept": "Progressive Wave Speed",
+      "solution": "Comparing $y = 5\\cos\\left(200\\pi t - \\frac{\\pi}{150}x\\right)$ with $y = A\\cos(\\omega t - kx)$ gives $\\omega = 200\\pi\\text{ rad/s}$ and $k = \\frac{\\pi}{150}\\text{ cm}^{-1}$.\\n\\n$$v = \\frac{\\omega}{k} = \\frac{200\\pi}{\\pi / 150} = 30000\\text{ cm/s} = 300\\text{ m/s}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q36": {
+      "questionNumber": 36,
+      "keyConcept": "Resultant Electric Field of Mutually Perpendicular Dipoles",
+      "solution": "At point $x$, dipole $A$ ($p_1$) produces an axial field $E_1 = \\frac{2kp_1}{r^3}$ along $Ox$ and dipole $B$ ($p_2$) produces an equatorial field $E_2 = \\frac{kp_2}{r^3}$ perpendicular to $Ox$.\\n\\n$$\\tan 60^\\circ = \\frac{E_2}{E_1} = \\frac{kp_2 / r^3}{2kp_1 / r^3} = \\frac{p_2}{2p_1} \\implies \\frac{p_2}{p_1} = 2\\sqrt{3}$$",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q36_sol_vectors.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q37": {
+      "questionNumber": 37,
+      "keyConcept": "Symmetric Zener Clipper Circuit",
+      "solution": "During the positive half-cycle, the left branch conducts once $v_{\\text{in}} > 5\\text{ V}$ (ideal diode forward-biased, Zener in breakdown at $V_Z = 5\\text{ V}$), clipping the output at $+5\\text{ V}$.\\n\\nTo symmetrically clip the negative half-cycle at $-5\\text{ V}$ while staying open during the positive half-cycle, the branch between $X$ and $Y$ must mirror the left branch in the opposite polarity: an ideal diode pointing toward $X$ in series with a Zener diode ($V_Z = 5\\text{ V}$) pointing toward $Y$, which is **Option B**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q38": {
+      "questionNumber": 38,
+      "keyConcept": "Induced Power Dissipation Scaling in a Coil",
+      "solution": "Induced emf $\\varepsilon = NA\\frac{dB}{dt}$, and wire length $l = N(2\\pi R_c) \\propto N\\sqrt{A}$, so resistance $R = \\frac{\\rho l}{\\pi r^2} \\propto \\frac{N\\sqrt{A}}{r^2}$.\\n\\n$$P = \\frac{\\varepsilon^2}{R} \\propto \\frac{N^2 A^2}{N\\sqrt{A}/r^2} = N A^{3/2} r^2$$\\n\\nFor the second coil ($2N, 2A, 3r$): $\\frac{P'}{P} = 2 \\times 2^{3/2} \\times 3^2 = 36\\sqrt{2} = \\sqrt{2}\\alpha \\implies \\alpha = 36$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q39": {
+      "questionNumber": 39,
+      "keyConcept": "Biot-Savart Law for Straight Wires + Semicircular Arc",
+      "solution": "Both configurations have a semicircular arc contributing $\\frac{\\mu_0 I}{4r}$ into the page.\\n\\n- In **(I)**, two semi-infinite straight segments each contribute $\\frac{\\mu_0 I}{4\\pi r}$ in the same sense, so $B_1 = \\frac{\\mu_0 I}{2\\pi r} + \\frac{\\mu_0 I}{4r}$.\\n- In **(II)**, the vertical semi-infinite segment lies along the radius through $Q$ (zero contribution), leaving only one straight segment contributing $\\frac{\\mu_0 I}{4\\pi r}$, so $B_2 = \\frac{\\mu_0 I}{4\\pi r} + \\frac{\\mu_0 I}{4r}$.\\n\\n$$\\frac{B_1}{B_2} = \\frac{\\frac{1}{2\\pi} + \\frac{1}{4}}{\\frac{1}{4\\pi} + \\frac{1}{4}} = \\frac{2 + \\pi}{1 + \\pi}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q40": {
+      "questionNumber": 40,
+      "keyConcept": "Thin Symmetric Prism Minimum Deviation",
+      "solution": "For a thin prism ($\\mu = 1.5$): $\\delta = (\\mu - 1)A = 0.5A \\implies A = 2\\delta$.\\n\\nAt minimum deviation ($i = e$), $2i - A = \\delta \\implies i = \\frac{\\delta + A}{2} = \\frac{3\\delta}{2}$, so $\\frac{i}{\\delta} = \\frac{3}{2}$ ($3:2$).",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q41": {
+      "questionNumber": 41,
+      "keyConcept": "Refraction at a Single Spherical Surface",
+      "solution": "Using Cartesian sign convention ($u = -40\\text{ cm}$, $R = -20\\text{ cm}$, $\\mu_1 = 1$, $\\mu_2 = 1.54$):\\n\\n$$\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R} \\implies \\frac{1.54}{v} = -\\frac{1}{40} - \\frac{0.54}{20} = -\\frac{2.08}{40}$$\\n\\nTransverse magnification:\\n\\n$$m = \\frac{h_i}{h_o} = \\frac{\\mu_1 v}{\\mu_2 u} = \\frac{v / 1.54}{-40} = \\frac{1}{2.08} \\implies h_i = \\frac{2}{2.08} \\approx 1\\text{ cm}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q42": {
+      "questionNumber": 42,
+      "keyConcept": "Einstein's Photoelectric Equation",
+      "solution": "From $\\frac{hc}{\\lambda} = \\phi + 3eV_0$ and $\\frac{hc}{2\\lambda} = \\phi + eV_0$, multiply the second equation by $3$ and subtract the first:\\n\\n$$\\frac{3hc}{2\\lambda} - \\frac{hc}{\\lambda} = 2\\phi \\implies \\phi = \\frac{hc}{4\\lambda} = \\frac{hc}{\\lambda_0} \\implies \\lambda_0 = 4\\lambda \\implies \\alpha = 4$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q43": {
+      "questionNumber": 43,
+      "keyConcept": "Electric vs Magnetic Force in an Electromagnetic Wave",
+      "solution": "In an EM wave, $E_0 = cB_0$. Since the electron moves along the $y$-direction perpendicular to $\\vec{B}$ (along $z$), the maximum magnetic force is $F_B = qvB_0$ while $F_E = qE_0$:\\n\\n$$\\frac{F_E}{F_B} = \\frac{qE_0}{qvB_0} = \\frac{c}{v} = \\frac{3 \\times 10^8}{1.5 \\times 10^6} = 200$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q44": {
+      "questionNumber": 44,
+      "keyConcept": "Bohr Model Quantisation & Energy Levels",
+      "solution": "From $L = \\frac{nh}{2\\pi} = \\frac{3h}{\\pi}$, we get $n = 6$.\\n\\n$$E_6 = -\\frac{13.6}{6^2} = -\\frac{13.6}{36} \\approx -0.38\\text{ eV}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q45": {
+      "questionNumber": 45,
+      "keyConcept": "Surface Energy Change in Splitting a Liquid Drop",
+      "solution": "Radius $R = 1\\text{ mm} = 10^{-3}\\text{ m}$. By volume conservation, $R^3 = 512r^3 \\implies r = \\frac{R}{8}$.\\n\\nFinal surface energy $U_f = 512\\left(4\\pi r^2 S\\right) = 8(4\\pi R^2 S)$, so:\\n\\n$$\\Delta U = 7(4\\pi R^2 S) = 28 \\times \\frac{22}{7} \\times (10^{-3})^2 \\times 0.08 = 7.04 \\times 10^{-6}\\text{ J} \\implies \\alpha = 7$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q46": {
+      "questionNumber": 46,
+      "keyConcept": "Angular Width of Central Diffraction Maximum",
+      "solution": "Angular width of the central maximum is $\\varphi = \\frac{2\\lambda}{a}$ radians:\\n\\n$$\\varphi = \\frac{2 \\times 628 \\times 10^{-9}}{0.2 \\times 10^{-3}} \\times \\frac{180}{\\pi} \\approx \\frac{1256 \\times 10^{-9}}{2 \\times 10^{-4}} \\times \\frac{180}{3.14} = 0.36^\\circ = 36 \\times 10^{-2}\\text{ degrees}$$\\n\\nHence $\\alpha = 36$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q47": {
+      "questionNumber": 47,
+      "keyConcept": "Work Done in an Adiabatic Expansion",
+      "solution": "$\\gamma = \\frac{c_p}{c_v} = \\frac{3R}{2R} = 1.5$. Using $P_1 V_1^\\gamma = P_2 V_2^\\gamma$:\\n\\n$$8(0.15)^{3/2} = 1\\cdot V_2^{3/2} \\implies V_2 = 8^{2/3}(0.15) = 4(0.15) = 0.6\\text{ m}^3$$\\n\\n$$W = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1} = \\frac{(8 \\times 0.15 - 1 \\times 0.6) \\times 10^5}{0.5} = 1.2 \\times 10^5\\text{ J} = 120\\text{ kJ}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q48": {
+      "questionNumber": 48,
+      "keyConcept": "Magnetic Lorentz Force",
+      "solution": "Using $\\vec{F} = q(\\vec{v} \\times \\vec{B})$:\\n\\n$$\\vec{v} \\times \\vec{B} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -2 & 3 \\\\ 2 & 3 & -5 \\end{vmatrix} = (10 - 9)\\hat{i} - (-5 - 6)\\hat{j} + (3 + 4)\\hat{k} = \\hat{i} + 11\\hat{j} + 7\\hat{k}$$\\n\\n$$|\\vec{F}| = 10^{-6}\\sqrt{1^2 + 11^2 + 7^2} = \\sqrt{171} \\times 10^{-6}\\text{ N} \\implies \\alpha = 171$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q49": {
+      "questionNumber": 49,
+      "keyConcept": "Tensile Stress in a Heavy Suspended Wire",
+      "solution": "At a distance $\\frac{l}{3}$ from the top, the hanging portion below that cross-section has length $\\frac{2l}{3}$ and weight $\\frac{2}{3}w$, plus the end load $W$:\\n\\n$$\\sigma = \\frac{W + \\frac{2}{3}w}{A} = \\frac{W}{A} + \\frac{2}{3}\\frac{w}{A} \\implies \\gamma = 3$$",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q49_sol_wire.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q50": {
+      "questionNumber": 50,
+      "keyConcept": "Archimedes' Principle & Extra Buoyancy",
+      "solution": "The weight of the added metal coin equals the weight of the extra water displaced:\\n\\n$$\\Delta m\\, g = (a^2 \\Delta x)\\,\\rho_{\\text{water}}\\,g \\implies \\Delta m = 10 \\times 10 \\times 3.87 \\times 1 = 387\\text{ g}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q51": {
+      "questionNumber": 51,
+      "keyConcept": "Stoichiometry of Steam-Iron Reaction",
+      "solution": "Balanced equation: $3\\text{Fe} + 4\\text{H}_2\\text{O}(g) \\to \\text{Fe}_3\\text{O}_4 + 4\\text{H}_2$.\\n\\nMoles of steam $= \\frac{18}{18} = 1\\text{ mol}$. Since $4\\text{ mol}$ steam reacts with $3\\text{ mol}$ $\\text{Fe}$, $1\\text{ mol}$ steam reacts with $\\frac{3}{4}\\text{ mol}$ $\\text{Fe}$:\\n\\n$$m_{\\text{Fe}} = \\frac{3}{4} \\times 56 = 42\\text{ g}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q52": {
+      "questionNumber": 52,
+      "keyConcept": "Ionisation Energy of Hydrogen-Like Ions",
+      "solution": "For the single-electron species $\\text{Li}^{2+}$ ($Z = 3$), the ground-state ionisation energy is:\\n\\n$$\\text{IE} = \\text{IE}_{\\text{H}} \\times Z^2 = 2.18 \\times 10^{-18} \\times 3^2 = 1.962 \\times 10^{-17}\\text{ J atom}^{-1}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q53": {
+      "questionNumber": 53,
+      "keyConcept": "Molecular Orbital Theory of Oxygen Species",
+      "solution": "From the MO configuration of $\\text{O}_2$ ($\\sigma 1s^2 \\sigma^* 1s^2 \\sigma 2s^2 \\sigma^* 2s^2 \\sigma 2p_z^2 \\pi 2p_x^2 = \\pi 2p_y^2 \\pi^* 2p_x^1 = \\pi^* 2p_y^1$):\\n\\n| Species | Bond Order (B.O.) | Unpaired $e^-$ |\\n| --- | --- | --- |\\n| $\\text{O}_2^+$ | $2.5$ | $1$ |\\n| $\\text{O}_2$ | $2.0$ | $2$ |\\n| $\\text{O}_2^-$ | $1.5$ | $1$ |\\n| $\\text{O}_2^{2-}$ | $1.0$ | $0$ |\\n\\nSince bond length $\\propto \\frac{1}{\\text{B.O.}}$, **Statement I is true**. However, $\\text{O}_2^+$ and $\\text{O}_2^-$ both have $1$ unpaired electron, so **Statement II is false**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q54": {
+      "questionNumber": 54,
+      "keyConcept": "Hess's Law of Constant Heat Summation",
+      "solution": "Target reaction: $2\\text{Al}(s) + 3\\text{Cl}_2(g) \\to \\text{Al}_2\\text{Cl}_6(s)$.\\n\\nEach exothermic heat term on the product side corresponds to a negative $\\Delta H$: $\\Delta H_1 = -1200$, $\\Delta H_2 = -164$, $\\Delta H_3 = -83$, $\\Delta H_4 = -663\\text{ kJ/mol}$.\\n\\n$$\\Delta H_f = \\Delta H_1 + 3\\Delta H_2 + 6\\Delta H_3 - \\Delta H_4 = -1200 - 492 - 498 + 663 = -1527\\text{ kJ mol}^{-1}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q55": {
+      "questionNumber": 55,
+      "keyConcept": "Depression in Freezing Point & Acid Dissociation Constant",
+      "solution": "Moles of acid $= \\frac{19.5}{78} = 0.25\\text{ mol}$ in $0.5\\text{ kg}$ water $\\implies m = 0.5\\text{ mol kg}^{-1} \\approx c$.\\n\\n$$\\Delta T_f = i K_f m \\implies 1 = (1 + \\alpha)(1.86)(0.5) = 0.93(1 + \\alpha) \\implies \\alpha = 0.0753$$\\n\\n$$K_a = \\frac{c\\alpha^2}{1 - \\alpha} = \\frac{0.5 \\times (0.0753)^2}{1 - 0.0753} \\approx 3 \\times 10^{-3}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q56": {
+      "questionNumber": 56,
+      "keyConcept": "Solubility from Solubility Product Constant",
+      "solution": "For $\\text{Ag}_2\\text{CrO}_4$: $K_{sp} = 4s^3 = 32x \\implies s = (8x)^{1/3} = 2x^{1/3}$.\\n\\nFor $\\text{AgBr}$: $K_{sp} = (s')^2 = 4y \\implies s' = 2y^{1/2}$.\\n\\n$$\\frac{s}{s'} = \\frac{2x^{1/3}}{2y^{1/2}} = \\frac{\\sqrt[3]{x}}{\\sqrt{y}}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q57": {
+      "questionNumber": 57,
+      "keyConcept": "Spontaneous Galvanic Cell Reaction & Standard EMF",
+      "solution": "The half-cell with higher $E^\\theta$ ($\\text{AgBr}/\\text{Ag}$, $+0.07\\text{ V}$) acts as cathode (reduction), while $\\text{Fe}/\\text{Fe(OH)}_2$ ($-0.88\\text{ V}$) acts as anode (oxidation):\\n\\n$$\\text{Fe}(s) + 2\\text{OH}^-(aq) + 2\\text{AgBr}(s) \\longrightarrow \\text{Fe(OH)}_2(s) + 2\\text{Ag}(s) + 2\\text{Br}^-(aq)$$\\n\\nAlso $E^\\theta_{\\text{cell}} = 0.07 - (-0.88) = +0.95\\text{ V}$ (intensive property), and $\\text{Fe}$ is oxidised. Thus **Option A** is correct.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q58": {
+      "questionNumber": 58,
+      "keyConcept": "Completion Time vs Half-Life (Zero & First Order)",
+      "solution": "- **Zero order:** $[A]_0 - [A]_t = k_0 t \\implies t_{1/2} = \\frac{[A]_0}{2k_0}$ and $t_{100\\%} = \\frac{[A]_0}{k_0} = 2t_{1/2}$.\\n- **First order:** $[A]_t = [A]_0 e^{-k_1 t}$ reaches zero only as $t \\to \\infty$, written as $t_{100\\%} = (t_{1/2})^\\infty = \\infty$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q59": {
+      "questionNumber": 59,
+      "keyConcept": "Periodic Trends in Ionisation Enthalpy",
+      "solution": "- **Statement I is false:** Across Period 3, ionisation enthalpy generally increases toward noble gas $\\text{Ar}$ (so $\\text{Ar}$ has the highest first IE, not the lowest).\\n- **Statement II is true:** Removing two electrons from $\\text{Ca}$ ($2,8,8,2$) yields the stable noble-gas core $\\text{Ca}^{2+}$ ($2,8,8$), making $\\text{IE}_3$ extraordinarily high.",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q59_sol_ca_ie.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q60": {
+      "questionNumber": 60,
+      "keyConcept": "Oxidising Power of Halogens & Layer Test",
+      "solution": "Oxidising power decreases down Group 17: $\\text{F}_2 > \\text{Cl}_2 > \\text{Br}_2 > \\text{I}_2$ (**Statement I is true**).\\n\\nBecause $\\text{Cl}_2$ is a stronger oxidising agent than $\\text{Br}_2$ and $\\text{I}_2$, chlorine water displaces them in the layer test: $2\\text{Br}^- + \\text{Cl}_2 \\to \\text{Br}_2 + 2\\text{Cl}^-$ (orange-yellow layer) and $2\\text{I}^- + \\text{Cl}_2 \\to \\text{I}_2 + 2\\text{Cl}^-$ (violet layer) (**Statement II is true**).",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q61": {
+      "questionNumber": 61,
+      "keyConcept": "Oxidising Action of Acidified Potassium Dichromate",
+      "solution": "Acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ (orange $\\text{Cr}^{6+} \\to$ green $\\text{Cr}^{3+}$) oxidises reducing species that are not already in their highest oxidation state: $\\text{Fe}^{2+} \\to \\text{Fe}^{3+}$, $\\text{Sn}^{2+} \\to \\text{Sn}^{4+}$, $\\text{I}^- \\to \\text{I}_2$, and $\\text{S}^{2-} \\to \\text{S}$. Species like $\\text{Fe}^{3+}$, $\\text{Sn}^{4+}$, and $\\text{SO}_4^{2-}$ cannot be oxidised further.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q62": {
+      "questionNumber": 62,
+      "keyConcept": "Spectrochemical Series & Crystal Field Splitting Energy",
+      "solution": "Ligand field strength increases in the spectrochemical order $\\text{F}^- < \\text{H}_2\\text{O} < \\text{en} < \\text{CN}^-$:\\n\\n| Complex | Ligand | $\\Delta_0\\text{ (cm}^{-1}\\text{)}$ | Match |\\n| --- | --- | --- | --- |\\n| **B.** $[\\text{CrF}_6]^{3-}$ | $\\text{F}^-$ (weakest) | $15{,}060$ | **B-I** |\\n| **C.** $[\\text{Cr}(\\text{H}_2\\text{O})_6]^{3+}$ | $\\text{H}_2\\text{O}$ | $17{,}400$ | **C-II** |\\n| **D.** $[\\text{Cr}(\\text{en})_3]^{3+}$ | $\\text{en}$ | $22{,}300$ | **D-III** |\\n| **A.** $[\\text{Cr}(\\text{CN})_6]^{3-}$ | $\\text{CN}^-$ (strongest) | $26{,}600$ | **A-IV** |\\n\\nHence **A-IV, B-I, C-II, D-III**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q63": {
+      "questionNumber": 63,
+      "keyConcept": "Distillation Methods & Azeotropes",
+      "solution": "- **Statement I is false:** 1,2,3-Trihydroxypropane (glycerol) decomposes near its normal boiling point and is separated by **distillation under reduced pressure**, not simple distillation.\\n- **Statement II is true:** An azeotropic mixture boils at a constant temperature with identical liquid and vapour compositions, so it cannot be separated by fractional distillation.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q64": {
+      "questionNumber": 64,
+      "keyConcept": "SN1 Reactivity & Carbocation Stability",
+      "solution": "Benzyl chloride forms the resonance-stabilised benzyl carbocation ($\\text{Ph}-\\text{CH}_2^+$), which is far more stable than the ethyl carbocation ($\\text{CH}_3\\text{CH}_2^+$, stabilised only by hyperconjugation). Hence benzyl chloride reacts much faster via $S_N1$, and **both Statement I and Statement II are true**.",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q64_sol_sn1.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q65": {
+      "questionNumber": 65,
+      "keyConcept": "IUPAC Functional Group Priority Order",
+      "solution": "In standard IUPAC nomenclature, the decreasing priority order among the listed functional groups is:\\n\\n$$-\\text{CONH}_2 > -\\text{CHO} > \\;>\\text{C}=\\text{O} > -\\text{NH}_2 > -\\text{C}\\equiv\\text{C}-$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q66": {
+      "questionNumber": 66,
+      "keyConcept": "Directing Effect in Disubstituted Aromatic Amides",
+      "solution": "In benzanilide ($\\text{Ph}-\\text{CO}-\\text{NH}-\\text{Ph}$), the ring attached to $-\\text{C}=\\text{O}$ is deactivated ($-M$), whereas the ring attached to $-\\text{NH}-$ is strongly activated ($+M$ of nitrogen lone pair). Between the *ortho* (`s`) and *para* (`u`) sites of the activated ring, electrophilic attack occurs **predominantly at `u`** due to minimal steric hindrance.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q67": {
+      "questionNumber": 67,
+      "keyConcept": "Qualitative Organic Distinguishing Tests",
+      "solution": "| Mixture | Distinguishing Reagent & Reason | Match |\\n| --- | --- | --- |\\n| **A.** Diethyl amine + Ethyl amine | $\\text{CHCl}_3 + \\text{KOH}, \\Delta$ ($1^\\circ$ amine gives carbylamine test) | **A-II** |\\n| **B.** Acetaldehyde + Acetone | Ammoniacal $\\text{AgNO}_3$ (Tollens' reagent oxidises aldehydes only) | **B-IV** |\\n| **C.** Ethanol + Phenol | Neutral $\\text{FeCl}_3$ (phenol gives violet complex) | **C-III** |\\n| **D.** Benzoic acid + Cinnamic acid | Bromine water (cinnamic acid decolourises $\\text{Br}_2$ due to $\\text{C}=\\text{C}$) | **D-I** |\\n\\nHence **A-II, B-IV, C-III, D-I**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q68": {
+      "questionNumber": 68,
+      "keyConcept": "Steric Inhibition of Resonance (SIR) in Diazonium Coupling",
+      "solution": "Diazonium coupling ($S_E\\text{Ar}$) rate increases with electron density donated into the ring by $-\\text{NMe}_2$. Introducing *ortho*-methyl groups twists $-\\text{NMe}_2$ out of the benzene plane (Steric Inhibition of Resonance), decreasing $+M$ donation: $P$ (no *ortho*-Me) $> Q$ (one *ortho*-Me) $> R$ (two *ortho*-Me). Thus **$P > Q > R$**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q69": {
+      "questionNumber": 69,
+      "keyConcept": "Chemical Names of Water-Soluble Vitamins",
+      "solution": "| Vitamin | Chemical Name | Match |\\n| --- | --- | --- |\\n| **A.** Vitamin $\\text{B}_1$ | Thiamine | **A-III** |\\n| **B.** Vitamin $\\text{B}_2$ | Riboflavin | **B-IV** |\\n| **C.** Vitamin $\\text{B}_6$ | Pyridoxine | **C-I** |\\n| **D.** Vitamin $\\text{C}$ | Ascorbic acid | **D-II** |\\n\\nHence **A-III, B-IV, C-I, D-II**.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q70": {
+      "questionNumber": 70,
+      "keyConcept": "Qualitative Inorganic Salt Analysis",
+      "solution": "- **Cation ($\\text{Ba}^{2+}$):** Imparts an apple-green flame colour and forms a yellow precipitate of $\\text{BaCrO}_4$ with $\\text{K}_2\\text{CrO}_4$ in acetic acid.\\n- **Anion ($\\text{PO}_4^{3-}$):** Reacts with conc. $\\text{HNO}_3$ and ammonium molybdate to yield a canary-yellow precipitate of ammonium phosphomolybdate, $(\\text{NH}_4)_3[\\text{P(Mo}_3\\text{O}_{10})_4]$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q71": {
+      "questionNumber": 71,
+      "keyConcept": "Ionisable Chloride Stoichiometry in Coordination Complexes",
+      "solution": "Molar mass of $\\text{CrCl}_3 \\cdot 6\\text{H}_2\\text{O} = 52 + 3(35.5) + 6(18) = 266.5\\text{ g mol}^{-1}$, so $n_{\\text{complex}} = \\frac{5.33}{266.5} = 0.02\\text{ mol}$.\\n\\nMolar mass of $\\text{AgCl} = 108 + 35.5 = 143.5\\text{ g mol}^{-1}$, so $n_{\\text{AgCl}} = \\frac{8.61}{143.5} = 0.06\\text{ mol}$.\\n\\n$$\\frac{n_{\\text{complex}}}{n_{\\text{AgCl}}} = \\frac{0.02}{0.06} = \\frac{1}{3} = 33.33 \\times 10^{-2} \\approx 33 \\times 10^{-2}$$",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q71_sol_scheme.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q72": {
+      "questionNumber": 72,
+      "keyConcept": "Cyclic Isomers of C5H10 & Monochlorination Products",
+      "solution": "Since the $\\text{C}_5\\text{H}_{10}$ isomers do not decolourise $\\text{KMnO}_4$, they are cycloalkanes (5 structural isomers):\\n\\n1. Cyclopentane $\\to$ **$1$** monochloro isomer.\\n2. Methylcyclobutane $\\to$ **$4$** monochloro isomers.\\n3. Ethylcyclopropane $\\to$ **$4$** monochloro isomers.\\n4. 1,1-Dimethylcyclopropane $\\to$ **$2$** monochloro isomers.\\n5. 1,2-Dimethylcyclopropane $\\to$ **$3$** monochloro isomers.\\n\\nTotal structural monochloro isomers $= 1 + 4 + 4 + 2 + 3 = 14$.",
+      "solutionDiagrams": [
+        "/diagrams/2026-apr-02-s1/q72_sol_isomers.webp"
+      ]
+    },
+    "jm_2026_apr02_s1_q73": {
+      "questionNumber": 73,
+      "keyConcept": "Combustion Stoichiometry of Alkanes",
+      "solution": "For an alkane $\\text{C}_n\\text{H}_{2n+2}$, moles of $\\text{O}_2$ required per mole is $\\frac{3n + 1}{2} = 8 \\implies 3n + 1 = 16 \\implies n = 5$.\\n\\nThus the alkane is $\\text{C}_5\\text{H}_{12}$, and the sum of carbon and hydrogen atoms is $5 + 12 = 17$.",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q74": {
+      "questionNumber": 74,
+      "keyConcept": "Arrhenius Equation",
+      "solution": "Using $\\log\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{2.303 R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$ with $\\frac{k_2}{k_1} = 3$, $T_1 = 300\\text{ K}$, $2.303 \\approx 2.3$:\\n\\n$$0.48 = \\frac{60000}{2.3 \\times 8.3}\\left(\\frac{1}{300} - \\frac{1}{T_2}\\right) \\implies \\frac{1}{300} - \\frac{1}{T_2} \\approx 1.527 \\times 10^{-4}$$\\n\\n$$\\implies \\frac{1}{T_2} \\approx 3.1806 \\times 10^{-3} \\implies T_2 \\approx 314.4\\text{ K} \\implies t \\approx 41.4^\\circ\\text{C} \\approx 41^\\circ\\text{C}$$",
+      "solutionDiagrams": []
+    },
+    "jm_2026_apr02_s1_q75": {
+      "questionNumber": 75,
+      "keyConcept": "Phase Transition Equilibrium (Delta G = 0)",
+      "solution": "At phase transition equilibrium, $\\Delta G^\\circ = 0$:\\n\\n$$105 - 35\\log T = 0 \\implies \\log T = 3 \\implies T = 1000\\text{ K}$$\\n\\nIn Celsius: $t = 1000 - 273 = 727^\\circ\\text{C}$.",
+      "solutionDiagrams": []
+    }
+  }
+}

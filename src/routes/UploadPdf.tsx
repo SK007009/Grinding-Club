@@ -29,10 +29,13 @@ import {
   type ExtractedQuestion,
 } from "../lib/pdfExtraction";
 import {
+  isProProfile,
   PaywallError,
+  quotaFromApiPayload,
   quotaFromProfile,
+  quotaRemaining,
   saveCustomTest,
-  type PdfQuota,
+  type ApiQuotaPayload,
 } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -47,23 +50,6 @@ import { usePaywall } from "../components/paywall/PaywallProvider";
 import { DiagramCropper } from "../components/upload/DiagramCropper";
 import { DraftEditor } from "../components/upload/DraftEditor";
 import { SiteHeader } from "../components/layout/SiteHeader";
-
-interface ApiQuota {
-  used?: number;
-  limit?: number;
-  tier?: "free" | "pro";
-}
-
-function quotaFromApi(input: ApiQuota | undefined): PdfQuota | undefined {
-  if (!input) return undefined;
-  return {
-    allowed: false,
-    used: typeof input.used === "number" ? input.used : 0,
-    limit: typeof input.limit === "number" ? input.limit : 3,
-    tier: input.tier === "pro" ? "pro" : "free",
-    isGuest: false,
-  };
-}
 
 export default function UploadPdf() {
   const navigate = useNavigate();
@@ -106,7 +92,7 @@ export default function UploadPdf() {
   const [editingPaperId, setEditingPaperId] = useState<string | null>(null);
 
   const quota = quotaFromProfile(profile);
-  const isPro = profile?.plan_tier === "pro";
+  const isPro = isProProfile(profile);
 
   useEffect(() => {
     let active = true;
@@ -253,7 +239,7 @@ export default function UploadPdf() {
           error?: string;
           questions?: ExtractedQuestion[];
           answerKey?: Record<string, string>;
-          quota?: ApiQuota;
+          quota?: ApiQuotaPayload;
         };
 
         if (response.status === 401) {
@@ -261,7 +247,7 @@ export default function UploadPdf() {
           return;
         }
         if (response.status === 402) {
-          showPaywall("pdf_limit", quotaFromApi(payload.quota));
+          showPaywall("pdf_limit", quotaFromApiPayload(payload.quota));
           return;
         }
         if (!response.ok) {
@@ -487,7 +473,7 @@ export default function UploadPdf() {
         await new Promise((resolve) => setTimeout(resolve, 1200));
       }
 
-      if (profile?.plan_tier === "pro") {
+      if (isPro) {
         try {
           await saveCustomTest(
             {
@@ -539,8 +525,8 @@ export default function UploadPdf() {
             <span className="rounded-sm border border-twilight-edge bg-twilight-surface px-2 py-1 font-mono text-[11px]">
               {profile
                 ? isPro
-                  ? `${quota.used} PDFs`
-                  : `${Math.min(quota.used, quota.limit)}/${quota.limit} PDFs`
+                  ? `${quota.used} PDFs · unlimited`
+                  : `${quotaRemaining(quota) ?? 0}/${quota.limit} PDFs`
                 : "—"}
             </span>
           </div>

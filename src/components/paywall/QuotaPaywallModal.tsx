@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
+import { buildCheckoutUrl } from "../../lib/supabase";
 import type { PdfQuota, PaywallReason } from "../../lib/supabase";
 
 interface QuotaPaywallModalProps {
   open: boolean;
   reason: PaywallReason;
   quota?: PdfQuota;
+  user?: { id: string; email: string | null } | null;
+  onRequireAuth?: () => void;
   onClose: () => void;
 }
+
+const CHECKOUT_UNAVAILABLE =
+  "Pro checkout is temporarily unavailable. Please try again shortly.";
+const POPUP_BLOCKED =
+  "Your browser blocked the checkout window. Allow pop-ups for this site, then try again.";
 
 const COPY: Record<PaywallReason, { title: string; body: string }> = {
   pdf_limit: {
@@ -16,6 +24,10 @@ const COPY: Record<PaywallReason, { title: string; body: string }> = {
   cloud_sync: {
     title: "Cross-device sync is a Pro feature",
     body: "Attempts are saved in this browser on Free. Pro syncs every attempt to your account so you can continue on any device.",
+  },
+  pricing: {
+    title: "Upgrade to Pro",
+    body: "Free keeps the essentials. Pro adds unlimited PDF imports, cross-device cloud sync and your full attempt history.",
   },
 };
 
@@ -30,13 +42,19 @@ export function QuotaPaywallModal({
   open,
   reason,
   quota,
+  user = null,
+  onRequireAuth,
   onClose,
 }: QuotaPaywallModalProps) {
   const [checkoutUnavailable, setCheckoutUnavailable] = useState(false);
+  const [popupBlocked, setPopupBlocked] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!open) {
       setCheckoutUnavailable(false);
+      setPopupBlocked(false);
+      setBusy(false);
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -52,11 +70,34 @@ export function QuotaPaywallModal({
   const checkoutUrl = import.meta.env.VITE_PRO_CHECKOUT_URL;
 
   const upgrade = () => {
-    if (!checkoutUrl) {
+    if (busy) return;
+    setCheckoutUnavailable(false);
+    setPopupBlocked(false);
+
+    if (!user) {
+      onRequireAuth?.();
+      onClose();
+      return;
+    }
+
+    const url = buildCheckoutUrl(checkoutUrl, {
+      userId: user.id,
+      email: user.email,
+    });
+    if (!url) {
       setCheckoutUnavailable(true);
       return;
     }
-    window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+
+    setBusy(true);
+    try {
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) setPopupBlocked(true);
+    } catch {
+      setPopupBlocked(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -150,10 +191,19 @@ export function QuotaPaywallModal({
           </ul>
 
           {checkoutUnavailable && (
-            <p className="mt-3 rounded-sm border border-twilight-gold/25 bg-twilight-gold/10 px-2.5 py-2 text-[11.5px] text-twilight-gold-hover">
-              Checkout isn&apos;t connected in this build. Set{" "}
-              <code className="font-mono">VITE_PRO_CHECKOUT_URL</code> to your billing
-              page.
+            <p
+              role="alert"
+              className="mt-3 rounded-sm border border-twilight-gold/25 bg-twilight-gold/10 px-2.5 py-2 text-[11.5px] text-twilight-gold-hover"
+            >
+              {CHECKOUT_UNAVAILABLE}
+            </p>
+          )}
+          {popupBlocked && (
+            <p
+              role="alert"
+              className="mt-3 rounded-sm border border-twilight-gold/25 bg-twilight-gold/10 px-2.5 py-2 text-[11.5px] text-twilight-gold-hover"
+            >
+              {POPUP_BLOCKED}
             </p>
           )}
         </div>
@@ -165,7 +215,8 @@ export function QuotaPaywallModal({
           <button
             type="button"
             onClick={upgrade}
-            className="cbt-btn border-twilight-gold bg-twilight-gold text-twilight-bg hover:bg-twilight-gold-hover"
+            disabled={busy}
+            className="cbt-btn border-twilight-gold bg-twilight-gold text-twilight-bg hover:bg-twilight-gold-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             Upgrade to Pro
           </button>

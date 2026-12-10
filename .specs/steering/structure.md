@@ -4,17 +4,24 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 
 **Task 0 update:** the Vitest harness was added (`vitest.config.ts`, `src/lib/scoring.test.ts`, `test` / `test:watch` scripts). No feature code was touched; the route map below was re-verified against `src/App.tsx`.
 
+**Slice 08 update (Batches 8A–8B):** added the signed billing webhook (`api/pro-webhook.js` + `api/_lib/proWebhook.js`), server-only `billing_events`, shared entitlement/quota helpers, paywall tests, and wired `PRICING` to the `"pricing"` reason. Final suite: **26 files / 427 tests**; `npm run build` exits 0.
+
 ---
 
 ## 1. Directory tree
 
 ```
 .                          # repo root
-├── api/                   # 4 Vercel serverless handlers (plain .js, no TS)
+├── api/                   # Vercel serverless handlers (plain .js, no TS)
+│   ├── _lib/
+│   │   ├── proWebhook.js       # signature + event decision helpers
+│   │   └── proWebhook.test.js  # 12 tests
 │   ├── health.js
 │   ├── fetch-p99.js
 │   ├── parse-pdf.js
-│   └── audit-difficulty.js # one-time PYQ difficulty audit (GET + POST)
+│   ├── audit-difficulty.js # one-time PYQ difficulty audit (GET + POST)
+│   ├── pro-webhook.js      # signed billing webhook (POST/OPTIONS)
+│   └── pro-webhook.test.js # 7 handler tests
 ├── public/                # served statically on Vercel
 │   ├── papers/
 │   │   └── jee_main_2026_02apr_shift1.json
@@ -22,16 +29,18 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       └── 2026-04-02-s1/  # diagram crops for the featured paper
 ├── src/
 │   ├── App.tsx            # the ONLY route table (+ inline LegacyAnalysis, NotFound)
-│   ├── main.tsx           # ThemeProvider > PaywallProvider > AuthProvider > App
+│   ├── main.tsx           # ThemeProvider > AuthProvider > PaywallProvider > App
 │   ├── index.css          # theming tokens, .nta-exam-scope, keyframes
 │   ├── types.ts           # Question / Paper / PaperSection / manifest types
 │   ├── vite-env.d.ts
 │   ├── react-katex.d.ts   # ambient module decl (no react-katex import anywhere)
 │   ├── components/
 │   │   ├── account/AccountQuotaCard.tsx
+│   │   ├── account/AccountQuotaCard.test.tsx  # 7 tests (tokens, name fallback, quota, paywall)
 │   │   ├── analysis/BentoCharts.tsx
 │   │   ├── analysis/ScoreTrendChart.tsx
 │   │   ├── auth/AuthModal.tsx
+│   │   ├── auth/AuthModal.test.tsx  # 12 tests (modes, errors, redirect, brand)
 │   │   ├── cbt/NumericKeypad.tsx
 │   │   ├── cbt/QuestionPalette.tsx
 │   │   ├── cbt/SubmitConfirmModal.tsx
@@ -40,14 +49,18 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── landing/ArchwayHeroScene.tsx # DEAD — no imports
 │   │   ├── landing/TestAnalyseRepeatShowcase.tsx
 │   │   ├── layout/SiteHeader.tsx
+│   │   ├── layout/SiteHeader.test.tsx  # 5 tests (return path, Pro badge, pricing trigger)
 │   │   ├── layout/ThemeToggle.tsx
 │   │   ├── paywall/PaywallProvider.tsx
+│   │   ├── paywall/PaywallProvider.test.tsx  # 5 tests (one modal, auth, ?upgraded=1)
 │   │   ├── paywall/QuotaPaywallModal.tsx
+│   │   ├── paywall/QuotaPaywallModal.test.tsx # 8 tests (copy, guest gate, checkout/popup)
 │   │   ├── upload/DiagramCropper.tsx
 │   │   ├── upload/DraftEditor.tsx
 │   │   └── ... (no logo/icon components, no mistake-hub screens)
 │   ├── context/
 │   │   ├── AuthContext.tsx
+│   │   ├── AuthContext.test.tsx     # 12 tests (hydration/callback/recovery/return path)
 │   │   └── ThemeContext.tsx
 │   ├── data/samplePyq.json          # bundled sample paper (lib/pyq.ts)
 │   ├── lib/
@@ -75,7 +88,8 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── session.ts               # `cbt_active_<testId>` + pure boot/clock helpers
 │   │   ├── session.test.ts          # 36 tests (boot/clock/persist/submit)
 │   │   ├── status.ts
-│   │   ├── supabase.ts              # client, quota RPC, Pro-only sync
+│   │   ├── supabase.ts              # client, auth helpers, quota RPC, Pro sync
+│   │   ├── supabase.test.ts         # 33 tests (auth, quota/checkout helpers, schema, sync)
 │   │   └── tex.tsx                  # KaTeX wrapper (throwOnError:false)
 │   └── routes/
 │       ├── LandingPage.tsx
@@ -90,7 +104,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       ├── MistakesHub.tsx          # /mistakes hub · filters · cards · blind drill
 │       ├── MistakesHub.test.tsx     # 20 route tests (summary/filters/cards/blind drill/pages)
 │       ├── UploadPdf.tsx            # extract · review · saved-paper library
-│       └── UploadPdf.test.tsx       # 12 route tests (review/library/theme/quota)
+│       └── UploadPdf.test.tsx       # 18 route tests (review/library/theme/quota normalizer)
 ├── supabase/schema.sql    # the main DB definition (tables, RLS, grants, RPCs)
 ├── supabase/migrations/   # additive migrations (e.g. 20261207_pyq_difficulty_audits.sql)
 ├── pyq data/              # source material, NOT served by the app
@@ -113,7 +127,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}`, `globals` off). Suite total: **17 files / 323 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (55) and `src/routes/UploadPdf.test.tsx` (15); slice `04-mistakes-hub`: `src/lib/mistakesStore.test.ts` (25) and `src/routes/MistakesHub.test.tsx` (20). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}` + `api/**/*.test.js`, `globals` off). Suite total: **26 files / 427 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (55) and `src/routes/UploadPdf.test.tsx` (18); slice `04-mistakes-hub`: `src/lib/mistakesStore.test.ts` (25) and `src/routes/MistakesHub.test.tsx` (20); slice `07-auth-and-login`: `src/lib/supabase.test.ts`, `src/context/AuthContext.test.tsx` (12), `src/components/auth/AuthModal.test.tsx` (12), `src/components/layout/SiteHeader.test.tsx` (5) and `src/components/account/AccountQuotaCard.test.tsx` (7); slice `08-payments-and-pro`: `src/lib/supabase.test.ts` (33 total), `src/components/paywall/QuotaPaywallModal.test.tsx` (8), `src/components/paywall/PaywallProvider.test.tsx` (5), `src/components/account/AccountQuotaCard.test.tsx` (7), `src/components/layout/SiteHeader.test.tsx` (5), `api/_lib/proWebhook.test.js` (12) and `api/pro-webhook.test.js` (7). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
 
 ---
 
@@ -133,7 +147,7 @@ Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `sr
 | `/test/:testId/analysis` | inline `LegacyAnalysis` in `src/App.tsx` | redirect-only: newest attempt, else `/test/:testId` |
 | `*` | inline `NotFound` in `src/App.tsx` | |
 
-Providers are wired in `src/main.tsx` (`ThemeProvider` → `PaywallProvider` → `AuthProvider` → `App`), **not** in `App.tsx`.
+Providers are wired in `src/main.tsx` (`ThemeProvider` → `AuthProvider` → `PaywallProvider` → `App`), **not** in `App.tsx`. Paywall needs the auth context for guest sign-in and the post-checkout profile refresh.
 No route is defined for a phone/`.env` doc; `dist/` is not routed.
 
 **Test resolution (`src/lib/papers.ts`):** `paperMatchesTestId(paper, testId)` guards every render (also accepts the `sample` alias). `loadPaperById()` → synchronous `getPaperById()` (bundled sample from `lib/pyq.ts`, id alias `sample`, plus PDF imports through the `lib/localPapers.ts` localStorage pointer) → else the single hosted paper `jee-main-2026-04-02-shift-1`, fetched from `/papers/jee_main_2026_02apr_shift1.json` and mapped by `lib/hostedPapers.ts` (module-level `Map` cache, `cache: "force-cache"`). Unknown ids resolve to `null`.
@@ -172,6 +186,7 @@ No route is defined for a phone/`.env` doc; `dist/` is not routed.
 | `mistake_entries` | `upsert` (`onConflict: user_id,id`, Pro only, fire-and-forget) | `lib/mistakesStore.ts` |
 | `shift_benchmarks` | read/write from **server only** (`api/fetch-p99.js`); browser only caches the response | `lib/benchmarks.ts` + API |
 | `pyq_difficulty_audits` | read/write from **server only** (`api/audit-difficulty.js`, public read policy); browser caches the locked result | `lib/difficulty.ts` + API |
+| `billing_events` | **server only** (`api/pro-webhook.js` insert/delete); no client grants | API |
 | `revision_notebooks` | **none** (schema only) | — |
 | RPC `consume_pdf_parse()` | `rpc` (atomic quota reserve) | `lib/supabase.ts` |
 
@@ -191,7 +206,7 @@ Ordering guarantee in code: attempts are persisted to `localStorage` **first**, 
 ### Duplicated data / helpers
 
 5. **The same paper exists three times**: `public/papers/jee_main_2026_02apr_shift1.json` (served), `pyq data/jee_main_2026_02apr_shift1.json` (source), and `src/data/samplePyq.json` (bundled sample). Only the first two are the same paper; keep the served copy authoritative and never edit `pyq data/`.
-6. **`readJsonBody()` + `HttpError` + CORS block are duplicated verbatim** in `api/fetch-p99.js` and `api/parse-pdf.js`. There is no shared `api/_lib` module today.
+6. **`readJsonBody()` + `HttpError` + CORS block are still duplicated** in `api/fetch-p99.js` and `api/parse-pdf.js`. `api/_lib/proWebhook.js` now exists, but only the billing webhook uses it.
 
 ### Missing route vs. `specs/steering/product.md`
 

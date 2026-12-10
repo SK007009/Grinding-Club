@@ -4,13 +4,20 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import {
+  AUTH_RETURN_PATH_KEY,
+  ensureProfileRow,
   getProfile,
+  insertMinimalProfile,
   isSupabaseConfigured,
+  readOAuthCallbackError,
+  sanitizeAuthReturnPath,
+  stripAuthCallbackParams,
   supabase,
   type Profile,
 } from "../lib/supabase";
@@ -26,6 +33,9 @@ interface AuthContextValue {
   refreshProfile: () => Promise<void>;
   openAuthModal: (mode?: AuthMode) => void;
   closeAuthModal: () => void;
+  /** Mapped OAuth callback failure (e.g. cancelled Google consent). */
+  callbackError: string | null;
+  clearCallbackError: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -39,18 +49,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [callbackError, setCallbackError] = useState<string | null>(null);
   const [authModal, setAuthModal] = useState<{ open: boolean; mode: AuthMode }>({
     open: false,
     mode: "signin",
   });
 
+  const inFlightProfile = useRef(new Map<string, Promise<Profile | null>>());
+  const hydratedUserId = useRef<string | null>(null);
+
+  /** Single in-flight request per user so mount + INITIAL_SESSION never double-read. */
   const fetchProfile = useCallback(
-    async (nextUser: User | null, attempt = 0): Promise<Profile | null> => {
-      if (!nextUser || !isSupabaseConfigured) return null;
-      const row = await getProfile(nextUser.id).catch(() => null);
-      if (row || attempt >= 2) return row;
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      return fetchProfile(nextUser, attempt + 1);
+    (nextUser: User | null): Promise<Profile | null> => {
+      if (!nextUser || !isSupabaseConfigured) return Promise.resolve(null);
+      const existing = inFlightProfile.current.get(nextUser.id);
+      if (existing) return existing;
+
+      const request = ensureProfileRow(
+        { get: getProfile, insertMinimal: insertMinimalProfile },
+        { id: nextUser.id, email: nextUser.email ?? null },
+      ).finally(() => {
+        inFlightProfile.current.delete(nextUser.id);
+      });
+      inFlightProfile.current.set(nextUser.id, request);
+      return request;
     },
     [],
   );
@@ -58,9 +80,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
 
+    const currentUrl =
+      typeof window !== "undefined" ? window.location.href : "";
+    const oauthError =
+      typeof window !== "undefined"
+        ? readOAuthCallbackError(window.location.search, window.location.hash)
+        : null;
+
+    if (oauthError) {
+      setCallbackError(oauthError);
+      setAuthModal({ open: true, mode: "signin" });
+    }
+
+    const cleanUrl = currentUrl ? stripAuthCallbackParams(currentUrl) : "";
+    const cleanCallbackUrl = () => {
+      if (!cleanUrl || cleanUrl === currentUrl || typeof window === "undefined") {
+        return;
+      }
+      try {
+        window.history.replaceState(window.history.state, "", cleanUrl);
+      } catch {
+        // A host that blocks history updates must not break hydration.
+      }
+    };
+
     if (!isSupabaseConfigured) {
       setLoading(false);
-      return;
+      cleanCallbackUrl();
+      return () => {
+        active = false;
+      };
     }
 
     supabase.auth
@@ -70,23 +119,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(data.session);
         const nextProfile = await fetchProfile(data.session?.user ?? null);
         if (!active) return;
+        if (data.session?.user && nextProfile) {
+          hydratedUserId.current = data.session.user.id;
+        }
         setProfile(nextProfile);
         setLoading(false);
       })
       .catch(() => {
         if (active) setLoading(false);
+      })
+      .finally(() => {
+        if (active) cleanCallbackUrl();
       });
 
     const { data: subscription } = supabase.auth.onAuthStateChange(
-      (_event, nextSession) => {
+      (event, nextSession) => {
         if (!active) return;
         setSession(nextSession);
+
+        if (event === "PASSWORD_RECOVERY") {
+          setAuthModal({ open: true, mode: "update-password" });
+          return;
+        }
+
         if (!nextSession?.user) {
+          hydratedUserId.current = null;
           setProfile(null);
           return;
         }
+
+        // A token refresh for the already-hydrated user needs no profile read.
+        if (hydratedUserId.current === nextSession.user.id) return;
+
         void fetchProfile(nextSession.user).then((nextProfile) => {
-          if (active) setProfile(nextProfile);
+          if (!active) return;
+          if (nextProfile) hydratedUserId.current = nextSession.user.id;
+          setProfile(nextProfile);
         });
       },
     );
@@ -98,12 +166,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [fetchProfile]);
 
   const signOut = useCallback(async () => {
-    if (isSupabaseConfigured) {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
+    try {
+      if (isSupabaseConfigured) {
+        const { error } = await supabase.auth.signOut();
+        if (error) throw error;
+      }
+    } finally {
+      hydratedUserId.current = null;
+      inFlightProfile.current.clear();
+      setSession(null);
+      setProfile(null);
     }
-    setSession(null);
-    setProfile(null);
   }, []);
 
   const refreshProfile = useCallback(async () => {
@@ -115,12 +188,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [fetchProfile, session]);
 
   const openAuthModal = useCallback((mode: AuthMode = "signin") => {
+    if (typeof window !== "undefined") {
+      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      const safe = sanitizeAuthReturnPath(current);
+      if (safe) {
+        try {
+          window.sessionStorage.setItem(AUTH_RETURN_PATH_KEY, safe);
+        } catch {
+          // Private-mode storage refusal must not block opening the modal.
+        }
+      }
+    }
     setAuthModal({ open: true, mode });
   }, []);
 
   const closeAuthModal = useCallback(() => {
     setAuthModal((current) => ({ ...current, open: false }));
   }, []);
+
+  const clearCallbackError = useCallback(() => setCallbackError(null), []);
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -132,8 +218,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshProfile,
       openAuthModal,
       closeAuthModal,
+      callbackError,
+      clearCallbackError,
     }),
-    [session, profile, loading, signOut, refreshProfile, openAuthModal, closeAuthModal],
+    [
+      session,
+      profile,
+      loading,
+      signOut,
+      refreshProfile,
+      openAuthModal,
+      closeAuthModal,
+      callbackError,
+      clearCallbackError,
+    ],
   );
 
   return (
@@ -143,6 +241,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         open={authModal.open}
         mode={authModal.mode}
         onClose={closeAuthModal}
+        callbackError={callbackError}
+        onClearCallbackError={clearCallbackError}
       />
     </AuthContext.Provider>
   );

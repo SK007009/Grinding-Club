@@ -2,11 +2,14 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
+import { readCheckoutReturn } from "../../lib/supabase";
 import type { PdfQuota, PaywallReason } from "../../lib/supabase";
+import { useAuth } from "../../context/AuthContext";
 import { QuotaPaywallModal } from "./QuotaPaywallModal";
 
 interface PaywallRequest {
@@ -27,12 +30,36 @@ const PaywallContext = createContext<PaywallContextValue | null>(null);
  */
 export function PaywallProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<PaywallRequest | null>(null);
+  const { user, refreshProfile, openAuthModal } = useAuth();
 
   const showPaywall = useCallback((reason: PaywallReason, quota?: PdfQuota) => {
     setRequest({ reason, quota });
   }, []);
 
   const hidePaywall = useCallback(() => setRequest(null), []);
+
+  const requireAuth = useCallback(() => {
+    setRequest(null);
+    openAuthModal("signup");
+  }, [openAuthModal]);
+
+  // A hosted checkout returns with ?upgraded=1. Refresh the profile once, then
+  // remove only checkout keys so the rest of the URL keeps working.
+  useEffect(() => {
+    const { upgraded, cleanSearch } = readCheckoutReturn(window.location.search);
+    if (!upgraded) return;
+
+    void refreshProfile().catch(() => {});
+    try {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${cleanSearch}${window.location.hash}`,
+      );
+    } catch {
+      // A host that blocks history updates must not break the app.
+    }
+  }, [refreshProfile]);
 
   const value = useMemo(
     () => ({ showPaywall, hidePaywall }),
@@ -46,6 +73,8 @@ export function PaywallProvider({ children }: { children: ReactNode }) {
         open={request !== null}
         reason={request?.reason ?? "cloud_sync"}
         quota={request?.quota}
+        user={user ? { id: user.id, email: user.email ?? null } : null}
+        onRequireAuth={requireAuth}
         onClose={hidePaywall}
       />
     </PaywallContext.Provider>

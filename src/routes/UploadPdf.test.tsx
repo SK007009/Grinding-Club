@@ -24,6 +24,13 @@ const mocks = vi.hoisted(() => ({
   refreshProfile: vi.fn(),
   openAuthModal: vi.fn(),
   theme: "dark" as "dark" | "light",
+  quotaFromApiPayload: vi.fn(),
+  quotaRemaining: vi.fn(),
+  profile: {
+    plan_tier: "free" as "free" | "pro",
+    pdf_parses_used: 0,
+    pdf_parse_limit: 3,
+  },
 }));
 
 vi.mock("../lib/pdfRender", () => ({
@@ -42,13 +49,19 @@ vi.mock("../lib/localPapers", () => ({
 }));
 
 vi.mock("../lib/supabase", () => ({
+  AUTH_RETURN_PATH_KEY: "gc_auth_return_path_v1",
+  sanitizeAuthReturnPath: () => null,
+  isProProfile: (profile: { plan_tier?: string } | null) =>
+    profile?.plan_tier === "pro",
   quotaFromProfile: () => ({
     allowed: true,
-    used: 0,
-    limit: 3,
-    tier: "free" as const,
+    used: mocks.profile.pdf_parses_used,
+    limit: mocks.profile.pdf_parse_limit,
+    tier: mocks.profile.plan_tier,
     isGuest: false,
   }),
+  quotaFromApiPayload: mocks.quotaFromApiPayload,
+  quotaRemaining: mocks.quotaRemaining,
   saveCustomTest: mocks.saveCustomTest,
   PaywallError: class PaywallError extends Error {},
 }));
@@ -56,7 +69,7 @@ vi.mock("../lib/supabase", () => ({
 vi.mock("../context/AuthContext", () => ({
   useAuth: () => ({
     user: { id: "user-1" },
-    profile: { plan_tier: "free", pdf_parses_used: 0, pdf_parse_limit: 3 },
+    profile: mocks.profile,
     session: { access_token: "token" },
     loading: false,
     refreshProfile: mocks.refreshProfile,
@@ -176,6 +189,28 @@ beforeEach(() => {
   mocks.registerLocalPaper.mockReturnValue(true);
   mocks.refreshProfile.mockResolvedValue(undefined);
   mocks.saveCustomTest.mockResolvedValue(undefined);
+  mocks.profile = { plan_tier: "free", pdf_parses_used: 0, pdf_parse_limit: 3 };
+  mocks.quotaFromApiPayload.mockImplementation((input: unknown) => {
+    if (!input || typeof input !== "object") return undefined;
+    const row = input as { used?: number; limit?: number; tier?: string };
+    const used = typeof row.used === "number" ? Math.max(0, Math.floor(row.used)) : 0;
+    const limit =
+      typeof row.limit === "number" ? Math.max(0, Math.floor(row.limit)) : 3;
+    const tier = row.tier === "pro" ? "pro" : "free";
+    return {
+      allowed: tier === "pro" || used < limit,
+      used,
+      limit,
+      tier,
+      isGuest: false,
+    };
+  });
+  mocks.quotaRemaining.mockImplementation(
+    (quota: { tier: string; used: number; limit: number }) =>
+      quota.tier === "pro"
+        ? null
+        : Math.max(0, Math.min(quota.limit, quota.limit - Math.max(0, quota.used))),
+  );
 
   vi.stubGlobal(
     "fetch",
@@ -191,6 +226,75 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   localStorage.clear();
+});
+
+describe("Task 8.7 — shared quota normalizer and chip", () => {
+  async function startExtraction() {
+    const view = renderRoute();
+    const input = view.container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    fireEvent.change(input, {
+      target: {
+        files: [
+          new File(["%PDF-1.7"], "Physics Paper.pdf", {
+            type: "application/pdf",
+          }),
+        ],
+      },
+    });
+    const extract = await screen.findByRole("button", {
+      name: /Extract Questions/i,
+    });
+    await waitFor(() => expect((extract as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(extract);
+    return view;
+  }
+
+  it("passes the API quota payload to the paywall on 402", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 402,
+        text: async () =>
+          JSON.stringify({
+            error: "Free limit reached.",
+            quota: { used: 4, limit: 4, tier: "free" },
+          }),
+      })),
+    );
+    await startExtraction();
+
+    await waitFor(() => expect(mocks.showPaywall).toHaveBeenCalledTimes(1));
+    expect(mocks.quotaFromApiPayload).toHaveBeenCalledWith({
+      used: 4,
+      limit: 4,
+      tier: "free",
+    });
+    expect(mocks.showPaywall).toHaveBeenCalledWith("pdf_limit", {
+      allowed: false,
+      used: 4,
+      limit: 4,
+      tier: "free",
+      isGuest: false,
+    });
+  });
+
+  it("refreshes the profile after a successful final batch", async () => {
+    await openReview();
+    expect(mocks.refreshProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows clamped remaining/total for Free and unlimited for Pro", async () => {
+    const free = renderRoute();
+    expect(screen.getByText("3/3 PDFs")).toBeTruthy();
+    free.unmount();
+
+    mocks.profile = { plan_tier: "pro", pdf_parses_used: 7, pdf_parse_limit: 3 };
+    renderRoute();
+    expect(screen.getByText("7 PDFs · unlimited")).toBeTruthy();
+  });
 });
 
 describe("UploadPdf review workspace", () => {

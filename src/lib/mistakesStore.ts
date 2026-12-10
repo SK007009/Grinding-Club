@@ -2,7 +2,12 @@ import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Paper, QuestionOption, Subject } from "../types";
 import type { AttemptRecord, QuestionMetric } from "./attempts";
 import { SUBJECT_SECTION_ORDER } from "./sections";
-import { isSupabaseConfigured, supabase, type Profile } from "./supabase";
+import {
+  canUseCloudSync,
+  isSupabaseConfigured,
+  supabase,
+  type Profile,
+} from "./supabase";
 
 /**
  * Mistakes Hub store. Every submitted paper feeds it automatically, and entries
@@ -290,7 +295,7 @@ export async function syncMistakeEntries(
   if (
     !isSupabaseConfigured ||
     !profile ||
-    profile.plan_tier !== "pro" ||
+    !canUseCloudSync(profile) ||
     entries.length === 0
   ) {
     return;
@@ -334,7 +339,7 @@ export async function saveMistakesFromAttempt(
   if (entries.length === 0) return [];
 
   const saved = await upsertMistakes(entries);
-  if (profile?.plan_tier === "pro") {
+  if (canUseCloudSync(profile)) {
     void syncMistakeEntries(saved, profile).catch(() => {});
   }
   return saved;

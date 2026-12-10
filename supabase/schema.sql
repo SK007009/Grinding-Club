@@ -27,7 +27,7 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   email text,
   full_name text,
-  plan_tier text not null default 'free' check (plan_tier in ('free', 'pro')),
+  plan_tier text not null default 'starter' check (plan_tier in ('starter', 'pro', 'pro_plus', 'ultra')),
   pdf_parses_used integer not null default 0 check (pdf_parses_used >= 0),
   pdf_parse_limit integer not null default 3 check (pdf_parse_limit >= 0),
   created_at timestamptz not null default now()
@@ -35,6 +35,18 @@ create table if not exists public.profiles (
 
 -- Existing projects: add the display name captured at signup.
 alter table public.profiles add column if not exists full_name text;
+alter table public.profiles add column if not exists trial_ends_at timestamptz;
+alter table public.profiles add column if not exists plan_expires_at timestamptz;
+
+-- 4-tier migration: normalize legacy rows before replacing the old check.
+alter table public.profiles drop constraint if exists profiles_plan_tier_check;
+update public.profiles
+   set plan_tier = 'starter'
+ where plan_tier = 'free';
+alter table public.profiles alter column plan_tier set default 'starter';
+alter table public.profiles
+  add constraint profiles_plan_tier_check
+  check (plan_tier in ('starter', 'pro', 'pro_plus', 'ultra'));
 
 comment on column public.profiles.plan_tier is
   'Billing-managed. Only the service_role key may change this column.';
@@ -42,6 +54,10 @@ comment on column public.profiles.pdf_parse_limit is
   'Billing-managed. Only the service_role key may change this column.';
 comment on column public.profiles.pdf_parses_used is
   'Quota-managed. Incremented only by public.consume_pdf_parse().';
+comment on column public.profiles.trial_ends_at is
+  'Billing-managed. End of the 21-day Pro signup trial.';
+comment on column public.profiles.plan_expires_at is
+  'Billing-managed. Paid Pro Plus / Ultra period end.';
 
 -- ----------------------------------------------------------------------------
 -- Billing-column guard (trigger). Runs for every INSERT/UPDATE, including
@@ -67,9 +83,11 @@ begin
     if caller_is_service then
       return new;
     end if;
-    new.plan_tier := 'free';
+    new.plan_tier := 'starter';
     new.pdf_parses_used := 0;
     new.pdf_parse_limit := 3;
+    new.trial_ends_at := null;
+    new.plan_expires_at := null;
     return new;
   end if;
 
@@ -86,6 +104,16 @@ begin
 
     if new.pdf_parses_used is distinct from old.pdf_parses_used then
       raise exception 'pdf_parses_used is managed by the quota service'
+        using errcode = '42501';
+    end if;
+
+    if new.trial_ends_at is distinct from old.trial_ends_at then
+      raise exception 'trial_ends_at is managed by the billing service'
+        using errcode = '42501';
+    end if;
+
+    if new.plan_expires_at is distinct from old.plan_expires_at then
+      raise exception 'plan_expires_at is managed by the billing service'
         using errcode = '42501';
     end if;
   end if;
@@ -111,13 +139,19 @@ set search_path = public, pg_temp
 as $$
 begin
   insert into public.profiles (
-    id, email, full_name, plan_tier, pdf_parses_used, pdf_parse_limit
+    id, email, full_name, plan_tier, trial_ends_at,
+    pdf_parses_used, pdf_parse_limit
   )
   values (
     new.id,
     new.email,
-    nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''),
-    'free',
+    coalesce(
+      nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''),
+      nullif(trim(new.raw_user_meta_data ->> 'name'), ''),
+      nullif(split_part(coalesce(new.email, ''), '@', 1), '')
+    ),
+    'pro',
+    now() + interval '21 days',
     0,
     3
   )
@@ -146,9 +180,13 @@ declare
   v_tier text;
   v_used integer;
   v_limit integer;
+  v_trial_ends_at timestamptz;
+  v_plan_expires_at timestamptz;
+  v_uncapped boolean := false;
 begin
-  select p.plan_tier, p.pdf_parses_used, p.pdf_parse_limit
-    into v_tier, v_used, v_limit
+  select p.plan_tier, p.pdf_parses_used, p.pdf_parse_limit,
+         p.trial_ends_at, p.plan_expires_at
+    into v_tier, v_used, v_limit, v_trial_ends_at, v_plan_expires_at
   from public.profiles p
   where p.id = auth.uid()
   for update;
@@ -158,8 +196,24 @@ begin
       using errcode = '42501';
   end if;
 
-  -- Pro users are not capped; Free users stop at pdf_parse_limit.
-  if v_tier = 'free' and v_used >= v_limit then
+  -- Paid tiers: Pro Plus never includes PDF-to-CBT; Ultra is uncapped while
+  -- unexpired; Pro is uncapped only during its active trial.
+  if v_tier = 'pro_plus' then
+    return query select false, v_used, v_limit;
+    return;
+  end if;
+
+  if v_tier = 'ultra'
+     and (v_plan_expires_at is null or v_plan_expires_at > now()) then
+    v_uncapped := true;
+  elsif v_tier = 'pro'
+        and v_trial_ends_at is not null
+        and v_trial_ends_at > now() then
+    v_uncapped := true;
+  end if;
+
+  -- Starter, expired Pro trial, or expired Ultra: enforce the Free cap.
+  if not v_uncapped and v_used >= v_limit then
     return query select false, v_used, v_limit;
     return;
   end if;
@@ -172,6 +226,22 @@ begin
   return query select true, v_used, v_limit;
 end;
 $$;
+
+-- ----------------------------------------------------------------------------
+-- Billing webhook events — server-only idempotency log.
+-- event_id is the provider event id, so a retried delivery is a no-op.
+-- No client grants and no policies: only service_role can read or write.
+-- ----------------------------------------------------------------------------
+create table if not exists public.billing_events (
+  event_id text primary key,
+  provider text not null,
+  event_type text not null,
+  payload_hash text not null,
+  received_at timestamptz not null default now()
+);
+
+alter table public.billing_events enable row level security;
+revoke all on table public.billing_events from anon, authenticated;
 
 -- ----------------------------------------------------------------------------
 -- 2. test_attempts — Pro cloud-synced attempts
@@ -416,6 +486,8 @@ grant update (email) on table public.profiles to authenticated;
 revoke update (plan_tier) on table public.profiles from authenticated, anon;
 revoke update (pdf_parse_limit) on table public.profiles from authenticated, anon;
 revoke update (pdf_parses_used) on table public.profiles from authenticated, anon;
+revoke update (trial_ends_at) on table public.profiles from authenticated, anon;
+revoke update (plan_expires_at) on table public.profiles from authenticated, anon;
 
 revoke all on table public.test_attempts from authenticated;
 grant select, insert, update on table public.test_attempts to authenticated;

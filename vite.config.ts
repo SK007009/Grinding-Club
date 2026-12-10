@@ -13,12 +13,15 @@ const SERVER_ENV_KEYS = [
   "GEMINI_MODEL",
   "GROQ_API_KEY",
   "GROQ_VISION_MODEL",
+  "PRO_WEBHOOK_SECRET",
+  "PRO_WEBHOOK_TOLERANCE_SECONDS",
 ] as const;
 
 const API_ROUTES: Record<string, string> = {
   "/api/parse-pdf": "parse-pdf.js",
   "/api/fetch-p99": "fetch-p99.js",
   "/api/audit-difficulty": "audit-difficulty.js",
+  "/api/pro-webhook": "pro-webhook.js",
 };
 
 /**

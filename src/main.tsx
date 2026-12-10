@@ -9,11 +9,11 @@ import "./index.css";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
-      <PaywallProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <PaywallProvider>
           <App />
-        </AuthProvider>
-      </PaywallProvider>
+        </PaywallProvider>
+      </AuthProvider>
     </ThemeProvider>
   </StrictMode>,
 );
