@@ -163,7 +163,7 @@ describe("Task 4.7 — /mistakes shell, summary and empty state", () => {
 
     renderHub();
 
-    expect(screen.getByText("GRINDER'S CLUB")).toBeTruthy();
+    expect(screen.getByLabelText("Protests")).toBeTruthy();
     expect(
       (await screen.findByTestId("summary-total")).textContent,
     ).toBe("3");
@@ -781,7 +781,8 @@ describe("Task 4.12 — pagination, theme and brand checks", () => {
     renderHub();
     await waitFor(() => expect(rows().length).toBe(1));
 
-    expect(screen.getAllByText("GRINDER'S CLUB").length).toBe(1);
+    expect(screen.getAllByLabelText("Protests").length).toBe(1);
+    expect(document.body.textContent).not.toMatch(/grinder/i);
     expect(
       document.querySelectorAll('header a[href="/"] svg').length,
     ).toBe(0);

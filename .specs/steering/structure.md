@@ -1,10 +1,12 @@
-# Structure Steering — Grinder's Club
+# Structure Steering — Protests
 
 Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, `api/`, `public/`, `supabase/` or configs was modified).
 
 **Task 0 update:** the Vitest harness was added (`vitest.config.ts`, `src/lib/scoring.test.ts`, `test` / `test:watch` scripts). No feature code was touched; the route map below was re-verified against `src/App.tsx`.
 
-**Slice 08 update (Batches 8A–8B):** added the signed billing webhook (`api/pro-webhook.js` + `api/_lib/proWebhook.js`), server-only `billing_events`, shared entitlement/quota helpers, paywall tests, and wired `PRICING` to the `"pricing"` reason. Final suite: **26 files / 427 tests**; `npm run build` exits 0.
+**Slice 08 update (Batches 8A–8D):** added the signed billing webhook (`api/pro-webhook.js` + `api/_lib/proWebhook.js`), server-only `billing_events`, four-tier entitlement/quota helpers, the full-page four-column Early Bird pricing paywall (`QuotaPaywallModal`, blended cards with slashed prices) plus the four-tier account/header/upload UI (PDF-to-CBT limits 3/10/30/unlimited), the `revision_notebooks` cloud mirror, paywall tests, and wired `PRICING` to the `"pricing"` reason.
+
+**Public pages + brand update:** added `src/lib/legalConfig.ts` (single merchant metadata object), the shared pricing grid `src/components/paywall/PricingPlansView.tsx` (used by both `QuotaPaywallModal` and `/pricing`), `src/routes/PricingPage.tsx`, the seven public policy pages under `src/routes/legal/` on the shared `LegalPageLayout`, the persistent `src/components/layout/SiteFooter.tsx`, and the shared `BrandWordmark` (`Pro` gold + `tests` theme ink). App.tsx now registers `/about`, `/contact`, `/pricing`, `/terms`, `/privacy`, `/refund-policy`, `/shipping-policy` and appends the footer outside the CBT runner (`/test/*` and `*/reattempt` stay footer-free). Final suite: **29 files / 498 tests**; `npm run build` exits 0.
 
 ---
 
@@ -48,13 +50,18 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── cbt/TestRunner.test.tsx     # 14 component tests (save/clear/keypad/fullscreen)
 │   │   ├── landing/ArchwayHeroScene.tsx # DEAD — no imports
 │   │   ├── landing/TestAnalyseRepeatShowcase.tsx
+│   │   ├── layout/BrandWordmark.tsx    # shared wordmark: Pro (gold) + tests (ink), aria-label="Protests"
+│   │   ├── layout/BrandWordmark.test.tsx # 8 tests (spans, aria-label, tokens, legacy-brand guard over src/ + index.html)
+│   │   ├── layout/SiteFooter.tsx       # Platform / Legal / Support columns, shared on every non-exam route
+│   │   ├── layout/SiteFooter.test.tsx  # 3 tests (7 links, wordmark + copyright, tokens)
 │   │   ├── layout/SiteHeader.tsx
 │   │   ├── layout/SiteHeader.test.tsx  # 5 tests (return path, Pro badge, pricing trigger)
 │   │   ├── layout/ThemeToggle.tsx
 │   │   ├── paywall/PaywallProvider.tsx
 │   │   ├── paywall/PaywallProvider.test.tsx  # 5 tests (one modal, auth, ?upgraded=1)
+│   │   ├── paywall/PricingPlansView.tsx      # the only 4-tier Early Bird grid (modal + /pricing)
 │   │   ├── paywall/QuotaPaywallModal.tsx
-│   │   ├── paywall/QuotaPaywallModal.test.tsx # 8 tests (copy, guest gate, checkout/popup)
+│   │   ├── paywall/QuotaPaywallModal.test.tsx # 18 tests (Early Bird pricing, guest gate, checkout/popup)
 │   │   ├── upload/DiagramCropper.tsx
 │   │   ├── upload/DraftEditor.tsx
 │   │   └── ... (no logo/icon components, no mistake-hub screens)
@@ -73,6 +80,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │   │   ├── format.ts
 │   │   ├── fullscreen.ts
 │   │   ├── hostedPapers.ts          # hosted JSON → Paper mapper
+│   │   ├── legalConfig.ts           # LEGAL_CONFIG merchant/contact metadata for all policy pages
 │   │   ├── indexedDb.ts             # `jee-cbt` DB: papers + attempts
 │   │   ├── localPapers.ts           # localStorage pointer to imported PDF papers
 │   │   ├── mistakesStore.ts         # `jee-cbt-mistakes` DB + Pro Supabase mirror
@@ -104,7 +112,10 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 │       ├── MistakesHub.tsx          # /mistakes hub · filters · cards · blind drill
 │       ├── MistakesHub.test.tsx     # 20 route tests (summary/filters/cards/blind drill/pages)
 │       ├── UploadPdf.tsx            # extract · review · saved-paper library
-│       └── UploadPdf.test.tsx       # 18 route tests (review/library/theme/quota normalizer)
+│       ├── UploadPdf.test.tsx       # 23 route tests (review/library/theme/quota normalizer)
+│       ├── PricingPage.tsx          # public /pricing (no login needed)
+│       └── legal/                   # LegalPageLayout + About, Contact, Terms, Privacy, Refund, Shipping
+│           └── LegalPages.test.tsx  # 9 tests (headings, compliance clauses, tokens, brand guard)
 ├── supabase/schema.sql    # the main DB definition (tables, RLS, grants, RPCs)
 ├── supabase/migrations/   # additive migrations (e.g. 20261207_pyq_difficulty_audits.sql)
 ├── pyq data/              # source material, NOT served by the app
@@ -127,7 +138,7 @@ Audited from the repository as of **2026-12-05** (read-only: nothing in `src/`, 
 ```
 
 `package.json` name/version: `grinders-club` / `0.1.0`, `"type": "module"`.
-Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}` + `api/**/*.test.js`, `globals` off). Suite total: **26 files / 427 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (55) and `src/routes/UploadPdf.test.tsx` (18); slice `04-mistakes-hub`: `src/lib/mistakesStore.test.ts` (25) and `src/routes/MistakesHub.test.tsx` (20); slice `07-auth-and-login`: `src/lib/supabase.test.ts`, `src/context/AuthContext.test.tsx` (12), `src/components/auth/AuthModal.test.tsx` (12), `src/components/layout/SiteHeader.test.tsx` (5) and `src/components/account/AccountQuotaCard.test.tsx` (7); slice `08-payments-and-pro`: `src/lib/supabase.test.ts` (33 total), `src/components/paywall/QuotaPaywallModal.test.tsx` (8), `src/components/paywall/PaywallProvider.test.tsx` (5), `src/components/account/AccountQuotaCard.test.tsx` (7), `src/components/layout/SiteHeader.test.tsx` (5), `api/_lib/proWebhook.test.js` (12) and `api/pro-webhook.test.js` (7). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
+Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `src/**/*.test.{ts,tsx}` + `api/**/*.test.js`, `globals` off). Suite total: **29 files / 498 tests** — slice `01-cbt-runner`: `src/lib/scoring.test.ts` (11), `session.test.ts` (36), `attempts.test.ts` (17), `sections.test.ts` (4), `src/components/cbt/TestRunner.test.tsx` (19), `src/routes/TestRunner.test.tsx` (2); slice `02-analysis-dashboard`: `src/lib/analytics.test.ts` (35), `src/lib/benchmarks.test.ts` (17), `src/lib/difficulty.test.ts` (16), `src/lib/hostedPapers.test.ts` (14), `src/components/analysis/ScoreTrendChart.test.tsx` (10), `src/routes/AnalysisDashboard.test.tsx` (22), `src/routes/ReattemptMode.test.tsx` (5); slice `03-pdf-to-cbt`: `src/lib/pdfExtraction.test.ts` (55) and `src/routes/UploadPdf.test.tsx` (23); slice `04-mistakes-hub`: `src/lib/mistakesStore.test.ts` (30) and `src/routes/MistakesHub.test.tsx` (20); slice `07-auth-and-login`: `src/lib/supabase.test.ts`, `src/context/AuthContext.test.tsx` (12), `src/components/auth/AuthModal.test.tsx` (12), `src/components/layout/SiteHeader.test.tsx` (8) and `src/components/account/AccountQuotaCard.test.tsx` (11); slice `08-payments-and-pro`: `src/lib/supabase.test.ts` (50 total), `src/components/paywall/QuotaPaywallModal.test.tsx` (18), `src/components/paywall/PaywallProvider.test.tsx` (7), `src/components/account/AccountQuotaCard.test.tsx` (11), `src/components/layout/SiteHeader.test.tsx` (8), `api/_lib/proWebhook.test.js` (15) and `api/pro-webhook.test.js` (9). `src/lib/hostedPapers.ts` also owns optional external solutions (`HOSTED_SOLUTION_FILES` + lazy `loadPaperSolutions`), which are never imported by the CBT runner and never persisted into attempts. `src/lib/analytics.ts` also owns `solutionBlocks` (math-span-aware Markdown tables) and `painfulSwing`; mistakes/tag persistence goes through `src/lib/mistakesStore.ts` (`getMistake`/`updateMistake`), never ad-hoc storage reads. `src/lib/attempts.ts` owns the only attempt-read path (`parseAttemptHistory` → `findAttemptRecord`, `getAttemptRecord`, `normalizeAttemptRecord`), so no route parses `cbt_attempts_history` directly. `src/lib/sections.ts` owns the canonical tab order (`SUBJECT_SECTION_ORDER`: Mathematics → Physics → Chemistry), so tabs, opening section, flattened `Save & Next` progression and the submit summary all agree.
 
 ---
 
@@ -144,6 +155,13 @@ Test harness: `npm test` → `vitest run` (config `vitest.config.ts`: jsdom, `sr
 | `/analysis/:attemptId/reattempt` | `src/routes/ReattemptMode.tsx` | Clean Re-Attempt Mode |
 | `/upload-pdf` | `src/routes/UploadPdf.tsx` | **mounted** (import at `App.tsx:9`, route at `App.tsx:28`); linked from `SiteHeader`, `Dashboard`, `PyqBank`, `AccountQuotaCard` |
 | `/mistakes` | `src/routes/MistakesHub.tsx` | **mounted**; summary, 5-axis filters + custom notebooks, paginated cards, lazy solutions, blind revision drill; linked from `SiteHeader` (`MISTAKES`) and `AnalysisDashboard` |
+| `/pricing` | `src/routes/PricingPage.tsx` | public 4-tier INR grid (`PricingPlansView`), no login required |
+| `/about` | `src/routes/legal/AboutPage.tsx` | product overview + NTA non-affiliation disclaimer |
+| `/contact` | `src/routes/legal/ContactPage.tsx` | operator details, support hours, billing/activation help, grievance officer |
+| `/terms` | `src/routes/legal/TermsPage.tsx` | plans, licence, uploads, liability, jurisdiction |
+| `/privacy` | `src/routes/legal/PrivacyPage.tsx` | data collected, payments, processors, deletion, grievance officer |
+| `/refund-policy` | `src/routes/legal/RefundPolicyPage.tsx` | digital non-refundable policy, exceptions, 5–7 business-day timeline |
+| `/shipping-policy` | `src/routes/legal/ShippingPolicyPage.tsx` | 100% digital delivery, ₹0 shipping, activation timing |
 | `/test/:testId/analysis` | inline `LegacyAnalysis` in `src/App.tsx` | redirect-only: newest attempt, else `/test/:testId` |
 | `*` | inline `NotFound` in `src/App.tsx` | |
 

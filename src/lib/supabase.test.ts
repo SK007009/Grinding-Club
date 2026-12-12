@@ -22,11 +22,14 @@ import {
   mapAuthErrorMessage,
   normalizePlanTier,
   quotaFromApiPayload,
+  PRO_PDF_PARSE_LIMIT,
+  PRO_PLUS_PDF_PARSE_LIMIT,
   PRO_TRIAL_DAYS,
   quotaFromProfile,
   quotaRemaining,
   readCheckoutReturn,
   resolveEffectiveTier,
+  revisionNotebookRow,
   trialDaysRemaining,
   readOAuthCallbackError,
   resolveDisplayNameFromMetadata,
@@ -72,7 +75,9 @@ describe("Task 8.8 — 4-tier entitlement helpers", () => {
     expect(normalizePlanTier(null)).toBe("starter");
     expect(normalizePlanTier(undefined)).toBe("starter");
     expect(normalizePlanTier("premium")).toBe("starter");
-    expect(PRO_TRIAL_DAYS).toBe(21);
+    expect(PRO_TRIAL_DAYS).toBe(14);
+    expect(PRO_PDF_PARSE_LIMIT).toBe(10);
+    expect(PRO_PLUS_PDF_PARSE_LIMIT).toBe(30);
   });
 
   it("detects an active trial and counts whole remaining days", () => {
@@ -155,25 +160,43 @@ describe("Task 8.8 — 4-tier entitlement helpers", () => {
     expect(canUseCloudSync(profileWith(), NOW)).toBe(false);
     expect(canUsePdfToCbt(trial, NOW)).toBe(true);
     expect(canUsePdfToCbt(profileWith({ plan_tier: "pro_plus" }), NOW)).toBe(
-      false,
+      true,
     );
     expect(canUsePdfToCbt(profileWith({ plan_tier: "ultra" }), NOW)).toBe(true);
     expect(canUsePdfToCbt(expired, NOW)).toBe(false);
     expect(isProProfile(profileWith({ plan_tier: "ultra" }), NOW)).toBe(true);
   });
 
-  it("builds quota shapes for every tier", () => {
-    const future = ISO(NOW + DAY);
+  it("builds Early Bird quota shapes with 10/30/unlimited caps", () => {
     const trial = quotaFromProfile(
       profileWith({
         plan_tier: "pro",
-        trial_ends_at: future,
-        pdf_parse_limit: 3,
+        trial_ends_at: ISO(NOW + DAY),
+        pdf_parses_used: 4,
       }),
       NOW,
     );
-    expect(trial).toMatchObject({ allowed: true, tier: "pro" });
-    expect(quotaRemaining(trial)).toBeNull();
+    expect(trial).toMatchObject({ allowed: true, used: 4, limit: 10, tier: "pro" });
+    expect(quotaRemaining(trial)).toBe(6);
+
+    const plus = quotaFromProfile(
+      profileWith({ plan_tier: "pro_plus", pdf_parses_used: 12 }),
+      NOW,
+    );
+    expect(plus).toMatchObject({
+      allowed: true,
+      used: 12,
+      limit: 30,
+      tier: "pro_plus",
+    });
+    expect(quotaRemaining(plus)).toBe(18);
+
+    const capped = quotaFromProfile(
+      profileWith({ plan_tier: "pro_plus", pdf_parses_used: 30 }),
+      NOW,
+    );
+    expect(capped.allowed).toBe(false);
+    expect(quotaRemaining(capped)).toBe(0);
 
     const ultra = quotaFromProfile(
       profileWith({ plan_tier: "ultra", pdf_parses_used: 99 }),
@@ -182,18 +205,11 @@ describe("Task 8.8 — 4-tier entitlement helpers", () => {
     expect(ultra).toMatchObject({ allowed: true, tier: "ultra" });
     expect(quotaRemaining(ultra)).toBeNull();
 
-    const plus = quotaFromProfile(
-      profileWith({ plan_tier: "pro_plus", pdf_parses_used: 0 }),
-      NOW,
-    );
-    expect(plus).toMatchObject({ allowed: false, limit: 0, tier: "pro_plus" });
-
     const expired = quotaFromProfile(
       profileWith({
         plan_tier: "pro",
         trial_ends_at: ISO(NOW - DAY),
         pdf_parses_used: 2,
-        pdf_parse_limit: 3,
       }),
       NOW,
     );
@@ -205,19 +221,31 @@ describe("Task 8.8 — 4-tier entitlement helpers", () => {
     });
   });
 
-  it("normalizes API payload tiers and blocks Pro Plus PDFs", () => {
-    expect(quotaFromApiPayload({ tier: "pro_plus", used: 0, limit: 3 })).toMatchObject(
-      { tier: "pro_plus", allowed: false },
-    );
+  it("derives API payload limits from the tier when omitted", () => {
+    expect(quotaFromApiPayload({ tier: "pro_plus", used: 0 })).toMatchObject({
+      tier: "pro_plus",
+      limit: 30,
+      allowed: true,
+    });
+    expect(
+      quotaFromApiPayload({ tier: "pro_plus", used: 30, limit: 30 }),
+    ).toMatchObject({ allowed: false });
+    expect(quotaFromApiPayload({ tier: "pro", used: 9 })).toMatchObject({
+      tier: "pro",
+      limit: 10,
+      allowed: true,
+    });
+    expect(quotaFromApiPayload({ tier: "pro", used: 10 })).toMatchObject({
+      allowed: false,
+    });
     expect(quotaFromApiPayload({ tier: "ultra", used: 99, limit: 3 })).toMatchObject(
-      { tier: "ultra", allowed: true },
+      { tier: "ultra", limit: 0, allowed: true },
     );
-    expect(quotaFromApiPayload({ tier: "pro", used: 99, limit: 3 })).toMatchObject(
-      { tier: "pro", allowed: true },
-    );
-    expect(quotaFromApiPayload({ tier: "free", used: 1, limit: 3 })).toMatchObject(
-      { tier: "starter" },
-    );
+    expect(quotaFromApiPayload({ tier: "free", used: 1 })).toMatchObject({
+      tier: "starter",
+      limit: 3,
+      allowed: true,
+    });
     expect(quotaFromApiPayload({ tier: "weird", used: 1, limit: 3 })).toMatchObject(
       { tier: "starter" },
     );
@@ -316,14 +344,17 @@ describe("Task 8.2 — checkout URL and return parsing", () => {
       quotaFromApiPayload({ used: 3, limit: 3, tier: "free" }),
     ).toMatchObject({ allowed: false });
     expect(
-      quotaFromApiPayload({ used: 99, limit: 3, tier: "pro" }),
+      quotaFromApiPayload({ used: 9, limit: 10, tier: "pro" }),
     ).toMatchObject({ allowed: true, tier: "pro" });
     expect(
+      quotaFromApiPayload({ used: 10, limit: 10, tier: "pro" }),
+    ).toMatchObject({ allowed: false, tier: "pro" });
+    expect(
       quotaFromApiPayload({ used: -4, limit: 0, tier: "free" }),
-    ).toMatchObject({ used: 0, limit: 0, allowed: false });
+    ).toMatchObject({ used: 0, limit: 3, tier: "starter", allowed: true });
     expect(
       quotaFromApiPayload({ used: Number.NaN, limit: Number.NaN }),
-    ).toMatchObject({ used: 0, limit: 0, tier: "starter", allowed: false });
+    ).toMatchObject({ used: 0, limit: 3, tier: "starter", allowed: true });
     expect(
       quotaFromApiPayload({ used: 1.9, limit: 3.9, tier: "free" }),
     ).toMatchObject({ used: 1, limit: 3, tier: "starter" });
@@ -346,61 +377,22 @@ describe("Task 8.1 — entitlement and quota helpers", () => {
     expect(canUseCloudSync(null)).toBe(false);
   });
 
-  it("computes remaining imports and treats Pro as unlimited", () => {
-    expect(
-      quotaRemaining({
-        allowed: true,
-        used: 1,
-        limit: 3,
-        tier: "starter",
-        isGuest: false,
-      }),
-    ).toBe(2);
-    expect(
-      quotaRemaining({
-        allowed: false,
-        used: 5,
-        limit: 3,
-        tier: "starter",
-        isGuest: false,
-      }),
-    ).toBe(0);
-    expect(
-      quotaRemaining({
-        allowed: true,
-        used: 9,
-        limit: 3,
-        tier: "pro",
-        isGuest: false,
-      }),
-    ).toBeNull();
-    expect(
-      quotaRemaining({
-        allowed: false,
-        used: 0,
-        limit: 0,
-        tier: "starter",
-        isGuest: false,
-      }),
-    ).toBe(0);
-    expect(
-      quotaRemaining({
-        allowed: true,
-        used: -2,
-        limit: 3,
-        tier: "starter",
-        isGuest: false,
-      }),
-    ).toBe(0);
-    expect(
-      quotaRemaining({
-        allowed: true,
-        used: Number.NaN,
-        limit: 3,
-        tier: "starter",
-        isGuest: false,
-      }),
-    ).toBe(0);
+  it("computes remaining imports per tier and treats Ultra as unlimited", () => {
+    const remaining = (
+      tier: "starter" | "pro" | "pro_plus" | "ultra",
+      used: number,
+    ) =>
+      quotaRemaining({ allowed: true, used, limit: 3, tier, isGuest: false });
+
+    expect(remaining("starter", 1)).toBe(2);
+    expect(remaining("starter", 5)).toBe(0);
+    expect(remaining("starter", -2)).toBe(3);
+    expect(remaining("starter", Number.NaN)).toBe(3);
+    expect(remaining("pro", 4)).toBe(6);
+    expect(remaining("pro", 10)).toBe(0);
+    expect(remaining("pro_plus", 12)).toBe(18);
+    expect(remaining("pro_plus", 30)).toBe(0);
+    expect(remaining("ultra", 99)).toBeNull();
   });
 
   it("clamps profile quota values and keeps the guest fallback", () => {
@@ -414,26 +406,27 @@ describe("Task 8.1 — entitlement and quota helpers", () => {
       }),
     );
     expect(clamped.used).toBe(0);
-    expect(clamped.limit).toBe(2);
+    expect(clamped.limit).toBe(3);
     expect(clamped.allowed).toBe(true);
 
     const nan = quotaFromProfile(
       profileWith({ pdf_parses_used: Number.NaN, pdf_parse_limit: Number.NaN }),
     );
     expect(nan.used).toBe(0);
-    expect(nan.limit).toBe(0);
-    expect(nan.allowed).toBe(false);
+    expect(nan.limit).toBe(3);
+    expect(nan.allowed).toBe(true);
 
     const pro = quotaFromProfile(
       profileWith({
         plan_tier: "pro",
         trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
-        pdf_parses_used: 99,
+        pdf_parses_used: 4,
         pdf_parse_limit: 3,
       }),
     );
     expect(pro.allowed).toBe(true);
     expect(pro.tier).toBe("pro");
+    expect(pro.limit).toBe(10);
 
     const guest = quotaFromProfile(null);
     expect(guest).toMatchObject({
@@ -668,6 +661,132 @@ describe("Task 8.6 — cloud sync entitlement", () => {
   });
 });
 
+describe("Task 8.12 — revision notebook cloud mirror", () => {
+  const notebooks = [
+    { id: "notebook-1", name: "Physics", createdAt: Date.UTC(2026, 0, 2) },
+  ];
+
+  it("maps onto the schema columns and rejects unnamed rows", () => {
+    expect(
+      revisionNotebookRow(
+        {
+          id: "notebook-1",
+          name: "  Physics  ",
+          subject: "Physics",
+          createdAt: Date.UTC(2026, 0, 2),
+        },
+        "user-1",
+      ),
+    ).toEqual({
+      user_id: "user-1",
+      name: "Physics",
+      subject: "Physics",
+      updated_at: new Date(Date.UTC(2026, 0, 2)).toISOString(),
+    });
+    expect(revisionNotebookRow({ id: "x", name: "   " }, "user-1")).toBeNull();
+    expect(revisionNotebookRow({ id: "x", name: "Kinetics" }, "")).toBeNull();
+  });
+
+  it("mirrors notebooks for every cloud tier and skips Starter", async () => {
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    clientMocks.from.mockReturnValue({ insert });
+    const mod = await importConfigured();
+    localStorage.setItem("sentinel", "keep");
+
+    await expect(
+      mod.syncRevisionNotebooks(
+        notebooks,
+        profileWith({ plan_tier: "starter" }) as never,
+      ),
+    ).resolves.toBe(0);
+    expect(insert).not.toHaveBeenCalled();
+
+    await expect(
+      mod.syncRevisionNotebooks(
+        notebooks,
+        profileWith({ plan_tier: "pro_plus" }) as never,
+      ),
+    ).resolves.toBe(1);
+    await expect(
+      mod.syncRevisionNotebooks(
+        notebooks,
+        profileWith({ plan_tier: "ultra" }) as never,
+      ),
+    ).resolves.toBe(1);
+    await expect(
+      mod.syncRevisionNotebooks(
+        notebooks,
+        profileWith({
+          plan_tier: "pro",
+          trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
+        }) as never,
+      ),
+    ).resolves.toBe(1);
+
+    expect(clientMocks.from).toHaveBeenCalledWith("revision_notebooks");
+    expect(insert).toHaveBeenCalledWith([
+      expect.objectContaining({ user_id: "user-1", name: "Physics" }),
+    ]);
+    expect(localStorage.getItem("sentinel")).toBe("keep");
+  });
+
+  it("skips an expired Pro trial without touching Supabase", async () => {
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    clientMocks.from.mockReturnValue({ insert });
+    const mod = await importConfigured();
+
+    await expect(
+      mod.syncRevisionNotebooks(
+        notebooks,
+        profileWith({
+          plan_tier: "pro",
+          trial_ends_at: new Date(Date.now() - 86_400_000).toISOString(),
+        }) as never,
+      ),
+    ).resolves.toBe(0);
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it("swallows Supabase failures instead of throwing", async () => {
+    const insert = vi.fn().mockRejectedValue(new Error("network down"));
+    clientMocks.from.mockReturnValue({ insert });
+    const mod = await importConfigured();
+
+    await expect(
+      mod.syncRevisionNotebooks(
+        notebooks,
+        profileWith({ plan_tier: "ultra" }) as never,
+      ),
+    ).resolves.toBe(0);
+  });
+
+  it("deletes a notebook by name for cloud tiers only", async () => {
+    const eqName = vi.fn().mockResolvedValue({ error: null });
+    const eqUser = vi.fn(() => ({ eq: eqName }));
+    const del = vi.fn(() => ({ eq: eqUser }));
+    clientMocks.from.mockReturnValue({ delete: del });
+    const mod = await importConfigured();
+
+    await expect(
+      mod.deleteRevisionNotebookFromCloud(
+        "Physics",
+        profileWith({ plan_tier: "starter" }) as never,
+      ),
+    ).resolves.toBe(false);
+    expect(del).not.toHaveBeenCalled();
+
+    await expect(
+      mod.deleteRevisionNotebookFromCloud(
+        "Physics",
+        profileWith({ plan_tier: "ultra" }) as never,
+      ),
+    ).resolves.toBe(true);
+    expect(clientMocks.from).toHaveBeenCalledWith("revision_notebooks");
+    expect(eqUser).toHaveBeenCalledWith("user_id", "user-1");
+    expect(eqName).toHaveBeenCalledWith("name", "Physics");
+  });
+});
+
 describe("Task 8.9 — 4-tier schema and signup trial", () => {
   it("allows all four tiers and migrates legacy free rows", () => {
     const table = schemaSql.slice(
@@ -698,12 +817,14 @@ describe("Task 8.9 — 4-tier schema and signup trial", () => {
     );
   });
 
-  it("grants a 21-day Pro trial at signup and keeps the name fallback", () => {
+  it("grants a 14-day Pro trial with 10 parses and keeps the name fallback", () => {
     const start = schemaSql.indexOf("function public.handle_new_user");
     const end = schemaSql.indexOf("drop trigger if exists on_auth_user_created");
     const trigger = schemaSql.slice(start, end);
     expect(trigger).toContain("'pro'");
-    expect(trigger).toMatch(/now\(\) \+ interval '21 days'/i);
+    expect(trigger).toMatch(/now\(\) \+ interval '14 days'/i);
+    expect(trigger).not.toMatch(/21 days/i);
+    expect(trigger).toMatch(/\b10\b/);
     expect(trigger).toContain("trial_ends_at");
     expect(trigger).toContain("->> 'full_name'");
     expect(trigger).toContain("->> 'name'");
@@ -725,7 +846,7 @@ describe("Task 8.9 — 4-tier schema and signup trial", () => {
     );
   });
 
-  it("makes consume_pdf_parse entitlement-aware", () => {
+  it("makes consume_pdf_parse enforce 30/10/3 with Ultra uncapped", () => {
     const start = schemaSql.indexOf("function public.consume_pdf_parse");
     const end = schemaSql.indexOf("-- 2. test_attempts");
     const fn = schemaSql.slice(start, end);
@@ -734,9 +855,14 @@ describe("Task 8.9 — 4-tier schema and signup trial", () => {
     expect(fn).toMatch(/v_tier = 'pro_plus'/i);
     expect(fn).toMatch(/v_tier = 'ultra'/i);
     expect(fn).toMatch(/v_tier = 'pro'/i);
+    expect(fn).toMatch(/v_limit := 30/i);
+    expect(fn).toMatch(/v_limit := 10/i);
+    expect(fn).toMatch(/v_limit := 3\b/i);
+    expect(fn).toMatch(/v_uncapped := true/i);
     expect(fn).toMatch(/return query select false/i);
     expect(fn).toMatch(/v_used >= v_limit/i);
     expect(fn).toContain("security definer");
+    expect(fn).not.toMatch(/v_tier = 'pro_plus' then\s+return query select false/i);
   });
 });
 

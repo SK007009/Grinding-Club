@@ -48,9 +48,9 @@ Replace the binary Free/Pro model with four tiers:
 | Tier | Price | Entitlements |
 | --- | --- | --- |
 | `starter` | ₹0 | Guests and expired accounts. Local-only Mistakes Hub, baseline site, 3 guest PDF previews. |
-| `pro` | ₹0 for 21 days | Signup trial. All features, cloud sync and PDF-to-CBT while the trial is active. |
-| `pro_plus` | ₹99 | Full PYQ Bank, Analysis and cloud sync. **No** PDF-to-CBT; that action offers Ultra. |
-| `ultra` | ₹149 | Everything in Pro Plus plus uncapped PDF-to-CBT. |
+| `pro` | ₹0 for 14 days (Early Bird list ₹299) | Signup trial. All features, cloud sync and 10 PDF-to-CBT imports while the trial is active; reverts to Starter after 14 days. |
+| `pro_plus` | ₹99 (Early Bird list ₹499) | Full PYQ Bank, deep Analysis, cloud sync and 30 PDF-to-CBT imports. |
+| `ultra` | ₹149 (Early Bird list ₹799) | Everything in Pro Plus plus uncapped PDF-to-CBT. |
 
 Rules: legacy `free` normalizes to `starter`; effective entitlement is resolved
 from raw tier plus `trial_ends_at` / `plan_expires_at`; expired plans fall back

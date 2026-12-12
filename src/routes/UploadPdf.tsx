@@ -29,11 +29,12 @@ import {
   type ExtractedQuestion,
 } from "../lib/pdfExtraction";
 import {
-  isProProfile,
+  canUseCloudSync,
   PaywallError,
   quotaFromApiPayload,
   quotaFromProfile,
   quotaRemaining,
+  resolveEffectiveTier,
   saveCustomTest,
   type ApiQuotaPayload,
 } from "../lib/supabase";
@@ -92,7 +93,22 @@ export default function UploadPdf() {
   const [editingPaperId, setEditingPaperId] = useState<string | null>(null);
 
   const quota = quotaFromProfile(profile);
-  const isPro = isProProfile(profile);
+  const tier = resolveEffectiveTier(profile);
+  const cloudSync = canUseCloudSync(profile);
+  const planLabel = !user
+    ? "Sign in required"
+    : tier === "pro"
+      ? "Pro trial"
+      : tier === "pro_plus"
+        ? "Pro Plus"
+        : tier === "ultra"
+          ? "Ultra"
+          : "Starter plan";
+  const quotaLabel = !profile
+    ? "—"
+    : tier === "ultra"
+      ? `${quota.used} PDFs · unlimited`
+      : `${quotaRemaining(quota) ?? 0}/${quota.limit} PDFs`;
 
   useEffect(() => {
     let active = true;
@@ -189,7 +205,9 @@ export default function UploadPdf() {
       );
       return;
     }
-    if (!quota.allowed) {
+    // Each tier has its own PDF-to-CBT allowance: Starter 3, Pro 10,
+    // Pro Plus 30. Ultra is uncapped. Block only when the allowance is used.
+    if (tier !== "ultra" && !quota.allowed) {
       showPaywall("pdf_limit", quota);
       return;
     }
@@ -473,7 +491,7 @@ export default function UploadPdf() {
         await new Promise((resolve) => setTimeout(resolve, 1200));
       }
 
-      if (isPro) {
+      if (cloudSync) {
         try {
           await saveCustomTest(
             {
@@ -520,14 +538,16 @@ export default function UploadPdf() {
 
           <div className="ml-auto flex items-center gap-2 text-[11px]">
             <span className="hidden text-twilight-muted sm:inline">
-              {isPro ? "Pro plan" : user ? "Free plan" : "Sign in required"}
+              {planLabel}
             </span>
-            <span className="rounded-sm border border-twilight-edge bg-twilight-surface px-2 py-1 font-mono text-[11px]">
-              {profile
-                ? isPro
-                  ? `${quota.used} PDFs · unlimited`
-                  : `${quotaRemaining(quota) ?? 0}/${quota.limit} PDFs`
-                : "—"}
+            <span
+              className={`rounded-sm border px-2 py-1 font-mono text-[11px] ${
+                tier === "pro_plus"
+                  ? "border-twilight-gold/50 bg-twilight-gold/10 text-twilight-gold"
+                  : "border-twilight-edge bg-twilight-surface"
+              }`}
+            >
+              {quotaLabel}
             </span>
           </div>
         </div>
@@ -555,7 +575,7 @@ export default function UploadPdf() {
               <code className="font-mono text-[11.5px]">
                 pdf_parses_used &lt; pdf_parse_limit
               </code>{" "}
-              (unlimited for Pro).
+              for your plan's PDF-to-CBT allowance.
             </p>
             <p className="mt-1 text-[11.5px] text-twilight-muted">
               Free accounts include 3 PDF imports. You can still take every PYQ
@@ -789,8 +809,9 @@ export default function UploadPdf() {
                   Storage
                 </h3>
                 <p className="mt-1.5 text-[11.5px] leading-5 text-twilight-body">
-                  Free: saved to this browser (IndexedDB). Pro: also synced to your
-                  Supabase account for cross-device access.
+                  Starter: saved to this browser (IndexedDB). Pro trial, Pro Plus
+                  and Ultra: also synced to your Supabase account for cross-device
+                  access.
                 </p>
               </div>
             </aside>

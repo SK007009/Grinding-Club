@@ -3,11 +3,20 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
   AUTH_RETURN_PATH_KEY,
-  isProProfile,
+  resolveEffectiveTier,
   sanitizeAuthReturnPath,
+  type PlanTier,
 } from "../../lib/supabase";
 import { usePaywall } from "../paywall/PaywallProvider";
+import { BrandWordmark } from "./BrandWordmark";
 import { ThemeToggle } from "./ThemeToggle";
+
+const TIER_CHIP: Record<PlanTier, string | null> = {
+  starter: null,
+  pro: "PRO TRIAL",
+  pro_plus: "PRO+",
+  ultra: "ULTRA",
+};
 
 const NAV_LINKS = [
   { label: "PYQ BANK", to: "/pyqs" },
@@ -56,7 +65,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
   const name =
     profile?.full_name?.trim() || user?.email?.split("@")[0] || "Student";
-  const isPro = isProProfile(profile);
+  const tierChip = user ? TIER_CHIP[resolveEffectiveTier(profile)] : null;
 
   return (
     <header
@@ -68,9 +77,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     >
       <div className="mx-auto flex w-full max-w-[1400px] items-center gap-4 px-5 py-3.5">
         <Link to="/" className="flex shrink-0 items-center">
-          <span className="whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.2em] text-twilight-ink sm:text-sm md:text-base">
-            GRINDER'S CLUB
-          </span>
+          <BrandWordmark className="text-[12px] uppercase tracking-[0.2em] sm:text-sm md:text-base" />
         </Link>
 
         <nav className="ml-7 hidden items-center gap-7 lg:flex" aria-label="Primary">
@@ -112,15 +119,11 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <span className="max-w-[130px] truncate text-sm font-bold text-twilight-ink md:text-base">
                 {name}
               </span>
-              <span
-                className={`rounded-full px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide ${
-                  isPro
-                    ? "bg-twilight-gold text-twilight-bg"
-                    : "bg-twilight-surface text-twilight-muted"
-                }`}
-              >
-                {isPro ? "Pro" : "Free"}
-              </span>
+              {tierChip && (
+                <span className="rounded-full bg-twilight-gold px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-twilight-bg">
+                  {tierChip}
+                </span>
+              )}
             </Link>
           ) : (
             <button

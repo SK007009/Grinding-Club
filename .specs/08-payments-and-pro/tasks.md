@@ -212,16 +212,18 @@ the slice contract summary in `.specs/steering/tech.md` /
 ## Task 8.8 — Pure 4-tier entitlement helpers — [x]
 
 Test first in `src/lib/supabase.test.ts`: `PlanTier` normalization (legacy
-`free`/null/unknown → `starter`), `PRO_TRIAL_DAYS = 21`, active-trial and
+`free`/null/unknown → `starter`), `PRO_TRIAL_DAYS = 14`,
+`PRO_PDF_PARSE_LIMIT = 10` and `PRO_PLUS_PDF_PARSE_LIMIT = 30`, active-trial and
 remaining-day math, effective-tier expiry rules, cloud/PDF capability helpers,
-quota shapes per tier (Ultra/active Pro uncapped, Pro Plus `limit: 0`), API
-payload normalization, and tier checkout URL resolution.
+quota shapes per tier (Ultra uncapped, Pro Plus 30, active Pro 10, Starter 3),
+API payload normalization with tier-derived limits, and tier checkout URL
+resolution.
 
 Implement in `src/lib/supabase.ts`; add both checkout env vars to
 `.env.example` and `src/vite-env.d.ts`. Keep `saveTestAttempt` /
 `saveCustomTest` gated by `canUseCloudSync`.
 
-## Task 8.9 — Schema hardening and 21-day trial — [x]
+## Task 8.9 — Schema hardening and 14-day Early Bird trial — [x]
 
 Test first via the `schema.sql?raw` contract: four-tier check + idempotent
 legacy migration, `trial_ends_at`/`plan_expires_at`, signup Pro trial, guarded
@@ -236,12 +238,33 @@ missing/unpaid/`pro`/`starter` plans → `null`; downgrades → `starter` +
 and profile payloads, preserving signature/replay/32 KB/compensating-delete
 behavior.
 
-## Task 8.11 — UI tier copy and checkout wiring — [ ]
+## Task 8.11 — UI tier copy and checkout wiring — [x]
 
-Paywall/account/header/upload copy for Pro Plus vs Ultra, checkout URL
-selection by tier, and Pro Plus PDF-to-CBT → Ultra upgrade prompt.
+Paywall/account/header/upload copy for the four tiers, checkout URL selection
+by tier, and per-tier PDF-to-CBT allowances.
 
-## Task 8.12 — Final gate and steering sync — [ ]
+Done: `QuotaPaywallModal` is a full-page 4-column Early Bird pricing view. The
+four cards sit directly on the canvas with hairline borders, a slashed regular
+price (`₹299` / `₹499` / `₹799`) beside the Early Bird price (`₹0` for 14 days /
+`₹99` / `₹149`), and an `Early Bird Offer` badge. CTAs are `Upgrade to Pro`,
+`Upgrade to Pro Plus` and `Upgrade to Ultra` (`Current plan` when active);
+guest clicks route to `onRequireAuth` + `onClose`, signed-in paid clicks open
+tier checkout through `getCheckoutUrlForTier` + `buildCheckoutUrl`.
+`AccountQuotaCard` shows Starter (3), Pro Trial (10 + days left), Pro Plus (30)
+and Ultra (`Unlimited`). `UploadPdf` allows Pro Plus up to 30 imports and Pro up
+to 10; it blocks only when the allowance is used and keeps Ultra uncapped.
+
+## Task 8.12 — Final gate and steering sync — [x]
 
 Full Vitest/build gate, steering totals and contract summary, and a final
 scope/deviation report.
+
+Done: `syncRevisionNotebooks` / `deleteRevisionNotebookFromCloud` mirror
+custom notebooks into `public.revision_notebooks`; `createCustomNotebook` and
+`deleteCustomNotebook` write locally first and mirror only when
+`canUseCloudSync` allows it (never throw). Final gate: **26 files / 478 tests**
+and `npm run build` exit 0. `api/parse-pdf.js` keeps its binary
+`plan_tier === "pro"` gate, and `MistakesHub.tsx` does not pass a profile yet,
+so the mirror runs only when a caller passes one. The Early Bird pass moves the
+trial to 14 days with 10 imports, Pro Plus to 30 imports and keeps Ultra
+uncapped across the client helpers, UI and `schema.sql`.

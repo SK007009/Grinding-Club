@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { BrandWordmark } from "../layout/BrandWordmark";
 import {
   AUTH_RETURN_PATH_KEY,
   buildOAuthRedirectUrl,
@@ -200,9 +201,7 @@ export function AuthModal({
       >
         <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-twilight-gold">
-              GRINDER'S CLUB
-            </p>
+            <BrandWordmark className="text-[10px] uppercase tracking-[0.16em]" />
             <h2 id="auth-title" className="text-[16px] font-bold text-twilight-ink">
               {TITLES[view]}
             </h2>
@@ -439,7 +438,7 @@ export function AuthModal({
             </p>
           ) : (
             <p className="mt-3 text-center text-[11px] text-twilight-muted">
-              {isSignup ? "Already have an account?" : "New to Grinder's Club?"}{" "}
+              {isSignup ? "Already have an account?" : "New to Protests?"}{" "}
               <button
                 type="button"
                 onClick={() => {

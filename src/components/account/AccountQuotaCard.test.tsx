@@ -4,12 +4,15 @@ import { MemoryRouter } from "react-router-dom";
 import { PaywallError, type NewTestAttempt } from "../../lib/supabase";
 import { AccountQuotaCard } from "./AccountQuotaCard";
 
+const DAY = 86_400_000;
+
 const mocks = vi.hoisted(() => ({
   user: null as null | { email: string },
   profile: null as null | {
     full_name: string | null;
-    plan_tier: "free" | "pro";
+    plan_tier: "free" | "starter" | "pro" | "pro_plus" | "ultra";
     trial_ends_at?: string | null;
+    plan_expires_at?: string | null;
   },
   loading: false,
   signOut: vi.fn(),
@@ -20,7 +23,7 @@ const mocks = vi.hoisted(() => ({
     allowed: true,
     used: 1,
     limit: 3,
-    tier: "free" as "free" | "pro",
+    tier: "starter" as "free" | "starter" | "pro" | "pro_plus" | "ultra",
     isGuest: false,
   },
 }));
@@ -74,12 +77,12 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.loading = false;
   mocks.user = { email: "aspirant@example.com" };
-  mocks.profile = { full_name: null, plan_tier: "free" };
+  mocks.profile = { full_name: null, plan_tier: "starter" };
   mocks.quota = {
     allowed: true,
     used: 1,
     limit: 3,
-    tier: "free",
+    tier: "starter",
     isGuest: false,
   };
   mocks.saveTestAttempt.mockReset();
@@ -121,7 +124,7 @@ describe("Task 7.8 — themed account card and display name", () => {
     cleanup();
 
     mocks.user = { email: "aspirant@example.com" };
-    mocks.profile = { full_name: "Aspirant One", plan_tier: "free" };
+    mocks.profile = { full_name: "Aspirant One", plan_tier: "starter" };
     renderCard();
     screen.getByRole("button", { name: "Logout" }).click();
     expect(mocks.signOut).toHaveBeenCalledTimes(1);
@@ -131,7 +134,6 @@ describe("Task 7.8 — themed account card and display name", () => {
 describe("Task 8.6 — shared entitlement helpers", () => {
   it("shows remaining imports and clamps over-limit values", () => {
     renderCard();
-    expect(screen.getByText("Free")).toBeTruthy();
     expect(screen.getByText("2 of 3 left")).toBeTruthy();
     cleanup();
 
@@ -139,7 +141,7 @@ describe("Task 8.6 — shared entitlement helpers", () => {
       allowed: false,
       used: 5,
       limit: 3,
-      tier: "free",
+      tier: "starter",
       isGuest: false,
     };
     renderCard();
@@ -147,33 +149,12 @@ describe("Task 8.6 — shared entitlement helpers", () => {
     expect(screen.queryByText(/-1|NaN/)).toBeNull();
   });
 
-  it("shows unlimited imports and the Pro badge for Pro profiles", () => {
-    mocks.profile = {
-      full_name: null,
-      plan_tier: "pro",
-      trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
-    };
-    mocks.quota = {
-      allowed: true,
-      used: 9,
-      limit: 3,
-      tier: "pro",
-      isGuest: false,
-    };
-    renderCard();
-
-    expect(screen.getByText("Pro")).toBeTruthy();
-    expect(screen.getByText("9 used · unlimited")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Sync this attempt" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Enable cloud sync" })).toBeNull();
-  });
-
-  it("opens the paywall for a Free sync without showing raw error text", async () => {
+  it("opens the paywall for a Starter sync without showing raw error text", async () => {
     const quota = {
       allowed: true,
       used: 1,
       limit: 3,
-      tier: "free" as const,
+      tier: "starter" as const,
       isGuest: false,
     };
     mocks.saveTestAttempt.mockRejectedValueOnce(
@@ -195,13 +176,13 @@ describe("Task 8.6 — shared entitlement helpers", () => {
     ).toBeNull();
   });
 
-  it("treats a downgraded Free profile as not synced", async () => {
-    mocks.profile = { full_name: null, plan_tier: "free" };
+  it("treats a downgraded Starter profile as not synced", async () => {
+    mocks.profile = { full_name: null, plan_tier: "starter" };
     mocks.quota = {
       allowed: false,
       used: 3,
       limit: 3,
-      tier: "free",
+      tier: "starter",
       isGuest: false,
     };
     mocks.saveTestAttempt.mockRejectedValueOnce(
@@ -209,7 +190,7 @@ describe("Task 8.6 — shared entitlement helpers", () => {
         allowed: false,
         used: 3,
         limit: 3,
-        tier: "free",
+        tier: "starter",
         isGuest: false,
       }),
     );
@@ -220,5 +201,108 @@ describe("Task 8.6 — shared entitlement helpers", () => {
     await waitFor(() => expect(mocks.showPaywall).toHaveBeenCalledTimes(1));
     expect(mocks.showPaywall.mock.calls[0][0]).toBe("cloud_sync");
     expect(mocks.saveTestAttempt).toHaveBeenCalledWith(attempt, mocks.profile);
+  });
+});
+
+describe("Task 8.11 — four-tier labels and state", () => {
+  it("labels a Starter account and offers the upgrade CTA", () => {
+    renderCard();
+
+    expect(screen.getByText("Starter")).toBeTruthy();
+    expect(
+      screen.getByText("Starter · attempts stay in this browser"),
+    ).toBeTruthy();
+    expect(screen.getByText("2 of 3 left")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Enable cloud sync" })).toBeTruthy();
+
+    screen.getByRole("button", { name: "Upgrade plan" }).click();
+    expect(mocks.showPaywall).toHaveBeenCalledWith("pricing");
+  });
+
+  it("shows Pro Trial with the countdown and 10 imports", () => {
+    mocks.profile = {
+      full_name: null,
+      plan_tier: "pro",
+      trial_ends_at: new Date(Date.now() + 4 * DAY + 3_600_000).toISOString(),
+    };
+    mocks.quota = {
+      allowed: true,
+      used: 9,
+      limit: 10,
+      tier: "pro",
+      isGuest: false,
+    };
+    renderCard();
+
+    expect(screen.getByText("Pro Trial")).toBeTruthy();
+    expect(screen.getByText("Pro Trial · 5 days left")).toBeTruthy();
+    expect(screen.getByText("1 of 10 left")).toBeTruthy();
+    expect(
+      screen.getByText("Saved in the cloud · reverts to Starter after the trial"),
+    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sync this attempt" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Enable cloud sync" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Upgrade plan" })).toBeNull();
+  });
+
+  it("shows Pro Plus with its 30 import allowance", () => {
+    mocks.profile = { full_name: null, plan_tier: "pro_plus" };
+    mocks.quota = {
+      allowed: true,
+      used: 4,
+      limit: 30,
+      tier: "pro_plus",
+      isGuest: false,
+    };
+    renderCard();
+
+    expect(screen.getByText("Pro Plus")).toBeTruthy();
+    expect(screen.getByText("Pro Plus · 30 PDF imports")).toBeTruthy();
+    expect(screen.getByText("26 of 30 left")).toBeTruthy();
+    expect(screen.getByText("Saved in the cloud · 30 imports a cycle")).toBeTruthy();
+    expect(screen.queryByText(/requires Ultra|needs Ultra/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Sync this attempt" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Upgrade plan" })).toBeNull();
+  });
+
+  it("shows Ultra as unlimited with no upsell", () => {
+    mocks.profile = { full_name: null, plan_tier: "ultra" };
+    mocks.quota = {
+      allowed: true,
+      used: 12,
+      limit: 3,
+      tier: "ultra",
+      isGuest: false,
+    };
+    renderCard();
+
+    expect(screen.getByText("Ultra")).toBeTruthy();
+    expect(screen.getByText("12 used · unlimited")).toBeTruthy();
+    expect(
+      screen.getByText("Unlimited imports · saved in the cloud"),
+    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sync this attempt" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Upgrade plan" })).toBeNull();
+  });
+
+  it("renders an expired Pro trial as Starter with the upgrade CTA", () => {
+    mocks.profile = {
+      full_name: null,
+      plan_tier: "pro",
+      trial_ends_at: new Date(Date.now() - DAY).toISOString(),
+    };
+    mocks.quota = {
+      allowed: true,
+      used: 1,
+      limit: 3,
+      tier: "starter",
+      isGuest: false,
+    };
+    renderCard();
+
+    expect(screen.getByText("Starter")).toBeTruthy();
+    expect(screen.queryByText(/Pro Trial/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Upgrade plan" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Enable cloud sync" })).toBeTruthy();
   });
 });

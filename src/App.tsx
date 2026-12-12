@@ -1,4 +1,12 @@
-import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from "react-router-dom";
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import LandingPage from "./routes/LandingPage";
 import PyqBank from "./routes/PyqBank";
 import Dashboard from "./routes/Dashboard";
@@ -8,6 +16,14 @@ import AnalysisDashboard from "./routes/AnalysisDashboard";
 import MistakesHub from "./routes/MistakesHub";
 import ReattemptMode from "./routes/ReattemptMode";
 import UploadPdf from "./routes/UploadPdf";
+import PricingPage from "./routes/PricingPage";
+import AboutPage from "./routes/legal/AboutPage";
+import ContactPage from "./routes/legal/ContactPage";
+import TermsPage from "./routes/legal/TermsPage";
+import PrivacyPage from "./routes/legal/PrivacyPage";
+import RefundPolicyPage from "./routes/legal/RefundPolicyPage";
+import ShippingPolicyPage from "./routes/legal/ShippingPolicyPage";
+import { SiteFooter } from "./components/layout/SiteFooter";
 import { latestAttemptForTest } from "./lib/attempts";
 
 export default function App() {
@@ -28,10 +44,31 @@ export default function App() {
         <Route path="/test/:testId/analysis" element={<LegacyAnalysis />} />
         <Route path="/upload-pdf" element={<UploadPdf />} />
         <Route path="/mistakes" element={<MistakesHub />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/refund-policy" element={<RefundPolicyPage />} />
+        <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <AppFooter />
     </BrowserRouter>
   );
+}
+
+/**
+ * The persistent footer belongs to every reading page, but the active CBT
+ * runner must stay distraction-free. `/test/*` and the reattempt runner both
+ * render the full-screen `.nta-exam-scope` surface, so skip the footer there.
+ */
+function AppFooter() {
+  const { pathname } = useLocation();
+  const insideExam =
+    pathname.startsWith("/test/") || pathname.endsWith("/reattempt");
+  if (insideExam) return null;
+  return <SiteFooter />;
 }
 
 function LegacyAnalysis() {

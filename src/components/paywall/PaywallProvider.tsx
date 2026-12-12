@@ -25,12 +25,12 @@ interface PaywallContextValue {
 const PaywallContext = createContext<PaywallContextValue | null>(null);
 
 /**
- * Single modal instance for the whole app. Any feature that hits a Free-tier
+ * Single modal instance for the whole app. Any feature that hits a Starter-tier
  * limit calls `showPaywall(reason, quota)` instead of building its own dialog.
  */
 export function PaywallProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<PaywallRequest | null>(null);
-  const { user, refreshProfile, openAuthModal } = useAuth();
+  const { user, profile, refreshProfile, openAuthModal } = useAuth();
 
   const showPaywall = useCallback((reason: PaywallReason, quota?: PdfQuota) => {
     setRequest({ reason, quota });
@@ -74,6 +74,7 @@ export function PaywallProvider({ children }: { children: ReactNode }) {
         reason={request?.reason ?? "cloud_sync"}
         quota={request?.quota}
         user={user ? { id: user.id, email: user.email ?? null } : null}
+        profile={profile}
         onRequireAuth={requireAuth}
         onClose={hidePaywall}
       />

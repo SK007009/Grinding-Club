@@ -46,9 +46,25 @@ vi.mock("idb", () => {
   return { openDB: vi.fn(async () => handle) };
 });
 
+const supa = vi.hoisted(() => ({
+  insert: vi.fn(async (_notebooks: unknown[], _profile: unknown) => 1),
+  remove: vi.fn(async (_name: string, _profile: unknown) => true),
+}));
+
 vi.mock("./supabase", () => ({
   isSupabaseConfigured: false,
   supabase: { from: vi.fn() },
+  canUseCloudSync: (profile: { plan_tier?: string } | null) =>
+    Boolean(
+      profile &&
+        (profile.plan_tier === "pro" ||
+          profile.plan_tier === "pro_plus" ||
+          profile.plan_tier === "ultra"),
+    ),
+  syncRevisionNotebooks: (notebooks: unknown[], profile: unknown) =>
+    supa.insert(notebooks, profile),
+  deleteRevisionNotebookFromCloud: (name: string, profile: unknown) =>
+    supa.remove(name, profile),
 }));
 
 import {
@@ -633,5 +649,99 @@ describe("Task 4.6 — bounded page slices", () => {
       pageCount: 1,
       total: 0,
     });
+  });
+});
+
+function profileOf(tier: string) {
+  return {
+    id: "user-1",
+    email: "aspirant@example.com",
+    full_name: null,
+    plan_tier: tier,
+    pdf_parses_used: 0,
+    pdf_parse_limit: 3,
+    created_at: "2026-01-01T00:00:00Z",
+  } as never;
+}
+
+describe("Task 8.12 — revision notebook cloud mirror", () => {
+  beforeEach(() => {
+    supa.insert.mockReset();
+    supa.insert.mockResolvedValue(1);
+    supa.remove.mockReset();
+    supa.remove.mockResolvedValue(true);
+  });
+
+  it("saves locally first in every tier and skips the cloud for Starter", () => {
+    const starter = createCustomNotebook("Starter book", profileOf("starter"));
+    expect(starter).not.toBeNull();
+    expect(listNotebooks().map((notebook) => notebook.name)).toContain(
+      "Starter book",
+    );
+    expect(supa.insert).not.toHaveBeenCalled();
+
+    const ultra = createCustomNotebook("Ultra book", profileOf("ultra"));
+    expect(ultra).not.toBeNull();
+    expect(listNotebooks()).toHaveLength(2);
+    expect(supa.insert).toHaveBeenCalledTimes(1);
+    expect(supa.insert).toHaveBeenCalledWith(
+      [ultra],
+      expect.objectContaining({ plan_tier: "ultra" }),
+    );
+  });
+
+  it("mirrors Pro trial and Pro Plus notebooks without blocking the local write", () => {
+    expect(createCustomNotebook("Trial book", profileOf("pro"))).not.toBeNull();
+    expect(
+      createCustomNotebook("Pro Plus book", profileOf("pro_plus")),
+    ).not.toBeNull();
+
+    expect(supa.insert).toHaveBeenCalledTimes(2);
+    expect(listNotebooks()).toHaveLength(2);
+  });
+
+  it("keeps the local notebook when the cloud mirror rejects", () => {
+    supa.insert.mockRejectedValueOnce(new Error("network down"));
+
+    const created = createCustomNotebook("Offline book", profileOf("ultra"));
+
+    expect(created).not.toBeNull();
+    expect(listNotebooks().map((notebook) => notebook.name)).toContain(
+      "Offline book",
+    );
+  });
+
+  it("mirrors deletions for cloud tiers only", async () => {
+    const starter = createCustomNotebook("Starter book", profileOf("starter"));
+    expect(starter).not.toBeNull();
+    await expect(deleteCustomNotebook(starter!.id, profileOf("starter"))).resolves.toBe(
+      true,
+    );
+    expect(supa.remove).not.toHaveBeenCalled();
+
+    const ultra = createCustomNotebook("Ultra book", profileOf("ultra"));
+    expect(ultra).not.toBeNull();
+    await expect(deleteCustomNotebook(ultra!.id, profileOf("ultra"))).resolves.toBe(
+      true,
+    );
+    expect(supa.remove).toHaveBeenCalledWith(
+      "Ultra book",
+      expect.objectContaining({ plan_tier: "ultra" }),
+    );
+  });
+
+  it("preserves local notebooks and mistakes after a downgrade to Starter", async () => {
+    createCustomNotebook("Kept book", profileOf("pro_plus"));
+    await upsertMistakes([makeEntry({ id: "kept::q1" })]);
+
+    createCustomNotebook("After downgrade", profileOf("starter"));
+
+    expect(listNotebooks().map((notebook) => notebook.name)).toEqual([
+      "Kept book",
+      "After downgrade",
+    ]);
+    expect((await listMistakes()).map((entry) => entry.id)).toContain(
+      "kept::q1",
+    );
   });
 });

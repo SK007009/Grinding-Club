@@ -27,7 +27,13 @@ const mocks = vi.hoisted(() => ({
   quotaFromApiPayload: vi.fn(),
   quotaRemaining: vi.fn(),
   profile: {
-    plan_tier: "free" as "free" | "pro",
+    plan_tier: "free" as
+      | "free"
+      | "starter"
+      | "pro"
+      | "pro_plus"
+      | "ultra",
+    trial_ends_at: null as string | null,
     pdf_parses_used: 0,
     pdf_parse_limit: 3,
   },
@@ -48,23 +54,41 @@ vi.mock("../lib/localPapers", () => ({
   registerLocalPaper: mocks.registerLocalPaper,
 }));
 
-vi.mock("../lib/supabase", () => ({
-  AUTH_RETURN_PATH_KEY: "gc_auth_return_path_v1",
-  sanitizeAuthReturnPath: () => null,
-  isProProfile: (profile: { plan_tier?: string } | null) =>
-    profile?.plan_tier === "pro",
-  quotaFromProfile: () => ({
-    allowed: true,
-    used: mocks.profile.pdf_parses_used,
-    limit: mocks.profile.pdf_parse_limit,
-    tier: mocks.profile.plan_tier,
-    isGuest: false,
-  }),
-  quotaFromApiPayload: mocks.quotaFromApiPayload,
-  quotaRemaining: mocks.quotaRemaining,
-  saveCustomTest: mocks.saveCustomTest,
-  PaywallError: class PaywallError extends Error {},
-}));
+vi.mock("../lib/supabase", () => {
+  const tierOf = (profile: { plan_tier?: string } | null) => {
+    if (!profile) return "starter";
+    const raw = profile.plan_tier;
+    return raw === "pro" || raw === "pro_plus" || raw === "ultra"
+      ? raw
+      : "starter";
+  };
+  return {
+    AUTH_RETURN_PATH_KEY: "gc_auth_return_path_v1",
+    sanitizeAuthReturnPath: () => null,
+    resolveEffectiveTier: tierOf,
+    canUsePdfToCbt: (profile: { plan_tier?: string } | null) =>
+      tierOf(profile) !== "starter",
+    canUseCloudSync: (profile: { plan_tier?: string } | null) =>
+      tierOf(profile) !== "starter",
+    quotaFromProfile: () => {
+      const tier = tierOf(mocks.profile);
+      const limit =
+        tier === "ultra" ? 0 : tier === "pro_plus" ? 30 : tier === "pro" ? 10 : 3;
+      const used = Math.max(0, mocks.profile.pdf_parses_used);
+      return {
+        allowed: tier === "ultra" || used < limit,
+        used,
+        limit,
+        tier,
+        isGuest: false,
+      };
+    },
+    quotaFromApiPayload: mocks.quotaFromApiPayload,
+    quotaRemaining: mocks.quotaRemaining,
+    saveCustomTest: mocks.saveCustomTest,
+    PaywallError: class PaywallError extends Error {},
+  };
+});
 
 vi.mock("../context/AuthContext", () => ({
   useAuth: () => ({
@@ -189,7 +213,12 @@ beforeEach(() => {
   mocks.registerLocalPaper.mockReturnValue(true);
   mocks.refreshProfile.mockResolvedValue(undefined);
   mocks.saveCustomTest.mockResolvedValue(undefined);
-  mocks.profile = { plan_tier: "free", pdf_parses_used: 0, pdf_parse_limit: 3 };
+  mocks.profile = {
+    plan_tier: "free",
+    trial_ends_at: null,
+    pdf_parses_used: 0,
+    pdf_parse_limit: 3,
+  };
   mocks.quotaFromApiPayload.mockImplementation((input: unknown) => {
     if (!input || typeof input !== "object") return undefined;
     const row = input as { used?: number; limit?: number; tier?: string };
@@ -206,10 +235,12 @@ beforeEach(() => {
     };
   });
   mocks.quotaRemaining.mockImplementation(
-    (quota: { tier: string; used: number; limit: number }) =>
-      quota.tier === "pro"
-        ? null
-        : Math.max(0, Math.min(quota.limit, quota.limit - Math.max(0, quota.used))),
+    (quota: { tier: string; used: number; limit: number }) => {
+      if (quota.tier === "ultra") return null;
+      const limit =
+        quota.tier === "pro_plus" ? 30 : quota.tier === "pro" ? 10 : 3;
+      return Math.max(0, limit - Math.max(0, quota.used));
+    },
   );
 
   vi.stubGlobal(
@@ -286,14 +317,132 @@ describe("Task 8.7 — shared quota normalizer and chip", () => {
     expect(mocks.refreshProfile).toHaveBeenCalledTimes(1);
   });
 
-  it("shows clamped remaining/total for Free and unlimited for Pro", async () => {
-    const free = renderRoute();
+  it("shows remaining imports out of 3 for Starter and 10 for Pro", async () => {
+    const starter = renderRoute();
     expect(screen.getByText("3/3 PDFs")).toBeTruthy();
-    free.unmount();
+    starter.unmount();
 
-    mocks.profile = { plan_tier: "pro", pdf_parses_used: 7, pdf_parse_limit: 3 };
+    mocks.profile = {
+      plan_tier: "pro",
+      trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
+      pdf_parses_used: 7,
+      pdf_parse_limit: 10,
+    };
     renderRoute();
-    expect(screen.getByText("7 PDFs · unlimited")).toBeTruthy();
+    expect(screen.getByText("3/10 PDFs")).toBeTruthy();
+  });
+});
+
+describe("Task 8.11 — Early Bird PDF-to-CBT allowances", () => {
+  async function tryExtract() {
+    const view = renderRoute();
+    const input = view.container.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    fireEvent.change(input, {
+      target: {
+        files: [
+          new File(["%PDF-1.7"], "Physics Paper.pdf", {
+            type: "application/pdf",
+          }),
+        ],
+      },
+    });
+    const extract = await screen.findByRole("button", {
+      name: /Extract Questions/i,
+    });
+    await waitFor(() => expect((extract as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(extract);
+    return view;
+  }
+
+  it("lets Pro Plus extract while imports remain and shows the /30 chip", async () => {
+    mocks.profile = {
+      plan_tier: "pro_plus",
+      trial_ends_at: null,
+      pdf_parses_used: 12,
+      pdf_parse_limit: 30,
+    };
+    await openReview();
+
+    expect(screen.getByText("18/30 PDFs")).toBeTruthy();
+    expect(screen.getByText("Pro Plus")).toBeTruthy();
+    expect(mocks.showPaywall).not.toHaveBeenCalled();
+  });
+
+  it("blocks Pro Plus only when all 30 imports are used", async () => {
+    mocks.profile = {
+      plan_tier: "pro_plus",
+      trial_ends_at: null,
+      pdf_parses_used: 30,
+      pdf_parse_limit: 30,
+    };
+    await tryExtract();
+
+    expect(screen.getByText("0/30 PDFs")).toBeTruthy();
+    expect(screen.queryByText(/Ultra required/)).toBeNull();
+    expect(mocks.showPaywall).toHaveBeenCalledTimes(1);
+    expect(mocks.showPaywall).toHaveBeenCalledWith("pdf_limit", {
+      allowed: false,
+      used: 30,
+      limit: 30,
+      tier: "pro_plus",
+      isGuest: false,
+    });
+    expect(screen.queryByText(/Quick Review/)).toBeNull();
+  });
+
+  it("lets an active Pro trial extract until its 10 imports run out", async () => {
+    mocks.profile = {
+      plan_tier: "pro",
+      trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
+      pdf_parses_used: 9,
+      pdf_parse_limit: 10,
+    };
+    await openReview();
+
+    expect(screen.getByText("1/10 PDFs")).toBeTruthy();
+    expect(screen.getByText("Pro trial")).toBeTruthy();
+    expect(mocks.showPaywall).not.toHaveBeenCalled();
+    expect(mocks.saveCustomTest).toHaveBeenCalledTimes(0);
+  });
+
+  it("blocks a Pro trial once 10 imports are used", async () => {
+    mocks.profile = {
+      plan_tier: "pro",
+      trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
+      pdf_parses_used: 10,
+      pdf_parse_limit: 10,
+    };
+    await tryExtract();
+
+    expect(screen.getByText("0/10 PDFs")).toBeTruthy();
+    expect(mocks.showPaywall).toHaveBeenCalledWith("pdf_limit", {
+      allowed: false,
+      used: 10,
+      limit: 10,
+      tier: "pro",
+      isGuest: false,
+    });
+    expect(screen.queryByText(/Quick Review/)).toBeNull();
+  });
+
+  it("lets Ultra extract with unlimited PDFs and cloud sync", async () => {
+    mocks.profile = {
+      plan_tier: "ultra",
+      trial_ends_at: null,
+      pdf_parses_used: 30,
+      pdf_parse_limit: 0,
+    };
+    await openReview();
+
+    expect(screen.getByText("30 PDFs · unlimited")).toBeTruthy();
+    expect(screen.getByText("Ultra")).toBeTruthy();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Launch NTA CBT Test/ }),
+    );
+    await waitFor(() => expect(mocks.saveCustomTest).toHaveBeenCalledTimes(1));
   });
 });
 
@@ -517,19 +666,20 @@ describe("UploadPdf review workspace", () => {
     ).toBeTruthy();
   });
 
-  it("renders the Grinder's Club header with no logo or legacy leakage in both themes", async () => {
+  it("renders the Protests wordmark header with no logo or legacy leakage in both themes", async () => {
     const first = renderRoute();
 
-    expect(screen.getAllByText(/grinder's club/i)).toHaveLength(1);
-    const brand = screen.getByRole("link", { name: /grinder's club/i });
+    expect(screen.getAllByLabelText("Protests")).toHaveLength(1);
+    const brand = screen.getByRole("link", { name: "Protests" });
     expect(brand.querySelector("svg")).toBeNull();
     expect(screen.queryByText(/jee cbt/i)).toBeNull();
+    expect(document.body.textContent).not.toMatch(/grinder/i);
     expect(document.querySelector(".nta-exam-scope")).toBeNull();
 
     first.unmount();
     mocks.theme = "light";
     renderRoute();
-    expect(screen.getAllByText(/grinder's club/i)).toHaveLength(1);
+    expect(screen.getAllByLabelText("Protests")).toHaveLength(1);
   });
 
   it("renders the review shell with theme tokens instead of white slate panels", async () => {

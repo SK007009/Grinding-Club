@@ -55,7 +55,7 @@ comment on column public.profiles.pdf_parse_limit is
 comment on column public.profiles.pdf_parses_used is
   'Quota-managed. Incremented only by public.consume_pdf_parse().';
 comment on column public.profiles.trial_ends_at is
-  'Billing-managed. End of the 21-day Pro signup trial.';
+  'Billing-managed. End of the 14-day Pro signup trial.';
 comment on column public.profiles.plan_expires_at is
   'Billing-managed. Paid Pro Plus / Ultra period end.';
 
@@ -129,7 +129,8 @@ create trigger trg_profiles_protect_billing
   execute function public.protect_profile_billing_columns();
 
 -- ----------------------------------------------------------------------------
--- New-user trigger: every signup gets a Free profile with 3 PDF parses.
+-- New-user trigger: every signup gets the 14-day Early Bird Pro trial with
+-- 10 PDF parses. After the trial the app treats the account as Starter (3).
 -- ----------------------------------------------------------------------------
 create or replace function public.handle_new_user()
 returns trigger
@@ -151,9 +152,9 @@ begin
       nullif(split_part(coalesce(new.email, ''), '@', 1), '')
     ),
     'pro',
-    now() + interval '21 days',
+    now() + interval '14 days',
     0,
-    3
+    10
   )
   on conflict (id) do nothing;
   return new;
@@ -196,23 +197,23 @@ begin
       using errcode = '42501';
   end if;
 
-  -- Paid tiers: Pro Plus never includes PDF-to-CBT; Ultra is uncapped while
-  -- unexpired; Pro is uncapped only during its active trial.
-  if v_tier = 'pro_plus' then
-    return query select false, v_used, v_limit;
-    return;
-  end if;
-
+  -- Early Bird rules: Ultra is uncapped while unexpired; Pro Plus allows 30
+  -- imports; Pro allows 10 during its 14-day trial; everything else gets 3.
   if v_tier = 'ultra'
      and (v_plan_expires_at is null or v_plan_expires_at > now()) then
     v_uncapped := true;
+  elsif v_tier = 'pro_plus'
+        and (v_plan_expires_at is null or v_plan_expires_at > now()) then
+    v_limit := 30;
   elsif v_tier = 'pro'
         and v_trial_ends_at is not null
         and v_trial_ends_at > now() then
-    v_uncapped := true;
+    v_limit := 10;
+  else
+    v_limit := 3;
   end if;
 
-  -- Starter, expired Pro trial, or expired Ultra: enforce the Free cap.
+  -- Starter, expired trial, or expired paid plan: enforce the Starter cap.
   if not v_uncapped and v_used >= v_limit then
     return query select false, v_used, v_limit;
     return;

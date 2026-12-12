@@ -260,25 +260,31 @@ No screenshots are required for acceptance; theme checks are token assertions, a
 normalized, never trusted. Pure helpers in `src/lib/supabase.ts`:
 
 ```ts
-export const PRO_TRIAL_DAYS = 21;
+export const GUEST_PDF_PARSE_LIMIT = 3;
+export const PRO_PDF_PARSE_LIMIT = 10;
+export const PRO_PLUS_PDF_PARSE_LIMIT = 30;
+export const PRO_TRIAL_DAYS = 14;
 export function normalizePlanTier(value: unknown): PlanTier; // free/null/unknown -> starter
 export function isTrialActive(profile, nowMs?): boolean; // raw pro + valid future trial_ends_at
 export function trialDaysRemaining(profile, nowMs?): number; // ceil, >= 0
 export function resolveEffectiveTier(profile, nowMs?): PlanTier;
 export function canUseCloudSync(profile, nowMs?): boolean; // effective != starter
-export function canUsePdfToCbt(profile, nowMs?): boolean; // effective pro|ultra
+export function canUsePdfToCbt(profile, nowMs?): boolean; // effective != starter
 export function getCheckoutUrlForTier(tier, envMap): string | null;
 ```
 
-`quotaFromProfile(profile, nowMs?)`: Ultra and active Pro trial are uncapped;
-Pro Plus is blocked with `limit: 0` (Ultra upgrade signal); Starter/expired
-trials use the clamped profile/guest limit. `quotaFromApiPayload` normalizes all
-four tiers and forces Pro Plus to `allowed: false`.
+`quotaFromProfile(profile, nowMs?)`: Ultra is uncapped (`limit: 0`,
+`allowed: true`, `quotaRemaining` null); Pro Plus caps at 30; active Pro caps at
+10; Starter/expired trials cap at 3. `quotaRemaining` returns `max(0, cap - used)`
+for capped tiers. `quotaFromApiPayload` normalizes all four tiers, derives the
+limit from the tier when the payload omits it, and computes
+`allowed = tier === "ultra" || used < limit`.
 
 Schema delta: four-tier check + legacy data migration, `trial_ends_at` and
-`plan_expires_at`, a 21-day Pro trial in `handle_new_user()`, guarded new
-columns (trigger `42501` + column revokes), and an entitlement-aware
-`consume_pdf_parse()`. Webhook upgrades carry `targetTier` (`pro_plus`/`ultra`)
+`plan_expires_at`, a 14-day Early Bird Pro trial with `pdf_parse_limit = 10` in
+`handle_new_user()`, guarded new columns (trigger `42501` + column revokes), and
+an entitlement-aware `consume_pdf_parse()` (Ultra uncapped, Pro Plus 30, active
+Pro 10, Starter/expired 3). Webhook upgrades carry `targetTier` (`pro_plus`/`ultra`)
 and optional `plan_expires_at`; downgrades set `starter` and clear expiry.
 
 Batch 8C touches only spec, entitlement, schema, webhook and env/type files.

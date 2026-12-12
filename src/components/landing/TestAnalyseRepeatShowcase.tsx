@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
+import { BrandWordmark } from "../layout/BrandWordmark";
 
 const TEST_START_SECONDS = 179 * 60 + 48;
 const TEST_END_SECONDS = 179 * 60 + 45;
@@ -753,7 +754,7 @@ export function TestAnalyseRepeatShowcase() {
                 : "bg-white/[0.04] text-[#9CA8B8]"
             }`}
           >
-            grinders.club/live
+            protests.in/live
           </span>
           <span className="flex items-center gap-1 text-[6px] font-semibold uppercase tracking-[0.1em]">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
@@ -770,8 +771,8 @@ export function TestAnalyseRepeatShowcase() {
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-[7px] font-bold uppercase tracking-[0.18em] text-twilight-gold">
-                Grinder's Club
+              <p className="truncate">
+                <BrandWordmark className="text-[7px] uppercase tracking-[0.18em]" />
               </p>
               <p
                 className={`mt-0.5 truncate text-[8.5px] font-semibold tracking-[-0.01em] ${

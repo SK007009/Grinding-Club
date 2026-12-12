@@ -4,6 +4,16 @@ import { PaywallProvider, usePaywall } from "./PaywallProvider";
 
 const authMocks = vi.hoisted(() => ({
   user: null as { id: string; email: string | null } | null,
+  profile: null as null | {
+    id: string;
+    email: string | null;
+    full_name: string | null;
+    plan_tier: string;
+    trial_ends_at?: string | null;
+    pdf_parses_used: number;
+    pdf_parse_limit: number;
+    created_at: string;
+  },
   refreshProfile: vi.fn(async () => {}),
   openAuthModal: vi.fn(),
 }));
@@ -11,6 +21,7 @@ const authMocks = vi.hoisted(() => ({
 vi.mock("../../context/AuthContext", () => ({
   useAuth: () => ({
     user: authMocks.user,
+    profile: authMocks.profile,
     refreshProfile: authMocks.refreshProfile,
     openAuthModal: authMocks.openAuthModal,
   }),
@@ -21,6 +32,7 @@ vi.mock("./QuotaPaywallModal", () => ({
     open: boolean;
     reason: string;
     user?: { id: string } | null;
+    profile?: { plan_tier: string; trial_ends_at?: string | null } | null;
     onRequireAuth?: () => void;
     onClose: () => void;
   }) => {
@@ -30,6 +42,8 @@ vi.mock("./QuotaPaywallModal", () => ({
         data-testid="paywall-modal"
         data-reason={props.reason}
         data-user={props.user?.id ?? "guest"}
+        data-tier={props.profile?.plan_tier ?? "none"}
+        data-trial-end={props.profile?.trial_ends_at ?? "none"}
       >
         <button
           type="button"
@@ -77,6 +91,7 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   authMocks.user = null;
+  authMocks.profile = null;
   authMocks.refreshProfile.mockClear();
   authMocks.openAuthModal.mockClear();
   window.history.replaceState({}, "", "/dashboard?tab=pdf");
@@ -121,6 +136,49 @@ describe("Task 8.4 — single modal and auth wiring", () => {
 
     expect(authMocks.openAuthModal).toHaveBeenCalledWith("signup");
     expect(screen.queryByTestId("paywall-modal")).toBeNull();
+  });
+});
+
+describe("Task 8.11 — profile and trial passed to the modal", () => {
+  it("forwards the effective tier profile so the modal can count trial days", () => {
+    const trialEnds = new Date(Date.now() + 86_400_000 * 7).toISOString();
+    authMocks.user = { id: "user-9", email: "aspirant@example.com" };
+    authMocks.profile = {
+      id: "user-9",
+      email: "aspirant@example.com",
+      full_name: "Aspirant Nine",
+      plan_tier: "pro",
+      trial_ends_at: trialEnds,
+      pdf_parses_used: 2,
+      pdf_parse_limit: 3,
+      created_at: "2026-01-01T00:00:00Z",
+    };
+    renderProvider();
+
+    fireEvent.click(screen.getByRole("button", { name: "show-pdf" }));
+
+    const modal = screen.getByTestId("paywall-modal");
+    expect(modal.dataset.tier).toBe("pro");
+    expect(modal.dataset.trialEnd).toBe(trialEnds);
+    expect(modal.dataset.user).toBe("user-9");
+    expect(screen.getAllByTestId("paywall-modal")).toHaveLength(1);
+  });
+
+  it("passes the Pro Plus tier through unchanged", () => {
+    authMocks.user = { id: "user-3", email: null };
+    authMocks.profile = {
+      id: "user-3",
+      email: null,
+      full_name: null,
+      plan_tier: "pro_plus",
+      pdf_parses_used: 0,
+      pdf_parse_limit: 3,
+      created_at: "2026-01-01T00:00:00Z",
+    };
+    renderProvider();
+
+    fireEvent.click(screen.getByRole("button", { name: "show-pdf" }));
+    expect(screen.getByTestId("paywall-modal").dataset.tier).toBe("pro_plus");
   });
 });
 

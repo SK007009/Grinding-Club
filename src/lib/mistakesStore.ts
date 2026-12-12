@@ -4,8 +4,10 @@ import type { AttemptRecord, QuestionMetric } from "./attempts";
 import { SUBJECT_SECTION_ORDER } from "./sections";
 import {
   canUseCloudSync,
+  deleteRevisionNotebookFromCloud,
   isSupabaseConfigured,
   supabase,
+  syncRevisionNotebooks,
   type Profile,
 } from "./supabase";
 
@@ -787,7 +789,10 @@ export function listNotebooks(): CustomNotebook[] {
   return readCustomNotebooks();
 }
 
-export function createCustomNotebook(name: string): CustomNotebook | null {
+export function createCustomNotebook(
+  name: string,
+  profile: Profile | null = null,
+): CustomNotebook | null {
   const trimmed = String(name ?? "").trim();
   if (!trimmed) return null;
 
@@ -805,20 +810,34 @@ export function createCustomNotebook(name: string): CustomNotebook | null {
     name: trimmed,
     createdAt: Date.now(),
   };
-  return writeCustomNotebooks([...notebooks, created]) ? created : null;
+  // Local write always wins; the cloud mirror stays best effort.
+  if (!writeCustomNotebooks([...notebooks, created])) return null;
+
+  if (canUseCloudSync(profile)) {
+    void syncRevisionNotebooks([created], profile).catch(() => {});
+  }
+  return created;
 }
 
 /**
  * Removes a custom notebook and strips its id from every mistake. Mistake rows
  * are never deleted, and `DEFAULT_REVISION_NOTEBOOK` can never be removed.
  */
-export async function deleteCustomNotebook(id: string): Promise<boolean> {
+export async function deleteCustomNotebook(
+  id: string,
+  profile: Profile | null = null,
+): Promise<boolean> {
   if (id === DEFAULT_REVISION_NOTEBOOK) return false;
 
   const notebooks = readCustomNotebooks();
-  if (!notebooks.some((notebook) => notebook.id === id)) return false;
+  const removed = notebooks.find((notebook) => notebook.id === id);
+  if (!removed) return false;
   if (!writeCustomNotebooks(notebooks.filter((notebook) => notebook.id !== id))) {
     return false;
+  }
+
+  if (canUseCloudSync(profile)) {
+    void deleteRevisionNotebookFromCloud(removed.name, profile).catch(() => {});
   }
 
   try {

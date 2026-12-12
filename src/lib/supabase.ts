@@ -86,7 +86,16 @@ export interface CustomTest {
 // ---------------------------------------------------------------------------
 
 export const GUEST_PDF_PARSE_LIMIT = 3;
-export const PRO_TRIAL_DAYS = 21;
+export const PRO_PDF_PARSE_LIMIT = 10;
+export const PRO_PLUS_PDF_PARSE_LIMIT = 30;
+export const PRO_TRIAL_DAYS = 14;
+/** Per-tier PDF-to-CBT allowance; Ultra is uncapped (0). */
+const TIER_PARSE_LIMITS: Record<PlanTier, number> = {
+  starter: GUEST_PDF_PARSE_LIMIT,
+  pro: PRO_PDF_PARSE_LIMIT,
+  pro_plus: PRO_PLUS_PDF_PARSE_LIMIT,
+  ultra: 0,
+};
 const DAY_MS = 86_400_000;
 const GUEST_QUOTA_KEY = "jee-cbt:guest-pdf-parses";
 
@@ -149,7 +158,7 @@ function timestampMs(value: unknown): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-/** Only the raw 21-day signup trial counts; paid tiers do not use this flag. */
+/** Only the raw 14-day signup trial counts; paid tiers do not use this flag. */
 export function isTrialActive(
   profile: Profile | null,
   nowMs: number = Date.now(),
@@ -202,13 +211,12 @@ export function canUseCloudSync(
   return isProProfile(profile, nowMs);
 }
 
-/** PDF-to-CBT is a Pro-trial and Ultra feature; Pro Plus must upgrade. */
+/** Every paid and trial tier has PDF-to-CBT; only Starter does not. */
 export function canUsePdfToCbt(
   profile: Profile | null,
   nowMs: number = Date.now(),
 ): boolean {
-  const tier = resolveEffectiveTier(profile, nowMs);
-  return tier === "pro" || tier === "ultra";
+  return resolveEffectiveTier(profile, nowMs) !== "starter";
 }
 
 function clampCount(value: unknown): number {
@@ -216,21 +224,15 @@ function clampCount(value: unknown): number {
   return Math.max(0, Math.floor(value));
 }
 
-/** `null` means unlimited (Pro); Free always reports 0..limit. */
+/** `null` means unlimited (Ultra); every other tier reports 0..tier limit. */
 export function quotaRemaining(quota: PdfQuota): number | null {
-  if (quota.tier === "pro" || quota.tier === "ultra") return null;
-  if (
-    !Number.isFinite(quota.used) ||
-    quota.used < 0 ||
-    !Number.isFinite(quota.limit) ||
-    quota.limit < 0 ||
-    quota.limit === 0
-  ) {
-    return 0;
-  }
-  const used = Math.floor(quota.used);
-  const limit = Math.floor(quota.limit);
-  return Math.max(0, Math.min(limit, limit - used));
+  const tier = normalizePlanTier(quota.tier);
+  if (tier === "ultra") return null;
+  const used =
+    Number.isFinite(quota.used) && quota.used > 0
+      ? Math.floor(quota.used)
+      : 0;
+  return Math.max(0, TIER_PARSE_LIMITS[tier] - used);
 }
 
 export function quotaFromProfile(
@@ -240,15 +242,14 @@ export function quotaFromProfile(
   if (!profile) return guestQuota();
   const tier = resolveEffectiveTier(profile, nowMs);
   const used = clampCount(profile.pdf_parses_used);
-  const limit = clampCount(profile.pdf_parse_limit);
-
-  if (tier === "pro_plus") {
-    return { allowed: false, used, limit: 0, tier, isGuest: false };
-  }
-  if (tier === "pro" || tier === "ultra") {
-    return { allowed: true, used, limit, tier, isGuest: false };
-  }
-  return { allowed: used < limit, used, limit, tier, isGuest: false };
+  const limit = TIER_PARSE_LIMITS[tier];
+  return {
+    allowed: tier === "ultra" || used < limit,
+    used,
+    limit,
+    tier,
+    isGuest: false,
+  };
 }
 
 export interface ApiQuotaPayload {
@@ -264,13 +265,11 @@ export function quotaFromApiPayload(
   if (!input) return undefined;
   const tier = normalizePlanTier(input.tier);
   const used = clampCount(input.used);
-  const limit = clampCount(input.limit);
-  const allowed =
-    tier === "pro" || tier === "ultra"
-      ? true
-      : tier === "pro_plus"
-        ? false
-        : used < limit;
+  const reported = clampCount(input.limit);
+  // Older servers may omit the limit or report 0; fall back to the tier cap.
+  const limit =
+    tier === "ultra" ? 0 : reported > 0 ? reported : TIER_PARSE_LIMITS[tier];
+  const allowed = tier === "ultra" || used < limit;
   return { allowed, used, limit, tier, isGuest: false };
 }
 
@@ -850,4 +849,109 @@ export async function listCustomTests(userId: string): Promise<CustomTest[]> {
 
   if (error) throw error;
   return (data ?? []) as CustomTest[];
+}
+
+// ---------------------------------------------------------------------------
+// Revision notebook cloud mirror (Pro trial / Pro Plus / Ultra)
+// ---------------------------------------------------------------------------
+
+export const REVISION_NOTEBOOKS_TABLE = "revision_notebooks";
+
+export interface RevisionNotebookInput {
+  id: string;
+  name: string;
+  subject?: string | null;
+  createdAt?: number;
+}
+
+export interface RevisionNotebookRow {
+  user_id: string;
+  name: string;
+  subject: string | null;
+  updated_at: string;
+}
+
+/** Pure mapping onto the `public.revision_notebooks` columns; null if unnamed. */
+export function revisionNotebookRow(
+  notebook: RevisionNotebookInput,
+  userId: string,
+): RevisionNotebookRow | null {
+  const name = typeof notebook?.name === "string" ? notebook.name.trim() : "";
+  if (!userId || !name) return null;
+
+  const created =
+    typeof notebook.createdAt === "number" && Number.isFinite(notebook.createdAt)
+      ? new Date(notebook.createdAt)
+      : new Date();
+  const subject =
+    typeof notebook.subject === "string" ? notebook.subject.trim() : "";
+
+  return {
+    user_id: userId,
+    name,
+    subject: subject || null,
+    updated_at: created.toISOString(),
+  };
+}
+
+/**
+ * Best-effort cloud mirror of revision notebooks. Local rows are written first
+ * by the caller; this returns the number of mirrored rows and never throws, so
+ * a network or RLS failure can never delete local notebooks.
+ */
+export async function syncRevisionNotebooks(
+  notebooks: ReadonlyArray<RevisionNotebookInput>,
+  profile: Profile | null,
+  nowMs: number = Date.now(),
+): Promise<number> {
+  if (
+    !isSupabaseConfigured ||
+    !profile ||
+    !canUseCloudSync(profile, nowMs) ||
+    notebooks.length === 0
+  ) {
+    return 0;
+  }
+
+  const rows = notebooks
+    .map((notebook) => revisionNotebookRow(notebook, profile.id))
+    .filter((row): row is RevisionNotebookRow => row !== null);
+  if (rows.length === 0) return 0;
+
+  try {
+    const { error } = await supabase
+      .from(REVISION_NOTEBOOKS_TABLE)
+      .insert(rows);
+    return error ? 0 : rows.length;
+  } catch {
+    return 0;
+  }
+}
+
+/** Best-effort cloud removal of one notebook by name; never throws. */
+export async function deleteRevisionNotebookFromCloud(
+  name: string,
+  profile: Profile | null,
+  nowMs: number = Date.now(),
+): Promise<boolean> {
+  const trimmed = typeof name === "string" ? name.trim() : "";
+  if (
+    !trimmed ||
+    !isSupabaseConfigured ||
+    !profile ||
+    !canUseCloudSync(profile, nowMs)
+  ) {
+    return false;
+  }
+
+  try {
+    const { error } = await supabase
+      .from(REVISION_NOTEBOOKS_TABLE)
+      .delete()
+      .eq("user_id", profile.id)
+      .eq("name", trimmed);
+    return !error;
+  } catch {
+    return false;
+  }
 }

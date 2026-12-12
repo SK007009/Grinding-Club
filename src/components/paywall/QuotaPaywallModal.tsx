@@ -1,48 +1,57 @@
 import { useEffect, useState } from "react";
-import { buildCheckoutUrl } from "../../lib/supabase";
-import type { PdfQuota, PaywallReason } from "../../lib/supabase";
+import {
+  buildCheckoutUrl,
+  getCheckoutUrlForTier,
+  PRO_PDF_PARSE_LIMIT,
+  PRO_PLUS_PDF_PARSE_LIMIT,
+  PRO_TRIAL_DAYS,
+  resolveEffectiveTier,
+  trialDaysRemaining,
+} from "../../lib/supabase";
+import type { PdfQuota, PaywallReason, PlanTier, Profile } from "../../lib/supabase";
+import { PricingPlansView } from "./PricingPlansView";
 
 interface QuotaPaywallModalProps {
   open: boolean;
   reason: PaywallReason;
   quota?: PdfQuota;
   user?: { id: string; email: string | null } | null;
+  profile?: Profile | null;
   onRequireAuth?: () => void;
   onClose: () => void;
 }
+
+type PaidTier = "pro_plus" | "ultra";
 
 const CHECKOUT_UNAVAILABLE =
   "Pro checkout is temporarily unavailable. Please try again shortly.";
 const POPUP_BLOCKED =
   "Your browser blocked the checkout window. Allow pop-ups for this site, then try again.";
 
-const COPY: Record<PaywallReason, { title: string; body: string }> = {
+const COPY: Record<PaywallReason, { pill: string; title: string; body: string }> = {
   pdf_limit: {
-    title: "You've used all your free PDF imports",
-    body: "Free accounts include 3 custom PDF tests. Upgrade to Pro to keep generating tests from any question paper.",
+    pill: "PDF imports used",
+    title: "You've used all your PDF imports",
+    body: `Starter includes 3 PDF previews, Pro includes ${PRO_PDF_PARSE_LIMIT} imports and Pro Plus includes ${PRO_PLUS_PDF_PARSE_LIMIT}. Ultra keeps PDF-to-CBT unlimited.`,
   },
   cloud_sync: {
-    title: "Cross-device sync is a Pro feature",
-    body: "Attempts are saved in this browser on Free. Pro syncs every attempt to your account so you can continue on any device.",
+    pill: "Cloud sync",
+    title: "Cross-device sync is not on Starter",
+    body: "Attempts stay in this browser on Starter. The Early Bird Pro trial and every paid plan mirror attempts, mistakes and revision notebooks to your account.",
   },
   pricing: {
-    title: "Upgrade to Pro",
-    body: "Free keeps the essentials. Pro adds unlimited PDF imports, cross-device cloud sync and your full attempt history.",
+    pill: "Early Bird Offer",
+    title: "Choose your plan",
+    body: `Early Bird unlocks the ₹299 Pro tier at ₹0 for ${PRO_TRIAL_DAYS} days when you sign up — no card. Pro Plus and Ultra keep an Early Bird price after that.`,
   },
 };
-
-const PRO_FEATURES = [
-  "Unlimited PDF question-paper imports",
-  "Cloud-synced attempts on every device",
-  "Full attempt history with time analysis",
-  "Priority PDF parsing queue",
-];
 
 export function QuotaPaywallModal({
   open,
   reason,
   quota,
   user = null,
+  profile = null,
   onRequireAuth,
   onClose,
 }: QuotaPaywallModalProps) {
@@ -67,20 +76,34 @@ export function QuotaPaywallModal({
   if (!open) return null;
 
   const copy = COPY[reason];
-  const checkoutUrl = import.meta.env.VITE_PRO_CHECKOUT_URL;
+  const tier = resolveEffectiveTier(profile);
+  const trialDays = trialDaysRemaining(profile);
+  const isProPlus = tier === "pro_plus";
+  const highlightTier: PlanTier =
+    reason === "pdf_limit" || isProPlus ? "ultra" : "pro_plus";
 
-  const upgrade = () => {
+  const startTrial = () => {
     if (busy) return;
     setCheckoutUnavailable(false);
     setPopupBlocked(false);
+    onRequireAuth?.();
+    onClose();
+  };
 
+  const startCheckout = (target: PaidTier) => {
+    if (busy) return;
     if (!user) {
-      onRequireAuth?.();
-      onClose();
+      startTrial();
       return;
     }
+    setCheckoutUnavailable(false);
+    setPopupBlocked(false);
 
-    const url = buildCheckoutUrl(checkoutUrl, {
+    const base = getCheckoutUrlForTier(
+      target,
+      import.meta.env as unknown as Record<string, string | undefined>,
+    );
+    const url = buildCheckoutUrl(base ?? undefined, {
       userId: user.id,
       email: user.email,
     });
@@ -100,100 +123,93 @@ export function QuotaPaywallModal({
     }
   };
 
+  // Disabled cards never reach here; Pro is the signup trial, paid tiers open
+  // checkout and fall back to sign-up for guests.
+  const runAction = (id: PlanTier) => {
+    if (id === "pro_plus" || id === "ultra") startCheckout(id);
+    else startTrial();
+  };
+
+  const statusLine = !user
+    ? `New accounts get ${PRO_TRIAL_DAYS} days of Pro — all features, no card.`
+    : tier === "pro"
+      ? `You are on the Early Bird Pro trial · ${trialDays} day${trialDays === 1 ? "" : "s"} left.`
+      : tier === "pro_plus"
+        ? `You are on Pro Plus · ${PRO_PLUS_PDF_PARSE_LIMIT} PDF imports included.`
+        : tier === "ultra"
+          ? "You are on Ultra — every feature is unlocked."
+          : "You are on Starter. Your data stays in this browser.";
+
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-twilight-obsidian/80 p-4"
-      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="paywall-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 overflow-y-auto bg-twilight-bg text-twilight-ink"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="paywall-title"
-        onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-[460px] overflow-hidden rounded-md border border-twilight-line bg-twilight-surface shadow-2xl"
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          onClose();
+        }}
+        aria-label="Close upgrade dialog"
+        className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-twilight-line bg-twilight-surface text-lg leading-none text-twilight-muted transition-colors hover:border-twilight-gold/50 hover:text-twilight-ink sm:right-6 sm:top-6"
       >
-        <div className="bg-twilight-obsidian px-5 pb-5 pt-4 text-twilight-ink">
-          <div className="flex items-start justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-twilight-gold/40 bg-twilight-gold/15 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-twilight-gold-hover">
-              <span aria-hidden>⚡</span> Pro
-            </span>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close upgrade dialog"
-              className="-mr-1 -mt-1 rounded-sm px-1.5 py-0.5 text-lg leading-none text-twilight-muted hover:bg-twilight-surface hover:text-twilight-ink"
-            >
-              ×
-            </button>
-          </div>
-          <h2 id="paywall-title" className="mt-3 text-[17px] font-semibold leading-6">
+        ×
+      </button>
+
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pt-16">
+        <header className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-twilight-gold/40 bg-twilight-gold/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-twilight-gold">
+            <span aria-hidden>⚡</span> {copy.pill}
+          </span>
+          <h2
+            id="paywall-title"
+            className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-twilight-ink sm:text-4xl"
+          >
             {copy.title}
           </h2>
-          <p className="mt-1.5 text-[12.5px] leading-5 text-twilight-body">{copy.body}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-[13.5px] leading-6 text-twilight-body sm:text-sm">
+            {copy.body}
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-[12px] leading-5 text-twilight-muted">
+            Early Bird Offer — every new account starts with {PRO_TRIAL_DAYS} days
+            of Pro free, no card required.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-[12px] leading-5 text-twilight-faint">
+            {statusLine}
+          </p>
 
-          {quota && (
-            <div className="mt-4">
+          {quota && quota.limit > 0 && (
+            <div className="mx-auto mt-5 max-w-sm">
               <div className="flex items-center justify-between text-[10.5px] uppercase tracking-wide text-twilight-muted">
                 <span>PDF imports</span>
                 <span className="font-mono text-twilight-ink">
                   {Math.min(quota.used, quota.limit)} / {quota.limit}
                 </span>
               </div>
-              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-twilight-surface">
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-twilight-sunken">
                 <div
                   className="h-full rounded-full bg-twilight-gold"
                   style={{
                     width: `${Math.min(
                       100,
-                      quota.limit === 0 ? 100 : (quota.used / quota.limit) * 100,
+                      (quota.used / quota.limit) * 100,
                     )}%`,
                   }}
                 />
               </div>
             </div>
           )}
-        </div>
-
-        <div className="px-5 py-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-sm border border-twilight-line bg-twilight-sunken/70 p-3">
-              <p className="text-[10.5px] font-semibold uppercase tracking-wide text-twilight-faint">
-                Free
-              </p>
-              <ul className="mt-1.5 space-y-1 text-[12px] text-twilight-body">
-                <li>3 PDF imports</li>
-                <li>Attempts in this browser</li>
-              </ul>
-            </div>
-            <div className="rounded-sm border border-twilight-gold/40 bg-twilight-gold/10 p-3">
-              <p className="text-[10.5px] font-semibold uppercase tracking-wide text-twilight-gold">
-                Pro
-              </p>
-              <ul className="mt-1.5 space-y-1 text-[12px] text-twilight-ink">
-                <li>Unlimited PDF imports</li>
-                <li>Cross-device cloud sync</li>
-              </ul>
-            </div>
-          </div>
-
-          <ul className="mt-3 space-y-1.5">
-            {PRO_FEATURES.map((feature) => (
-              <li
-                key={feature}
-                className="flex items-start gap-2 text-[12.5px] text-twilight-ink"
-              >
-                <span aria-hidden className="mt-0.5 text-[11px] text-state-answered">
-                  ✓
-                </span>
-                {feature}
-              </li>
-            ))}
-          </ul>
 
           {checkoutUnavailable && (
             <p
               role="alert"
-              className="mt-3 rounded-sm border border-twilight-gold/25 bg-twilight-gold/10 px-2.5 py-2 text-[11.5px] text-twilight-gold-hover"
+              className="mx-auto mt-5 max-w-xl rounded-sm border border-twilight-gold/30 bg-twilight-gold/10 px-3 py-2 text-[12px] leading-5 text-twilight-gold-hover"
             >
               {CHECKOUT_UNAVAILABLE}
             </p>
@@ -201,24 +217,28 @@ export function QuotaPaywallModal({
           {popupBlocked && (
             <p
               role="alert"
-              className="mt-3 rounded-sm border border-twilight-gold/25 bg-twilight-gold/10 px-2.5 py-2 text-[11.5px] text-twilight-gold-hover"
+              className="mx-auto mt-3 max-w-xl rounded-sm border border-twilight-gold/30 bg-twilight-gold/10 px-3 py-2 text-[12px] leading-5 text-twilight-gold-hover"
             >
               {POPUP_BLOCKED}
             </p>
           )}
+        </header>
+
+        <div className="mt-10 border-t border-twilight-line/70" />
+
+        <div className="mx-auto mt-10 max-w-6xl">
+          <PricingPlansView
+            tier={tier}
+            highlightTier={highlightTier}
+            trialDays={trialDays}
+            busy={busy}
+            onSelect={runAction}
+          />
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-twilight-line bg-twilight-sunken px-5 py-3">
+        <div className="mt-10 flex justify-center">
           <button type="button" onClick={onClose} className="cbt-btn-secondary">
             Maybe later
-          </button>
-          <button
-            type="button"
-            onClick={upgrade}
-            disabled={busy}
-            className="cbt-btn border-twilight-gold bg-twilight-gold text-twilight-bg hover:bg-twilight-gold-hover disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            Upgrade to Pro
           </button>
         </div>
       </div>

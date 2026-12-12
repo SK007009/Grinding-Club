@@ -4,12 +4,15 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AUTH_RETURN_PATH_KEY } from "../../lib/supabase";
 import { SiteHeader } from "./SiteHeader";
 
+const DAY = 86_400_000;
+
 const mocks = vi.hoisted(() => ({
   user: null as null | { email: string },
   profile: null as null | {
     full_name: string | null;
-    plan_tier: "free" | "pro";
+    plan_tier: "free" | "starter" | "pro" | "pro_plus" | "ultra";
     trial_ends_at?: string | null;
+    plan_expires_at?: string | null;
   },
   openAuthModal: vi.fn(),
   showPaywall: vi.fn(),
@@ -62,7 +65,7 @@ beforeEach(() => {
   sessionStorage.clear();
   vi.clearAllMocks();
   mocks.user = { email: "aspirant@example.com" };
-  mocks.profile = { full_name: "Aspirant One", plan_tier: "free" };
+  mocks.profile = { full_name: "Aspirant One", plan_tier: "starter" };
 });
 
 afterEach(() => {
@@ -115,21 +118,51 @@ describe("Task 7.6 — one-time return-path restore", () => {
   });
 });
 
-describe("Task 8.6 — shared tier badge and pricing trigger", () => {
-  it("renders the Pro badge only for plan_tier pro", () => {
+describe("Task 8.11 — four-tier chip and pricing trigger", () => {
+  it("renders PRO TRIAL for an active Pro trial", () => {
     mocks.profile = {
       full_name: "Aspirant One",
       plan_tier: "pro",
-      trial_ends_at: new Date(Date.now() + 86_400_000).toISOString(),
+      trial_ends_at: new Date(Date.now() + DAY).toISOString(),
     };
-    const { unmount } = renderHeader("/dashboard");
-    expect(screen.getByText("Pro")).toBeTruthy();
-    unmount();
-
-    mocks.profile = { full_name: "Aspirant One", plan_tier: "free" };
     renderHeader("/dashboard");
-    expect(screen.getByText("Free")).toBeTruthy();
-    expect(screen.queryByText("Pro")).toBeNull();
+    expect(screen.getByText("PRO TRIAL")).toBeTruthy();
+  });
+
+  it("renders PRO+ for Pro Plus and ULTRA for Ultra", () => {
+    mocks.profile = { full_name: "Aspirant One", plan_tier: "pro_plus" };
+    const first = renderHeader("/dashboard");
+    expect(screen.getByText("PRO+")).toBeTruthy();
+    first.unmount();
+
+    mocks.profile = { full_name: "Aspirant One", plan_tier: "ultra" };
+    renderHeader("/dashboard");
+    expect(screen.getByText("ULTRA")).toBeTruthy();
+  });
+
+  it("shows no paid chip for Starter or an expired Pro trial", () => {
+    const first = renderHeader("/dashboard");
+    expect(screen.queryByText("PRO TRIAL")).toBeNull();
+    expect(screen.queryByText("PRO+")).toBeNull();
+    expect(screen.queryByText("ULTRA")).toBeNull();
+    expect(screen.queryByText("Free")).toBeNull();
+    first.unmount();
+
+    mocks.profile = {
+      full_name: "Aspirant One",
+      plan_tier: "pro",
+      trial_ends_at: new Date(Date.now() - DAY).toISOString(),
+    };
+    renderHeader("/dashboard");
+    expect(screen.queryByText("PRO TRIAL")).toBeNull();
+  });
+
+  it("shows no chip for guests", () => {
+    mocks.user = null;
+    mocks.profile = null;
+    renderHeader("/dashboard");
+    expect(screen.queryByText("PRO TRIAL")).toBeNull();
+    expect(screen.getByRole("button", { name: "SIGN IN" })).toBeTruthy();
   });
 
   it("opens the pricing reason once from the PRICING button", () => {

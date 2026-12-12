@@ -57,7 +57,8 @@ describe("Task 7.9 — brand regression", () => {
       document.documentElement.dataset.theme = theme;
       renderModal("signin");
       const dialog = screen.getByRole("dialog");
-      expect(within(dialog).getAllByText("GRINDER'S CLUB")).toHaveLength(1);
+      expect(within(dialog).getAllByLabelText("Protests")).toHaveLength(1);
+      expect(dialog.textContent).not.toMatch(/grinder/i);
       expect(dialog.querySelector("svg")).toBeNull();
       expect(dialog.innerHTML).not.toMatch(/nta-exam-scope|NTA/);
       cleanup();
