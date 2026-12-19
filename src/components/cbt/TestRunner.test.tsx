@@ -302,6 +302,7 @@ describe("SubmitConfirmModal — per-section 5-state counts", () => {
       questions: questions.slice(0, 3),
       startIndex: 0,
       maxMarks: 12,
+      marking: { correct: 4, incorrect: -1, unattempted: 0 },
     },
     {
       id: "maths-b",
@@ -312,6 +313,7 @@ describe("SubmitConfirmModal — per-section 5-state counts", () => {
       questions: questions.slice(3),
       startIndex: 3,
       maxMarks: 4,
+      marking: { correct: 4, incorrect: -1, unattempted: 0 },
     },
   ];
 

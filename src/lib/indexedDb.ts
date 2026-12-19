@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
-import type { Paper, PaperMarking, Question } from "../types";
+import type { Paper, PaperMarking, PaperSection, Question } from "../types";
 
 /**
  * Free-tier storage. Custom PDF tests are parsed in the browser and kept in
@@ -16,6 +16,7 @@ export interface LocalPaper {
   /** Additive user configuration; absent on records written before 03. */
   durationMinutes?: number;
   marking?: PaperMarking;
+  sections?: PaperSection[];
   source?: "pyq" | "custom";
   /** `local` until the Pro tier syncs it; cloud records keep the same id. */
   origin: "local" | "cloud";
@@ -88,6 +89,7 @@ export async function savePaperFromQuestions(
     questions: paper.questions,
     durationMinutes: paper.durationMinutes,
     marking: paper.marking,
+    sections: paper.sections,
     source: paper.source ?? "custom",
     origin: "local",
   };

@@ -19,6 +19,7 @@ import {
   globalQuestionNumbers,
   type RunnerSection,
 } from "../../lib/sections";
+import { canAnswerQuestion } from "../../lib/paperRules";
 import {
   bootExam,
   canTick,
@@ -84,8 +85,8 @@ export function CbtTestRunner({
   const { profile } = useAuth();
 
   const sections = useMemo(
-    () => buildSections(paper.questions, paper.sections),
-    [paper.questions, paper.sections],
+    () => buildSections(paper.questions, paper.sections, paper.marking),
+    [paper.questions, paper.sections, paper.marking],
   );
   const orderedQuestions = useMemo(() => flattenSections(sections), [sections]);
   // Tabs and the submit summary show ONLY sections actually present; the
@@ -102,6 +103,7 @@ export function CbtTestRunner({
 
   const [phase, setPhase] = useState<ExamPhase>("loading");
   const [session, setSession] = useState<TestSession | null>(null);
+  const [limitNotice, setLimitNotice] = useState<string | null>(null);
   // null until the paper is ready: nothing can tick before the exam exists.
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [resumeCandidate, setResumeCandidate] = useState<TestSession | null>(null);
@@ -375,6 +377,11 @@ export function CbtTestRunner({
     : -1;
 
   const setAnswer = (questionId: string, value: string | null) => {
+    if (session && !canAnswerQuestion(paper, session, questionId, value)) {
+      setLimitNotice(questionId);
+      return;
+    }
+    setLimitNotice(null);
     const clock = takeClock();
     pendingForcePersistRef.current = true;
     setSession((prev) => {
@@ -406,6 +413,7 @@ export function CbtTestRunner({
 
   const clearResponse = () => {
     if (!currentQuestion) return;
+    setLimitNotice(null);
     const questionId = currentQuestion.id;
     const clock = takeClock();
     pendingForcePersistRef.current = true;
@@ -717,10 +725,14 @@ export function CbtTestRunner({
           <h1
             className="min-w-0 flex-1 truncate text-[13.5px] font-bold uppercase tracking-wide sm:text-[15px]"
             style={{ color: "#FFD400" }}
-            title="JEE Main Mock Test UPDATED AS PER LATEST NTA PATTERN"
+            title={paper.title}
           >
-            JEE Main Mock Test UPDATED AS PER LATEST NTA PATTERN
+            {paper.title}
           </h1>
+          {paper.sourceAttribution && <div className="text-[11px] text-white/85">
+            {paper.sourceAttribution} {paper.sourceUrl && <a href={paper.sourceUrl}
+              target="_blank" rel="noopener noreferrer" className="underline">Original paper</a>}
+          </div>}
 
           <div className="ml-auto flex items-center gap-4 text-[11.5px] text-white/85">
             <div className="flex items-center gap-1.5">
@@ -850,7 +862,7 @@ export function CbtTestRunner({
               const active = section.id === currentSection.id;
               const tooltip = `${section.questions.length} question${
                 section.questions.length === 1 ? "" : "s"
-              } · Maximum ${section.maxMarks} marks · +4 / −1`;
+              } · Maximum ${section.maxMarks} marks · +${section.marking.correct} / ${section.marking.incorrect}`;
 
               return (
                 <button
@@ -906,9 +918,9 @@ export function CbtTestRunner({
               <span>
                 Marks for correct answer:{" "}
                 <strong className="font-bold text-[#16A34A]">
-                  +4
+                  +{currentSection.marking.correct}
                 </strong>{" "}
-                | Negative Marks: <strong className="font-bold text-[#DC2626]">-1.0</strong>
+                | Negative Marks: <strong className="font-bold text-[#DC2626]">{currentSection.marking.incorrect.toFixed(1)}</strong>
               </span>
             </div>
 
@@ -963,6 +975,13 @@ export function CbtTestRunner({
                 </button>
                 {instructionOpen && (
                   <ul className="list-disc space-y-1 px-7 pb-3 pt-1 text-[11.5px] leading-5 text-[#222]">
+                    {currentSection.attemptLimit !== undefined && (
+                      <li>
+                        Attempt up to {currentSection.attemptLimit} questions in this section.
+                        Clear a response to choose another question.
+                        {" "}({currentSection.questions.filter((q) => hasAnswer(session, q.id)).length} selected)
+                      </li>
+                    )}
                     {currentSection.type === "single" ? (
                       <>
                         <li>
@@ -983,15 +1002,15 @@ export function CbtTestRunner({
                           <u>according to the following marking scheme</u>:
                           <div className="mt-1 space-y-0.5 pl-6 italic">
                             <p>
-                              Full Marks : <strong>+4</strong> If{" "}
+                              Full Marks : <strong>+{currentSection.marking.correct}</strong> If{" "}
                               <strong>ONLY</strong> the correct option is chosen
                             </p>
                             <p>
-                              Zero Marks : <strong>0</strong> If the question is
+                              Unanswered Marks : <strong>{currentSection.marking.unattempted}</strong> If the question is
                               unanswered
                             </p>
                             <p>
-                              Negative Marks : <strong>-1</strong> In all other cases.
+                              Incorrect Marks : <strong>{currentSection.marking.incorrect}</strong> In all other cases.
                             </p>
                           </div>
                         </li>
@@ -1015,16 +1034,16 @@ export function CbtTestRunner({
                           <u>according to the following marking scheme</u>:
                           <div className="mt-1 space-y-0.5 pl-6 italic">
                             <p>
-                              Full Marks : <strong>+4</strong> If{" "}
+                              Full Marks : <strong>+{currentSection.marking.correct}</strong> If{" "}
                               <strong>ONLY</strong> the correct numerical value is
                               entered
                             </p>
                             <p>
-                              Zero Marks : <strong>0</strong> If the question is
+                              Unanswered Marks : <strong>{currentSection.marking.unattempted}</strong> If the question is
                               unanswered
                             </p>
                             <p>
-                              Negative Marks : <strong>-1</strong> In all other cases.
+                              Incorrect Marks : <strong>{currentSection.marking.incorrect}</strong> In all other cases.
                             </p>
                           </div>
                         </li>
@@ -1035,10 +1054,10 @@ export function CbtTestRunner({
               </div>
 
               <div className="mt-3" style={{ zoom }}>
-                <MathText
+                {!currentQuestion.imageStatementOnly && <MathText
                   text={currentQuestion.question}
                   className="text-[14.5px] leading-[1.9] text-[#222]"
-                />
+                />}
 
                 {currentQuestion.diagram && (
                   <figure className="mt-3 rounded-sm border border-[#D0D7DE] bg-white p-3">
@@ -1048,7 +1067,9 @@ export function CbtTestRunner({
                         alt={currentQuestion.diagram.alt}
                         loading="lazy"
                         draggable={false}
-                        className="max-h-[340px] w-auto max-w-full bg-white object-contain"
+                        className={currentQuestion.imageStatementOnly
+                          ? "h-auto w-full bg-white object-contain"
+                          : "max-h-[340px] w-auto max-w-full bg-white object-contain"}
                       />
                     </div>
                     {currentQuestion.diagram.caption && (
@@ -1060,6 +1081,11 @@ export function CbtTestRunner({
                 )}
 
                 <div ref={answerRef} className="mt-4 scroll-mt-4">
+                  {limitNotice === currentQuestion.id && (
+                    <p role="status" className="mb-3 text-sm text-red-700">
+                      This section has reached its attempt limit. Clear a response in this section to choose another question.
+                    </p>
+                  )}
                   {currentQuestion.type === "single" ? (
                     <fieldset aria-label="Answer options">
                       {(currentQuestion.options ?? []).map((option) => {
@@ -1078,8 +1104,8 @@ export function CbtTestRunner({
                               onChange={() => setAnswer(currentQuestion.id, option.id)}
                               className="mt-1 h-4 w-4 shrink-0 accent-[#1976D2]"
                             />
-                            <span className="min-w-0 flex-1 text-[14px] leading-6 text-[#222]">
-                              {option.diagramRef ? (
+                            <div className="min-w-0 flex-1 text-[14px] leading-6 text-[#222]">
+                              {currentQuestion.imageStatementOnly ? option.id : option.diagramRef ? (
                                 <span className="flex flex-col items-start gap-1.5">
                                   <img
                                     src={option.diagramRef}
@@ -1088,16 +1114,16 @@ export function CbtTestRunner({
                                     draggable={false}
                                     className="max-h-[150px] w-auto max-w-full bg-white object-contain"
                                   />
-                                  {!isDiagramPlaceholder(option.text) && (
+                                  {!option.imageOnly && !isDiagramPlaceholder(option.text) && (
                                     <span>
                                       <InlineMathText text={option.text} />
                                     </span>
                                   )}
                                 </span>
                               ) : (
-                                <InlineMathText text={option.text} />
+                                <MathText text={option.text} />
                               )}
-                            </span>
+                            </div>
                           </label>
                         );
                       })}

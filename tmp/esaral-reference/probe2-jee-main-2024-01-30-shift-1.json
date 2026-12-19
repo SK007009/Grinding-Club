@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "id": "nta-533543857",
+      "derivedAnswer": "B",
+      "solution": "The dimensions of the quantities in List-I are: (A) Coefficient of viscosity $[\\text{M L}^{-1}\\text{T}^{-1}]$ (List-II, III), (B) Surface tension $[\\text{M L}^{0}\\text{T}^{-2}]$ (List-II, IV), (C) Angular momentum $[\\text{M L}^{2}\\text{T}^{-1}]$ (List-II, II), and (D) Rotational kinetic energy $[\\text{M L}^{2}\\text{T}^{-2}]$ (List-II, I). Matching these gives (A)-(III), (B)-(IV), (C)-(II), (D)-(I), which corresponds to option B.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "matched",
+      "referenceNumber": "19",
+      "referenceEvidence": "Match the two columns: Surface tension, Viscosity, Angular momentum, Rotational kinetic energy."
+    },
+    {
+      "id": "nta-533543858",
+      "derivedAnswer": "C",
+      "solution": "At the maximum height $h$, the velocity of the projectile is horizontal and equal to $u \\text{cos}(30^\\triangledown)$. The maximum height is $h = \\frac{u^2 \\text{sin}^2(30^\\triangledown)}{2g}$. The angular momentum about the point of projection is $L = m v_{\\text{horizontal}} \\times h = m (u \\frac{\\root \\to \\text{3}}{\\text{2}}) (\\frac{u^2}{8g}) = \\frac{\\root \\to \\text{3}}{16}\\frac{mu^3}{g}$. Thus, the correct option is C.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "matched",
+      "referenceNumber": "3",
+      "referenceEvidence": "A particle of mass m is projected with speed v at an angle of 30° with the horizontal, find its angular momentum..."
+    }
+  ],
+  "usage": {
+    "promptTokenCount": 8151,
+    "candidatesTokenCount": 508,
+    "totalTokenCount": 8659,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5969
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 2182
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

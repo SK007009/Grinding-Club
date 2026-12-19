@@ -1,7 +1,8 @@
 import type { OptionId, Paper, Question, Subject } from "../types";
+import { normalizeLayout, type LayoutMetadata } from "./pdfLayout";
 
 /** Matches the strict JSON contract of POST /api/parse-pdf. */
-export interface ExtractedQuestion {
+export interface ExtractedQuestion extends LayoutMetadata {
   qNum: number;
   subject: Subject;
   type: "mcq" | "numerical";
@@ -39,6 +40,10 @@ export interface DraftQuestion
   /** Printed solution when present, editable in review; optional to launch. */
   solution?: string;
   diagram?: { src: string; alt: string; caption?: string };
+  optionImages?: Partial<Record<OptionId, string>>;
+  /** Original source crop, retained in the paper when selected. */
+  sourceImage?: string;
+  imageStatementOnly?: boolean;
 }
 
 /** One extraction pass can cover a full 75-question JEE Main paper. */
@@ -225,10 +230,11 @@ export function normalizeExtractedQuestion(
   const item = raw as Record<string, unknown>;
   const statementLatex =
     typeof item.statementLatex === "string" ? item.statementLatex.trim() : "";
-  if (!statementLatex) return null;
-
-  const type = item.type === "numerical" ? "numerical" : "mcq";
   const rawOptions = Array.isArray(item.options) ? item.options : [];
+  const layout = normalizeLayout(item);
+  if (!statementLatex && !layout.continuesPrevious) return null;
+  const contradictory = item.type === "numerical" && rawOptions.some((o) => String(o ?? "").trim());
+  const type = item.type === "numerical" && !contradictory ? "numerical" : "mcq";
   const options = type === "mcq" ? normaliseOptions(rawOptions) : [];
   const diagramPage = Number(item.diagramPage);
   const sourceNumber = Number(item.sourceNumber);
@@ -238,6 +244,8 @@ export function normalizeExtractedQuestion(
   const solution = typeof item.solution === "string" ? item.solution.trim() : "";
 
   return {
+    ...layout,
+    ...(contradictory ? { needsReview: true } : {}),
     qNum: index + 1,
     subject: normaliseSubject(item.subject),
     type,
@@ -287,6 +295,7 @@ export function normalizeExtraction(payload: unknown): ExtractedQuestion[] {
 
 export function draftsFromExtraction(items: ExtractedQuestion[]): DraftQuestion[] {
   return normalizeExtraction(items).map((item, index) => ({
+    ...item,
     id: `draft-${index + 1}`,
     qNum: index + 1,
     subject: item.subject,
@@ -448,7 +457,8 @@ export type ReviewWarningCode =
   | "missing-answer"
   | "missing-options"
   | "diagram-not-attached"
-  | "empty-statement";
+  | "empty-statement"
+  | "uncertain-layout";
 
 export interface ReviewWarning {
   code: ReviewWarningCode;
@@ -467,6 +477,10 @@ export function reviewWarnings(
 
   for (const draft of drafts) {
     const questionNumber = draft.qNum;
+    if (draft.needsReview || draft.continuesPrevious || draft.continuesOnNextPage) {
+      warnings.push({ code: "uncertain-layout", questionNumber,
+        message: `Question ${questionNumber} needs a source layout review.` });
+    }
 
     if (!draft.statementLatex.trim()) {
       warnings.push({
@@ -485,7 +499,8 @@ export function reviewWarnings(
     }
 
     if (draft.type === "mcq") {
-      const options = draft.options.map((option) => option.trim());
+      const options = draft.options.map((option, index) =>
+        option.trim() || (draft.optionImages?.[OPTION_IDS[index]] ? `image-${index}` : ""));
       const filled = options.filter(Boolean);
       const unique = new Set(filled.map((option) => option.toLowerCase()));
       if (filled.length < 4 || unique.size !== filled.length) {
@@ -597,7 +612,10 @@ export function draftsFromPaper(questions: readonly Question[]): DraftQuestion[]
     diagramPage: null,
     answer: question.correctAnswer ?? "",
     solution: question.solution ?? "",
-    ...(question.diagram ? { diagram: question.diagram } : {}),
+    ...(question.diagram && !question.imageStatementOnly ? { diagram: question.diagram } : {}),
+    ...(question.imageStatementOnly ? { sourceImage: question.diagram?.src, imageStatementOnly: true } : {}),
+    optionImages: Object.fromEntries((question.options ?? [])
+      .filter((option) => option.diagramRef).map((option) => [option.id, option.diagramRef!])),
   }));
 }
 
@@ -622,12 +640,15 @@ export function buildPaper(
           options: OPTION_IDS.map((id, optionIndex) => ({
             id,
             text: draft.options[optionIndex] ?? "",
+            ...(draft.optionImages?.[id] ? { diagramRef: draft.optionImages[id], imageOnly: true } : {}),
           })),
         }
       : {}),
     correctAnswer: normalizeAnswerKeyAnswer(draft.answer, draft.type) ?? "",
     solution: draft.solution ?? "",
-    ...(draft.diagram ? { diagram: draft.diagram } : {}),
+    ...(draft.imageStatementOnly && draft.sourceImage
+      ? { diagram: { src: draft.sourceImage, alt: `Source for question ${index + 1}` }, imageStatementOnly: true }
+      : draft.diagram ? { diagram: draft.diagram } : {}),
   }));
 
   return {

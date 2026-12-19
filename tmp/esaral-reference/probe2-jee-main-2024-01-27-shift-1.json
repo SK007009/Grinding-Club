@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "id": "nta-533543377",
+      "derivedAnswer": "C",
+      "solution": "The relation $R$ is defined on the power set $M$ of $S = \\{1, 2, \\dots, 10\\}$ by $R = \\{(A, B) : A \\cap B \\neq \\phi, A, B \\in M\\}$. For reflexivity, take the empty set $\\phi \\in M$; since $\\phi \\cap \\phi = \\phi$, $(\\phi, \\phi) \\notin R$, so $R$ is not reflexive. For symmetry, $A \\cap B \\neq \\phi \\implies B \\cap A \\neq \\phi$, so $R$ is symmetric. For transitivity, let $A = \\{1, 2\\}$, $B = \\{2, 3\\}$, and $C = \\{3, 4\\}$. Then $(A, B) \\in R$ and $(B, C) \\in R$, but $A \\cap C = \\phi$, so $(A, C) \\notin R$, showing $R$ is not transitive. Thus, $R$ is symmetric only.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "matched",
+      "referenceNumber": "19",
+      "referenceEvidence": "Let S = {1, 2, ......... 10} and M = P(S), If ARB such that A intersect B not equal to I"
+    },
+    {
+      "id": "nta-533543378",
+      "derivedAnswer": "D",
+      "solution": "The function is $f: \\mathbb{N} - \\{1\\} \\to \\mathbb{N}$ where $f(n)$ is the highest prime factor of $n$. Since $f(4) = 2$ and $f(2) = 2$ with $4 \\neq 2$, $f$ is not one-one. Also, the range of $f$ consists only of prime numbers, leaving numbers like $1, 4, 6, \\dots$ unmapped from the codomain $\\mathbb{N}$, so $f$ is not onto. Therefore, the function is neither one-one nor onto.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "matched",
+      "referenceNumber": "16",
+      "referenceEvidence": "f : N - {1} -> N and f(n) = highest prime factor of 'n'"
+    }
+  ],
+  "usage": {
+    "promptTokenCount": 10801,
+    "candidatesTokenCount": 598,
+    "totalTokenCount": 11399,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 8628
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 2173
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

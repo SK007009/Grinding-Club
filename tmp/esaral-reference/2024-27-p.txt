@@ -1,0 +1,445 @@
+
+---PAGE 1---
+1 SECTION-A 
+1.   Which among the following is forward biased:
+(1)   0 V   3 3V 
+(2)   0V   +5V 
+(3)   +2V   +10V 
+(4)   3 4V   3 3V 
+Ans.   (1) 
+Sol.   Basic theory.
+2.   A uniform and homogeneous rod has resistance R. If rod is cut into 5 equal parts and connected in parallel
+find equivalent resistance ? 
+Ans.   R
+25 
+Sol. 
+L/5 
+R 
+5 
+4 
+R / 5 
+R / 5 
+R / 5 
+R / 5 
+R / 5 
+   R
+25   Answer JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+PHYSICS 
+---PAGE 2---
+2 3.   Acceleration due to earth on the surface is g 0 . If mass of earth remains same but radius is half, then find the
+acceleration on the surface for new system :
+(1)   0 g
+2   (2) g 0   (3) 2 g 0   (4) 4 g 0 
+Ans.   (D) 
+Sol.   g 0   =   2 
+Gm
+R 
+g =   0 2   2 
+Gm   4Gm   4g
+(R / 2)   R 
+    
+4.   Find moment of inertia about an axis passing though one corner and perpendicular to the plane. 
+m   m 
+m m 
+a   a 
+a 
+a 
+I =? 
+Ans.   4 ma 2 
+Sol.   I = ma 2   + ma 2   +   ø   ù 2 
+m   2 a   + 0 = 4 ma 2 
+5.   Two particles having mass 4g & 25g have same kinetic energy. Find ratio of their momentum?
+(1)   2
+5   (2)   2
+3   (3)   4
+5   (4)   3
+4 
+Ans.   (1) 
+Sol.   KE 1   = KE 2 
+2
+1
+1 
+P
+2m   = 
+2
+2
+2 
+P
+2m 
+1   1
+2   2 
+P   m   4   2
+P   m   25   5 
+       JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 3---
+3 6.   An object of mass 1000 kg is moving with 6 m/s. Find speed of object is mass 200 kg is added to it ? 
+(1) 4 m/s   (2) 5 m/s   (3) 8 m/s   (4) 6 m/s 
+Ans.   (2) 
+Sol.   Linear momentum is conserved.
+1000 ◊ 6 = 1200 (v f ) 
+ 
+10A   10A 5/2cm 
+P 
+5cm 
+Ans.   160
+Sol.   B =   0   I   2
+2 D 
+   
+ð 
+B = 
+7
+2 
+2   10   10   2
+5   10
+2 
+
+ 
+      
+ 
+B = 16 ◊ 10 3 5   Tesla
+B = 160    T 
+8.   If the electron revolving in the third Bohr's orbit of hydrogen species has radius R, then what will be its
+radius in fourth orbit in terms of R.
+(1)   25R
+9   (2)   16R
+9   (3)   36R
+9   (4)   9R
+16 
+Ans.   (B) 
+Sol.   R = 
+2 
+kn
+Z 
+2
+2 
+k3
+R   Z
+R '   k4
+Z 
+ 
+   R   9
+R '   16 
+ 
+   R' =   16  R
+9 
+   v f   = 5 m/s 
+7.   Two very long wire having current as shown. Find the magnetic field at point 'P' (in micro tesla). JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 4---
+4 9.   A charge of magnitude 10 3 6  C is placed at origin in x-y co-ordinate system. Find the potential difference
+between the two point   ø   ù 3,   3   and   ø   ù 6, 0   . (Axis are in meters)
+(1)   3 
+3   3   10 V    (2)   3 3   10 V
+3    
+(3) 0V   (4)   3 
+2   3   10 V  
+Ans.   (3) 
+Sol.   Same radial distance from origin Hence Potential is same at the two given point. Thus potential difference is
+zero 
+10.   Magnetic field having magnitude 4 Tesla makes an angle 60∫ with perpendicular to loop and loop has been
+removed from magnetic field region within 10 seconds. Find average induced emf in loop in 10 seconds in
+Volts? 
+   2.5 m 
+2 m 
+B = 4Tesla 
+Ans.   1 
+Sol.   e avg   =   BA cos
+t   10 
+ö   ñ
+
+ 
+=   5   cos60
+4   2   2   10 
+         = 1 volt 
+11.   Find apparent depth of the object shown in figure ? 
+6cm   3
+2 
+  
+6cm   8
+5 
+  
+object 
+Ans.   31
+4 
+Sol.   Apparent depth =   6   6
+3 / 2   8 / 5 
+   = 4 +   15
+4   =   31 cm
+5 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 5---
+5 12.   An EM wave is given by
+E = 200 sin [1.5 ◊10 7   t   3   0.05 x] N/C
+Find the intensity of wave. [ õ 0   = 8.85 ◊ 10 3 12   SI units] 
+Ans.   53.1 
+Sol.   I =   2
+0   0   mid 
+1   E .C
+2   õ 
+I =   7
+12   2 1   1.5   10
+8.85   10   [200]
+2   0.05 
+   
+       
+I = 53.1 W/m 2 
+13.   10V   150  F 
+1    6  
+2    4  
+Find charge on capacitor at steady state?
+(1) 200    C   (2) 300    C   (3) 400    C   (4) 500    C 
+Ans.   (3) 
+Sol.   10V 
+10 
+0 
+0(let) 
+4V 
+1A 
+    V) capacitor   =   20   8
+4   V
+3   3 
+    
+   q =   8   150
+3      =   400 C  JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 6---
+6 14.   A particle performs SHM with an amplitude 4 cm. Speed of particle at mean position is 10 cm/sec. Find
+position from mean where speed is 5 cm/sec
+(1) 2 cm   (2)   2   3   cm   (3) 0.5 cm   (4)   3 cm 
+Ans.   (2) 
+Sol.   10 cm/s = A    ...(i) 
+5 cm/s =   2   2 
+A   x       ...(ii)   using (i) and (ii) 
+x =   3A   2   3
+2      cm 
+15.   Given :
+m = 0.08 kg
+s v   = 0.17 kcal/kg-∞C 
+ T = 5∞C
+Find change in internal energy (in Joule) of gas. 
+Ans.   284 
+Sol.    U = ms v  T 
+ U = 0.08 ◊ 0.17 ◊ 10 3   ◊ 5 
+ U = 68 cal 
+ U = 284.24 Joule 
+16.   A gas undergoes isothermal expansion from 30 dm 3   to 45 dm 3 . Find heat absorbed by gas if external
+pressure is 10 kPa?
+(1) 100 J (2) 150 J   (3) 120 J   (4) 200 J 
+Ans.   (C) 
+Sol.    V = 0 
+    Q =   w 
+= nRT  n   2
+1 
+V
+V 
+ö   ö
+÷   ÷
+ø   ø 
+= P 1 V 1    n   2
+1 
+V
+V 
+ö   ö
+÷   ÷ ÷   ÷
+ø   ø 
+= 10 ◊ 10 3   ◊ 30 ◊ 10 3 3    n   3
+2 
+ö   ö
+÷   ÷
+ø   ø 
+= 300 ◊ 0.4
+= 120 J JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 7---
+7 17.   A banked road of radius 400 m is there with base separation between the rails is 1.5 m, if speed of a car for
+safe turning is 12 m/s, then find height of one rail w.r.t to second rail?
+(1) h = 0.054 m   (2) h = 0.1 m   (3) h = 0.001 m   (4) h = 0.2 m 
+Ans.   (1) 
+Sol. 
+ 
+◊ 
+h 
+◊ 
+ñ  
+ñ  
+1.5 m 
+Ncos ñ   = mg
+Nsin ñ   = 
+2 
+mv
+r 
+tan ñ   = 
+2 
+v
+rg 
+h
+1.5   =   12   12
+400   10 
+
+ 
+h =   12   12   3   54
+4000   2   1000 
+       
+h = 0.054 m 
+18.   A particle is moving from origin with initial velocity 5   ˆ i   m/s and constant acceleration   ˆ   ˆ 3i   2 j    m/s 2 .
+When position of particle is 84 m, its velocity is      m/s. Find out      : 
+Ans.   673
+Sol.   x =   2
+x   x 
+1
+u t   a t
+2 
+ 
+84 =   2 3
+5t   t
+2 
+ 
+t = 6 sec. 
+v   =   u   at  
+v   =   ˆ   ˆ   ˆ 5i   (3i   2 j)       6
+=   ˆ   ˆ 23i   12 j  
+= 529 + 144
+=   673   m/s 
+   = 673 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 8---
+8 19.   Statement-1 :   Angular momentum and Plank constant have same dimensions. 
+Statement-2 :   Moment of force and linear momentum have same dimensions.
+(1) Both statements are true
+(2) Both statements are false
+(3) Statement 1 is true and 2 nd   is false
+(4) Statement 2 is true and 1 st   is false 
+Ans.   (3) 
+Sol.   L =   nh
+2 ð   ,   F =   dp
+dt 
+[L] = M 1 L 2 T 3 1 
+[h] = ML 2 T 3 1 
+[  ] = M 1 L 2 T 3 2 
+[P] = M 1 L 1 T 3 1 
+20.   A proton is moving in gravity free space with constant velocity v and goes undeviated. What can be the
+possible conditions.
+(A) E = 0, B = 0
+(B) E = 0, B      0
+(C) E      0, B = 0
+(D) E      0, B      0
+(1) A, B, D   (2) A, B, C   (3) A, B, C, D   (4) B, C, D 
+Ans.   (1) 
+21.   S 1      Viscosity coefficient of gas is less than liquid. 
+S 2      Surface tension decreases if insoluble impurities are added.
+(1) S 1   is true, S 2   is true
+(2) S 1   is false, S 2   is false
+(3) S 1   is true, S 2   is false
+(4) S 1   is false, S 2   is true 
+Ans.   (1) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 9---
+9 A
+2   , then find minimum angle of 
+A 
+i 
+A/2 
+1 sin i =    sin   A
+2 
+sin i =   A   A
+cot   sin
+2   2 
+ö   ö
+÷   ÷
+ø   ø 
+sin i = cos   A
+2   = sin   A
+2   2 
+ð ö   ö
+ ÷   ÷
+ø   ø 
+i =   A
+2   2 
+ð   
+ô min   = 2i   3   A =   ð   3   2A 
+Alternate Solution 
+n = 
+min A
+sin   2
+A
+sin  2 
+ ô 
+A
+cos  2
+A
+sin  2 
+= 
+min A
+sin   2
+A
+sin  2 
+ ô 
+   ô min   =   ð   3   2A 
+23.   A point charge q is placed at a centre of a charged ring of total charge Q. Find tension in the ring. 
+Ans.   KQq
+2 R  
+ð 
+22.   There in a prism of apex angle of 'A'. Its refractive index is equal to Cot
+deviation? 
+Ans.   2 
+Sol. JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 10---
+10 Sol. 
+ 
+q   ñ  
+Q R 
+F e 
+T   T 
+dq 
+2 
+kqdq   2Tsin   2 R 
+ñ ö   ö
+   ÷   ÷
+ø   ø   small ñ 
+2 
+kqQ   T
+2 R 
+ñ     ñ
+ð   Also   Q   2
+dq 
+ð
+  ñ 
+T =   KQq
+2 R  
+ð 
+24.   Light in incident on a convex lens of focal length 40 cm. And a metal plate is placed on focus of lens &
+photo current is measure to be I. Find new photocurrent if lens is replaced by another lens focal length of 20
+cm & metal plate is kept on its focus? 
+Ans.   I'= I 
+Sol. 
+f = 40 cm 
+f = 20 cm 
+I'=I 
+25.   In meter bridge experiment there is a resistance in right slot of length 10 cm and radius of cross section is 
+7   ◊   10 3 4   m. In left slot these is a resistance of 4.5    . If balance length from left is 60 cm. If unknown
+resistivity is x ◊ 10 3 7   . Find 'x'. 
+Ans.   66 
+Sol. 
+4 
+r   7   10   m  
+    
+ =10cm 
+G 
+60cm   40cm 
+4.5   JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 11---
+11 60   4.5
+40   R 
+      R = 3  
+R =   A 
+ò 
+8 
+1
+3   10   7   10  
+ ò     ð          ò   = 21 ð   ◊ 10 3 7   =   7 20
+21   10
+7 
+ 
+      = 66 ◊ 10 3 7   = x ◊ 10 3 7 
+x = 66 
+26.   Spherometer can't be used for measurement of :
+(1) Radius of curvature of convex mirror
+(2) Radius of curvature of concave mirror
+(3) Thickness of capacitor plates
+(4) Specific rotation of liquid 
+Ans.   (4) 
+Sol.   Spherometer is used to measure radius of curvature of any spherical surface and any small thickness. JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 

@@ -1,0 +1,22 @@
+{
+  "jee-main-2025-04-02-shift-2": {
+    "12": "For an ellipse, $2b$ is the minor axis and $2ae$ is the focal separation. Thus $2b=\\frac14(2ae)$, giving $4b=ae$. Using $b^2=a^2(1-e^2)$ gives $16(1-e^2)=e^2$. Hence $e=\\frac{4}{\\sqrt{17}}$ (B).",
+    "15": "The direction vectors are $\\mathbf a=(-3,2,4)$ and $\\mathbf b=(2,1,3)$. Their cross product is $(2,17,-7)$, of magnitude $3\\sqrt{38}$. The vector joining the given points is $(-2,-3,2)$. The shortest distance is $\\frac{|(-2,-3,2)\\cdot(2,17,-7)|}{3\\sqrt{38}}=\\frac{69}{3\\sqrt{38}}=\\frac{23}{\\sqrt{38}}$ (D).",
+    "37": "The magnitude of the power of a thin biconvex lens in air is $(n-1)(1/R_1+1/|R_2|)$. For equal radii of magnitude $1/6$ cm, the sum of reciprocal magnitudes is $12\\text{ cm}^{-1}$. The pair $1/5$ cm and $1/7$ cm gives $5+7=12$, so the power is unchanged (C).",
+    "42": "The field between the plates is uniform, with magnitude $E=V/(10\\text{ cm})$. From the right triangle, the horizontal separation is $CB=\\sqrt{5^2-3^2}=4$ cm. The potential difference in magnitude is $E(4\\text{ cm})=2V/5$ (B).",
+    "51": "Molarity is moles of solute divided by solution volume. Water contracts on warming from $1^\\circ$C to about $4^\\circ$C and expands above $4^\\circ$C. With the solute amount fixed, molarity first increases and then decreases. The curve with a maximum near $4^\\circ$C is A.",
+    "54": "For $N_2(g)+3H_2(g)\\to2NH_3(g)$, $\\Delta H^\\circ<0$ and $\\Delta S^\\circ<0$. Since $-\\Delta G^\\circ/T=-\\Delta H^\\circ/T+\\Delta S^\\circ$, the positive term $-\\Delta H^\\circ/T$ decreases as temperature rises and the free-energy expression crosses zero as the entropy term dominates. Graph B shows these signs and trends.",
+    "56": "The first step is endothermic, so B lies above A in energy. The next two steps are exothermic, so $E_B>E_C>E_D$. Net heat evolution requires $E_D<E_A$. The slow first step has the largest activation barrier from its preceding minimum. Graph A has these features.",
+    "5": "Write the number of terms as $2m$, with first term $a$ and difference $d$. The even-term sum exceeds the odd-term sum by $md=30-24=6$. Also $(2m-1)d=21/2$. Hence $2md-d=12-d=21/2$, giving $d=3/2$ and $m=4$. The odd-term sum is $4a+12d=24$, so $a=3/2$. The eight terms alternate between half-integers and integers. Exactly four are integers (A).",
+    "36": "Using $1/f=1/v+1/u$ with $u=-18$ cm, the convex mirror has $f=6$ cm and $v=4.5$ cm. Its magnification magnitude is $|v/u|=1/4$. The concave mirror has $f=-6$ cm and $v=-9$ cm, giving magnitude $1/2$. The ratio of image sizes is $(1/4)/(1/2)=1/2$ (B)."
+  },
+  "jee-main-2024-01-27-shift-1": {
+    "40": "A point charge has potential $V=kq/r$. Both points are at distance $\\sqrt{(\\sqrt3)^2+(\\sqrt3)^2}=\\sqrt6$ m or $\\sqrt6$ m from the origin. Their potentials are equal, so the potential difference is $0$ V (C).",
+    "41": "Each of the five equal pieces has resistance $R/5$ because resistance is proportional to length. Five such resistances in parallel give $R_{\\mathrm{eq}}=(R/5)/5=R/25$ (B).",
+    "47": "Bohr orbit radii satisfy $r_n\\propto n^2$ for the same atom. Thus $r_4/r_3=4^2/3^2=16/9$. Since $r_3=R$, $r_4=16R/9$ (B).",
+    "48": "A diode is reverse biased when its anode is at a lower potential than its cathode. In D the anode is connected to $+2$ V and the cathode side through the resistor to $+4$ V. The other circuits have the anode at the higher potential. Hence D is reverse biased.",
+    "72": "In B, the central $CH_2$ lies between two carbonyl groups. Removing a hydrogen from this carbon gives a conjugate base whose negative charge is delocalised over both carbonyl groups. This stabilisation makes its hydrogen especially acidic. The other structures lack this doubly stabilised central methylene (B).",
+    "76": "Structure C is cyclohexane-1,3,5-trione. Its enol form is benzene-1,3,5-triol, which gains aromatic stabilisation. This strongly favours enolisation, giving the highest enol content among the choices (C).",
+    "77": "C is pyrrolidine, an aliphatic secondary amine. Its nitrogen lone pair is available for protonation. In aniline and diphenylamine the lone pair is delocalised into aromatic rings, and in pyrrole it contributes to aromaticity. Pyrrolidine is therefore the strongest Brønsted base (C)."
+  }
+}

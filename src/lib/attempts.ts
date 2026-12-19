@@ -53,6 +53,8 @@ export interface QuestionMetric {
   selectedAnswer: string | null;
   correctAnswer: string;
   status: AnswerVerdict;
+  /** Actual marks awarded under the paper's section rules. */
+  marks?: number;
   timeSec: number;
   /** 30-minute window (0–5) in which the final answer was locked, else null. */
   answeredBucket: number | null;
@@ -107,9 +109,9 @@ function withMetric(
   const marking = QUESTION_MARKING[metric.type];
   const correct = metric.status === "correct";
   const positiveScore =
-    bucket.positiveScore + (correct ? marking.correct : 0);
+    bucket.positiveScore + (correct ? (metric.marks ?? marking.correct) : 0);
   const marksLost =
-    bucket.marksLost + (correct ? 0 : Math.abs(marking.incorrect));
+    bucket.marksLost + (correct ? 0 : Math.abs(metric.marks ?? marking.incorrect));
 
   return {
     ...bucket,
@@ -419,6 +421,7 @@ export function buildQuestionMetrics(
       selectedAnswer: row.answer,
       correctAnswer: row.question.correctAnswer,
       status: row.verdict,
+      marks: row.marks,
       timeSec: row.timeSpentSeconds,
       answeredBucket:
         typeof answeredAt === "number" ? intervalBucket(answeredAt) : null,

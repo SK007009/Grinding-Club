@@ -1,0 +1,616 @@
+
+---PAGE 1---
+1 PHYSICS 
+SECTION - A
+Multiple Choice Questions:   This section contains 20
+multiple choice questions. Each question has 4 choices
+(1), (2), (3) and (4), out of which   ONLY ONE   is correct. 
+Choose the correct answer: 
+1.   Two rings of equal radius   R   arranged perpendicular to
+each other with common centre at   C , carrying equal
+current   I . Find magnetic field at   C .
+(1) 
+0 
+2 
+I 
+R 
+   (2) 
+0 I 
+R 
+ 
+(3) 
+0 2   I 
+R 
+   (4) 
+0 
+2 
+I 
+R 
+ 
+Answer (4)
+Sol. 
+0   0
+1   2 
+ˆ   ˆ ,
+2   2 
+I   I
+B   i B   j
+R   R 
+   
+=   = 
+0 
+2 
+C 
+I 
+B   R 
+ 
+= 
+2.   Find the acceleration of 2 kg block shown in the
+diagram. (neglect friction)
+(1)   4
+15 
+g   (2)   2 
+15 
+g 
+(3)   15 
+g   (4)   2 
+3 
+g 
+Answer (1)
+Sol.   For 2 kg block 
+T   –   2 g   sin37 = 2 a   ...(i)
+For 4 kg block
+4 g   –   2 T 
+=   4 
+2 
+a 
+2 g   –   T   =   a   ...(ii) 
+T   = (2 g   –   a ) 
+−   −      = 
+3 
+2   2   2 
+5 
+g   a   g   a 
+=      2 
+3   2   5 
+a   g 
+=   4 
+15 
+g 
+a 
+3.   A particle of mass   m   is projected with speed   v   at an
+angle of 30° with the horizontal, find its angular
+momentum about point of projection when it reaches
+its maximum height.
+(1) 
+3 
+16 
+mv 
+g   (2) 
+3 
+3   16 
+mv 
+g 
+(3)   3 
+3 
+mv 
+g   (4)   3 
+3   8 
+mv 
+g 
+Answer (2)
+Sol.   Velocity at maximum height =   v coss30° 
+   L   =   m ( v cos30)   H 
+2   2 
+3   s i n   30 
+2   2 
+v 
+mv   g 
+    
+=            
+    
+3 
+3   16 
+mv 
+g 
+= 
+4.   The ratio of kinetic energy & potential energy in 5 th 
+excited state of Hydrogen atom is
+(1)   – 2   (2) 2
+(3)   1 
+2 
+−   (4)   1 
+2 
+Answer (3)
+Sol.   Kinetic energy: Potential energy = 1 :   – 2 JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 5. 
+7 V
+3.5 k    200    
+700    
+V 0 
+In   given   circuit   find   potential   difference   across
+700      resistance (i.e.   V 0 ).
+(1) 2 V   (2) 0.5 V
+(3) 1.1 V   (4) Zero 
+Answer (3)
+Sol.   7   7 
+3. 5   0. 9   k   4. 4 
+i   k   k 
+=   = 
++    
+V 0   =   i   × 700      =   7   4.9
+.7   1.1 V
+4.4   4.4 
+k
+k      =   = 
+6.   A ball is released from a height of 1 m on a smooth
+hemispherical surface as shown. Find its velocity
+when it is at a height of 0.5 m. (Take   g   = 10 m/s 2 )
+(1) 20 m/s   (2) 10 m/s
+(3) 
+10   m/s   (4) 5 m/s 
+Answer (3)
+Sol.   By conservation of mechanical energy 
+mg (1) =   1
+2   mv 2   +   mg (0.5) 
+v 2   = 10 
+v   =   10   m/s
+7.   Find current through zener diode if its breakdown
+voltage is 5 V .
+(1) 58.33 mA   (2) 25 mA
+(3) 28.33 mA   (4) 20.23 mA 
+Answer (1)
+Sol. 
+(   ) 
+b a tt e r y 
+20   –   5   15 
+=   A 
+20 0   20 0 
+i   = 
+300 
+5   A 
+300 
+i      = 
+z ener 
+15   5 
+– 
+200   300 
+i    = 
+= 58.33 mA 
+8.   Ball released from height 10 m strikes ground and
+rebounds   height 5 m. Find impulse imparted by
+ground while collision, given mass of ball is 100 g.
+(Take   g   = 10 m/s 2 )
+(1)   (   2   1 )   N s −   (2)   (   2   2 )   N s + 
+(3) 
+( 2   2   1 )   N s −   (4)   (   2   1 )   N s + 
+Answer (4)
+Sol.   1   2   1 0 v   g = 
+2   2   5 v   g = 
+I   p =  
+0 . 1 {   2   1 0   2   5 } I   g   g =   + 
+0 . 1 { 1 0   2   1 0 } =   + 
+(   2   1 )   N s =   + 
+9.   Potential due to electric dipole on axial position at
+distance   r   from dipole is proportional to (assume   r   >>
+length of dipole)
+(1) 
+1 
+r   (2) 
+3 
+1 
+r 
+(3) 
+2 
+1 
+r   (4)   r 
+Answer (3)
+Sol. 
+3 
+2 kP 
+E   r 
+= 
+2 
+1 
+, 
+dv 
+E   v 
+dr   r 
+=   −    
+10.   Maximum   wavelength   of   light   source   such   that
+photoelectron can be ejected from material of work
+function 3 eV is
+(1) 2133.3 Å   (2) 3133.3 Å
+(3) 4133.3 Å   (4) 313.3 Å 
+Answer (3)
+Sol.   12400   413 3.3   Å 
+3 
+   =   = JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 11.   A   long   wire   carrying   current 
+2 A   is   placed   in
+uniform magnetic field of 3 × 10 – 5   T. If magnetic field
+is perpendicular to wire, find the magnetic force on
+unit length of wire.
+(1) 3 × 10 – 4   N   (2) 
+− 
+   5 
+3   2   1 0   N 
+(3) 3 × 10 3   N   (4) Zero 
+Answer (2)
+Sol. 
+F   =   i   L B sin  
+− 
+=             5 
+2   1   3   1 0   si n 9 0 
+− 
+=      5 
+3   2   1 0   N F 
+12.   If the area of cross-section is halved and length of wire 
+having young’s modulus   Y   is doubled, then its young’s 
+modulus will become
+(1)   Y   (2) 4   Y 
+(3) 
+2 
+Y   (4) 
+4 
+Y 
+Answer (1)
+Sol.   Young’s modulus is   property of material of wire and
+it is independent of geometrical factors.
+13.   In an electric transformer, 220 V is applied on primary
+coil having number of turn 100. Find output current
+through 3      resistance if number of secondary turn is
+10.
+(1) 4 A   (2) 4.4 A
+(3) 2 A   (4) 2.2 A 
+Answer (2)
+Sol. 
+0   0   0 
+220   100
+10 
+I   I V   N
+V   N   V 
+=      = 
+V 0   = 22 V 
+   0 
+22   4.4 A
+5 
+I   =   = 
+14.   Find the temperature of H 2   gas at which its   rms   speed
+is equal to that of O 2   at 47°C.
+(1) 20°C   (2)   – 20°C
+(3)   – 253°C   (4) 17°C 
+Answer (3)
+Sol.   3 
+r m s 
+RT 
+V   M 
+= 
+320 
+2   3 2 
+T   = 
+T   = 20 K 
+   T   =   – 253°C 
+15.   In AC circuit with source voltage      = 20 sin 1000   t   is
+connected to series L   –   R circuit whose power factor
+is   1 
+2   . If   E   = 25 sin 2000   t , the new power factor is
+(1) 
+2 
+5   (2)   1 
+5 
+(3) 
+1 
+3   (4)   3 
+5 
+Answer (2)
+Sol. 
+Old 
+45° 
+R 
+L    = 1000   L      L    =   R . 
+New 
+R   = 1000   L 
+ 
+2000   L 
+co s   R 
+Z 
+ = 
+2   2 
+1000 
+( 1 0 0 0   )   ( 2 0 0 0   ) 
+L 
+L   L 
+= 
++ 
+1   1 
+1   4   5 
+=   = 
++ JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 16.   In an electromagnetic wave the electric field is given
+as   0   ˆ sin(   ) E   E   t   kz i =    −   the   corresponding
+magnetic field will be
+(1)   0   ˆ si n (   ) E   C   t   kz   j  − 
+(2)   0   ˆ si n (   ) 
+E   t   kz   j 
+C    − 
+(3)   0   ˆ cos(   ) 
+E   t   kz   i 
+C    − 
+(4)   0   ˆ si n (   ) 
+E   t   kz   i 
+C    − 
+Answer (2)
+Sol.   E   B    is along + z   axis 
+0 
+0 
+E 
+B   C 
+= 
+   0   ˆ s i n(   ) 
+E 
+B   t   k z   j 
+C 
+=      − 
+17.   At a point away from planet of radius 6400 km, the
+gravitational potential and field are   – 6.4 × 10 7   SI units
+and 6.4 SI units respectively. Find height of that point
+above surface of planet.
+(1) 3000 km
+(2) 6400 km
+(3) 3600 km
+(4) 9400 km 
+Answer (3)
+Sol.   7 
+6.4   10   ...(i) 
+GM
+r   =    
+2   6.4   ...(ii) 
+GM
+r   = 
+7 
+6.4   10 
+6.4 
+r    
+= 
+= 10 7   m
+= 10,000 km 
+R   +   h   = 10,000 
+h   = 10,000   –   6400 = 3600 km
+18.   A wire has resistance of 60      at temperature 27°C.
+When it is connected to a 220 V dc supply, a current
+2.75 A flows through it at a certain temperature. Find
+the value of temperature, if coefficient of thermal
+resistance (  ) is 2 × 10 – 4 /°C.
+(1) 1694°C
+(2) 1500°C
+(3) 1000°C
+(4) 1200°C 
+Answer (1)
+Sol.   Final resistance 
+(   ) 
+8 0 
+V 
+R   I 
+=   =    
+then,   R   =   R 0 (1 +    T ) 
+(   ) 
+4 
+8 0   6 0   1   2   1 0   T − 
+=   +       
+ T   = 1666.67 
+T   –   27 
+T   = 1693.66
+= 1694°C
+19.   Match the two columns.
+Column 1   Column 2
+P.   Surface tension   1.   [ML 2 T – 2 ]
+Q.   Viscosity   2.   [ML 2 T – 1 ]
+R.   Angular momentum   3.   [ML – 1 T – 1 ]
+S.   Rotational kinetic energy   4.   [ML 0 T – 2 ]
+(1) P – 1, Q – 2, R – 3, S – 4
+(2) P – 4, Q – 3, R – 2, S – 1
+(3) P – 1, Q – 3, R – 4, S – 2
+(4) P – 4, Q – 2, R – 1, S – 3 
+Answer (2)
+Sol. 
+F 
+S   L 
+= 
+2 
+[   ]   [ MT   ] S   − 
+   = 
+dv 
+F   nA   dx 
+= 
+2   1   1 
+2 
+M LT   T   M L   T 
+L 
+−   −   −  
+         = JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 L   r   p =    
+2   1 
+[ ML   T   ] L   − 
+    
+2 1 
+KE   2   I =    
+2   2 
+K E   ML   T   − 
+    
+20. 
+SECTION - B 
+Numerical   Value   Type   Questions:   This   section
+contains 10 Numerical based questions. The answer to
+each question should be rounded-off to the nearest
+integer. 
+21.   A block of mass 2 kg is placed on a disc which is
+rotating at constant angular velocity 4 rad/s. Find
+the friction force (in N) between block and disc if
+block is not sliding. 
+Answer (32)
+Sol.   Block is not slipping, so 
+f   =   mr  2   = 2 × 1 × 16 = 32
+22.   Distance between virtual image, which is of twice of
+size of object placed in front of mirror and object is
+45   cm.   Magnitude   of   focal   length   of   mirror   is
+_______ cm. 
+Answer (30)
+Sol. 
+|   |   2 
+v 
+m   u 
+=   = 
+| v | = |2 u | 
+n   + 2 n   = 45 
+n   = 15 cm 
+u   =   – 15 
+v   = 30 
+1   1   1 
+v   u   f 
++   = 
+1   1   1 
+30   15   f 
++   = 
+− 
+1   2   1   1 
+3 0   3 0   f 
+−   − 
+=   = 
+   f   = 30 cm
+23.   A   particle   is   having   uniform   acceleration.   If   its
+displacement from   t   to ( t   + 1) second is 120 m and
+change in velocity is 50 m/s. Find its displacement
+(in m) in ( t   + 2) second. 
+Answer (170)
+Sol. 
+(   1 –   ) v   a   t   t    =   + 
+   a   = 50 m/s 2 
+(   ) 
+2 (   1 )   –   1 
+2 
+a 
+s   u   t =   +   + (   ) 
+50 
+120   2   1 
+2 
+u   t =   +   + 
+   u   = 120   –   25(2 t   +1)
+In ( t   + 2) th   second 
+(   ) 
+2 (   2)   –   1 
+2 
+a 
+s   u   t    =   +   + 
+=   u   + 25(2 t   + 3)
+= 120   –   25(2 t )   –   25 + 25(2 t ) + 75 
+s    = 170 m 
+24.   A uniform disc of mass 5 kg and radius 2 m is
+rotating with 10 rad/s. Now another identical disc is
+gently placed on first disc. Because of friction, both
+disc   acquire   common   angular   velocity.   Loss   of
+kinetic energy in process is _______ J. 
+Answer (250)
+Sol.   COAM gives   0   2 I   I    =    
+0 
+2 
+ 
+ = 
+Loss in KE 
+(   ) 
+2 
+2   0 
+0 
+1   1   2 
+2   2   2 
+I   I        
+=      −       
+    
+2 
+0 
+1 
+4   I =    
+1   2 
+5   1 0 0   2 5 0   J 
+4   2 
+=            = JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 6---
+6 25.   Two cell one of emf 8 V, internal resistance 2      and
+other of emf 2 V and internal resistance 4      are
+connected as shown in figure.
+Find potential difference (in V) across point   AC . 
+Answer (0)
+Sol.   Current in circuit ( I ) =   8   2 
+6 
+−   = 1 A.
+So,   V C   –   4(1)   –   2 + 8   –   2(1) =   V A 
+V C   –   6   –   2 + 8 =   V A 
+V C   –   V A   = 0 V
+26.   Electron in an hydrogen atom is excited to an
+energy level having energy   – 0.85 eV. Find the
+number of possible transitions it can make while de-
+excitation. 
+Answer (6)
+Sol.   2 
+– 1 3 .6 
+– 0 .8 5   n 
+= 
+n   = 4 
+   Number of transitions =   4   3   6 
+2 
+   = 
+27.   Energy stored in circuit 1 is   E . If capacitors in circuit
+1 and circuit 2 are connected in parallel as shown,
+the energy stored becomes   6 
+xE   , find   x . 
+Answer (50)
+Sol.   Charge on   C 1   =   CV 
+Charge on   C 2   = 4 CV 
+When connected in parallel 
+5 
+3 
+c 
+V 
+V   = 
+   '   ' 
+1   2 
+5   1 0 
+, 
+3   3 
+Q   C V   Q   C V =   = 
+   2 1 
+2 
+E   C V = 
+2   2 25   25 
+18   9 
+E   C V   C V    =   + 
+2 2 5   5 0 
+6   6 
+E 
+CV   = 
+   x   = 50
+28.
+If wire   BC   has Young’s modulus of   Y   = 2 × 10 11 
+N/m 2   and cross section area of 5 × 10 – 4   cm 2 . Find
+strain in wire   BC   (in unit of 10 – 4 ) 
+Answer (20)
+Sol.   3 
+9 
+a   g =   , For   C , 3 g   –   T   = 3 a   =   3 
+( 3 )   9   g 
+T   = 2 g   = 20 N 
+Y 
+   = 
+ 
+Y 
+   =       – 8   1 1 
+20 
+5   1 0   2   1 0        
+= 2 × 10 – 3 
+= 20 × 10 – 4      20 
+29. 
+30. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

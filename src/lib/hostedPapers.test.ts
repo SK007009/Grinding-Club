@@ -182,12 +182,12 @@ describe("loadPaperSolutions", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
-      "/papers/solutions/jee_main_2026_02apr_shift1.json",
+      "/solutions/2026-apr-02-s1-solutions.json",
       { cache: "force-cache" },
     );
     expect(first?.jm_q1).toEqual({
       solution: "Loaded",
-      solutionDiagrams: ["/diagrams/2026-04-02-s1/q1_sol.webp"],
+      solutionDiagrams: ["/diagrams/2026-apr-02-s1/q1_sol.webp"],
     });
     expect(second).toBe(first);
   });

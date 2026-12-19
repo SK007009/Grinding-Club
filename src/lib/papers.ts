@@ -3,6 +3,7 @@ import { SAMPLE_PAPER } from "./pyq";
 import { getLocalPaper } from "./localPapers";
 import { getPaper } from "./indexedDb";
 import { mapHostedPaper, type HostedPaperJson } from "./hostedPapers";
+import { hostedBankEntry } from "./hostedBank";
 
 /**
  * Test registry. Bundled sample papers resolve locally; imported PDF tests
@@ -57,6 +58,7 @@ export interface LocalPaperRecord {
   questionCount: number;
   durationMinutes?: number;
   marking?: Paper["marking"];
+  sections?: Paper["sections"];
   source?: "pyq" | "custom";
 }
 
@@ -66,6 +68,7 @@ export function paperFromLocalRecord(record: LocalPaperRecord): Paper {
     title: record.title,
     durationMinutes: record.durationMinutes ?? 180,
     marking: record.marking ?? { correct: 4, incorrect: -1, unattempted: 0 },
+    sections: record.sections,
     source: record.source ?? "custom",
     questions: record.questions,
   };
@@ -87,12 +90,13 @@ export async function loadPaperById(
   const record = await getPaper(testId).catch(() => undefined);
   if (record) return paperFromLocalRecord(record);
 
-  if (testId !== FEATURED_PAPER.paperId) return null;
+  const entry = hostedBankEntry(testId);
+  if (!entry) return null;
 
   const cached = hostedCache.get(testId);
   if (cached) return cached;
 
-  const response = await fetch(FEATURED_PAPER.jsonUrl, {
+  const response = await fetch(entry.questionPath, {
     // Static JSON: long-lived browser cache, cheap revisits.
     cache: "force-cache",
   });
@@ -100,8 +104,10 @@ export async function loadPaperById(
     throw new Error(`Paper failed to load: ${response.status}`);
   }
 
+  const raw = (await response.json()) as HostedPaperJson;
   const paper = mapHostedPaper(
-    (await response.json()) as HostedPaperJson,
+    { ...raw, diagramBasePath: raw.diagramBasePath ?? entry.diagramBasePath },
+    testId,
   );
   hostedCache.set(testId, paper);
   return paper;

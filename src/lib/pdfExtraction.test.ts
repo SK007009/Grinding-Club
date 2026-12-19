@@ -276,8 +276,9 @@ describe("normalizeExtraction", () => {
     expect(result[0].options).toEqual(["5 m/s", "6 m/s", "7 m/s", "8 m/s"]);
     expect(result[0].chapter).toBe("Kinematics");
     expect(result[0].difficulty).toBe("easy");
-    expect(result[1].type).toBe("numerical");
-    expect(result[1].options).toEqual([]);
+    expect(result[1].type).toBe("mcq");
+    expect(result[1].options).toEqual(["x", "", "", ""]);
+    expect(result[1].needsReview).toBe(true);
   });
 
   it("accepts { questions } payloads and never throws on garbage", () => {

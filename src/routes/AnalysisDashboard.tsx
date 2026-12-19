@@ -401,6 +401,8 @@ function ReadyDashboard({
                   ? new Date(attempt.submittedAt).toLocaleString()
                   : "at the deadline"}
               </p>
+                {paper.answerKeyUrl && <a href={paper.answerKeyUrl} target="_blank" rel="noopener noreferrer"
+                  className="mt-1 inline-block text-xs text-twilight-muted underline">NTA answer key</a>}
             </div>
 
             <Link
@@ -1384,10 +1386,10 @@ function SolutionCard({
       </div>
 
       <div className="px-4 py-3">
-        <MathText
+        {!question.imageStatementOnly && <MathText
           text={question.question}
           className="text-[13px] leading-[1.8] text-twilight-ink"
-        />
+        />}
 
         {question.diagram?.src && (
           <figure className="mt-2 inline-block rounded border border-twilight-line bg-twilight-surface p-2">
@@ -1395,7 +1397,7 @@ function SolutionCard({
               src={question.diagram.src}
               alt={question.diagram.alt}
               loading="lazy"
-              className="max-h-[240px] w-auto object-contain"
+              className={question.imageStatementOnly ? "h-auto w-full object-contain" : "max-h-[240px] w-auto object-contain"}
             />
           </figure>
         )}
@@ -1403,7 +1405,8 @@ function SolutionCard({
         {question.type === "single" ? (
           <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
             {(question.options ?? []).map((option) => {
-              const isCorrect = option.id === question.correctAnswer;
+              const isCorrect = Boolean(question.bonus) || option.id === question.correctAnswer ||
+                Boolean(question.acceptedAnswers?.includes(option.id));
               const chosen = row.status !== "unattempted" && row.selectedAnswer === option.id;
               return (
                 <li
@@ -1424,7 +1427,7 @@ function SolutionCard({
                     {option.id}
                   </span>
                   <span className="min-w-0 flex-1 pt-0.5 text-twilight-body">
-                    {option.diagramRef ? (
+                    {question.imageStatementOnly ? option.id : option.diagramRef ? (
                       <span className="flex flex-col items-start gap-1.5">
                         <span className="flex items-center justify-center rounded border border-twilight-line bg-white p-2">
                           <img
@@ -1434,7 +1437,7 @@ function SolutionCard({
                             className="max-h-[150px] w-auto object-contain"
                           />
                         </span>
-                        {!/^\[diagram option [a-d]\]$/i.test(option.text.trim()) && (
+                        {!option.imageOnly && !/^\[diagram option [a-d]\]$/i.test(option.text.trim()) && (
                           <InlineMathText text={option.text} />
                         )}
                       </span>
@@ -1460,7 +1463,7 @@ function SolutionCard({
             <span className="rounded border border-state-answered/35 bg-state-answered/5 px-2.5 py-1">
               Correct:{" "}
               <strong className="font-mono text-state-answered">
-                {question.correctAnswer}
+                {question.bonus ? "Dropped — full credit" : [question.correctAnswer, ...(question.acceptedAnswers ?? [])].join(" or ")}
               </strong>
             </span>
           </p>

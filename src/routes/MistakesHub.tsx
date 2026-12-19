@@ -57,6 +57,8 @@ function questionForEntry(entry: MistakeEntry): Question {
     difficulty: entry.difficulty as Question["difficulty"],
     questionNumber: entry.questionNumber,
     question: snapshot.statement,
+    ...(snapshot.diagramRef ? { diagram: { src: snapshot.diagramRef, alt: "Source question" } } : {}),
+    ...(snapshot.imageStatementOnly ? { imageStatementOnly: true } : {}),
     options: snapshot.options,
     correctAnswer: snapshot.correctAnswer,
     solution: snapshot.solution ?? "",
@@ -535,10 +537,12 @@ export default function MistakesHub() {
                     </button>
                   </div>
 
-                  <MathText
+                  {!snapshot.imageStatementOnly && <MathText
                     text={snapshot.statement}
                     className="mt-2 block text-[13px] text-twilight-ink"
-                  />
+                  />}
+                  {snapshot.diagramRef && <img src={snapshot.diagramRef} alt="Source question"
+                    className="mt-2 h-auto max-w-full bg-white" />}
 
                   {!revision.revealed ? (
                     <>
@@ -566,7 +570,13 @@ export default function MistakesHub() {
                               <span className="mr-1.5 font-mono text-[10px] text-twilight-faint">
                                 {option.id}
                               </span>
-                              {option.text}
+                              {snapshot.imageStatementOnly ? null : option.diagramRef ? (
+                                <span className="block">
+                                  <img src={option.diagramRef} alt={`Option ${option.id}`}
+                                    className="max-h-36 max-w-full bg-white object-contain" />
+                                  {!option.imageOnly && <InlineMathText text={option.text} />}
+                                </span>
+                              ) : <InlineMathText text={option.text} />}
                             </button>
                           ))}
                         </div>
@@ -927,10 +937,10 @@ export default function MistakesHub() {
                         </span>
                       </div>
 
-                      <MathText
+                      {!entry.questionSnapshot.imageStatementOnly && <MathText
                         text={entry.questionSnapshot.statement}
                         className="mt-1.5 block text-[12.5px] text-twilight-ink"
-                      />
+                      />}
 
                       {entry.questionSnapshot.diagramRef && (
                         <figure className="mt-2 inline-block rounded border border-twilight-line bg-white p-2">
@@ -938,7 +948,8 @@ export default function MistakesHub() {
                             src={entry.questionSnapshot.diagramRef}
                             alt={`Question ${number} diagram`}
                             loading="lazy"
-                            className="max-h-[240px] w-auto object-contain"
+                            className={entry.questionSnapshot.imageStatementOnly
+                              ? "h-auto w-full object-contain" : "max-h-[240px] w-auto object-contain"}
                           />
                         </figure>
                       )}
@@ -954,7 +965,7 @@ export default function MistakesHub() {
                                 {option.id}
                               </span>
                               <span className="min-w-0 flex-1 pt-0.5">
-                                {option.diagramRef ? (
+                                {entry.questionSnapshot.imageStatementOnly ? option.id : option.diagramRef ? (
                                   <span className="flex flex-col items-start gap-1.5">
                                     <figure className="rounded border border-twilight-line bg-white p-2">
                                       <img
@@ -964,7 +975,7 @@ export default function MistakesHub() {
                                         className="max-h-[140px] w-auto object-contain"
                                       />
                                     </figure>
-                                    {!/^\[diagram option [a-d]\]$/i.test(
+                                    {!option.imageOnly && !/^\[diagram option [a-d]\]$/i.test(
                                       option.text.trim(),
                                     ) && <InlineMathText text={option.text} />}
                                   </span>

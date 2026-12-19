@@ -20,6 +20,7 @@ const WARNING_LABELS: Record<ReviewWarning["code"], string> = {
   "missing-options": "Options",
   "diagram-not-attached": "Figure",
   "empty-statement": "No statement",
+  "uncertain-layout": "Review layout",
 };
 
 const SUBJECTS: Subject[] = ["Physics", "Chemistry", "Mathematics"];
@@ -36,7 +37,7 @@ export function DraftEditor({
     if (type === draft.type) return;
     onChange({
       type,
-      options: type === "mcq" ? OPTION_IDS.map(() => "") : [],
+      options: draft.options.length ? draft.options : OPTION_IDS.map(() => ""),
     });
   };
 
@@ -138,6 +139,24 @@ export function DraftEditor({
       </div>
 
       <div className="space-y-2 px-3 py-2.5">
+        {draft.sourceImage && (
+          <div className="space-y-2 rounded border border-twilight-line p-2">
+            <p className="text-[11px] text-twilight-muted">Original question</p>
+            <img src={draft.sourceImage} alt={`Original question ${draft.qNum}`}
+              className="max-h-80 max-w-full bg-white object-contain" />
+            <label className="flex items-center gap-2 text-[12px]">
+              <input type="checkbox" checked={Boolean(draft.imageStatementOnly)}
+                onChange={(event) => onChange({ imageStatementOnly: event.target.checked })} />
+              Use the original question image in the exam
+            </label>
+          </div>
+        )}
+        {(draft.needsReview || draft.continuesPrevious || draft.continuesOnNextPage) && (
+          <button type="button" className="cbt-btn-secondary"
+            onClick={() => onChange({ needsReview: false, continuesPrevious: false, continuesOnNextPage: false })}>
+            Mark layout reviewed
+          </button>
+        )}
         <textarea
           value={draft.statementLatex}
           onChange={(event) => onChange({ statementLatex: event.target.value })}
@@ -151,24 +170,15 @@ export function DraftEditor({
           <p className="text-[9.5px] font-semibold uppercase tracking-wide text-twilight-faint">
             Preview
           </p>
-          {draft.statementLatex.includes("$") ? (
-            <MathText
-              text={draft.statementLatex}
-              className="text-[12.5px] leading-6 text-twilight-ink"
-            />
-          ) : (
-            <p className="text-[11.5px] text-twilight-muted">
-              Wrap maths in <code className="font-mono">$…$</code> to render it:{" "}
-              <code className="font-mono">{"$v = u + at$"}</code>
-            </p>
-          )}
+          <MathText text={draft.statementLatex}
+            className="text-[12.5px] leading-6 text-twilight-ink" />
         </div>
 
         {draft.type === "mcq" ? (
           <div className="grid gap-1.5 sm:grid-cols-2">
             {OPTION_IDS.map((id, index) => {
               const option = draft.options[index] ?? "";
-              const hasMath = option.includes("$") || option.includes("\\");
+              const hasMath = Boolean(option.trim());
               return (
                 <div key={id} className="flex flex-col gap-1">
                   <div className="flex items-center gap-1.5">
@@ -196,6 +206,18 @@ export function DraftEditor({
                         text={option}
                         className="text-[11.5px] leading-5 text-twilight-ink"
                       />
+                    </div>
+                  )}
+                  {draft.optionImages?.[id] && (
+                    <div className="ml-5">
+                      <img src={draft.optionImages[id]} alt={`Source option ${id}`}
+                        className="max-h-32 max-w-full bg-white object-contain" />
+                      <button type="button" className="text-[11px] text-twilight-muted"
+                        onClick={() => {
+                          const optionImages = { ...draft.optionImages };
+                          delete optionImages[id];
+                          onChange({ optionImages });
+                        }}>Use text for option {id}</button>
                     </div>
                   )}
                 </div>

@@ -8,7 +8,9 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { enterFullscreen } from "../lib/fullscreen";
-import { renderPdfToJpeg, type RenderedPage } from "../lib/pdfRender";
+import { cropPdfRegions, renderPdfToJpeg, type RenderedPage } from "../lib/pdfRender";
+import { mergeLayoutFragments, type PdfRegion } from "../lib/pdfLayout";
+import type { OptionId } from "../types";
 import {
   MAX_EXTRACT_PAGES,
   OPTION_IDS,
@@ -20,6 +22,7 @@ import {
   flaggedQuestionNumbers,
   mergeExtractedAnswerKeys,
   normalizeAnswerKeyAnswer,
+  normalizeExtraction,
   parseAnswerKey,
   parseExtractionJson,
   resolvePaperConfig,
@@ -277,7 +280,7 @@ export default function UploadPdf() {
           // A blank final page is fine when earlier pages already produced
           // questions; only an overall empty scan is an error.
           const blankTail = isFinalBatch && collected.length > 0;
-          if (!blankTail) {
+          if (!blankTail && !Object.keys(payload.answerKey ?? {}).length && !collected.length) {
             throw new Error(`No questions were extracted from ${pagesLabel}.`);
           }
         }
@@ -295,10 +298,49 @@ export default function UploadPdf() {
         throw new Error("No questions were extracted from those pages.");
       }
 
-      const nextDrafts = mergeExtractedAnswerKeys(
-        draftsFromExtraction(collected),
+      let nextDrafts = mergeExtractedAnswerKeys(
+        draftsFromExtraction(mergeLayoutFragments(normalizeExtraction(collected))),
         collectedKeys,
       );
+      const cropRequests: Array<{ key: string; regions: PdfRegion[] }> = [];
+      const allowedPages = new Set(rangePages.map((page) => page.pageNumber));
+      const addCrop = (key: string, regions: PdfRegion[] | undefined) => {
+        const valid = regions?.filter((region) => allowedPages.has(region.page)) ?? [];
+        if (valid.length) cropRequests.push({ key, regions: valid });
+      };
+      for (const draft of nextDrafts) {
+        addCrop(`${draft.id}:source`, draft.sourceRegions);
+        addCrop(`${draft.id}:figure`, draft.visualRegions);
+        for (const id of OPTION_IDS) {
+          const region = draft.optionRegions?.[id];
+          if (region) addCrop(`${draft.id}:${id}`, [region]);
+        }
+      }
+      if (cropRequests.length) {
+        try {
+          const crops = await cropPdfRegions(file, cropRequests);
+          nextDrafts = nextDrafts.map((draft) => {
+            const figure = crops[`${draft.id}:figure`];
+            const optionImages: Partial<Record<OptionId, string>> = {};
+            for (const id of OPTION_IDS) {
+              const image = crops[`${draft.id}:${id}`];
+              if (image) optionImages[id] = image;
+            }
+            return {
+              ...draft,
+              sourceImage: crops[`${draft.id}:source`],
+              ...(figure ? { hasDiagram: true, diagram: {
+                src: figure, alt: `Source figure or table for question ${draft.qNum}`,
+              } } : {}),
+              optionImages,
+              needsReview: Boolean(draft.needsReview ||
+                (draft.visualRegions?.length && !figure)),
+            };
+          });
+        } catch {
+          nextDrafts = nextDrafts.map((draft) => ({ ...draft, needsReview: true }));
+        }
+      }
       setDrafts(nextDrafts);
       setEditingPaperId(null);
       setPaperTitle(file.name.replace(/\.pdf$/i, ""));
@@ -394,8 +436,18 @@ export default function UploadPdf() {
     setSelectedDraftId(id);
   };
 
-  const attachDiagram = (dataUrl: string) => {
+  const attachDiagram = (dataUrl: string, target: "question" | "source" | OptionId = "question") => {
     if (!selectedDraft) return;
+    if (target === "source") {
+      updateDraft(selectedDraft.id, { sourceImage: dataUrl, imageStatementOnly: true });
+      return;
+    }
+    if (target !== "question") {
+      updateDraft(selectedDraft.id, {
+        type: "mcq", optionImages: { ...selectedDraft.optionImages, [target]: dataUrl },
+      });
+      return;
+    }
     updateDraft(selectedDraft.id, {
       hasDiagram: true,
       diagram: {
@@ -893,7 +945,7 @@ interface ReviewStepProps {
   pages: RenderedPage[];
   cropPage: number;
   onCropPageChange: (page: number) => void;
-  onAttachDiagram: (dataUrl: string) => void;
+  onAttachDiagram: (dataUrl: string, target?: "question" | "source" | OptionId) => void;
   onSelectDraft: (id: string) => void;
   onUpdateDraft: (id: string, patch: Partial<DraftQuestion>) => void;
   onAddDraft: () => void;
@@ -944,6 +996,7 @@ function ReviewStep({
   onStartOver,
 }: ReviewStepProps) {
   const [onlyFlagged, setOnlyFlagged] = useState(false);
+  const [cropTarget, setCropTarget] = useState<"question" | "source" | OptionId>("question");
   const answered = drafts.filter((draft) => draft.answer.trim() !== "").length;
   const warnings = reviewWarnings(drafts);
   const flaggedNumbers = flaggedQuestionNumbers(warnings);
@@ -1079,10 +1132,20 @@ function ReviewStep({
             </div>
 
             <div className="mt-2">
+              <label className="mb-2 block text-[11px] text-twilight-muted">
+                Attach crop to{" "}
+                <select value={cropTarget}
+                  onChange={(event) => setCropTarget(event.target.value as typeof cropTarget)}
+                  className="ml-1 rounded border border-twilight-line bg-twilight-sunken p-1">
+                  <option value="question">Question figure or table</option>
+                  <option value="source">Complete source question</option>
+                  {OPTION_IDS.map((id) => <option key={id} value={id}>Option {id}</option>)}
+                </select>
+              </label>
               <DiagramCropper
                 page={cropPageData}
-                targetLabel={selectedDraft ? `Q${selectedDraft.qNum}` : "the selected question"}
-                onAttach={onAttachDiagram}
+                targetLabel={selectedDraft ? `Q${selectedDraft.qNum} · ${cropTarget}` : "the selected question"}
+                onAttach={(url) => onAttachDiagram(url, cropTarget)}
               />
             </div>
           </div>

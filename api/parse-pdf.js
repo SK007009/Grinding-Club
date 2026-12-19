@@ -216,13 +216,33 @@ Rules:
 - type is "mcq" for four-option questions and "numerical" for integer/decimal answer questions.
 - For numerical questions, "options" must be [].
 - statementLatex holds the complete question text; wrap every mathematical expression in $...$ (inline) or $$...$$ (block). Escape backslashes for JSON.
-- options must contain exactly 4 strings for MCQs, with LaTeX wrapped in $...$ where needed.
+- Transcribe only options actually visible. Keep A, B, C, D in their labelled
+  positions, using empty strings for missing options. Never infer or invent text.
+  Wrap every mathematical option expression in $...$.
 - hasDiagram is true only when the question references a figure, circuit, graph or image. diagramPage is the page number containing it.
 - sourceNumber is the printed question number on the page when visible (e.g. 1, 21, 30); otherwise null. Never invent it.
 - correctOption is the explicitly printed answer beside the question only (e.g. "Correct Option: D", "Ans. (2)", "Answer: 42"). Use null when no answer is printed. NEVER solve, infer or guess a question.
 - solution is the full worked "Solution:" / "Sol." block printed beneath the question, converted to clean $...$ LaTeX. Use "" when no solution is printed. NEVER invent a solution.
 - answerKey holds standalone answer-key tables/lists on the page: map each printed question number as a string to its printed answer token, e.g. {"1":"D","2":"B","21":"42"}. Use {} when the page has no answer-key table, and do not duplicate a question's inline correctOption here.
-- Do not invent questions, and skip anything cut off at a page edge.`;
+- Follow reading order across columns and pages. Associate options with their
+  question even when they appear in the next column or page. Return partial
+  fragments rather than skipping them. Set continuesOnNextPage and/or
+  continuesPrevious when a fragment continues across the supplied page boundary.
+  Include the printed sourceNumber when visible, including on continuations.
+  A continuation may have an empty statement and partial labelled options.
+- If options are visible, classify as mcq. Use needsReview:true when uncertain
+  about the type, order, missing content or a crop. Do not fabricate missing text.
+- For each question also return sourceRegions (one or more page regions covering
+  the complete original question), visualRegions (statement diagrams or
+  tables, excluding options, each with kind "diagram" or "table"), and optionRegions (an object
+  keyed A, B, C, D for visible complete options, especially visual options).
+  Each region is {"page":1,"box":[top,left,bottom,right]} with coordinates
+  normalized to 0-1000 relative to the original page image. Include kind for
+  visualRegions. Leave uncertain regions out and flag needsReview.
+  Multiple regions may be used for separate columns or pages.
+- Preserve table rows and columns using Markdown pipe tables with a divider
+  row. Preserve literal LaTeX backslashes with valid JSON escaping. Do not invent
+  questions or solve them.`;
 }
 
 async function callGemini({ model, images, prompt }) {
@@ -453,7 +473,7 @@ function normaliseAnswerKeyMap(raw) {
   return result;
 }
 
-function normaliseQuestions(raw, offset) {
+export function normaliseQuestions(raw, offset = 0) {
   const list = Array.isArray(raw)
     ? raw
     : Array.isArray(raw?.questions)
@@ -464,9 +484,11 @@ function normaliseQuestions(raw, offset) {
   for (const item of list) {
     const statementLatex =
       typeof item?.statementLatex === "string" ? item.statementLatex.trim() : "";
-    if (!statementLatex) continue;
+    if (!statementLatex && item?.continuesPrevious !== true) continue;
 
-    const type = item?.type === "numerical" ? "numerical" : "mcq";
+    const hasOptions = Array.isArray(item?.options) &&
+      item.options.some((option) => String(option ?? "").trim());
+    const type = item?.type === "numerical" && !hasOptions ? "numerical" : "mcq";
     const options =
       type === "mcq"
         ? Array.from({ length: 4 }, (_, index) =>
@@ -478,6 +500,13 @@ function normaliseQuestions(raw, offset) {
     const sourceNumber = Number(item?.sourceNumber);
     const solution = typeof item?.solution === "string" ? item.solution.trim() : "";
     questions.push({
+      sourceRegions: item.sourceRegions,
+      visualRegions: item.visualRegions,
+      optionRegions: item.optionRegions,
+      continuesPrevious: item.continuesPrevious === true,
+      continuesOnNextPage: item.continuesOnNextPage === true,
+      needsReview: item.needsReview === true ||
+        (item.type === "numerical" && hasOptions),
       qNum: offset + questions.length + 1,
       subject: normaliseSubject(item?.subject),
       type,

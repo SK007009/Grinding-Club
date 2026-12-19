@@ -1,0 +1,714 @@
+
+---PAGE 1---
+1 MATHEMATICS 
+SECTION - A
+Multiple Choice Questions:   This section contains 20
+multiple choice questions. Each question has 4 choices
+(1), (2), (3) and (4), out of which   ONLY ONE   is correct. 
+Choose the correct answer : 
+1.   In an arithmetic progression if sum of 20 terms is
+790 and sum of 10 terms is 145, then   S 15   –   S 5   is
+(when   S n   denotes sum of   n   terms)
+(1) 400   (2) 395
+(3) 385   (4) 405 
+Answer (2)
+Sol.       20 
+20   2   1 9   7 9 0 
+2 
+S   a   d =   +   = 
+2 a   + 19 d   = 79   ...(1) 
+    10 
+10   2   9   1 4 5 
+2 
+S   a   d =   +   = 
+2 a   + 9 d   = 29   ...(2)
+from (1) and (2)   a   =   – 8,   d   = 5 
+          1 5   5 
+1 5   5 
+2   1 4   2   4 
+2   2 
+S   S   a   d   a   d −   =   +   −   + 
+          1 5   5 
+1 6   7 0   1 6   2 0 
+2   2 
+=   −   +   −   −   + 
+= 405   –   10
+= 395
+2.   If the foot of perpendicular from (1, 2, 3) to the line 
+1   2   4
+2   5   1 
+x   y   z +   −   −
+=   =   is (  ,    ,    ) then find      +      +    
+(1) 6   (2) 5.8
+(3) 4.8   (4) 5 
+Answer (2)
+Sol. 
+(    –   1) × 2 +(    –   2) × 5 + (    –   3) × 1 = 0
+2    + 5    +      –   15 = 0
+Also,   P   lie on line 
+      + 1 = 2  
+   –   2 = 5 
+   –   4 =    
+   2(2    –   1) + 5(5    + 2) +      + 4   –   15 = 0 
+   4    + 25    +      –   2 + 10 + 4   –   15 = 0
+30    –   3 = 0 
+ 
+1 
+10 
+ = 
+      +      +      = (2    –   1) + (5    + 2) + (    + 4) 
+8 
+8   5   5   5 . 8 
+10 
+=      +   =   +   = 
+3.   3 
+2   2   2   2 
+1 
+lim   (   ) (   3   ) →   =   +   + 
+ 
+n 
+n   k 
+n 
+n   k   n   k 
+(1) 
+–   8 2 3 
+      (2) 
+8 2 3 
+    
++ 
+(3)   – 
+2   3 
+      (4)   –   4 3 
+    
+Answer (1)
+Sol. 
+3 
+2   2 
+1   4 
+2   2 
+lim 
+3 
+1   1 
+→   =           
++   +                 
+        
+ 
+n 
+n   k 
+n 
+k   k 
+n   n   n 
+2   2 
+1 
+2   2 
+1   1 
+lim 
+3 
+1   1 
+→   = 
+=           
++   +                 
+        
+ 
+n 
+n   k n   k   k 
+n   n 
+(   ) 
+1 
+2   2 0   1 
+3 1   3 
+=       
++   +     
+    
+   dx 
+x   x 
+(   ) 
+(   ) 
+2   2 
+1 
+2   2 0 
+1 
+1 – 
+1   3   3 
+1 3   2   1   3 
+    
++   +     
+    =          
++   +     
+    
+ 
+x   x 
+dx 
+x   x 
+1 
+2   2 
+0   2 
+1   1   1 
+– 
+2   1 1 
+3 
+    
+    
+    
+=       
++         +                   
+   dx 
+x 
+x 
+(   )   (   ) 
+1   1 – 1   – 1 
+0 0 
+1   1 
+3   t a n   3   –   t a n 
+2   2 
+    =       
+x   x 
+3   1 
+–   – 
+2   3   2   4   8 2 3 
+                    
+=   =           
+          JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 4.   The value of maximum area possible of a    ABC 
+such that   A (0, 0) and   B ( x ,   y ) and   C ( – x ,   y ) such that 
+y   =   – 2 x 2   + 54 x   is (in sq. unit)
+(1) 5800   (2) 5832
+(3) 5942   (4) 6008 
+Answer (2)
+Sol. 
+Area of    
+0   0 1
+1   1
+2   1 
+x   y
+x y 
+=
+− 
+(   ) 
+1
+2   xy   xy   xy    +   = 
+Area (  )   (   ) 2 
+2   54 xy   x   x   x =   =   −   + 
+(   )   (   ) 2 
+6   108   0 
+d   d
+x   x
+dx   dx 
+   
+=   −   +      =   at   x   = 0 and 18 
+   at   x   = 0, minima
+and at   x   = 18 maxima
+Area (  )   (   ) (   ) 2 
+18   2 18   54   18   5832 =   −   +      = 
+5.   The range of   r   for which circles ( x   + 1) 2   + ( y   + 2) 2   = 
+r 2   and   x 2   +   y 2   –   4 x   –   4 y   + 4 = 0 coincide at two
+distinct points
+(1) 3 <   r   < 7   (2) 5 <   r   < 9
+(3)   1   4
+2   r       (4) 0 <   r   < 3 
+Answer (1)
+Sol.   If two circles intersect at two distinct points 
+   | r 1   –   r 2 | <   C 1 C 2   <   r 1   +   r 2 
+|   – 2 |   9   16   2 r   r    +      + 
+| r   –   2| < 5   and   r   + 2 > 5 
+– 5 <   r   –   2 < 5   r   > 3   …(2) 
+– 3 <   r   < 7   …(1) 
+From (1) and (2)
+3 <   r   < 7 
+6.   An ellipse whose length of minor axis is equal to
+half of length between foci, then eccentricity is
+(1) 
+7
+2   (2) 
+17 
+(3) 
+2
+5   (4) 
+3
+7 
+Answer (3)
+Sol.      ae   = 2 b 
+   2
+2
+2 
+4 b   e
+a   = 
+Or 4(1   –   e 2 ) = e 2 
+   4 = 5 e 2      2
+5 
+e   = 
+7.   If   3   1
+2   2 
+g   g 
+         
+   =             
+            and 
+(   )   (   )   (   ) 
+    
+1   2
+2 
+f   x   g x   g   x =   +   −   and   3   1
+2   2 
+f   f 
+         
+   =             
+            then
+(1)   f    ( x ) = 0 has exactly one root in (0, 1)
+(2)   f    ( x ) = 0 has no root in (0, 1)
+(3)   f    ( x ) = 0 has at least two roots in (0, 2)
+(4)   f    ( x ) = 0 has 3 roots in (0, 2) 
+Answer (3)
+Sol. 
+(   )   3   1
+(   )   (2   )   3   2   2 ,   0
+2   2   2 
+g   g
+g   x   g   x
+f   x   f 
+         
+   −                 −      −                      =      =   =    
+    
+Also 
+( ) 1   3
+1   2   2   0,   1   0
+2   2 
+g   g
+f   f 
+         
+   −             
+                   =   =      =    
+    
+3   1   0
+2   2 
+f   f 
+         
+      =    =          
+          
+   roots in   1 , 1
+2 
+   
+   
+      and   3
+1 ,  2 
+   
+   
+    
+   f    ( x ) is zero at least twice in   1   3
+,
+2   2 
+   
+   
+    
+8.   The domain of   (   ) (   )   1 1   2   |   |
+cos   log 3
+4 
+x
+y   x   − −   −
+=   +   −   is
+[ –  ,    )   – {  }, then value of      +      +      = ?
+(1) 9   (2) 12
+(3) 11   (4) 10 
+Answer (3) JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 Sol. 
+2   |   | 
+1   1 
+4 
+x − 
+−       
+2   |   |   1 
+4 
+x − 
+    
+2   |   | 
+1   1 
+4 
+x − 
+   −       
+– 4      2   –   | x |      4 
+– 6      –   | x |      2 
+– 2      | x |      6
+| x |      6 
+   x      [ – 6, 6]   …(1) 
+Now, 3   –   x      1
+And   x      2   …(2) 
+and 3   –   x   > 0 
+x   < 3   …(3) 
+From (1), (2) and (3) 
+   x      [ – 6, 3]   –   {2} 
+   = 6 
+   = 3 
+   = 2 
+   +      +      = 11
+9.   If   y   =   f ( x ) is solution of differential equation ( x 2   – 1) 
+dy   =   3   2 
+(   1 )   1 –     +   +     
+    
+x   x   d x   and   y (0) = 2 then find 
+1 
+2 
+    
+    
+    
+y   .
+(1)   13   –   l n 5 
+7   2 
+   +   (2)   15   l n 2 
+7   3 
+ 
++   + 
+(3)   17   –   l n 2 
+8   6 
+ 
++   (4)   18   –   l n 3 
+7   6 
+   + 
+Answer (3)
+Sol. 
+2 
+(   1)(   –   1)   (1–   )(1   )
+(   – 1)(   1) 
++   +   +   +
+=   + 
+x   x   x   x   x dy
+dx   x   x 
+   2   2 
+(   1)   1   (1–   )(1   ) 
+(   1)   (   – 1) (   1) 
+−   +   +
+=   +
+−   + 
+dy   x x   x   x
+dx   x   x   x 
+1   1
+1   (1–   )(1   ) 
+=   +   +
+−   + 
+dy   x
+dx   x   x   x 
+   2 
+1
+(   1)   1– 
+=   +   +
+− 
+dx
+dy   xdx   dx
+x   x 
+   2   –1 
+l n   |   1 |   s i n 
+2 
+=   +   −   +   + 
+x 
+y   x   x   c 
+at   x   = 0,   y   = 2      2 =   c 
+   2   –1 
+l n   |   1 |   s i n   2 
+2 
+=   +   −   +   + 
+x 
+y   x   x 
+1   1 7   –   l n 2 
+2   8   6 
+       =   +     
+    
+y 
+10.   Given   x 2   –   70 x   +      = 0 with positive roots      and    
+where one of the root is less than 10 and   2 
+   and   3 
+ 
+are not integers then find value of   1   1    −   +      − 
+   −      is
+equal to
+(1) 
+1 
+5   (2) 
+1 
+12 
+(3) 
+1 
+60   (4) 
+1 
+70 
+Answer (1)
+Sol.   Given :   x 2   –   70 x   +      = 0 
+   Let roots be      and    
+      = 70   –    
+   =      (70   –    ) 
+   is not divisible by 2 and 3 
+      = 5,      = 65 
+   5   1   6 5   1   4   8   1 
+6 0   6 0   5 
+−   +   −   + 
+=   = 
+11.   A line passes through (9, 0), making angle 30° with
+positive direction of   x -axis. It is rotated by angle of
+15° with respect to (9, 0). Then one of the equation
+of new line is
+(1)   (2   3 ) (   9 ) y   x =   +   −   (2)   (2   3 ) (   9 ) y   x =   −   − 
+(3)   y   = 2( x   –   9)   (4)   y   =   – ( x   –   9) 
+Answer (2)
+Sol. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 2   0 z   i z +   =   , then value of | z | 2   is
+(1) 1   (2) 2
+(3) 3   (4) 4 
+Answer (1)
+Sol. 
+2   – z   i z = 
+2 
+|   |   |   –   | z   i z = 
+| z 2 | = | z |
+| z | 2   –   | z | = 0
+| z |(| z |   –   1) = 0
+| z | = 0 (not acceptable) 
+   | z | = 1 
+   | z | 2   = 1
+13.   If   1 a   =   , 
+4 b   = 
+2 a b    =   and   (   ) 2   3 c   a   b   b =      − 
+Then the angle between 
+b   and 
+c   is
+(1)   1   3 
+c o s   2 
+−       − 
+ =       
+      (2)   1   3 
+c o s   2 
+−       
+ =       
+    
+(3)   1   1 
+c o s   2 
+−       
+ =       
+      (4)   1   1 
+c o s   2 
+−   −     
+ =       
+    
+Answer (1)
+Sol.   Given 
+1 a   =   , 
+4 b   =   ,   2 a b    = 
+(   ) 2   3 c   a   b   b =      − 
+Dot product with 
+a   on both sides 
+6 c   a    = −   ... (1)
+Dot product with   b   on both sides 
+48 b c    = −   ... (2) 
+2   2 
+4   9 c   c   a   b   b    =      + 
+(   ) 2 2   2 2   2 
+4   9 c   a   b   a b   b     =      −      +     
+2   2 
+4 (1)(4)   (4)   9(16) c       =   −   +     
+    
+2   4   1 2   1 4 4 c   =   + 
+2   4 8   1 4 4 c   =   + 
+2   192 c   = 
+ 
+c o s   b c 
+b c 
+ 
+ = 
+48 
+c o s   1 9 2   4 
+− 
+ =    
+48 
+c o s   8   3   4 
+− 
+ =    
+3 
+c o s   2   3 
+− 
+ = 
+3 
+c o s   2 
+− 
+ =      1   3
+cos   2 
+−       −
+ =      
+    
+14.   Given set   S   = {0, 1, 2, 3, ….., 10}. If a   random
+ordered pair ( x ,   y ) of elements of   S   is chosen, then
+find probability that | x   –   y | > 5
+(1)   30
+121   (2)   31
+121 
+(3)   62
+121   (4)   64
+121 
+Answer (1)
+Sol.   If   x   = 0,   y   = 6, 7, 8, 9, 10
+If   x   = 1,   y   = 7, 8, 9, 10
+If   x   = 2,   y   = 8, 9, 10
+If   x   = 3,   y   = 9, 10
+If   x   = 4,   y   = 10
+If   x   = 5,   y   = no possible value
+Total possible ways = (5 + 4 + 3 + 2 + 1) × 2
+= 30
+Required probability   30   30
+11 11   121 
+=   =
+ 
+15. 
+16. 
+17. 
+18. 
+19. 
+20. 
+Eq n   :   y   –   0 = tan45° ( x   –   9)      y   = ( x   –   9)
+Option (B) is correct
+12.   For   a   non-zero   complex   number   z   satisfying 
+− JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 Numerical   Value   Type   Questions:   This   section
+contains 10 questions. In Section B, attempt any five
+questions out of 10. The answer to each question is a 
+NUMERICAL   VALUE.   For   each   question,   enter   the
+correct   numerical   value   (in   decimal   notation,
+truncated/rounded-off to the second decimal place; e.g.
+06.25, 07.00,   – 00.33,   – 00.30, 30.27,   – 27.30) using the
+mouse and the on-screen virtual numeric keypad in the
+place designated to enter the answer. 
+21.   Number of integral terms in the binomial expansion
+of (7 1/2   + 11 1/6 ) 824   is 
+Answer (138)
+Sol. 
+824 
+6   2 
+1   1 1   7 
+r   r 
+n 
+n   r T   C 
+− 
++   =    
+For integral term
+6 should divide   r 
+and   8 2 4   – 
+2 
+r   must be integer 
+   2 most divide   r 
+   r   divisible by 6 
+   possible values of   r      {0, 1, 2, …824} 
+   For integer terms 
+r      {0, 6, 12, …822} (822 = 0 + ( n – 1)6      n   = 138)
+= 138 terms 
+22. 
+9
+0 
+10
+9   1 
+x   dx
+x 
+   
+   
++     
+   is   equal   to (where   [   ]   represents
+greatest integer function) 
+Answer (155)
+Sol. 
+9
+0 
+10
+9   1 
+x
+I   dx
+x 
+   
+=      
++     
+ 
+1/9   2/3   9
+0   1/9   2/3 
+9   0   2 dx   dx   dx 
+   
+=   +   +    
+        
+       
+2   1   2
+9   2 9
+3   9   3 
+       
+=   −   +   −                 
+5   25
+9   2
+9   3 
+   
+=   +            
+= 5 + 6 × 25
+= 5 + 150
+= 155 
+23.   In a class there are 40 students. 16 passed in
+Chemistry, 20 passed in Physics, 25 passed in
+Mathematics.   15   students   passed   in   both
+Mathematics and Physics. 15 students passed in
+both Mathematics and Chemistry and 10 students
+passed in both Physics and Chemistry. Find the
+maximum number of students that passed in all the
+subjects. 
+Answer (19)
+Sol.   n ( C ) = 16,   n ( P ) = 20,   n ( M ) = 25 
+n ( M  P ) =   n ( M  C ) = 15,   n ( P  C ) = 10, 
+n ( M  C  P ) =   x.
+n ( C  P  M )      n ( U ) = 40 
+n ( C  P  M ) =   n ( C ) +   n ( P ) +   n ( M )   –   n ( C  M )   – 
+n ( P  M )   –   n ( C  P ) +   n ( C  P  M ) 
+40      16 + 20 + 25   –   15   –   15   –   10 +   x 
+40      61   –   40 +   x 
+19      x 
+So maximum number of students that passed all
+the exams is 19. 
+24.   For the following data table
+Find the value of 20 M (where M is median of the
+data) 
+Answer (245)
+Sol. 
+SECTION - B JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 6---
+6 27   1 3 . 5 
+2   2 
+N       =   =     
+    
+So, we have median lies in the class 12   –   16 
+l 1   = 12,   f   = 8,   h   = 4,   c . f . = 13
+So, here we apply formula 
+1 
+–   .   .   1 3 . 5   –   1 3 2   1 2   4 
+8 
+N   c f 
+M   l   h 
+f 
+=   +      =   +    
+= 
+.5 
+12   2 
++ 
+2 4 . 5   1 2 . 2 5 
+2 
+M   =   = 
+20 M = 20 × 12.25
+= 245 
+25.   Set   A   = {1, 2, 3, 4, 5, 6, 7}
+If number of functions from set   A   to power set of   A 
+can   be   expressed   as   m n   ( m   is   least   integer).
+Find   m   +   n. 
+Answer (51)
+Sol.   n   P ( A ) = 2 7   = 128 
+f   :   A   →   B 
+Number of function = 128 × 128….128 = 128 7 
+(   ) 
+7 7   4 9 
+2   2 =   = 
+   m n   = 2 49 
+   m   +   n   = 49 + 2 = 51 
+26. 
+27. 
+28. 
+29. 
+30. 
+N   f =   =  JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

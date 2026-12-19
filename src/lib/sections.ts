@@ -1,9 +1,11 @@
 import type {
   PaperSection,
+  PaperMarking,
   Question,
   QuestionType,
   Subject,
 } from "../types";
+import { sectionForQuestion, sectionMarking, validAttemptLimit } from "./paperRules";
 
 export type SectionPart = "A" | "B";
 
@@ -18,6 +20,8 @@ export interface RunnerSection {
   startIndex: number;
   /** Marks at +4 per question. */
   maxMarks: number;
+  attemptLimit?: number;
+  marking: PaperMarking;
 }
 
 /** Canonical NTA tab order: Mathematics → Physics → Chemistry. */
@@ -53,6 +57,7 @@ const PLAN: Array<{
 export function buildSections(
   questions: Question[],
   authoredSections?: PaperSection[],
+  marking: PaperMarking = { correct: 4, incorrect: -1, unattempted: 0 },
 ): RunnerSection[] {
   let cursor = 0;
 
@@ -78,23 +83,28 @@ export function buildSections(
   });
 
   return orderedPlan.map((sectionPlan) => {
+    const authored = authoredSections?.find((s) => s.id === sectionPlan.id);
     const sectionQuestions = questions.filter(
       (question) =>
-        question.subject === sectionPlan.subject &&
-        question.type === sectionPlan.type,
+        authored ? sectionForQuestion(question, authoredSections)?.id === authored.id :
+          question.subject === sectionPlan.subject && question.type === sectionPlan.type,
     );
+    const attemptLimit = validAttemptLimit(authored?.attemptLimit);
+    const sectionMarks = sectionMarking(authored, marking);
 
     const section: RunnerSection = {
       id: sectionPlan.id,
       subject: sectionPlan.subject,
       part: sectionPlan.part,
-      label: `${sectionPlan.subject} ${
+      label: authored?.label ?? `${sectionPlan.subject} ${
         sectionPlan.type === "single" ? "Single Correct" : "Numerical"
       }`,
       type: sectionPlan.type,
       questions: sectionQuestions,
       startIndex: cursor,
-      maxMarks: sectionQuestions.length * 4,
+      attemptLimit,
+      marking: sectionMarks,
+      maxMarks: Math.min(sectionQuestions.length, attemptLimit ?? Infinity) * sectionMarks.correct,
     };
 
     cursor += sectionQuestions.length;

@@ -18,6 +18,8 @@ export interface QuestionOption {
   text: string;
   /** Option-level figure (e.g. Physics Q37 options A–D). */
   diagramRef?: string | null;
+  /** The crop contains the complete option content. */
+  imageOnly?: boolean;
 }
 
 export interface QuestionDiagram {
@@ -28,6 +30,8 @@ export interface QuestionDiagram {
 
 export interface Question {
   id: string;
+  /** Identifies an authored section when subject and type are not unique. */
+  sectionId?: string;
   subject: Subject;
   type: QuestionType;
   chapter: string;
@@ -40,10 +44,18 @@ export interface Question {
   question: string;
   /** Optional figure shown in a dedicated container under the statement. */
   diagram?: QuestionDiagram;
+  /** Show the source crop in place of the transcribed statement. */
+  imageStatementOnly?: boolean;
   /** Present for `single` questions only. */
   options?: QuestionOption[];
   /** Option id for single-correct, integer string for numerical. */
   correctAnswer: string;
+  /** Additional answers accepted by the final examination key. */
+  acceptedAnswers?: string[];
+  /** The key accepts any non-negative integer. */
+  acceptsNonNegativeInteger?: boolean;
+  /** A dropped question receives full credit under the examination key. */
+  bonus?: boolean;
   solution: string;
 }
 
@@ -61,6 +73,10 @@ export interface PaperSection {
   label: string;
   type: QuestionType;
   questionCount: number;
+  /** Maximum number of responses counted in this section. Omit for all. */
+  attemptLimit?: number;
+  /** Overrides the paper's marking scheme for this section. */
+  marking?: PaperMarking;
 }
 
 export interface Paper {
@@ -68,6 +84,9 @@ export interface Paper {
   title: string;
   /** Explicit provenance; `pdf-…` ids imply custom for older records. */
   source?: "pyq" | "custom";
+  sourceUrl?: string;
+  sourceAttribution?: string;
+  answerKeyUrl?: string;
   /** One chunk of a PYQ bank, hosted as static JSON on R2/CDN. */
   durationMinutes: number;
   marking: PaperMarking;

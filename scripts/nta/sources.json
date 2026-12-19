@@ -1,0 +1,464 @@
+[
+  {
+    "date": "24/02/2021",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20210322114016.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20210308221806.pdf"
+  },
+  {
+    "date": "25/02/2021",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20210322121605.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20210308221806.pdf"
+  },
+  {
+    "date": "25/02/2021",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20210322123724.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20210308221806.pdf"
+  },
+  {
+    "date": "26/02/2021",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20210322120452.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20210308221806.pdf"
+  },
+  {
+    "date": "26/02/2021",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20210322122525.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20210308221806.pdf"
+  },
+  {
+    "date": "24/06/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320112124.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "24/06/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320113108.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "25/06/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320120251.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "25/06/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320124553.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "26/06/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320130740.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "26/06/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320131539.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "27/06/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320133528.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "27/06/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230320144939.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "28/06/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230321125442.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "28/06/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230322124511.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "29/06/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230322131758.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "30/06/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230322132723.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220706175655.pdf"
+  },
+  {
+    "date": "25/07/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323110141.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "25/07/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323111139.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "26/07/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323113530.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "26/07/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323115506.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "27/07/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323120502.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "27/07/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323121459.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "28/07/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323122245.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "28/07/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323123259.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "29/07/2022",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323132111.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "29/07/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323134838.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "30/07/2022",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230323142211.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20220807072316.pdf"
+  },
+  {
+    "date": "06/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123659.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "06/04/2023",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123934.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "08/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123456.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "08/04/2023",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123626.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "10/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926122347.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "10/04/2023",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926122409.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "11/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926122615.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "11/04/2023",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926122544.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "12/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123104.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "13/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123157.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "13/04/2023",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926123348.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "15/04/2023",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20230926124011.pdf",
+    "session": 2,
+    "keyUrl": "https://cache.careers360.mobi/media/uploads/froala_editor/files/jee-main-2023-final-answer-key-session-2-pdf.pdf"
+  },
+  {
+    "date": "27/01/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910115805.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "29/01/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910115932.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "30/01/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910120036.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "30/01/2024",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910120131.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "31/01/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910120211.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "31/01/2024",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910120321.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "01/02/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910115616.pdf",
+    "session": 1,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+  },
+  {
+    "date": "06/04/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250306190456.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240424132602.pdf"
+  },
+  {
+    "date": "06/04/2024",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250306190349.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240424132602.pdf"
+  },
+  {
+    "date": "08/04/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250306190254.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240424132602.pdf"
+  },
+  {
+    "date": "08/04/2024",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250306190223.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240424132602.pdf"
+  },
+  {
+    "date": "09/04/2024",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250306191640.pdf",
+    "session": 2,
+    "keyUrl": "https://nta.ac.in/Download/Notice/Notice_20240424132602.pdf"
+  },
+  {
+    "date": "02/04/2025",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715180818.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf"
+  },
+  {
+    "date": "03/04/2025",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715182146.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf"
+  },
+  {
+    "date": "04/04/2025",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715181844.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf"
+  },
+  {
+    "date": "07/04/2025",
+    "shift": "Shift 1",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715181804.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf"
+  },
+  {
+    "date": "07/04/2025",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715181705.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf"
+  },
+  {
+    "date": "08/04/2025",
+    "shift": "Shift 2",
+    "url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715181556.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf"
+  },
+  {
+    "date": "02/04/2026",
+    "shift": "Shift 2",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409481957146.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "04/04/2026",
+    "shift": "Shift 1",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604091916616339.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "04/04/2026",
+    "shift": "Shift 2",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409432593766.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "05/04/2026",
+    "shift": "Shift 1",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409828731207.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "05/04/2026",
+    "shift": "Shift 2",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409829414602.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "06/04/2026",
+    "shift": "Shift 1",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604092007095665.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "06/04/2026",
+    "shift": "Shift 2",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409725707538.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  },
+  {
+    "date": "08/04/2026",
+    "shift": "Shift 2",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260409932754345.pdf",
+    "session": 2,
+    "keyUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420409057044.pdf"
+  }
+]

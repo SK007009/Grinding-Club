@@ -1,6 +1,7 @@
 import type { Paper, Question, QuestionType, Subject } from "../types";
 import type { TestSession } from "./session";
 import { hasAnswer } from "./session";
+import { countedQuestionIds, sectionForQuestion, sectionMarking, validAttemptLimit } from "./paperRules";
 
 /** Current NTA pattern: +4 correct / −1 incorrect for both Section A and B. */
 export const QUESTION_MARKING: Record<
@@ -22,6 +23,7 @@ export interface QuestionResult {
   marks: number;
   timeSpentSeconds: number;
   marked: boolean;
+  excludedByLimit?: boolean;
 }
 
 export interface SubjectBreakdown {
@@ -55,18 +57,17 @@ function normalise(value: string): string {
 
 function isCorrect(question: Question, answer: string | null): boolean {
   if (answer === null || normalise(answer) === "") return false;
+  if (question.bonus) return true;
+  if (question.acceptsNonNegativeInteger) return /^\d+(?:\.0+)?$/.test(normalise(answer));
 
   const given = normalise(answer);
-  const expected = normalise(question.correctAnswer);
-  if (given === expected) return true;
-
-  const givenNumber = Number(given);
-  const expectedNumber = Number(expected);
-  return (
-    Number.isFinite(givenNumber) &&
-    Number.isFinite(expectedNumber) &&
-    givenNumber === expectedNumber
-  );
+  return [question.correctAnswer, ...(question.acceptedAnswers ?? [])].some((answer) => {
+    const expected = normalise(answer);
+    if (!expected) return false;
+    if (given === expected) return true;
+    return question.type === "numerical" && Number.isFinite(Number(given)) &&
+      Number.isFinite(Number(expected)) && Number(given) === Number(expected);
+  });
 }
 
 /** Shared by Clean Re-Attempt Mode so both paths grade identically. */
@@ -78,17 +79,29 @@ export function isCorrectAnswer(
 }
 
 export function evaluate(paper: Paper, session: TestSession): TestResult {
+  const counted = countedQuestionIds(paper, session);
+  const maxCounts = new Map<string, number>();
+  const maxBySubject = new Map<Subject, number>();
   const results: QuestionResult[] = paper.questions.map((question) => {
     const answer = session.answers[question.id] ?? null;
-    const attempted = hasAnswer(session, question.id);
-    const correct = attempted && isCorrect(question, answer);
-    const marking = QUESTION_MARKING[question.type];
+    const answered = hasAnswer(session, question.id);
+    const attempted = answered && counted.has(question.id);
+    const correct = attempted && (Boolean(question.bonus) || isCorrect(question, answer));
+    const section = sectionForQuestion(question, paper.sections);
+    const marking = sectionMarking(section, paper.marking);
+    const limit = validAttemptLimit(section?.attemptLimit);
+    const count = section ? maxCounts.get(section.id) ?? 0 : 0;
+    if (limit === undefined || count < limit) {
+      maxBySubject.set(question.subject, (maxBySubject.get(question.subject) ?? 0) + marking.correct);
+      if (section) maxCounts.set(section.id, count + 1);
+    }
 
     return {
       question,
       answer,
       verdict: !attempted ? "unattempted" : correct ? "correct" : "incorrect",
-      marks: !attempted ? 0 : correct ? marking.correct : marking.incorrect,
+      marks: question.bonus ? marking.correct : !attempted ? marking.unattempted : correct ? marking.correct : marking.incorrect,
+      ...(answered && !attempted ? { excludedByLimit: true } : {}),
       timeSpentSeconds: session.timeSpent[question.id] ?? 0,
       marked: Boolean(session.marked[question.id]),
     };
@@ -107,7 +120,7 @@ export function evaluate(paper: Paper, session: TestSession): TestResult {
       incorrect,
       unattempted: rows.length - attempted,
       score: rows.reduce((sum, row) => sum + row.marks, 0),
-      maxScore: rows.length * QUESTION_MARKING.single.correct,
+      maxScore: maxBySubject.get(subject) ?? 0,
       timeSeconds: rows.reduce((sum, row) => sum + row.timeSpentSeconds, 0),
     };
   });
@@ -119,7 +132,7 @@ export function evaluate(paper: Paper, session: TestSession): TestResult {
   return {
     results,
     totalScore: results.reduce((sum, row) => sum + row.marks, 0),
-    maxScore: results.length * QUESTION_MARKING.single.correct,
+    maxScore: [...maxBySubject.values()].reduce((sum, value) => sum + value, 0),
     attempted,
     correct,
     incorrect,

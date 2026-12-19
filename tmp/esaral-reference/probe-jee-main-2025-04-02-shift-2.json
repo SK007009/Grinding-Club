@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "id": "nta-603421226",
+      "derivedAnswer": "A",
+      "solution": "To find the domain of $f(x) = \\frac{1}{\\sqrt{10+3x-x^2}} + \\frac{1}{\\sqrt{x+|x|}}$, we require: 1) $10 + 3x - x^2 > 0 \\implies x^2 - 3x - 10 < 0 \\implies (x-5)(x+2) < 0 \\implies x \\in (-2, 5)$. 2) $x + |x| > 0 \\implies x > 0$. Taking the intersection, we get the domain $(0, 5)$, so $a = 0$ and $b = 5$. Then $(1+a)^2 + b^2 = (1+0)^2 + 5^2 = 1 + 25 = 26$.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "unmatched",
+      "referenceNumber": "",
+      "referenceEvidence": ""
+    },
+    {
+      "id": "nta-603421227",
+      "derivedAnswer": "A",
+      "solution": "Given $A = \\{1, 2, \\dots, 100\\}$ and $R = \\{(a, b) : a = 2b + 1\\}$. A sequence of $k$ elements in $R$ means a chain $a_1 = 2a_2 + 1, a_2 = 2a_3 + 1, \\dots, a_k = 2a_{k+1} + 1$. Starting from the minimum possible value $a_{k+1} = 1$, we trace backwards: $a_k = 3$, $a_{k-1} = 7$, $a_{k-2} = 15$, $a_{k-3} = 31$, $a_{k-4} = 63$. The next value would be $2(63) + 1 = 127 > 100$, which is not in $A$. Thus, the maximum number of pairs is $k = 5$.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "unmatched",
+      "referenceNumber": "",
+      "referenceEvidence": ""
+    }
+  ],
+  "usage": {
+    "promptTokenCount": 3340,
+    "candidatesTokenCount": 579,
+    "totalTokenCount": 3919,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 2172
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 1168
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

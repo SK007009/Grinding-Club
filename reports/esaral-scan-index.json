@@ -1,0 +1,582 @@
+{
+  "2024-29-c-page4.jpg": {
+    "items": [
+      {
+        "number": "17",
+        "description": "Match complexes with their respective central metals.",
+        "answer": "(1)",
+        "method": "Identify the central metal atom for each coordination complex."
+      },
+      {
+        "number": "18",
+        "description": "Oxidation state of chromium in compound X formed by reaction of K2Cr2O7 and H2O2.",
+        "answer": "(1)",
+        "method": "Determine the formula of compound X as CrO5 and calculate the oxidation state of chromium considering peroxide linkages."
+      },
+      {
+        "number": "19",
+        "description": "Find values of x, y, z, and p in the balanced redox reaction with Cl2 and OH-.",
+        "answer": "(4)",
+        "method": "Balance the disproportionation reaction using oxidation state change method and then balance oxygen atoms."
+      },
+      {
+        "number": "20",
+        "description": "Correct set of quantum numbers for the valence electron of Rb(37).",
+        "answer": "(1)",
+        "method": "Write the electronic configuration of Rb(37), identify the last electron in 5s, and assign the corresponding quantum numbers."
+      },
+      {
+        "number": "21",
+        "description": "Calculate the molarity of a 36% w/w solution with density 1.5 g/mL and solute molar mass 36 g/mol.",
+        "answer": "(15)",
+        "method": "Assume 100 g of solution, find mass and moles of solute, and use the molarity formula with density."
+      },
+      {
+        "number": "22",
+        "description": "Calculate net activation energy given Knet and individual activation energies.",
+        "answer": "(30)",
+        "method": "Use the relation between activation energies based on the equilibrium constant expression: E(a)net = Ea1 + Ea2 - Ea3."
+      },
+      {
+        "number": "23",
+        "description": "Identify which given compound gives a positive Fehling solution test.",
+        "answer": "(3)",
+        "method": "Recognize the presence of an aliphatic aldehyde group which reduces Fehling solution."
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 529,
+      "totalTokenCount": 1687,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-p-page2.jpg": {
+    "items": [
+      {
+        "number": "5",
+        "description": "Ratio of kinetic energy of electron to proton with equal de-Broglie wavelength",
+        "answer": "1835",
+        "method": "Relate de-Broglie wavelength to momentum and kinetic energy, then take ratio of masses"
+      },
+      {
+        "number": "6",
+        "description": "Ratio of tangential velocities given centripetal acceleration ratio on same path",
+        "answer": "root 3 : 2",
+        "method": "Express centripetal acceleration in terms of velocity and radius, equate ratio to given values"
+      },
+      {
+        "number": "7",
+        "description": "Maximum current through inductor connected to charged capacitor",
+        "answer": "1.2 A",
+        "method": "Equate maximum current to charge multiplied by angular frequency, substitute LC values"
+      },
+      {
+        "number": "8",
+        "description": "Energy stored in capacitor in steady state circuit with square loop resistance",
+        "answer": "25.92 microJoules",
+        "method": "Determine steady state current, find potential difference across capacitor, apply energy formula half CV squared"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 288,
+      "totalTokenCount": 1446,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-p-page3.jpg": {
+    "items": [
+      {
+        "number": "9",
+        "description": "Work done in a cyclic process for path A to C on P-V graph.",
+        "answer": "1200 J",
+        "method": "Calculate the area of the triangular path under the P-V curve."
+      },
+      {
+        "number": "10",
+        "description": "Focal length of biconvex lens when submerged in a liquid.",
+        "answer": "-160 cm",
+        "method": "Apply lens maker formula for air and then for the liquid medium."
+      },
+      {
+        "number": "11",
+        "description": "Charge flow through a conductor with time-varying current in first 10 seconds.",
+        "answer": "350 C",
+        "method": "Integrate the current function with respect to time from 0 to 10 seconds."
+      },
+      {
+        "number": "12",
+        "description": "Minimum speed of a ball to jump directly to the 5th step.",
+        "answer": "5 * square root of (square root of 2 + 1) m/s",
+        "method": "Use the projectile trajectory equation passing through the coordinate of the target step and minimize velocity."
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 303,
+      "totalTokenCount": 1461,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-p-page6.jpg": {
+    "items": [
+      {
+        "number": "23",
+        "description": "Ratio of hydrogen pressure to oxygen pressure for given masses",
+        "answer": "16",
+        "method": "Ideal gas law relation proportional to moles"
+      },
+      {
+        "number": "24",
+        "description": "Object distance for convex mirror with image half the height",
+        "answer": "15",
+        "method": "Mirror formula and magnification relation"
+      },
+      {
+        "number": "25",
+        "description": "Acceleration of solid cylinder rolling on incline",
+        "answer": "3",
+        "method": "Dynamics of rolling without slipping on incline"
+      },
+      {
+        "number": "26",
+        "description": "Percentage error in current calculation from voltage and resistance errors",
+        "answer": "35",
+        "method": "Propagation of errors in division"
+      },
+      {
+        "number": "27",
+        "description": "Force magnitude from potential energy function at a given point",
+        "answer": "20",
+        "method": "Negative partial derivative of potential energy with respect to coordinates"
+      },
+      {
+        "number": "28",
+        "description": "Incomplete item",
+        "answer": "Incomplete",
+        "method": "Incomplete"
+      },
+      {
+        "number": "29",
+        "description": "Incomplete item",
+        "answer": "Incomplete",
+        "method": "Incomplete"
+      },
+      {
+        "number": "30",
+        "description": "Incomplete item",
+        "answer": "Incomplete",
+        "method": "Incomplete"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 411,
+      "totalTokenCount": 1569,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-c-page1.jpg": {
+    "items": [
+      {
+        "number": "1",
+        "description": "Decomposition products of KMnO4",
+        "answer": "K2MnO4, MnO2",
+        "method": "Thermal decomposition of potassium permanganate at 513 K"
+      },
+      {
+        "number": "2",
+        "description": "Halogenation of cyclohexene yielding A and B",
+        "answer": "(2)",
+        "method": "Allylic substitution in presence of light versus addition reaction in CCl4"
+      },
+      {
+        "number": "3",
+        "description": "Reaction of methoxybenzene derivative with excess conc HBr",
+        "answer": "(3)",
+        "method": "Addition to alkene following Markovnikov's rule"
+      },
+      {
+        "number": "4",
+        "description": "Coordination compound with bridging carbonyl ligand",
+        "answer": "[Co2(CO)8]",
+        "method": "Inspection of metal carbonyl structures"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 178,
+      "totalTokenCount": 1336,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-c-page2.jpg": {
+    "items": [
+      {
+        "number": "5",
+        "description": "Energy difference between actual structure and most stable resonating structure",
+        "answer": "2",
+        "method": "Definition of resonance energy"
+      },
+      {
+        "number": "6",
+        "description": "Effect occurring between lone pair and pi-bond",
+        "answer": "3",
+        "method": "Identify delocalization of lone pair into pi system as resonance"
+      },
+      {
+        "number": "7",
+        "description": "Identify incorrect statement concerning thermodynamic spontaneity and reversibility",
+        "answer": "3",
+        "method": "Check Gibbs free energy criteria for reversible and spontaneous processes"
+      },
+      {
+        "number": "8",
+        "description": "Oxidation state of iodine in alkaline KMnO4 oxidation product of iodide",
+        "answer": "3",
+        "method": "Balance reaction yielding iodate ion and determine central oxidation number"
+      },
+      {
+        "number": "9",
+        "description": "Find product P of the multi-step organic reaction sequence",
+        "answer": "3",
+        "method": "Apply hydration, oxidation, and Wolff-Kishner reduction sequentially"
+      },
+      {
+        "number": "10",
+        "description": "Ratio of partial pressure of H2 and O2 in a given mass mixture",
+        "answer": "1",
+        "method": "Apply Dalton law of partial pressures using mole ratio calculation"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 356,
+      "totalTokenCount": 1514,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-c-page3.jpg": {
+    "items": [
+      {
+        "number": "11",
+        "description": "Matching ores with chemical formulas",
+        "answer": "(2) (A)-(q); (B)-(s); (C)-(p); (D)-(r)",
+        "method": "Match each ore to its correct chemical composition"
+      },
+      {
+        "number": "12",
+        "description": "Lassaigne test element identification via blood red color with FeCl3",
+        "answer": "(2) Presence of N & S",
+        "method": "Formation of ferric thiocyanate complex indicating both nitrogen and sulfur"
+      },
+      {
+        "number": "13",
+        "description": "Statements on group 14 electronegativity and metallic character",
+        "answer": "(4) Statement 1 is incorrect but statement 2 is correct",
+        "method": "Analyze electronegativity trend and classification of elements in group 14"
+      },
+      {
+        "number": "14",
+        "description": "Type of amino acid obtained from protein hydrolysis",
+        "answer": "(1) alpha-Amino acid",
+        "method": "Biochemical hydrolysis of peptide bonds yields alpha-amino acids"
+      },
+      {
+        "number": "15",
+        "description": "Statements on ionisation energy trend and effective nuclear charge in a period",
+        "answer": "(4) Statement 1 is incorrect but statement 2 is correct",
+        "method": "Evaluate period trends of ionisation energy and Zeff versus shielding effect"
+      },
+      {
+        "number": "16",
+        "description": "Intermediate identification in aniline bromination reaction",
+        "answer": "(2)",
+        "method": "Electrophilic aromatic substitution mechanism on aniline via resonance structures"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 413,
+      "totalTokenCount": 1571,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-c-page5.jpg": {
+    "items": [
+      {
+        "number": "24",
+        "description": "Compounds with one lone pair in central atom",
+        "answer": "4",
+        "method": "Draw structures and count lone pairs on the central atom"
+      },
+      {
+        "number": "25",
+        "description": "Species with bond order equal to 1 and paramagnetic",
+        "answer": "1",
+        "method": "Molecular orbital configuration and bond order formula"
+      },
+      {
+        "number": "26",
+        "description": "Compounds containing sulphur atom",
+        "answer": "2",
+        "method": "Identify chemical structures of given heterocyclic and amino compounds"
+      },
+      {
+        "number": "27",
+        "description": "Mass of Zn deposited by current through ZnSO4 solution",
+        "answer": "5",
+        "method": "Faradays laws of electrolysis, mass equals equivalent mass times current times time over Faraday constant"
+      },
+      {
+        "number": "28",
+        "description": "Osmotic pressure temperature dependence value of x",
+        "answer": "73",
+        "method": "Pi equals iCRT proportionality and ratio of pressures with temperatures"
+      },
+      {
+        "number": "29",
+        "description": "Find Kc for given equilibrium reaction given Kp",
+        "answer": "9",
+        "method": "Relation between Kp and Kc using Kp equals Kc times RT to the power delta n"
+      },
+      {
+        "number": "30",
+        "description": "Incomplete question",
+        "answer": "Incomplete",
+        "method": "Incomplete"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 400,
+      "totalTokenCount": 1558,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-p-page1.jpg": {
+    "items": [
+      {
+        "number": "1",
+        "description": "Work done against friction for a moving body of 100 kg over 10 m distance with friction coefficient 0.4.",
+        "answer": "4000 J",
+        "method": "Work-energy theorem equating work done to change in kinetic energy using kinematics acceleration from friction."
+      },
+      {
+        "number": "2",
+        "description": "Distance from surface of Earth where gravitational weight is equal at equal distances above and below.",
+        "answer": "((sqrt(5)-1)/2)*R",
+        "method": "Equating gravity formulas for altitude and depth, forming a quadratic equation and solving for distance x."
+      },
+      {
+        "number": "3",
+        "description": "Capillary rise comparison for hot versus cold water dipping sequence statements.",
+        "answer": "Statement-1 is false and statement-2 is true",
+        "method": "Capillary rise formula showing surface tension decreases with increasing temperature, causing lower rise in hot water."
+      },
+      {
+        "number": "4",
+        "description": "Time to cover displacement S1 + S2 given constant acceleration starting from rest over specific second intervals.",
+        "answer": "sqrt(2p^2 + 1 - 2p)",
+        "method": "Kinematic equations for distance in given time intervals substituted and equated to find total time t."
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 335,
+      "totalTokenCount": 1493,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-p-page4.jpg": {
+    "items": [
+      {
+        "number": "13",
+        "description": "Electron moving with speed of 1 m/s at distance of 1 m from a large sheet of charge, finding maximum value of sigma such that electron hits the sheet after 1 sec",
+        "answer": "4.05 * 10^-22 C/m^2",
+        "method": "Using kinematic equations ut + 0.5*at^2 = s with t=1, u=1, s=-1 to find acceleration a=4, then equating a = qE/m = q*sigma/(2*epsilon_0*m) to solve for sigma"
+      },
+      {
+        "number": "14",
+        "description": "Voltage regulator circuit with zener diode breakdown voltage 3 V, finding current through zener diode",
+        "answer": "5.5 mA",
+        "method": "Calculating total current from battery as 10 V / 1000 ohms = 7 mA, current through load resistor as 3 V / 2000 ohms = 1.5 mA, and zener current as total current minus load current"
+      },
+      {
+        "number": "15",
+        "description": "Circuit with galvanometer resistance 10 ohms and galvanometer current 3 mA, finding resistance of shunt",
+        "answer": "3.75 * 10^-3 ohms",
+        "method": "Incomplete item, only the question statement and answer option 4 are visible"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 355,
+      "totalTokenCount": 1513,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  "2024-29-p-page5.jpg": {
+    "items": [
+      {
+        "number": "16",
+        "description": "Particle in SHM along x-axis with amplitude A, ratio of kinetic energy to total energy at x = A/3",
+        "answer": "(1)",
+        "method": "Calculate kinetic energy using velocity in SHM, total energy using maximum velocity, and take their ratio"
+      },
+      {
+        "number": "17",
+        "description": "Incomplete question text",
+        "answer": "",
+        "method": ""
+      },
+      {
+        "number": "18",
+        "description": "Incomplete question text",
+        "answer": "",
+        "method": ""
+      },
+      {
+        "number": "19",
+        "description": "Incomplete question text",
+        "answer": "",
+        "method": ""
+      },
+      {
+        "number": "20",
+        "description": "Incomplete question text",
+        "answer": "",
+        "method": ""
+      },
+      {
+        "number": "21",
+        "description": "Solid sphere of radius 4a at origin with two charges -2q and 5q, find electric flux",
+        "answer": "(5)",
+        "method": "Apply Gauss law where enclosed charge is inside the sphere"
+      },
+      {
+        "number": "22",
+        "description": "Stationary hydrogen atom de-excites from first excited state to ground state, find recoil speed",
+        "answer": "(3)",
+        "method": "Calculate photon energy difference, wavelength, momentum, and apply momentum conservation"
+      }
+    ],
+    "usage": {
+      "promptTokenCount": 1158,
+      "candidatesTokenCount": 384,
+      "totalTokenCount": 1542,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 56
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1102
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  }
+}

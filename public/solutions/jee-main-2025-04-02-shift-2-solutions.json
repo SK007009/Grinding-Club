@@ -1,0 +1,229 @@
+{
+  "solutions": {
+    "nta-603421226": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor the function $f(x) = \\frac{1}{\\sqrt{10+3x-x^2}} + \\frac{1}{\\sqrt{x+|x|}}$, we require $10+3x-x^2 > 0$ and $x+|x| > 0$. Solving $x^2-3x-10 < 0$ gives $x \\in (-2,5)$. Solving $x+|x| > 0$ requires $x > 0$. The intersection of these intervals is $(0,5)$, so $a=0$ and $b=5$. Thus, $(1+a)^2 + b^2 = 1^2 + 5^2 = 26$.\n\nNTA answer: A"
+    },
+    "nta-603421227": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven $A = \\{1, 2, \\dots, 100\\}$ and $R = \\{(a,b) : a = 2b+1\\}$. Working backwards from $x_{k+1} \\ge 1$, the minimum values for the chain $x_1 = 2x_2+1, x_2 = 2x_3+1, \\dots$ are: $x_{k+1}=1$, $x_k=3$, $x_{k-1}=7$, $x_{k-2}=15$, $x_{k-3}=31$, $x_{k-4}=63$. The next term $2(63)+1 = 127 > 100$, which is outside $A$. Thus, the maximum number of pairs is $k = 5$.\n\nNTA answer: A"
+    },
+    "nta-603421228": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven $A^2(A-2I) - 4(A-I) = O$, we obtain $A^3 = 2A^2 + 4A - 4I$. Multiplying by $A$, $A^4 = 2A^3 + 4A^2 - 4A = 8A^2 + 4A - 8I$. Multiplying by $A$ again, $A^5 = 8A^3 + 4A^2 - 8A = 8(2A^2 + 4A - 4I) + 4A^2 - 8A = 20A^2 + 24A - 32I$. Thus $\\alpha = 20$, $\\beta = 24$, $\\gamma = -32$, and $\\alpha + \\beta + \\gamma = 12$.\n\nNTA answer: B"
+    },
+    "nta-603421229": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor infinitely many solutions, the determinant of the system must be zero and dependent equations must be consistent. Testing linear combinations of the equations in the form $aE_1 + bE_2 = E_3$, we find $-E_1 + 2E_2 = E_3$. Comparing coefficients gives $\\lambda = -1$ and $\\mu = -5$. Therefore, $\\lambda^2 + \\mu^2 = (-1)^2 + (-5)^2 = 26$.\n\nNTA answer: C"
+    },
+    "nta-603421230": {
+      "solution": "Write the number of terms as $2m$, with first term $a$ and difference $d$. The even-term sum exceeds the odd-term sum by $md=30-24=6$. Also $(2m-1)d=21/2$. Hence $2md-d=12-d=21/2$, giving $d=3/2$ and $m=4$. The odd-term sum is $4a+12d=24$, so $a=3/2$. The eight terms alternate between half-integers and integers. Exactly four are integers (A).\n\nNTA answer: A"
+    },
+    "nta-603421231": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe figure has a total of $8$ boxes distributed into $3$ rows: Row 1 has $3$ boxes, Row 2 has $3$ boxes, and Row 3 has $2$ boxes. We need to choose $5$ boxes out of $8$ such that no row is empty. The total number of ways to choose $5$ boxes from $8$ is $\\binom{8}{5} = 56$. The cases where at least one row is empty are: Row 1 empty ($\\binom{5}{5} = 1$ way), Row 2 empty ($\\binom{5}{5} = 1$ way), and Row 3 empty ($\\binom{6}{5} = 6$ ways). No two rows can be empty simultaneously. Thus, the number of valid ways to select $5$ boxes is $56 - (1 + 1 + 6) = 48$. Since the $5$ letters are distinct, they can be arranged in the $5$ chosen boxes in $5! = 120$ ways. Therefore, the total number of ways is $48 \\times 120 = 5760$.\n\nNTA answer: C"
+    },
+    "nta-603421232": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nWe are given the sum $S = \\sum_{r=0}^{10} \\left(\\frac{10^{r+1}-1}{10^r}\\right) {}^{11}C_{r+1}$. Rewriting the general term: $\\frac{10^{r+1}-1}{10^r} = 10 - 10^{-r}$. Let $k = r+1$, so the sum runs from $k=1$ to $11$: $\\sum_{k=1}^{11} (10 - 10^{1-k}) {}^{11}C_k = 10 \\sum_{k=1}^{11} {}^{11}C_k - \\sum_{k=1}^{11} {}^{11}C_k 10^{1-k}$. The first sum is $10(2^{11}-1) = 20470$. The second sum evaluates to $10 \\left( (1 + 1/10)^{11} - 1 \\right) = \\frac{11^{11}}{10^{10}} - 10$. Subtracting this from $20470$ gives $20480 - \\frac{11^{11}}{10^{10}} = \\frac{20480 \\times 10^{10} - 11^{11}}{10^{10}} = \\frac{2048 \\times 10^{11} - 11^{11}}{10^{10}} = \\frac{(20)^{11} - 11^{11}}{10^{10}}$. Comparing this with $\\frac{\\alpha^{11} - 11^{11}}{10^{10}}$, we get $\\alpha = 20$.\n\nNTA answer: C"
+    },
+    "nta-603421233": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven $n = 8$ observations: $6, 4, a, 8, b, 12, 10, 13$. The mean $\\mu = 9$, so the sum is $\\sum x_i = 9 \\times 8 = 72$. This gives $53 + a + b = 72 \\implies a + b = 19$. The variance is $\\sigma^2 = 9.25 = \\frac{37}{4}$, using $\\sigma^2 = \\frac{\\sum x_i^2}{n} - \\mu^2$: $\\frac{37}{4} = \\frac{529 + a^2 + b^2}{8} - 81 \\implies a^2 + b^2 = 193$. Using $(a+b)^2 = a^2 + b^2 + 2ab$, we find $19^2 = 193 + 2ab \\implies ab = 84$. Thus, $a + b + ab = 19 + 84 = 103$.\n\nNTA answer: B"
+    },
+    "nta-603421234": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nBy Bayes' theorem, the probability $p$ that a randomly chosen Red ball is from Bag I is $p = \\frac{\\frac{1}{3} \\times \\frac{3}{10}}{\\frac{1}{3} \\times \\frac{3}{10} + \\frac{1}{3} \\times \\frac{4}{10} + \\frac{1}{3} \\times \\frac{5}{10}} = \\frac{3}{3+4+5} = \\frac{3}{12} = \\frac{1}{4}$, so $\\frac{1}{p} = 4$. Similarly, the probability $q$ that a randomly chosen Green ball is from Bag III is $q = \\frac{\\frac{1}{3} \\times \\frac{4}{10}}{\\frac{1}{3} \\times \\frac{5}{10} + \\frac{1}{3} \\times \\frac{3}{10} + \\frac{1}{3} \\times \\frac{4}{10}} = \\frac{4}{5+3+4} = \\frac{4}{12} = \\frac{1}{3}$, so $\\frac{1}{q} = 3$. Thus, $\\frac{1}{p} + \\frac{1}{q} = 4 + 3 = 7$.\n\nNTA answer: C"
+    },
+    "nta-603421235": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe line equation is given by $x + by + c = 0$. The x-intercept is $-c$ and the y-intercept is $-c/b$. The area of the triangle formed with the coordinate axes is $\\frac{1}{2} |(-c)(-c/b)| = \\frac{c^2}{2|b|} = 48$, which gives $c^2 = 96|b|$. The normal form of the line is $x \\cos\\alpha + y \\sin\\alpha = p$. Given that the perpendicular from the origin to the line makes an angle of $45^\\circ$ with the positive x-axis, the normal vector is $(\\cos 45^\\circ, \\sin 45^\\circ) = (1/\\sqrt{2}, 1/\\sqrt{2})$. Comparing coefficients of $x + by + c = 0$ with the normal form gives $b = 1$. Thus, $c^2 = 96(1) = 96$. Therefore, $b^2 + c^2 = 1^2 + 96 = 97$.\n\nNTA answer: D"
+    },
+    "nta-603421236": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe given parabola is $y^2 = 16x$, which is in the standard form $y^2 = 4ax$ with $a = 4$. The focus is $S(4, 0)$. The point $P(1, -4)$ is on the parabola, corresponding to parameter $t_1 = -1/2$ since $y_1 = 2at_1 \\implies 8t_1 = -4 \\implies t_1 = -1/2$. For a focal chord, the parameter of the other endpoint $Q$ is $t_2 = -1/t_1 = 2$. The distance from the focus to $P$ is $SP = a(1 + t_1^2) = 4(1 + 1/4) = 5$, and to $Q$ is $SQ = a(1 + t_2^2) = 4(1 + 4) = 20$. The ratio in which the focus divides $PQ$ is $SP : SQ = 5 : 20 = 1 : 4$, giving $m = 1$ and $n = 4$. Thus, $m^2 + n^2 = 1^2 + 4^2 = 17$.\n\nNTA answer: B"
+    },
+    "nta-603421237": {
+      "solution": "For an ellipse, $2b$ is the minor axis and $2ae$ is the focal separation. Thus $2b=\\frac14(2ae)$, giving $4b=ae$. Using $b^2=a^2(1-e^2)$ gives $16(1-e^2)=e^2$. Hence $e=\\frac{4}{\\sqrt{17}}$ (B).\n\nNTA answer: B"
+    },
+    "nta-603421238": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nSubstitute $x = \\operatorname{cosec}\\theta$ into the equation $\\sqrt{3}\\operatorname{cosec}^2\\theta - 2(\\sqrt{3}-1)\\operatorname{cosec}\\theta - 4 = 0$, giving $\\sqrt{3}x^2 - 2(\\sqrt{3}-1)x - 4 = 0$. Factoring yields $(\\sqrt{3}x - 2)(x + 2) = 0$, so $\\operatorname{cosec}\\theta = \\frac{2}{\\sqrt{3}}$ or $\\operatorname{cosec}\\theta = -2$. This means $\\sin\\theta = \\frac{\\sqrt{3}}{2}$ or $\\sin\\theta = -\\frac{1}{2}$. Analyzing the number of solutions in the interval $\\theta \\in \\left[-\\frac{7\\pi}{6}, \\frac{4\\pi}{3}\\right]$, we find a total of 6 solutions.\n\nNTA answer: A"
+    },
+    "nta-603421239": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe line passing through $A(4, 7, 1)$ and $B(3, 5, 3)$ has direction ratios $(1, 2, -2)$. A general point on the line is $R(\\lambda+4, 2\\lambda+7, -2\\lambda+1)$. For the point $P(1, 0, 3)$, the vector $PR$ is $(\\lambda+3, 2\\lambda+7, -2\\lambda-2)$. Since $PR$ is perpendicular to $AB$, the dot product is $1(\\lambda+3) + 2(2\\lambda+7) - 2(-2\\lambda-2) = 0 \\implies 9\\lambda + 21 = 0 \\implies \\lambda = -\\frac{7}{3}$. The foot of the perpendicular is $R(\\frac{5}{3}, \\frac{7}{3}, \\frac{17}{3})$. Since $R$ is the midpoint of $P$ and its image $Q(\\alpha, \\beta, \\gamma)$, we have $\\frac{1+\\alpha}{2} = \\frac{5}{3} \\implies \\alpha = \\frac{7}{3}$, $\\frac{\\beta}{2} = \\frac{7}{3} \\implies \\beta = \\frac{14}{3}$, and $\\frac{3+\\gamma}{2} = \\frac{17}{3} \\implies \\gamma = \\frac{25}{3}$. Thus, $\\alpha + \\beta + \\gamma = \\frac{46}{3}$.\n\nNTA answer: D"
+    },
+    "nta-603421240": {
+      "solution": "The direction vectors are $\\mathbf a=(-3,2,4)$ and $\\mathbf b=(2,1,3)$. Their cross product is $(2,17,-7)$, of magnitude $3\\sqrt{38}$. The vector joining the given points is $(-2,-3,2)$. The shortest distance is $\\frac{|(-2,-3,2)\\cdot(2,17,-7)|}{3\\sqrt{38}}=\\frac{69}{3\\sqrt{38}}=\\frac{23}{\\sqrt{38}}$ (D).\n\nNTA answer: D"
+    },
+    "nta-603421241": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven $\\vec{a} = 2\\hat{i} - 3\\hat{j} + \\hat{k}$ and $\\vec{b} = 3\\hat{i} + 2\\hat{j} + 5\\hat{k}$. We are given $(\\vec{a} - \\vec{c}) \\times \\vec{b} = -18\\hat{i} - 3\\hat{j} + 12\\hat{k}$. Expanding this gives $\\vec{a} \\times \\vec{b} - \\vec{c} \\times \\vec{b} = -18\\hat{i} - 3\\hat{j} + 12\\hat{k}$. First compute $\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\ 2 & -3 & 1 \\ 3 & 2 & 5 \\end{vmatrix} = -17\\hat{i} - 7\\hat{j} + 13\\hat{k}$. Thus, $-\\vec{c} \\times \\vec{b} = (-18\\hat{i} - 3\\hat{j} + 12\\hat{k}) - (-17\\hat{i} - 7\\hat{j} + 13\\hat{k}) = -\\hat{i} + 4\\hat{j} - \\hat{k}$. Therefore, $\\vec{d} = \\vec{b} \\times \\vec{c} = \\hat{i} - 4\\hat{j} + \\hat{k}$. Now computing $\\vec{a} \\cdot \\vec{d} = (2)(1) + (-3)(-4) + (1)(1) = 2 + 12 + 1 = 15$. Taking the absolute value, $|\\vec{a} \\cdot \\vec{d}| = 15$.\n\nNTA answer: C"
+    },
+    "nta-603421242": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nUsing Taylor expansions for $\\cos(2x) = 1 - 2x^2 + \\frac{2}{3}x^4 - \\dots$ and $\\cos(4x) = 1 - 8x^2 + \\frac{32}{3}x^4 - \\dots$, the numerator becomes $\\cos(2x) + a\\cos(4x) - b = (1 + a - b) - (2 + 8a)x^2 + \\left(\\frac{2}{3} + \\frac{32}{3}a\\right)x^4 + \\dots$. For the limit as $x \\to 0$ divided by $x^4$ to be finite, the coefficients of $x^0$ and $x^2$ must vanish. Thus, $1 + a - b = 0$ and $2 + 8a = 0$. Solving these gives $a = -\\frac{1}{4}$ and $b = \\frac{3}{4}$. Hence, $a + b = -\\frac{1}{4} + \\frac{3}{4} = \\frac{1}{2}$.\n\nNTA answer: A"
+    },
+    "nta-603421243": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nRationalizing the integrand, $\\frac{1}{\\sqrt{3+x^2} + \\sqrt{1+x^2}} = \\frac{\\sqrt{3+x^2} - \\sqrt{1+x^2}}{2}$. Integrating each term from $0$ to $1$ using $\\int \\sqrt{a^2+x^2} \\, dx = \\frac{x}{2}\\sqrt{a^2+x^2} + \\frac{a^2}{2}\\ln(x + \\sqrt{a^2+x^2})$ yields $I = \\frac{1}{2}\\left( \\left[ 1 + \\frac{3}{4}\\ln 3 \\right] - \\left[ \\frac{\\sqrt{2}}{2} + \\frac{1}{2}\\ln(1+\\sqrt{2}) \\right] \\right)$. Multiplying by $4$ gives $4I = 2 + \\frac{3}{2}\\ln 3 - \\sqrt{2} - \\ln(1+\\sqrt{2})$. Subtracting $3\\log_e(\\sqrt{3}) = \\frac{3}{2}\\ln 3$ results in $2 - \\sqrt{2} - \\ln(1+\\sqrt{2})$.\n\nNTA answer: B"
+    },
+    "nta-603421244": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nSubstituting $y = 2x + 6$ into $x^2 = 2y$ gives $x^2 - 4x - 12 = 0$, yielding $x = 6$ or $x = -2$. Since the intersection is in the second quadrant ($x < 0, y > 0$), we take $a = -2$ and $b = 2$. The integral is $I = \\int_{-2}^{2} \\frac{9x^2}{1 + 5^x} \\, dx$. Using the property $\\int_{a}^{b} f(x) \\, dx = \\int_{a}^{b} f(a+b-x) \\, dx$, we obtain $2I = \\int_{-2}^{2} 9x^2 \\, dx = 9 \\left[ \\frac{x^3}{3} \\right]_{-2}^{2} = 48$, which implies $I = 24$.\n\nNTA answer: C"
+    },
+    "nta-603421245": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven the integral equation $10 \\int_1^x f(t)\\,dt = 5xf(x) - x^5 - 9$ for $x \\geq 1$. Differentiating both sides with respect to $x$ using Leibniz's rule gives $10f(x) = 5f(x) + 5xf'(x) - 5x^4$, which simplifies to $xf'(x) - f(x) = x^4$. Dividing by $x^2$, we obtain $\\frac{d}{dx}\\left(\\frac{f(x)}{x}\\right) = x^2$. Integrating both sides yields $\\frac{f(x)}{x} = \\frac{x^3}{3} + C$, or $f(x) = \\frac{x^4}{3} + Cx$. Substituting $x = 1$ in the original equation gives $0 = 5f(1) - 1 - 9$, so $f(1) = 2$. Using this in our expression for $f(x)$ yields $2 = \\frac{1}{3} + C$, so $C = \\frac{5}{3}$. Thus $f(x) = \\frac{x^4+5x}{3}$. For $x = 3$, $f(3) = \\frac{81 + 15}{3} = 32$.\n\nNTA answer: D"
+    },
+    "nta-603421246": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor both roots of $(1-a)x^2 + 2(a-3)x + 9 = 0$ to be positive, we need: (1) Discriminant $\\Delta \\geq 0$, giving $(a-3)^2 - 9(1-a) \\geq 0 \\implies a(a+3) \\geq 0$, so $a \\in (-\\infty, -3] \\cup [0, \\infty)$. (2) Product of roots $> 0$, giving $\\frac{9}{1-a} > 0 \\implies a < 1$. (3) Sum of roots $> 0$, giving $-\\frac{2(a-3)}{1-a} > 0 \\implies a \\in (-\\infty, 1) \\cup (3, \\infty)$. Taking the intersection of these conditions gives $a \\in (-\\infty, -3] \\cup [0, 1)$. Comparing with $(-\\infty, -\\alpha] \\cup [\\beta, \\gamma)$, we get $\\alpha = 3$, $\\beta = 0$, $\\gamma = 1$. Thus $2\\alpha + \\beta + \\gamma = 2(3) + 0 + 1 = 7$.\n\nNTA answer: 7"
+    },
+    "nta-603421247": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe general term of the series is $T_r = \\frac{4r}{1+4r^4} = \\frac{4r}{(1-2r+2r^2)(1+2r+2r^2)} = \\frac{1}{1-2r+2r^2} - \\frac{1}{1+2r+2r^2} = \\frac{1}{v_r} - \\frac{1}{v_{r+1}}$, where $v_r = 1-2r+2r^2$. Summing from $r=1$ to $10$ gives $S_{10} = \\frac{1}{v_1} - \\frac{1}{v_{11}} = 1 - \\frac{1}{221} = \\frac{220}{221}$. Since $\\gcd(220, 221) = 1$, $m = 220$ and $n = 221$. Hence $m + n = 441$.\n\nNTA answer: 441"
+    },
+    "nta-603421248": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven $y = \\cos\\left(\\frac{\\pi}{3} + \\cos^{-1}\\frac{x}{2}\\right)$. Using the cosine addition formula, $y = \\cos\\frac{\\pi}{3} \\cos\\left(\\cos^{-1}\\frac{x}{2}\\right) - \\sin\\frac{\\pi}{3} \\sin\\left(\\cos^{-1}\\frac{x}{2}\\right) = \\frac{1}{2}\\left(\\frac{x}{2}\\right) - \\frac{\\sqrt{3}}{2}\\sqrt{1-\\frac{x^2}{4}}$. Rearranging and squaring both sides gives $4y - x = -\\sqrt{3}\\sqrt{4-x^2} \\implies (4y-x)^2 = 3(4-x^2) \\implies 16y^2 - 8xy + x^2 = 12 - 3x^2 \\implies x^2 - 2xy + 4y^2 = 3$. Expanding the target expression: $(x-y)^2 + 3y^2 = x^2 - 2xy + 4y^2 = 3$.\n\nNTA answer: 3"
+    },
+    "nta-603421249": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe vertices of $\\triangle ABC$ are given by $A(4, -2)$, $B(1, 1)$, and $C(9, -3)$. The area of the triangle is $\\Delta = \\frac{1}{2} |4(1 - (-3)) + 1(-3 - (-2)) + 9(-2 - 1)| = \\frac{1}{2} |16 - 1 - 27| = \\frac{1}{2} |-12| = 6$. The maximum area of an inscribed parallelogram AFDE inside a triangle is always equal to half the area of the triangle. Therefore, the maximum area is $\\frac{1}{2} \\times 6 = 3$.\n\nNTA answer: 3"
+    },
+    "nta-603421250": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe given differential equation is $\\frac{dy}{dx} + 2y\\sec^2 x = 2\\sec^2 x + 3\\tan x \\sec^2 x$. The integrating factor is $I.F. = e^{\\int 2\\sec^2 x dx} = e^{2\\tan x}$. Multiplying by the integrating factor gives $\\frac{d}{dx}(y e^{2\\tan x}) = (2\\sec^2 x + 3\\tan x \\sec^2 x)e^{2\\tan x}$. Integrating with respect to $x$ using $t = \\tan x$ gives $y e^{2\\tan x} = \\int (2 + 3t)e^{2t} dt = (\\frac{3}{2}t + \\frac{1}{4})e^{2t} + C$. Thus, $y = \\frac{3}{2}\\tan x + \\frac{1}{4} + C e^{-2\\tan x}$. Using the initial condition $y(0) = \\frac{5}{4}$, we find $\\frac{1}{4} + C = \\frac{5}{4} \\implies C = 1$. Then, at $x = \\frac{\\pi}{4}$, $y(\\frac{\\pi}{4}) = \\frac{3}{2}(1) + \\frac{1}{4} + e^{-2} = \\frac{7}{4} + e^{-2}$. Finally, $12(y(\\frac{\\pi}{4}) - e^{-2}) = 12(\\frac{7}{4}) = 21$.\n\nNTA answer: 21"
+    },
+    "nta-603421251": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe heat capacity of a body is given by $C = \\frac{Q}{\\Delta T}$, which has the unit $\\text{J K}^{-1}$ (matches II). The specific heat capacity is $s = \\frac{Q}{m \\Delta T}$, having the unit $\\text{J kg}^{-1} \\text{K}^{-1}$ (matches III). Latent heat is $L = \\frac{Q}{m}$, with unit $\\text{J kg}^{-1}$ (matches I). Thermal conductivity is $K = \\frac{QL}{A \\Delta T t}$, with unit $\\text{J m}^{-1} \\text{K}^{-1} \\text{s}^{-1}$ (matches IV). Thus, the correct matching is (A)-(II), (B)-(III), (C)-(I), (D)-(IV), corresponding to option D.\n\nNTA answer: D"
+    },
+    "nta-603421252": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe dimension of charge $q$ is $[IT]$, electric current $I$ is $[I]$, and permeability of vacuum $\\mu_0$ is $[MLT^{-2}I^{-2}]$. Momentum has the dimension $[MLT^{-1}]$. Testing option D: $[q \\mu_0 I] = [IT] \\cdot [MLT^{-2}I^{-2}] \\cdot [I] = [MLT^{-1}]$, which matches the dimension of momentum exactly.\n\nNTA answer: D"
+    },
+    "nta-603421253": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe radius of the ring is $R = \\frac{r}{2}$. The moment of inertia of a ring about a diameter is $I_{\\text{dia}} = \\frac{1}{2}MR^2$. By the parallel axis theorem, the moment of inertia about a tangential axis in its plane is $I = I_{\\text{dia}} + MR^2 = \\frac{3}{2}MR^2$. Substituting $R = \\frac{r}{2}$, we get $I = \\frac{3}{2}M\\left(\\frac{r}{2}\\right)^2 = \\frac{3}{8}Mr^2$.\n\nNTA answer: C"
+    },
+    "nta-603421254": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor horizontal equilibrium, $T_1 \\cos(60^{\\circ}) = T_2 \\cos(30^{\\circ}) \\implies \\frac{1}{2}T_1 = \\frac{\\sqrt{3}}{2}T_2 \\implies T_1 = \\sqrt{3}T_2$. For vertical equilibrium, $T_1 \\sin(60^{\\circ}) + T_2 \\sin(30^{\\circ}) = mg = 10$. Substituting $T_1 = \\sqrt{3}T_2$ yields $(\\sqrt{3}T_2)\\left(\\frac{\\sqrt{3}}{2}\\right) + T_2\\left(\\frac{1}{2}\\right) = 10 \\implies 2T_2 = 10 \\implies T_2 = 5\\text{ N}$, and $T_1 = 5\\sqrt{3}\\text{ N}$.\n\nNTA answer: B"
+    },
+    "nta-603421255": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe path traversed is $A \\rightarrow B \\rightarrow A \\rightarrow B$. The path from $A$ to $B$ is a semi-circular arc of length $\\pi r$. The sportsman traverses this path three times: $A \\rightarrow B$ (length $\\pi r$), $B \\rightarrow A$ (length $\\pi r$), and $A \\rightarrow B$ (length $\\pi r$). Thus, the total distance travelled is $\\pi r + \\pi r + \\pi r = 3\\pi r$. The initial position is $A$ and the final position is $B$. The magnitude of displacement, which is the shortest distance between initial and final points, is the diameter $2r$.\n\nNTA answer: B"
+    },
+    "nta-603421256": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nLet the radius of each smaller drop be $r$ and the radius of the bigger drop be $R$. By conservation of volume, $\\frac{4}{3}\\pi R^3 = 2 \\times \\frac{4}{3}\\pi r^3$, which gives $R = 2^{1/3}r$. The initial surface area of the two drops is $A_i = 2 \\times 4\\pi r^2 = 8\\pi r^2$. The final surface area of the bigger drop is $A_f = 4\\pi R^2 = 4\\pi (2^{1/3}r)^2 = 4\\pi r^2 2^{2/3}$. The decrease in surface area is $\\Delta A = A_i - A_f = 4\\pi r^2 (2 - 2^{2/3})$. The surface energy released is $\\Delta U = T \\Delta A = 4\\pi r^2 T (2 - 2^{2/3})$.\n\nNTA answer: B"
+    },
+    "nta-603421257": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor an adiabatic process, heat exchange $Q = 0$. By the first law of thermodynamics, $\\Delta U = Q - W = -W$, meaning work done is equal in magnitude to the negative change in internal energy. Statement (B) correctly describes this energy relation. Also, the work done in an adiabatic process is given by $W = \\frac{nR(T_1 - T_2)}{\\gamma - 1}$, which is directly proportional to $(T_1 - T_2)$ or $(T_2 - T_1)$. Thus, statement (E) is also correct. Therefore, only statements (B) and (E) are correct.\n\nNTA answer: A"
+    },
+    "nta-603421258": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe magnetic force on the electron is $\\vec{F} = -e(\\vec{v} \\times \\vec{B})$. Since the magnetic force is always perpendicular to the velocity vector, it does no work and cannot change the speed of the electron. Thus, the magnitude of the velocity $v$ remains constant at $v_0$ for all time $t$. The magnitude of momentum $p = mv_0$ also remains constant. Since the de-Broglie wavelength depends solely on the magnitude of momentum through $\\lambda = \\frac{h}{p}$, the wavelength remains unchanged at $\\lambda = \\lambda_0$.\n\nNTA answer: A"
+    },
+    "nta-603421259": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe wave speed is $v = \\frac{d}{t} = \\frac{1.2\\text{ cm}}{0.3\\text{ s}} = 4\\text{ cm/s}$. The angular wave number is $k = \\frac{2\\pi}{\\lambda} = \\frac{2\\pi}{7.5\\text{ cm}} \\approx 0.837\\text{ rad/cm}$, and the angular frequency is $\\omega = v k = 4 \\times \\frac{2\\pi}{7.5} \\approx 3.351\\text{ rad/s}$. Since a crest is at $x=0, t=0$, the wave is represented by a cosine function $y = A \\cos(kx - \\omega t) = 2 \\cos(0.83x - 3.35t)\\text{ cm}$.\n\nNTA answer: D"
+    },
+    "nta-603421260": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe speed of light in vacuum is given by $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}$. Therefore, $\\frac{1}{\\mu_0 \\epsilon_0} = c^2$. The dimension of speed $c$ is $[L T^{-1}]$, so the dimension of $c^2$ is $[L T^{-1}]^2 = L^2/T^2$.\n\nNTA answer: D"
+    },
+    "nta-603421261": {
+      "solution": "Using $1/f=1/v+1/u$ with $u=-18$ cm, the convex mirror has $f=6$ cm and $v=4.5$ cm. Its magnification magnitude is $|v/u|=1/4$. The concave mirror has $f=-6$ cm and $v=-9$ cm, giving magnitude $1/2$. The ratio of image sizes is $(1/4)/(1/2)=1/2$ (B).\n\nNTA answer: B"
+    },
+    "nta-603421262": {
+      "solution": "The magnitude of the power of a thin biconvex lens in air is $(n-1)(1/R_1+1/|R_2|)$. For equal radii of magnitude $1/6$ cm, the sum of reciprocal magnitudes is $12\\text{ cm}^{-1}$. The pair $1/5$ cm and $1/7$ cm gives $5+7=12$, so the power is unchanged (C).\n\nNTA answer: C"
+    },
+    "nta-603421263": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe nuclear fusion reaction is $_1^2\\text{H} + _1^2\\text{H} \\rightarrow _2^4\\text{He}$. Total binding energy of the two deuterons (reactants) is $2 \\times (2 \\times 1.1\\text{ MeV}) = 4.4\\text{ MeV}$. Total binding energy of the helium nucleus (product) is $4 \\times 7.0\\text{ MeV} = 28.0\\text{ MeV}$. The energy released is $\\Delta E = 28.0\\text{ MeV} - 4.4\\text{ MeV} = 23.6\\text{ MeV}$.\n\nNTA answer: C"
+    },
+    "nta-603421264": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nWith inputs 1 and 1, the first NAND gate gives an output of $\\overline{1 \\cdot 1} = 0$. The two NOT gates invert the inputs to 0 and 0, which pass into an OR gate giving an output of $0 + 0 = 0$. Output P comes from an AND gate with inputs 0 and 0, yielding $P = 0$. Output Q comes from a NOR gate whose inputs are 0 and the inverted NAND output (which is 1), resulting in $Q = \\overline{0 + 1} = 0$. Thus $P=0, Q=0$.\n\nNTA answer: A"
+    },
+    "nta-603421265": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe radius of the $n$-th Bohr orbit for a hydrogen-like ion with atomic number $Z$ is given by $r_n = a_0 \\frac{n^2}{Z}$. For the ground state ($n = 1$) of $\\text{Li}^{++}$ ($Z = 3$), we have $r_1 = a_0 \\frac{1^2}{3} = \\frac{1}{3}a_0$. Comparing this with $\\frac{1}{X}a_0$, we get $X = 3$, which corresponds to option C.\n\nNTA answer: C"
+    },
+    "nta-603421266": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nIn a polar dielectric, individual molecules possess permanent dipole moments, but in the absence of an external electric field, thermal agitation causes these dipoles to be randomly oriented. Thus, the net dipole moment is zero, making Assertion (A) incorrect. Reason (R) correctly describes the random orientation of dipoles in the absence of an external field.\n\nNTA answer: D"
+    },
+    "nta-603421267": {
+      "solution": "The field between the plates is uniform, with magnitude $E=V/(10\\text{ cm})$. From the right triangle, the horizontal separation is $CB=\\sqrt{5^2-3^2}=4$ cm. The potential difference in magnitude is $E(4\\text{ cm})=2V/5$ (B).\n\nNTA answer: B"
+    },
+    "nta-603421268": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe magnetic energy density in a medium of permeability $\\mu$ is $u = \\frac{B^2}{2\\mu}$. Given $\\mu_r = 2$, the permeability of the medium is $\\mu = 2\\mu_0$. Thus, $u = \\frac{B^2}{2(2\\mu_0)} = \\frac{B^2}{4\\mu_0}$. The total magnetic energy stored in a solenoid of volume $V = Al$ is $U = uV = \\frac{B^2Al}{4\\mu_0}$.\n\nNTA answer: C"
+    },
+    "nta-603421269": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe electric field due to a uniformly charged ring of radius $R$ at a distance $z$ along its axis is maximum at $z = \\frac{R}{\\sqrt{2}}$. Given the radius is $R = a\\sqrt{2}$, substituting this value gives $z = \\frac{a\\sqrt{2}}{\\sqrt{2}} = a$.\n\nNTA answer: C"
+    },
+    "nta-603421270": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe voltage sensitivity of a moving coil galvanometer is given by $S_v = \\frac{N A B}{k R}$. Since the torsional constant $k$ is the same, the ratio of voltage sensitivities of $M_1$ and $M_2$ is $\\frac{S_{v1}}{S_{v2}} = \\frac{N_1 A_1 B_1 R_2}{N_2 A_2 B_2 R_1} = \\frac{15 \\times (3.6 \\times 10^{-3}) \\times 0.25 \\times 7}{21 \\times (1.8 \\times 10^{-3}) \\times 0.50 \\times 5} = \\frac{94.5 \\times 10^{-3}}{94.5 \\times 10^{-3}} = 1:1$.\n\nNTA answer: A"
+    },
+    "nta-603421271": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe torque acting on the wheel is $\\tau = F \\cdot r = 10 \\text{ N} \\times 0.2 \\text{ m} = 2 \\text{ Nm}$. Using the relation $\\tau = I \\alpha$, the moment of inertia is $I = \\frac{\\tau}{\\alpha} = \\frac{2 \\text{ Nm}}{2 \\text{ rad/s}^2} = 1 \\text{ kg m}^2$.\n\nNTA answer: 1"
+    },
+    "nta-603421272": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe kinetic energy of a satellite in orbit is given by $K = \\frac{G M m}{2(R + h)}$. Substituting $G = 6.67 \\times 10^{-11} \\text{ Nm}^2\\text{kg}^{-2}$, $M = 6 \\times 10^{24} \\text{ kg}$, $m = 1000 \\text{ kg}$, $R = 6.4 \\times 10^6 \\text{ m}$, and $h = 270 \\text{ km} = 0.27 \\times 10^6 \\text{ m}$, we get $r = 6.67 \\times 10^6 \\text{ m}$. Thus, $K = \\frac{6.67 \\times 10^{-11} \\times 6 \\times 10^{24} \\times 1000}{2 \\times 6.67 \\times 10^6} = 3.0 \\times 10^{10} \\text{ J}$.\n\nNTA answer: 3"
+    },
+    "nta-603421273": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nBy Hooke's law, extension is proportional to tension, so $\\frac{\\Delta L_1}{\\Delta L_2} = \\frac{T_1}{T_2}$. Let the original length be $L_0$. Then $\\frac{1.4 - L_0}{1.56 - L_0} = \\frac{5}{7}$, which gives $7(1.4 - L_0) = 5(1.56 - L_0) \\implies 9.8 - 7L_0 = 7.8 - 5L_0 \\implies 2L_0 = 2.0 \\implies L_0 = 1.0 \\text{ m}$.\n\nNTA answer: 1"
+    },
+    "nta-603421274": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor a prism of angle $A = 60^{\\circ}$ at minimum deviation, the refractive index is given by $\\mu = \\frac{\\sin i}{\\sin(A/2)}$. Substituting $\\mu = \\sqrt{2}$ and $A = 60^{\\circ}$, we get $\\sqrt{2} = \\frac{\\sin i}{\\sin 30^{\\circ}}$, which gives $\\sin i = \\frac{\\sqrt{2}}{2} = \\frac{1}{\\sqrt{2}}$, leading to $i = 45^{\\circ}$.\n\nNTA answer: 45"
+    },
+    "nta-603421275": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe volume of the room is $V = 4 \\times 4 \\times 3 = 48\\text{ m}^3$. Taking atmospheric pressure $P = 10^5\\text{ N/m}^2$, and considering air as a diatomic gas with degrees of freedom $f = 5$, the internal energy is $U = \\frac{f}{2}PV = \\frac{5}{2}(10^5)(48) = 1.2 \\times 10^7\\text{ J} = 12 \\times 10^6\\text{ J}$. Thus, the required value is 12.\n\nNTA answer: 12"
+    },
+    "nta-603421276": {
+      "solution": "Molarity is moles of solute divided by solution volume. Water contracts on warming from $1^\\circ$C to about $4^\\circ$C and expands above $4^\\circ$C. With the solute amount fixed, molarity first increases and then decreases. The curve with a maximum near $4^\\circ$C is A.\n\nNTA answer: A"
+    },
+    "nta-603421277": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nStatement (A) is correct because the azimuthal quantum number $l$ determines the shape of the orbital. Statement (B) is correct because the boundary surface diagram represents the $2p_x$ orbital with lobes along the $x$-axis. Statement (C) is incorrect because the $+$ and $-$ signs denote the phase of the wave function, not electrical charge. Statement (D) is incorrect because the nodal plane of the $2p_x$ orbital is the $yz$ plane where $\\psi_{2p_x} = 0$, not the $xy$ plane. Therefore, only statements (A) and (B) are true.\n\nNTA answer: A"
+    },
+    "nta-603421278": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor an isothermal expansion and compression of an ideal gas: the reversible work for expansion and compression have the same magnitude, $|w_{rev}|$, so $a = c$. A single-stage irreversible compression requires greater work than reversible compression, so $d > c$. A single-stage irreversible expansion yields less work than reversible expansion, so $a > b$. Combining these gives the order of magnitudes: $d > c = a > b$.\n\nNTA answer: A"
+    },
+    "nta-603421279": {
+      "solution": "For $N_2(g)+3H_2(g)\\to2NH_3(g)$, $\\Delta H^\\circ<0$ and $\\Delta S^\\circ<0$. Since $-\\Delta G^\\circ/T=-\\Delta H^\\circ/T+\\Delta S^\\circ$, the positive term $-\\Delta H^\\circ/T$ decreases as temperature rises and the free-energy expression crosses zero as the entropy term dominates. Graph B shows these signs and trends.\n\nNTA answer: B"
+    },
+    "nta-603421280": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor the dissociation reaction $A(g) \\rightleftharpoons B(g) + C(g)$, the equilibrium constant in terms of pressure is given by $K_p = \\frac{\\alpha^2 p}{1 - \\alpha^2}$, which rearranges to $\\alpha = \\sqrt{\\frac{K_p}{K_p + p}}$. From this relation, as the total pressure $p$ increases, the degree of dissociation $\\alpha$ decreases.\n\nNTA answer: A"
+    },
+    "nta-603421281": {
+      "solution": "The first step is endothermic, so B lies above A in energy. The next two steps are exothermic, so $E_B>E_C>E_D$. Net heat evolution requires $E_D<E_A$. The slow first step has the largest activation barrier from its preceding minimum. Graph A has these features.\n\nNTA answer: A"
+    },
+    "nta-603421282": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nWe evaluate the given molecules against the criteria: (a) $sp^3d$ hybridization, (b) different bond lengths, and (c) presence of a lone pair on the central atom. For $SF_4$, sulfur has steric number 5 ($4$ bond pairs $+ 1$ lone pair), giving $sp^3d$ hybridization and a seesaw shape with different axial and equatorial bond lengths, and $1$ lone pair on the central sulfur atom. Thus, $SF_4$ satisfies all criteria.\n\nNTA answer: C"
+    },
+    "nta-603421283": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\n1. Identify the given elements from their valence shell electronic configurations: (A) $1s^2 2s^2 2p^3$ corresponds to Nitrogen ($N$), (B) $1s^2 2s^2 2p^4$ corresponds to Oxygen ($O$), (C) $1s^2 2s^2 2p^5$ corresponds to Fluorine ($F$), and (D) $1s^2 2s^2 2p^2$ corresponds to Carbon ($C$). 2. All four elements are in the second period of the periodic table. Across a period from left to right, electronegativity increases. 3. The atomic numbers and order from left to right are $C < N < O < F$, which means $D < A < B < C$. 4. Therefore, the correct option is D.\n\nNTA answer: D"
+    },
+    "nta-603421284": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\n1. Tellurium is a member of group 16 (chalcogens). 2. Its dioxide $\\text{TeO}_2$ acts as an oxidising agent as it can be easily reduced. 3. Its hydride is $\\text{TeH}_2$, which dissolves in water to form an acidic solution. 4. Thus, the nature of $\\text{TeO}_2$ and $\\text{TeH}_2$ are oxidising and acidic respectively, matching option B.\n\nNTA answer: B"
+    },
+    "nta-603421285": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\n1. Calculate the Crystal Field Stabilization Energy (CFSE) for each complex. 2. For $[\\text{Co(en)}_3]^{3+}$, Co is in the $+3$ oxidation state ($d^6$). Since 'en' is a strong-field ligand, it forms a low-spin complex with configuration $t_{2g}^6 e_g^0$, providing a very high CFSE. 3. Thus, among the given complexes, $[\\text{Co(en)}_3]^{3+}$ has the highest CFSE and has the $t_{2g}^6 e_g^0$ d-orbital electronic configuration, which corresponds to option D.\n\nNTA answer: D"
+    },
+    "nta-603421286": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\n1. In $[\\text{MnCl}_6]^{3-}$, manganese is in the $+3$ oxidation state ($3d^4$ configuration). 2. Since $\\text{Cl}^-$ is a weak field ligand, pairing of electrons does not occur. 3. The coordination number is 6, and it uses outer $4d$ orbitals for hybridization, resulting in $sp^3d^2$ hybridization. 4. The distribution of electrons is $t_{2g}^3 e_g^1$, leading to 4 unpaired electrons, making it paramagnetic. Thus, option C is correct.\n\nNTA answer: C"
+    },
+    "nta-603421287": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe addition of sodium nitroprusside ($\\text{Na}_2[\\text{Fe}(\\text{CN})_5\\text{NO}]$) to a sodium carbonate extract containing sulphide ions ($\\text{S}^{2-}$) forms a purple or violet-coloured complex, sodium thionitroprusside ($\\text{Na}_4[\\text{Fe}(\\text{CN})_5\\text{NOS}]$). This is a characteristic confirmatory test for sulphide ions.\n\nNTA answer: C"
+    },
+    "nta-603421288": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nMatching the purification techniques to the appropriate mixture: (A) Simple distillation is used for liquids with a large boiling point difference, such as Chloroform and Aniline (III). (B) Fractional distillation is used for fractions with close boiling points, such as Diesel and Petrol (I). (C) Distillation under reduced pressure is used for liquids that decompose below their boiling points, such as Glycerol from spent-lye (IV). (D) Steam distillation is used for steam-volatile, water-immiscible liquids, such as Aniline and Water (II). Thus, the correct matching is (A)-(III), (B)-(I), (C)-(IV), (D)-(II).\n\nNTA answer: B"
+    },
+    "nta-603421289": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe pressure of dry nitrogen gas is $P_1 = 715\\text{ mm Hg} - 15\\text{ mm Hg} = 700\\text{ mm Hg}$. Using the Dumas method formula for percentage of nitrogen: $\\text{\\% } \\text{N}_2 = \\frac{28}{22400} \\times \\frac{P_1 V_1}{760 T_1} \\times \\frac{273}{w} \\times 100 = \\frac{28 \\times 700 \\times 60 \\times 273 \\times 100}{22400 \\times 760 \\times 300 \\times 0.5} \\approx 12.57\\%$.\n\nNTA answer: B"
+    },
+    "nta-603421290": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe structure of 3,3-dimethylhex-1-en-4-yne is $\\text{CH}_2=\\text{CH}-\\text{C}(\\text{CH}_3)_2-\\text{C}\\equiv\\text{C}-\\text{CH}_3$. Carbon-1 and Carbon-2 are involved in a double bond and are $sp^2$ hybridised (total 2). Carbon-4 and Carbon-5 are involved in a triple bond and are $sp$ hybridised (total 2). Carbon-3, the two methyl carbon atoms attached to C-3, and Carbon-6 are bonded exclusively through single bonds and are $sp^3$ hybridised (total 4). Thus, the count of $sp^3$, $sp^2$, and $sp$ carbons is 4, 2, and 2 respectively.\n\nNTA answer: C"
+    },
+    "nta-603421291": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nStatement I is correct because neopentane (2,2-dimethylpropane) has a symmetrical structure with all twelve hydrogen atoms chemically equivalent, yielding only one monosubstituted product upon halogenation. Statement II is also correct because neopentane's spherical symmetry allows for more efficient crystal packing than n-pentane, resulting in a significantly higher melting point.\n\nNTA answer: A"
+    },
+    "nta-603421292": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nReaction (A) is the coupling of two aryl halides with sodium in dry ether, known as the Fittig reaction ((A)-(III)). Reaction (B) converts a diazonium salt to an aryl chloride using $\\text{Cu/HCl}$, which is the Gatterman reaction ((B)-(IV)). Reaction (C) is the halogen exchange of ethyl bromide with $\\text{NaI}$ in dry acetone, known as the Finkelstein reaction ((C)-(II)). Reaction (D) involves treating a tertiary alcohol with $\\text{HCl}$ and $\\text{ZnCl}_2$, known as the Lucas reaction ((D)-(I)). Thus, the correct matching is (A)-(III), (B)-(IV), (C)-(II), (D)-(I), corresponding to option B.\n\nNTA answer: B"
+    },
+    "nta-603421293": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nReaction (A) hydrolyzes $R-CN$ under mild conditions to form an amide. Reaction (B) reacts a Grignard reagent with $\\text{CO}_2$ followed by acid hydrolysis to yield a carboxylic acid ($R-COOH$). Reaction (C) performs Stephen reduction on $R-CN$ to give an aldehyde. Reaction (D) oxidizes a primary alcohol with PCC to an aldehyde. Reaction (E) performs Rosenmund reduction on an acyl chloride to give benzaldehyde, which is then oxidized by $\\text{Br}_2$ water to benzoic acid (a carboxylic acid). Therefore, reactions (B) and (E) yield carboxylic acids as major products.\n\nNTA answer: C"
+    },
+    "nta-603421294": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nSulphanilic acid undergoes diazotization and couples with 1-naphthylamine to form an azo dye with the molecular formula $\\text{C}_{16}\\text{H}_{13}\\text{N}_3\\text{O}_3\\text{S}$. The molar mass is calculated as: $(16 \\times 12) + (13 \\times 1) + (3 \\times 14) + (3 \\times 16) + (1 \\times 32) = 327 \\text{ g mol}^{-1}$. Therefore, the mass of $0.1 \\text{ mole}$ of the product is $0.1 \\times 327 = 32.7 \\text{ g}$, which is approximately $33 \\text{ g}$.\n\nNTA answer: B"
+    },
+    "nta-603421295": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nA tetrapeptide is formed by four different amino acids (Gly, Ala, Val, Leu) in equimolar proportions, with each amino acid used once. The number of possible sequences is the number of ways to arrange 4 distinct items, which is $4! = 4 \\times 3 \\times 2 \\times 1 = 24$.\n\nNTA answer: C"
+    },
+    "nta-603421296": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFrom the given graph, the reaction follows first-order kinetics. At $t = 5\\text{ s}$, $[A] = 40\\text{ g L}^{-1}$, and at $t = 15\\text{ s}$, $[A] = 20\\text{ g L}^{-1}$. Thus, the half-life $t_{1/2} = 15 - 5 = 10\\text{ s}$. The rate constant is $k = \\frac{\\ln 2}{t_{1/2}} = \\frac{0.3010}{10} = 0.0301\\text{ s}^{-1}$. The time required for $[A]$ to reduce from $50\\text{ g L}^{-1}$ to $2.5\\text{ g L}^{-1}$ is given by $t = \\frac{2.303}{k} \\log\\left(\\frac{[A]_0}{[A]}\\right) = \\frac{2.303}{0.0301} \\log\\left(\\frac{50}{2.5}\\right) \\approx 43\\text{ s}$.\n\nNTA answer: 43"
+    },
+    "nta-603421297": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe concentration of NaOH is $C = \\frac{0.2\\text{ g}}{100\\text{ mL}} = 2\\text{ g L}^{-1} = \\frac{2}{40}\\text{ mol L}^{-1} = 0.05\\text{ mol L}^{-1} = 50\\text{ mol m}^{-3}$. The resistivity $\\rho = 870.0\\text{ m}\\Omega\\text{ m} = 0.87\\text{ }\\Omega\\text{ m}$, so the conductivity is $\\kappa = \\frac{1}{0.87}\\text{ S m}^{-1}$. Molar conductivity $\\Lambda_m = \\frac{\\kappa}{C} = \\frac{1 / 0.87}{50}\\text{ S m}^2\\text{ mol}^{-1} \\approx 0.02299\\text{ S m}^2\\text{ mol}^{-1} = 22.99\\text{ mS m}^2\\text{ mol}^{-1} = 22.99 \\times 10^2\\text{ mS dm}^2\\text{ mol}^{-1}$, which rounds to $23 \\times 10^2\\text{ mS dm}^2\\text{ mol}^{-1}$.\n\nNTA answer: 23"
+    },
+    "nta-603421298": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nLet the molar masses of $AB$ and $AB_2$ be $M_1$ and $M_2$. Using the elevation in boiling point formula $\\Delta T_b = \\frac{K_b \\times w_2 \\times 1000}{M \\times w_1}$, we have $2.7 = \\frac{0.5 \\times 1 \\times 1000}{M_1 \\times 15}$ giving $M_1 = 12.345\\text{ g mol}^{-1}$, and $1.5 = \\frac{0.5 \\times 1 \\times 1000}{M_2 \\times 15}$ giving $M_2 = 22.22\\text{ g mol}^{-1}$. Since $M_1 = M_A + M_B = 12.345$ and $M_2 = M_A + 2M_B = 22.22$, solving these gives $M_B = 9.875$ and $M_A = 2.47\\text{ g mol}^{-1} = 24.7 \\times 10^{-1}\\text{ g mol}^{-1}$. Rounding to the nearest integer gives $25$.\n\nNTA answer: 25"
+    },
+    "nta-603421299": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\n1. Determine $n$, the number of diamagnetic complexes among the given species: (i) $\\text{K}_2[\\text{NiCl}_4]$: $\\text{Ni}^{2+}$ ($3d^8$), tetrahedral with weak field ligand, paramagnetic. (ii) $[\\text{Zn}(\\text{H}_2\\text{O})_6]\\text{Cl}_2$: $\\text{Zn}^{2+}$ ($3d^{10}$), fully filled $d$-orbitals, diamagnetic. (iii) $\\text{K}_3[\\text{Mn}(\\text{CN})_6]$: $\\text{Mn}^{3+}$ ($3d^4$), strong field ligand $\\text{CN}^-$, low-spin $t_{2g}^4 e_g^0$, paramagnetic with 2 unpaired electrons. (iv) $[\\text{Cu}(\\text{PPh}_3)_3\\text{I}]$: $\\text{Cu}^+$ ($3d^{10}$), fully filled $d$-orbitals, diamagnetic. Thus, the number of diamagnetic complexes is $n = 2$. 2. Among $\\text{Ni}$, $\\text{Zn}$, $\\text{Mn}$, and $\\text{Cu}$, $\\text{Zn}$ has the least enthalpy of atomisation because of completely filled $3d^{10}4s^2$ orbitals with no unpaired electrons for metallic bonding. 3. The ion formed is $\\text{Zn}^{2+}$ ($n = 2$). 4. The spin-only magnetic moment of $\\text{Zn}^{2+}$ ($3d^{10}$) is $\\mu = \\sqrt{0(0+2)} = 0\\text{ BM}$.\n\nNTA answer: 0"
+    },
+    "nta-603421300": {
+      "solution": "AI-assisted solution review. Independent expert review is recommended.\n\n1. Molar mass of 2-bromopentane ($\\text{C}_5\\text{H}_{11}\\text{Br}$) = $5 \\times 12 + 11 \\times 1 + 80 = 151\\text{ g mol}^{-1}$. 2. Given mass of 2-bromopentane is $151\\text{ g}$, which corresponds to $1\\text{ mole}$. 3. Reaction with alcoholic KOH gives pent-2-ene (major product P) with an $80\\%$ yield, yielding $0.8\\text{ moles}$ of P. 4. Reaction of pent-2-ene with $\\text{Br}_2$ gives 2,3-dibromopentane (product Q) with a $100\\%$ yield, so moles of Q obtained = $0.8\\text{ moles}$. 5. Molar mass of Q ($\\text{C}_5\\text{H}_{10}\\text{Br}_2$) = $5 \\times 12 + 10 \\times 1 + 2 \\times 80 = 230\\text{ g mol}^{-1}$. 6. Mass of Q obtained = $0.8\\text{ mol} \\times 230\\text{ g mol}^{-1} = 184\\text{ g}$.\n\nNTA answer: 184"
+    }
+  }
+}

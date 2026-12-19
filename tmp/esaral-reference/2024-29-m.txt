@@ -1,0 +1,996 @@
+
+---PAGE 1---
+1 MATHEMATICS 
+SECTION - A 
+Multiple Choice Questions:   This section contains 20
+multiple choice questions. Each question has 4 choices
+(1), (2), (3) and (4), out of which   ONLY ONE   is correct. 
+Choose the correct answer : 
+1.   Let a die rolled till 2 is obtained. The probability that
+2 obtained on even numbered toss is equal to 
+(1)   5
+11   (2)   5
+6 
+(3)   1
+11   (4)   6
+11 
+Answer (1) 
+Sol.   P (2 obtained on even numbered toss) =   k (let) 
+1
+(2)   6 
+P   = 
+5
+(2)   6 
+P   = 
+3   5
+5   1   5   1   5   1   ...
+6   6   6   6   6   6 
+k            
+=   ×   +   ×   +   ×   +          
+          
+2
+5   1
+6   6
+5
+1   6 
+×
+=
+   
+−     
+    
+5
+11 
+= 
+2. 
+2
+3
+–
+2   1/3
+2
+2
+cos
+lim
+–  2 
+π    
+   
+   
+π
+→   π    
+   
+   
+∫ x
+x
+t   dt
+x 
+(1) 
+2
+3
+4 
+π   (2)   3
+4 
+π 
+(3) 
+2
+3
+8 
+π   (4)   3
+8 
+π 
+Answer (3) 
+Sol. 
+(   ) 
+3
+3
+2   1/3
+–
+2
+2 0
+cos
+lim 
+π    
+   
+   
+π    
+   
+   
+→
+∫   h
+h
+t   dt
+h 
+= 
+2
+0
+0   3   –   cos   –
+2   2
+lim   2 →
+π   π          
++            
+          
+h
+h   h
+h 
+= 
+2
+0
+3   –   sin
+2
+lim   2 →
+π    
+   
+    
+h
+h   h
+h 
+= 
+2
+3
+8 
+π 
+3.   Consider the equation   3
+4   2   3   2   1   0 x   x −   −   =   . 
+Statement 1:   Solution of this equation is   cos  12 
+π   . 
+Statement   2:   This   equation   has   only   one   real
+solution. 
+(1) Both statement 1 and statement 2 are true 
+(2) Statement 1 is true but statement 2 is false 
+(3) Statement 1 is false but statement 2 is true 
+(4) Both statement 1 and statement 2 are false 
+Answer (2) 
+Sol.   12 x   =   π 
+3   4 
+x   π
+⇒   = 
+1
+cos 3   2 
+x   = 
+3   1
+4 cos   3 cos   2 
+x   x ⇒   −   = 
+3
+4   2 cos   3   2 cos   1   0 x   x ⇒   −   −   = 
+12 
+x   π
+=   is the solution of above equation. 
+∴   Statement 1 is true 
+(   )   3
+4   2   3   2   1 f   x   x   x =   −   − 
+(   )   2
+12   2   3   2   0 f   x   x ′   =   −   = 
+1
+2 
+x ⇒   = ± 
+1   1   3   1   2   1   0
+2   2   2 
+f      
+−   = −   +   −   =   −   >    
+    
+f (0) = –1 < 0 
+∴   one root lies in   1  ,0
+2 
+   
+−    
+      , one root is   cos  12 
+π   which
+is positive. As the coefficients are real, therefore all
+the roots must be real. 
+∴   Statement 2 is false. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 and   A   = 
+1   0   0
+0
+0 
+    
+    α   β     
+    β   α     
+then   α   is (if   α ,   β   ∈   I) 
+(1) 5   (2) 3 
+(3) 9   (4) 17 
+Answer (1) 
+Sol.   |2 A | = 2   7 
+8| A | = 2 7 
+| A | = 2 4 
+Now | A | =   α 2   –   β 2   = 2 4 
+α 2   = 16 +   β 2 
+α 2   –   β 2   = 16 
+( α   –   β ) ( α   +   β ) = 16 
+⇒   α   +   β   = 8 and 
+α   –   β   = 2 
+⇒   α   = 5, and   β   = 3 
+5.   In a 64 terms GP if sum of total terms is seven times
+sum of odd terms, then common ratio is 
+(1) 3   (2) 4 
+(3) 5   (4) 6 
+Answer (4) 
+Sol.   a ,   ar ,   ar 2 ,…… ar 63 
+a   +   ar   +   ar 2 +…..+ ar 63   = 7 [ a   +   ar 2   +   ar 4 + …..+ ar 62 ] 
+64   64
+2
+(1–   )   (1–   )
+7
+(1–   )   (1–   ) 
+a   r   a   r 
+r   r 
+= 
+1 + r = 7 
+r   = 6 
+6.   If   2   2
+sin2   sin
+1   cos   1   cos 
+dy   x   x 
+y 
+dx   x   x 
+    
+−   =     
++   +       and   y (0) = 0 then 
+2 
+y   π     
+    
+      is 
+(1) –1   (2) 1 
+(3) 0   (4) 2 
+Answer (2) 
+Sol.   2   2
+sin2   sin
+1   cos   1   cos 
+dy   x   x 
+y 
+dx   x   x 
+    
+−   =     
++   +     
+2
+sin 2
+1 cos
+IF   −   + ∫ 
+= 
+x   dx 
+x 
+e 
+2
+In(1   cos   )   2
+(1   cos   ) + 
+=   =   + x 
+e   x 
+So,   y (1 + cos   2 x )   2
+2
+sin   (1   cos   )
+(1   cos   ) 
+x   x   dx 
+x 
+=   ⋅   + 
++ ∫ 
+y (1 + cos   2 x ) = – cos x   +   c 
+   y (0) = 0 
+0 = – 1 +   c 
+⇒   c   = 1 
+2
+1   cos
+1   cos 
+x 
+y   x 
+− 
+=   + 
+Now,   1
+2 
+y   π       =     
+    
+7.   4cos θ   + 5sin θ   = 1 
+Then find tan θ , where   –   ,
+2   2 
+π   π     
+θ ∈       
+      . 
+(1)   10 –   10
+6   (2)   10 –   10
+12 
+(3)   10 – 10
+6   (4)   10 – 10
+12 
+Answer (4) 
+Sol.   16 cos   2 θ   + 25sin 2 θ   + 40sin θ   cos θ   = 1 
+16 + 9sin 2 θ   + 20sin2 θ   = 1 
+1   cos 2
+16   9   20 sin2   1
+2 
+−   θ     
++   +   θ =     
+    
+–9   –39
+cos 2   20 sin2
+2   2 
+θ +   θ   = 
+–9cos2 θ   + 40sin2 θ   = –39 
+2
+2   2
+1   tan   2 tan
+–9   40   –39
+1   tan   1   tan 
+          −   θ   θ 
++   =               +   θ   +   θ         
+48tan 2 θ   + 80tan θ   + 30 = 0 
+24tan 2 θ   + 40tan θ   + 15 = 0 
+2
+–40   (40)   – 15   24   4
+tan   2   24 
+±   ×   × 
+θ =   × 
+–40   160
+tan   2   24 
+± 
+θ =   × 
+=   –10   10
+12 
+± 
+⇒   10 – 10
+tan   12 
+θ =   ,   –   10 – 10
+tan   12 
+θ = 
+So   10   10
+tan   12 
+− 
+θ =   −   will   be   rejected   as 
+,
+2   2 
+π   π     
+θ ∈   −     
+    
+Option (4) is correct. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 8.   In an increasing arithmetic progression   a 1 ,   a 2 , …. a n 
+if   a 6   = 2 and product of   a 1   ,   a 5   and   a 4   is greatest,
+then the value of   d   is equal to 
+(1) 1.6   (2) 1.8 
+(3) 0.6   (4) 2.0 
+Answer (1) 
+Sol.   First term =   a 
+Common difference =   d 
+Given:   a   + 5 d   = 2   … (1) 
+Product ( P ) = ( a 1 a 5 a 4 ) =   a ( a   + 4 d ) ( a   + 3 d ) 
+Using (1) 
+P   = (2 – 5 d ) (2 –   d ) (2 – 2 d ) 
+⇒   (   )   (   )   (   )   (   )   (   )   (   ) 
+(   )   (   )   (   ) 
+2   5   2   2   2   5   2   2   1
+5   2   2   2 
+=   −   −   −   +   −   −   − 
++ −   −   − 
+dP   d   d   d   d 
+dd 
+d   d 
+= – 2 [( d   – 2) (5 d   – 2) + ( d   – 1)(5 d   – 2) + 5( d   – 1)( d 
+– 2)] 
+= – 2 [5 d 2   + 4 – 12 d   + 5 d 2   + 2 – 7 d   + 5 d 2   + 10 – 15 
+d ] 
+= – 2 [15 d 2   – 34 d   + 16] 
+8   2
+or
+5   3 
+d ⇒   = 
+at   8
+5 
+    
+    
+      , product attains maxima 
+1.6 d ⇒   = 
+9.   If relation   R   : ( a ,   b )   R ( c ,   d ) is only if   ad – bc   is
+divisible by 5 ( a, b, c, d   ∈   Z ) then   R   is 
+(1) Reflexive 
+(2) Symmetric, Reflexive but not Transitive 
+(3) Reflexive, Transitive but not symmetric 
+(4) Equivalence relation 
+Answer (2) 
+Sol.   Reflexive : for ( a ,   b )   R   ( a ,   b ) 
+⇒   ab   –   ab   = 0 is divisible by 5. 
+So ( a ,   b )   R ( a ,   b )   ∀   a ,   b   ∈   Z 
+∴   R   is reflexive 
+Symmetric : 
+For ( a ,   b )   R ( c ,   d ) 
+If   ad – bc   is divisible by 5. 
+Then   bc – ad   is also divisible by 5. 
+⇒   ( c ,   d )   R ( a ,   b )   ∀   a, b, c, d   ∈   Z 
+∴   R   is symmetric 
+Transitive : 
+If ( a, b )   R ( c, d )   ⇒   ad – bc   divisible by 5 
+and ( c, d )   R   ( e, f )   ⇒   cf – de   divisible by 5 
+ad – bc   = 5 k 1   k 1   and   k 2   are integers 
+cf – de   = 5 k 2 
+afd – bcf   = 5 k 1 f 
+bcf – bde   = 5 k 2 b 
+afd – bde   = 5( k 1 f   +   k 2 b ) 
+d ( af – be ) = 5 ( k 1 f   +   k 2 b ) 
+⇒   af – be   is not divisible by 5 for every   a, b, c, d,
+e, f   ∈   Z . 
+∴   R   is not transitive 
+For   e.g. , take   a   = 1,   b   = 2,   c   = 5,   d   = 5,   e   = 2,   f   = 2 
+10.   Let 
+2   2 ,   (–1, 0)
+(   )   1–   ,   [0,3)
+3 
++   ∈  
+ 
+=      ∈   
+x   x 
+f x   x   x 
+,   [0, 1)
+(   )   –   ,   (–3,0) 
+∈  
+=      ∈  
+x   x 
+g x   x   x 
+The range of   fog ( x ) is 
+(1) [0, 1]   (2) [–1, 1] 
+(3) (0, 1]   (4) (–1, 1) 
+Answer (3) 
+Sol. 
+2   2 ,   (–1, 0)
+(   )   1–   ,   [0, 3)
+3 
++   ∈  
+ 
+=      ∈   
+x   x 
+f x   x   x 
+,   [0, 1)
+(   )   (   )   |   |,   (–3, 1)
+–   ,   (–3, 0) 
+∈  
+=   ⇒   =   ∈    ∈  
+x   x 
+g x   g x   x   x 
+x   x 
+2   2 |   |,   |   |   (–1, 0)
+(   (   ))   |   |
+1–   ,   |   |   [0, 3)   (–3, 1)
+3 
++   ∈   ⇒   ∈   φ  
+ 
+=      ∈   ⇒   ∈   
+x   x   x 
+f   g x   x   x   x 
+1–   ,   [0, 1)
+3
+(   (   ))
+1   ,   (–3, 0)
+3 
+   ∈   
+=    
+   +   ∈ 
+  
+x   x 
+f   g x   x   x 
+Range of   fog ( x ) is [0, 1] 
+11.   If   2023 (sin   )
+2   2 2
+2
+cos   1   sin   (   )   2
+4 1   1   x x 
+x   x   x   dx 
+e 
+π 
+π 
+− 
+    +   π 
++   =   π +   α   −         + π   +     
+∫ 
+Then the value of ‘ α ’ is equal to
+(1) 1   (2) 2
+(3) 3   (4) 4 
+Answer (3) JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 2023 (sin   )
+2   2 2
+2
+cos   1   sin   (   )   2
+4 1   1   x x 
+x   x   x   dx 
+e 
+π 
+π 
+− 
+    +   π 
++   =   π +   α   −         + π   +     
+∫ 
+2023   2023
+2   2   2   2 2
+(sin   )   (sin   )
+0
+cos   1   sin   cos   1   sin
+1   1 1   1 
+x   x x   x 
+x   x   x   x   x   x   dx 
+e   e 
+π 
+−   − 
+              +   +     
++   +   +               
++ π   + π +   +                   
+∫ 
+(   )   2
+4 
+π 
+=   π +   α   − 
+(   ) 
+2 
+2   2 
+0 
+co s   1   si n   (   )   2 
+4 
+x   x   x   dx 
+π 
+π 
++   +   =   π +   α   − ∫ 
+2   2
+2   2
+0   0
+cos   (1   sin   )   (   )   2
+4 
+x   x dx   x   dx 
+π   π 
+π 
++   +   =   π +   α   − ∫   ∫   …(1) 
+Let 
+2
+2
+1
+0
+(1   sin   ) I   x   dx 
+π 
+=   + ∫ 
+2   2
+1
+0   0
+1   cos 2
+1   2 
+x 
+I   dx   dx 
+π   π 
+−     
+=   ⋅   +       
+    
+∫   ∫ 
+1
+1   0
+2   2   2 
+I   π   π     
+=   +   +     
+    
+1   2   4 
+I   π   π 
+=   + 
+1
+3
+4 
+I   π 
+= 
+Let 
+2
+2
+2
+0
+cos I   x   xd x 
+π 
+=   ∫ 
+2   2
+2   0
+(sin   )   2   cos I   x   x   x   xd x 
+π 
+    =   −     ∫   ∫ 
+2   2
+2   0
+(sin   )   2   sin I   x   x   x   x 
+π 
+    =   −     ∫ 
+(   )   2 2 
+2   0 
+si n   2   (   co s   )   co s I   x   x   x   x   x 
+π 
+    =   −   −   + 
+    ∫ 
+(   ) 2   2 
+2   0 
+si n   2   co s   si n I   x   x   x   x   x 
+π 
+    =   −   −   +     
+2
+2   2
+4 
+I       π 
+=   −     
+    
+∴   Put   I 1   and   I 2   in (1) 
+∴ 
+2   3
+2
+4   4 
+π   π 
+−   + 
+2   3   2
+4   4 
+π   π 
++   − 
+(   3)   2
+4 
+π   π +   − 
+∴   3 α = 
+12.   Area under the curve   x 2   +   y 2   = 169 and below the
+line 5 x   –   y   = 13 is 
+(1)   –1 169   65   169   12
+–   sin
+4   2   2   13 
+π   + 
+(2)   –1 169   65   169   12
+–   sin
+4   2   2   13 
+π   + 
+(3)   –1 169   65   169   13
+–   sin
+4   2   2   14 
++ 
+(4)   –1 169   65   169   13
+sin
+4   2   2   14 
+π   +   + 
+Answer (1) 
+Sol. 
+(   ) 
+13 2   2 
+12 
+(1 3 )   1 
+A r ea   –   25   5   169   – 
+2   2 
+    π       =   ×   ×   +   ⋅ 
+        
+∫   y   dy 
+13
+2   –1
+12
+169   125   169
+–   169 –   sin
+2   2   2   2   13 
+    π       
+    =   +   +     
+            
+y   y 
+y 
+–1 169   125   169   169   12
+–   –   – 6   5 –   sin
+2   2   2   2   2   13 
+π     
+=   π   ×   ×     
+    
+–1 169   65   169   12
+–   sin
+4   2   2   13 
+π 
+=   + 
+13.   If   (   )   (   )   (   )   (   ) 
+(   ) 
+1   2 
+3 
+2 
+2   2   ta n   ta n   2   3   1   , 
+7   3   1 
+x   x   x   x   x 
+f   x 
+x   x 
+−   − 
++   −   + 
+= 
+−   + 
+then 
+f ′ (0) is equal to 
+(1)   π   (2)   4 
+π 
+(3)   π   (4)   3/2
+2   ⋅ π 
+Answer (1) JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 Sol.   (   )   (   )   (   ) 
+(   ) 
+1   2 
+3 
+2 
+2   2   ta n   ta n   2   3   1 
+7   3   1 
+x   x   x   x   x 
+f   x 
+x   x 
+−   − 
++   −   + 
+= 
+−   + 
+(   )   (   )   (   )   (   )   3 
+1   2   2 
+2   2   .   ta n   .   ta n   2   3   1   .   7   3   1 x   x 
+f   x   x   x   x   x   x   − 
+−   − 
+=   +   −   +   −   + 
+(   )   (   )   (   )   (   )   (   ) (   ) 
+3 
+2   1   2   2 
+2   2   . s e c   .   t an   2   3   1   .   7   3   1   t an   . x   x 
+f   x   x   x   x   x   x   x   Q   x 
+− 
+−   − 
+′   =   +   −   +   −   +   + 
+(   ) 0   2 .1 .   .1 
+4 
+f   π 
+∴   ′   = 
+=   π 
+14. 
+2
+2   3
+(sin   cos   )sin
+sin   cos   tan   sin 
+x   x   x   dx 
+x   x   x   x 
+− 
++ 
+∫   is equal to 
+(1) 
+3   3
+ln | sin   cos   |
+3 
+x   x   c 
+−   + 
+(2) 
+3   3
+ln | sin   cos   |
+3 
++   + 
+x   x   c 
+(3) 
+3   3
+ln | sin   cos   |
+2 
+x   x   c 
+−   + 
+(4) 
+3   3
+ln | sin   cos   |
+4 
+x   x   c 
++   + 
+Answer (2) 
+Sol. 
+2
+3   3
+(sin   cos   )sin
+tan   (sin   cos   ) 
+x   x   x   dx 
+x   x   x 
+− 
++ 
+∫ 
+3   3
+(sin   cos   )sin   cos
+sin   cos 
+x   x   x   x dx 
+x   x 
+− 
++ 
+∫   , put sin 3 x + cos   3 x = t 
+(3 sin 2 x ·cos x   – 3cos   2 x sin x )   dx = dt 
+1 
+3 
+dt
+t 
+⇒   ∫ 
+ln
+3 
+t   c =   + 
+3   3
+ln | sin   cos   |
+3 
+x   x   c 
++ 
+=   + 
+15. 
+16. 
+17. 
+18. 
+19. 
+20. 
+SECTION - B 
+Numerical   Value   Type   Questions:   This   section
+contains 10 Numerical based questions. The answer to
+each question should be rounded-off to the nearest
+integer. 
+21. 
+11 11   11
+9 1   2   .....
+2   3   10 
++   +   +   = 
+C C   C   m 
+n 
+Then   m   +   n   is 
+Answer (2041) 
+Sol.   11   11   11   11   2   11   11
+0   1   2   11 (1   )   .... x   C   C x   C   x   C   x +   =   +   +   +   + 
+1   11   2   11   3
+11   11   1   2
+0
+0
+(1   )   ....
+2   3 
+C x   C   x 
+x   dx   C   x +   =   +   +   + ∫ 
+1 11   10   11   11   11   12
+9   10   11
+0
+10   11   12 
+C x   C   x   C   x    
++   +   +    
+ 
+1   11   11 11   11   11 12
+11   9   10 1   2   11
+0
+0
+(1   )   ....
+12   2   3   10   11   12 
+C   C C   C   C x   C 
+ +   =   +   +   +   +   +   +  
+ 
+11 11   11 12 
+10 1   2 2   1   1 
+1   1   .... 
+12   12   2   3   11 
+C C   C −   −   −   −   =   +   +   + 
+12
+2   2   24
+12 
+−   − 
+= 
+12
+2   26   4070   2035
+12   12   6 
+m 
+n 
+− 
+=   =   =   = 
+m   +   n   = 2035 + 6 = 2041 
+22.   Rank of the word ‘GTWENTY’ in dictionary is 
+Answer (553) 
+Sol.   Start with 
+(1)   6!
+:   360
+2!   = E 
+(2)   5!   5!
+:   ,   :
+2!   2! 
+GE   GN 
+(3)   GTE   : 4!,   GTN : 4!,   GTT   : 4! 
+(4) GTWENTY = 1 
+⇒   360 + 60 + 60 + 24 + 24 + 24 + 1 = 553 
+23.   Curve   y   = 2 x   –   x 2 ,   y ( x ) &   y ′ ( x ) cut x-axis in   M   &   N 
+number of points respectively, find   M   +   N . 
+Answer (5) 
+Sol.   y ( x ) = 2 x   –   x 2 
+y ′ ( x ) = 2 x   log 2 – 2 x 
+M   = 3 
+N   = 2 
+M   +   N   = 5 JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 6---
+6 24.   Given data 
+60, 60, 44, 58, 68,   α ,   β , 56 has mean 58, variance
+= 66.2 then find   α 2   +   β 2 
+Answer (7182) 
+Sol.   Variance 
+2   2
+(   ) 
+x   x 
+n 
+Σ 
+=   − 
+2   2   2   2   2   2   2   2
+60   60   44   58   68   56
+8 
++   +   +   +   +   α   +   β   + 
+– (58)   2   = 66.2 
+2   2
+7200   1936   3364   4624   3136
+8 
++   +   +   +   +   α   +   β 
+– 3364 = 66.2 
+2   2
+2532.5   3364   66.2
+8 
+α   + β 
++   −   = 
+α 2   +   β 2   = 897.7 × 8 
+= 7181.6 
+25.   If | z   + 1| =   α z   +   β   ( i   + 1) and   1  – 2
+2 
+z   i =   , find   α   +   β . 
+Answer (3) 
+Sol.   1   1
+– 2   1   – 2   (1   )
+2   2 
+i   i   i 
+    
++   =   α   + β   +     
+    
+9   1
+4   – 2   (1   )
+4   2   i   i 
+    
++   =   α   + β   +     
+    
+5   1   (–2   )
+2   2   i 
+    
+=   α   + β   +   α   + β     
+    
+5
+2   2 
+α   + β   =   …(1) 
+–2 α   +   β   = 0   …(2) 
+Solving (1) and (2) 
+5
+2
+2   2 
+α   +   α = 
+5   5
+2   2 
+α = 
+α   = 1 
+β   = 2 
+⇒ α   +   β   = 3 
+26.   If   ,   , a   b c 
+       are non-zero and   b 
+   and   c 
+   are non-
+collinear.   5 a   b +       is collinear with   c 
+   and   6 b   c + 
+      is
+collinear with   a 
+   . If   0 a   b   c +   α   + β   = 
+       , then find   α   +   β. 
+Answer (35) 
+Sol.   5 a   b +     
+   is collinear with   c 
+ 
+⇒   5 a   b +       =   c λ      …(1) 
+6 b   c + 
+      is collinear with   a 
+ 
+⇒   6 b   c   a +   =   μ 
+         …(2) 
+From (1) and (2) 
+6   (   – 5   ) b   c   c   b +   =   μ λ 
+        
+⇒   (1   5   )   (6 –   )   0 b   c +   μ   +   λ μ   = 
+    
+and b   c 
+    
+   are non-collinear 
+⇒   1   5   0 +   μ =   ⇒   –1
+5 
+μ =   and 
+6 –   λμ   = 0   ⇒   λμ   = 6 
+⇒ λ   = – 30 
+Now, 
+–1
+6   5 
+b   c   a +   = 
+       
+5   30   – b   c   a +   = 
+       
+5   30   0
+0 
+a   b   c 
+a   b   c 
+ +   +   =    
++   α   + β   =     
+     
+     
+On comparing 
+α   = 5,   β   = 30   ⇒   α   +   β   = 35 
+27. 
+28. 
+29. 
+30. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

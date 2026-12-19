@@ -6,6 +6,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import PdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?worker";
 
 import { MAX_PDF_BYTES } from "./pdfExtraction";
+import { regionPixels, type PdfRegion } from "./pdfLayout";
 
 export { MAX_PDF_BYTES };
 /** 1.5× the PDF's native points — readable for the vision model, small enough to upload. */
@@ -27,6 +28,75 @@ export interface RenderedPage {
 export interface RenderedPdf {
   pages: RenderedPage[];
   pageCount: number;
+}
+
+/** Render requested source regions from the original PDF at review resolution.
+ * Multiple regions are joined in reading order for split-column questions.
+ */
+export async function cropPdfRegions(
+  file: File,
+  requests: ReadonlyArray<{ key: string; regions: PdfRegion[] }>,
+): Promise<Record<string, string>> {
+  if (!requests.length) return {};
+  const port = new PdfWorker();
+  pdfjs.GlobalWorkerOptions.workerPort = port;
+  let documentProxy: PDFDocumentProxy | undefined;
+  let cachedPage = 0;
+  let pageCanvas: HTMLCanvasElement | null = null;
+  const output: Record<string, string> = {};
+  try {
+    documentProxy = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    for (const request of requests) {
+      const pieces: HTMLCanvasElement[] = [];
+      for (const region of request.regions) {
+        if (region.page > documentProxy.numPages) continue;
+        if (cachedPage !== region.page || !pageCanvas) {
+          const page = await documentProxy.getPage(region.page);
+          const base = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: Math.min(3, 3000 / base.width, 4500 / base.height) });
+          pageCanvas = document.createElement("canvas");
+          pageCanvas.width = Math.ceil(viewport.width);
+          pageCanvas.height = Math.ceil(viewport.height);
+          const ctx = pageCanvas.getContext("2d");
+          if (!ctx) throw new Error("Canvas 2D is unavailable.");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          page.cleanup();
+          cachedPage = region.page;
+        }
+        const rect = regionPixels(region.box, pageCanvas.width, pageCanvas.height);
+        if (!rect.width || !rect.height) continue;
+        const piece = document.createElement("canvas");
+        piece.width = rect.width;
+        piece.height = rect.height;
+        const ctx = piece.getContext("2d");
+        if (!ctx) throw new Error("Canvas 2D is unavailable.");
+        ctx.drawImage(pageCanvas, rect.x, rect.y, rect.width, rect.height, 0, 0, rect.width, rect.height);
+        pieces.push(piece);
+      }
+      if (!pieces.length) continue;
+      const combined = document.createElement("canvas");
+      combined.width = Math.max(...pieces.map((piece) => piece.width));
+      combined.height = pieces.reduce((sum, piece) => sum + piece.height + 4, 0);
+      if (combined.height > 16000 || combined.width * combined.height > 32_000_000) continue;
+      const ctx = combined.getContext("2d");
+      if (!ctx) throw new Error("Canvas 2D is unavailable.");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, combined.width, combined.height);
+      let y = 0;
+      for (const piece of pieces) {
+        ctx.drawImage(piece, 0, y);
+        y += piece.height + 4;
+      }
+      output[request.key] = combined.toDataURL("image/png");
+    }
+    return output;
+  } finally {
+    await documentProxy?.destroy();
+    port.terminate();
+    pdfjs.GlobalWorkerOptions.workerPort = null;
+  }
 }
 
 function isPasswordProtected(error: unknown): boolean {

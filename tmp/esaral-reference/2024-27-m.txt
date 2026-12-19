@@ -1,0 +1,727 @@
+
+---PAGE 1---
+1 MATHEMATICS 
+1.   Find number of common terms in the two given series
+4, 9, 14, 19……. up to 25 terms and
+3, 9, 15, 21 …..up to 37 terms
+(1) 4   (2) 7   (3) 5   (4) 3 
+Ans.   (1) 
+Sol.   4, 9, 14, 19, ……. 124   o   d 1   = 5
+3, 9, 15, 21 …….. 219   o   d 2   = 6
+1 st   common term = 9 and common difference of common terms = 30
+Common terms are 9, 39, 69, 99
+4 common terms 
+2.   Let 8 = 3 +   3   p
+4 
+   +   2 
+3   2p
+4 
+   + ….   f   , then p is
+(1) 9   (2)   5
+4   (3) 3   (4) 1 
+Ans.   (1)
+Sol.   8 = 3 +   3   p
+4 
+   +   2 
+3   2p
+4 
+   + ……(i)
+multiply both sides by   1
+4   , we get
+2 =   3
+4   +   2 
+3   p
+4 
+   + ….. (ii)
+Equation (i) – equation (ii) 
+   6 = 3 +   p
+4   +   2 
+p
+4   + …… 
+    3 =   p
+1
+4 1   4 
+§   ·
+ ¨   ¸
+©   ¹ 
+   p   
+3.   For 
+2   2 
+x   y   1
+25   16 
+   , find the length of chord whose mid point is P   2
+1,  5 
+§   ·
+¨   ¸
+©   ¹ 
+(1)   1681
+5   (2)   1481
+5   (3)   1781
+5   (4)   1691
+5 
+Ans.   (4) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 2---
+2 Sol.   By T = S 1 
+   x   y   1   4   1 
+25   16   25   25 16 
+       
+   x   y   4   1 
+25   40   100 
+
+ 
+   x   y   1 
+25   40   20 
+ 
+   8x + 5y = 10 
+ 
+2 2 
+x   10   8x   1   1
+25   5   16 
+ §   ·
+  ¨   ¸
+©   ¹ 
+ 
+2 2 
+x   4   5   4x   1
+25   25   16 
+ §   ·
+   ¨   ¸
+©   ¹ 
+   x 2   + 
+2 
+5   4x   25
+4 
+ 
+   4x 2   + (5 – 4x) 2   = 100 
+   20x 2   – 8x – 15 = 0
+x 1   +x 2   = 2
+x 1 x 2   =   15
+4 
+ 
+length of chord = |x 1   – x 2 |   2 
+1   m  
+=   1691
+5 
+4.   If f(x) = x 3   + x 2 f '(1) + xf "(2) + f "'(3), then find f '(10). 
+Ans.   (202) 
+Sol.   f '(x) = 3x 2   + 2xf '(1) + f '(2)
+f "(x) = 6x + 2f '(1)
+f "'(3) = 6
+f '(1) = – 5
+f "(2) = 2 
+   f'(10) = 300 + 20(–5) + 2
+= 202 
+5.   Let 
+1
+0 
+dx
+x   3   x   1        
+³   = A + B   2   + C   3   then the value of 2A + 3B + C is
+(1) 3   (2) 4   (3) 5   (4) 6 
+Ans.   (1) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 3---
+3 Sol.   On rationalising 
+1
+0 
+(   x   3 –   x   1)   dx
+2 
+    
+³ 
+=   ^   ` 1
+3/2   3/2
+0 
+2   (x   3)   – (x   1)
+3.2       
+=   1  {8 – 3   3 – (2   2 –1)} 
+3 
+=   1  {9 – 3   3 – 2   2} 
+3 
+=   2   2
+3 –   3 –   3 
+§   ·
+¨   ¸ ¨   ¸
+©   ¹ 
+: A = 3, B = –   2
+3   , C = –1 
+?   2A + 3B + C = 6 – 2 – 1 = 3 
+6.   If |z – i| = |z – 1| = |z + i| , z      C, then the numbers of z satisfying the equation are
+(1) 0   (2) 1   (3) 2   (4) 4 
+Ans.   (2)
+Sol.   z is equidistant from 1, i, & – i
+only z = 0 is possible 
+?   number of z equal to 1 
+7.   If sum of coefficients in (1 – 3x + 10x 2 ) n   and (1 + x 2 ) n   is A and B respectively then
+(1) A 3   = B   (2) A =B 3   (3) A = 2B   (4) A = B 
+Ans.   (2)
+Sol.   A = 8 n   B = 2 n 
+(B)   ?   A = B 3 
+8.   Let a 1 , a 2 , …., a 10   are 10 observations such that 
+10
+i
+i 1 
+a ¦   = 50 and   10
+i   j
+i   j 
+a . a 
+z 
+¦   = 1100, then their
+standard deviation will be
+(1)   5   (2)   30   (3)   15   (4)   10 
+Ans.   (1)
+Sol.   (a 1   + a 2   + …. +a 10 ) 2   = 50 2 
+   2
+1 a ¦   + 2   i   j
+i   j 
+a a 
+z 
+¦   = 2500 
+      2
+1 a ¦   = 300 
+   V   =  
+2
+i a
+10 
+¦   – 
+2
+i a
+10 
+§   ·
+¨   ¸ ¨   ¸
+©   ¹ 
+¦ 
+   V   = 5      S.D =   5 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 4---
+4 9.   If f(x) = 
+cos x   – sin x   0
+sin x   cos x   0
+0   0   1 
+ª   º
+«   »
+«   »
+«   » ¬   ¼ 
+then 
+Statement-1 :   f(–x) is inverse of f(x) 
+Statement-2 :   f(x + y) = f(x)f(y)
+(1)   Both are true   (2) Both are false
+(3) Only statement 1 is true   (4) Only statement 2 is true 
+Ans.   (1) 
+Sol.   f(x)f(y) = 
+cos x   – sin x   0
+sin x   cos x   0
+0   0   1 
+ª   º
+«   »
+«   »
+«   » ¬   ¼ 
+cos y   – sin y   0 
+sin y   cos y   0 
+0   0   1 
+ª   º 
+«   » 
+«   » 
+«   » ¬   ¼ 
+= 
+cos(x   y)   – sin(x   y)   0 
+sin(x   y)   cos(x – y)   0 
+0   0   1 
+    ª   º
+«   »  «   »
+«   » ¬   ¼ 
+= f(x + y) 
+?   f(x) f(–x) = f(0)
+= I 
+10.   If a = 
+4
+4 x   0 
+1   1   x   2
+lim   x o 
+         and b = 
+2
+x   0 
+sin x
+lim   2   1   cos x o         find a  b 3 
+(1) 16   (2) 32   (3) –16   (4) 48 
+Ans.   (2)
+Sol.   a = 
+4
+x   0   4   4 
+1   x   1
+lim
+x   1   1   x   2 
+o 
+   
+ª   º        «   » ¬   ¼ 
+= 
+4
+x   0   4   4   4 
+x
+lim
+x   1   1   x   2   1   x   1 
+o   ª   º ª   º              «   » ¬   ¼ ¬   ¼ 
+=   1   1
+2   2   2   4   2 u 
+b = 
+2
+x   0 
+sin   x
+lim   2   1   cos x
+1   cos x o 
+   
+ 
+= 2 ×   2   2   4   2  
+?   ab 3   =   2 
+4   2   = 32 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 5---
+5 11.   If the minimum distance of centre of the circle x 2   + y 2   – 4x – 16y + 64 = 0 from any point on the
+parabola y 2   = 4x is d, find d 2 
+Ans.   (20)
+Sol.   Normal to parabola is y = mx – 2m – m 3 
+centre (2, 8)   o   8 = 2m – 2m – m 3 
+   m = –2 
+   ?   p is (m 2 , –2m) = (4, 4) 
+    d 2   = 4 + 16 = 20 
+12.   If   ˆ   ˆ   ˆ a   i   2 j   k 
+o 
+      ,   ˆ   ˆ   ˆ b   3(i – j   k) 
+o 
+   , a   c   b & a . c   3 
+o   o   o   o   o 
+u   find a .(c   b– b– c) 
+o   o   o   o   o 
+u 
+(1) 24   (2) –24   (3) 18   (4) 15 
+Ans.   (1) 
+Sol.   [a c b] 
+o o o 
+=   2 
+(a   c). b   | b | 
+o   o   o   o 
+u   = 27 
+?   we need = 27 – 0 – 3 = 24 
+13.   Consider the line L   :   4x +   5y   20   . Let two other lines are L 1   and L 2   which trisect the line L and
+pass through origin, then tangent of angle between lines L 1   and L 2   is
+(1)   20
+41   (2)   30
+41   (3)   40
+41   (4)   10
+41 
+Ans.   (2)
+Sol.   Let line L intersect the lines L 1   and L 2   at P and Q 
+10   4   5 8
+P   ,   , Q   ,
+3   3   3 3 
+§   ·   §   ·
+¨   ¸   ¨   ¸
+©   ¹   ©   ¹ 
+?   m OA   =   2
+5 
+m OQ   =   8
+5 
+tan T   = 
+8   2
+5   5
+16
+1   25 
+
+ 
+=   6   25
+5   41 
+§   ·
+u ¨   ¸
+©   ¹ 
+=   30
+41 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 6---
+6 14.   If   n–1 C r   = (k 2   – 8)   n C r+1 , then the range of 'k' is
+(1) k      2   2, 3 º
+¼   (2) k      2   2, 3   (3) k      [2, 3)   (4) k      2   2, 8 
+Ans.   (1) 
+Sol.   n–1 C r   = (k 2   – 8)   n
+r   1    .   n–1 C r 
+   k 2   – 8 =   r   1
+n 
+ 
+here r      [0, n – 1] 
+   r + 1      [1, n] 
+   k 2   – 8      1  , 1
+n 
+ª   º
+«   » ¬   ¼ 
+   k 2      , 9 
+1
+8   n 
+ª   º 
+ «   » ¬   ¼ 
+   k      2   2, 3 º
+¼ 
+15.   If   D x +   E y + 9ln|2x + 3y – 8 O | = x + C is the solution of (2x + 3y – 2)dx + (4x + 6y – 7)dy = 0,
+then   D   +   E   +   J   =
+(1) 18   (2) 19   (3) 20   (4) 21 
+Ans.   (1)
+Sol.   Let 2x + 3y = t 
+   2 + 3   dy   dt 
+dx   dx 
+Now (t – 2) + (2t – 7)   dt  – 2 
+dx 
+§   ·
+¨   ¸
+©   ¹   ×   1
+3   = 0 
+   –   (3t – 6)   dt  – 2 
+2t – 7   dx 
+   dt   t – 8
+dx   2t – 7 
+   2t – 7  dt   dx
+t – 8 ³   ³ 
+   9
+2   dt   dx
+t – 8 
+ ³   ³ 
+   2t + | 9ln|t – 8| = x + C 
+   2(2x + 3y) + 9ln|2x + 3y – 8| = x + C 
+D   = 4,   E   = 6,   J   = 8 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 7---
+7 16.   f : N – {1}   o   N and f(n) = highest prime factor of 'n', then f is
+(1) one-one, onto   (2) many-one, onto
+(3) many-one, into   (4) one-one, into 
+Ans.   (3) 
+Sol.   '4' is not image of any element      into
+f(10) = 5 = f(15)      many-one 
+17.   If P(X) represent the probability of getting a '6' in the X th   roll of a die for the first time. Also 
+a = P(X = 3)
+b = P(X   t   3)
+c = P   X   6
+x   3 
+t §   ·
+¨   ¸
+! ©   ¹   , then   b   c
+a 
+   = ? 
+Ans.   (12)
+Sol.   P(X = 3) = 
+2 
+5
+6 
+§   ·
+¨   ¸
+©   ¹   .   1
+6   = a
+P(X   t   3) = 
+2 
+5
+6 
+§   ·
+¨   ¸
+©   ¹   = b
+P   X   6
+X   3 
+t §   ·
+¨   ¸
+! ©   ¹   = 
+2 
+5
+6 
+§   ·
+¨   ¸
+©   ¹   = c 
+?   b   c
+a 
+   = 
+2
+2 
+5
+2   6
+5   1
+.
+6   6 
+§   ·
+¨   ¸
+©   ¹
+§   ·
+¨   ¸
+©   ¹ 
+= 12 
+18.   If the angle between two vectors   ˆ   ˆ   ˆ a   i – 4 j – k 
+o 
+D   and   ˆ   ˆ   ˆ b   i   j   4k 
+o 
+D  D    is acute then find least
+positive integral value of   D 
+(1) 4   (2) 5   (3) 6   (4) 7 
+Ans.   (2) 
+Sol.   a . b   0 
+o   o 
+! 
+   D 2   – 4 D   – 4 > 0 
+D   < (2 –2   2   ) or   D   > (2 + 2   2   ) 
+19.   If S = {1, 2, …………… 10} and M = P(S),
+If ARB such that A      B   z   I   where A      M , B      M
+Then
+(1)   R is reflexive and symmetric   (2) Only symmetric
+(3) Only reflexive   (4) Symmetric and transitive 
+Ans.   (2) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 8---
+8 Sol.   I      I   =   I      ( I ,   I )      R     not reflexive.
+If A      B   z   I      B      A   z   I    Symmetric
+If   A   B    z I   and   B   C    z I      A      C =   I 
+for example A = {1, 2}
+B = {2, 3}
+C = {3,4} 
+20.   If four points (0, 0), (1, 0), (0, 1), (2k, 3k) are concyclic, then k is
+(1)   4
+13   (2)   5
+13   (3)   7
+13   (4)   9
+13 
+Ans.   (2) 
+Sol.   Equation of circle   is 
+x(x – 1) + y(y – 1) = 0
+x 2   + y 2   – x – y = 0
+B(2k, 3k) 
+   4k 2   + 9k 2   – 2k – 3k = 0 
+   13k 2   = 5k 
+   k = 0,   5
+13 
+?   k =   5
+13 
+21.   If f(x) is differentiable function satisfying f(x) – f(y)   t   log   x
+y   + x – y, then find 
+20
+2
+N 1 
+1
+f   N 
+§   ·
+c ¨   ¸
+©   ¹ 
+¦ 
+Ans.   (2890) 
+Sol.   Let x > y   Let x < y 
+y   x 
+lim 
+o 
+f (x)   f (y)
+x   y 
+
+   t   log x   log y
+x   y 
+
+   + 1   f (x)   f (y)
+x   y 
+
+   d   log x   log y
+x   y 
+
+   + 1
+f c (x – )   t   1
+x   + 1   f c (x + )   d   1
+x   + 1 
+   f c (x – ) = f c (x + ) as f(x) is differentiable function
+f c (x) =   1
+x   + 1
+f c   2 
+1
+N 
+§   ·
+¨   ¸
+©   ¹   = N 2   + 1 
+20
+2
+N 1 
+1
+f   N 
+§   ·
+c ¨   ¸
+©   ¹ 
+¦   =   2 
+(N   1)  ¦   =   20   21   41
+6 
+u   u   + 20 = 2890 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 9---
+9 22.   Let   dx
+dt   + ax = 0 and   dy   by   0 
+dt      where y(0) = 1, x(0) = 2, and x(t) = y(t), then t is
+(1)   ln 3
+a – b   (2)   ln 2
+b – a   (3)   ln 2
+a – b   (4)   ln 3
+b – a 
+Ans.   (3) 
+Sol.   dx   ax   0
+dt    
+   lnx = –at + c
+x(0) = 2      c = ln2 
+?   x =   –at 
+2e 
+dy   by   0 
+dt         y =   –bt 
+e 
+x(t) = g(t) 
+–at   – bt 
+2e   e 
+   t =   ln 2
+a – b 
+23.   If H(a, b) is the orthocentre of   ' ABC where A(1, 2), B(2,3) & C(3, 1), then find   1
+2 
+36I
+I   if
+I 1   = 
+b
+2
+a 
+x sin(4x   x ) dx  ³   and I 2   = 
+b
+2
+a 
+sin(4x   x ) dx  ³ 
+Ans.   (72) 
+Sol.   ' ABC is isosceles 
+   H lies on angle bisector passing through (3, 1) which is x + y = 4 
+   ? a + b = 4
+Now apply (a + b – x) in I 1 
+2I 1   = 
+b
+2
+a 
+4sin(4x   x ) dx  ³ 
+   2I 1   = 4I 2 
+      1
+2 
+I
+I   = 2 
+   ?   1
+2 
+36I
+I   = 72 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 10---
+10 24.   f(x) = 
+sin(x–3)
+x –[ x ]
+2
+2 
+2   ,   x   3
+a(x   – 7x   12)
+–   ,   x   3 
+b | x   – 7x   12 |
+b   ,   x   3 
+! °
+°    °    ®    °
+°
+° ¯ 
+. Find number of ordered pairs (a, b) so that f(x) is continuous
+at x = 3 
+Ans.   (1) 
+Sol.   LHL = RHL = f(3)
+–   1 a   2
+b   = b 
+   b = 2 and a = – 4 
+   (a ,b) = (–4,2) 
+25.   Let A = 
+2   0   1
+1   0   0
+3   2   0 
+ª   º 
+«   » 
+«   » 
+«   » ¬   ¼ 
+, B = [B 1   B 2   B 3 ] where B 1 , B 2 , B 3   are column matrices such that 
+AB 1   = 
+1
+0
+0 
+ª º 
+« » 
+« » 
+« » ¬ ¼ 
+, AB 2   = 
+2
+0
+1 
+ª º
+« »
+« »
+« » ¬ ¼ 
+, AB 3   = 
+3
+2
+1 
+ª º
+« »
+« »
+« » ¬ ¼ 
+D   = sum of diagonal elements of B 
+E   = |B|, then find | D 3   +   E 3 | 
+Ans.   (1.125) 
+Sol.   A –1   = 
+0   1   0
+3   1
+0   2   2
+1   2   0 
+ª   º
+«   »
+«   » 
+«   »
+«   »  ¬   ¼ 
+B 1   = 
+0
+0
+1 
+ª º
+« »
+« »
+« » ¬ ¼ 
+, B 2   = 
+0
+1
+2
+2 
+ª   º 
+«   » 
+«   » 
+«   » 
+«   » 
+¬   ¼ 
+, B 3   = 
+2
+5
+2
+1 
+ª   º
+«   »
+«   » 
+«   »
+«   »  ¬   ¼ 
+Tr(B) = –   1
+2 
+|B| = –1 
+? a = –   1
+2   , b = –1
+| D 3   +   E 3 | =   9
+8   = 1.125 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 11---
+11 26.   If cos(2x) – a sinx = 2a – 7 has a solution for a      [p, q] and r = tan9° + tan63° + tan81° + tan27°,
+then p.q. r = ?
+(1)   40   5   (2)   32   5   (3)   30   5   (4)   48   5 
+Ans.   (4)
+Sol.   2(sin 2 x – 4) + a(sinx + 2) = 0
+2(sinx – 2) + a = 0 
+   a = 4 – 2 sinx 
+a      [2, 6]
+Also, r =   1   1
+tan 9   tan 27   1
+tan 9   tan 27 
+§   ·   §   ·
+q       q  ¨   ¸   ¨   ¸ q   q ©   ¹   ©   ¹ 
+=   2   2
+sin18   sin 54 
+
+q   q 
+=   2   4   2   4
+5   1   5   1 
+u   u
+
+    
+=   8   2   5
+4 
+u   =   4   5 
+?   pqr =   48   5 JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 

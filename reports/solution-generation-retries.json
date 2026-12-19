@@ -1,0 +1,142 @@
+{
+  "nta-603421231": {
+    "answer": "C",
+    "finalValue": "5760",
+    "options": {
+      "A": "840",
+      "B": "5880",
+      "C": "5760",
+      "D": "960"
+    },
+    "solution": "The figure consists of $3$ rows with $8$ boxes in total: \n- Row 1 has $3$ boxes,\n- Row 2 has $3$ boxes,\n- Row 3 has $2$ boxes.\n\nWe need to place $5$ distinct letters ($A, B, C, D, E$) into $5$ of the $8$ boxes such that no row remains empty. \n\nThe total number of ways to choose $5$ boxes from $8$ without any restriction is:\n$$\\binom{8}{5} = 56$$\n\nNow, we subtract the cases where at least one row is empty:\n- Row 1 is empty: all $5$ boxes must be chosen from Rows 2 and 3 (which have $3 + 2 = 5$ boxes), giving $\\binom{5}{5} = 1$ way.\n- Row 2 is empty: all $5$ boxes must be chosen from Rows 1 and 3 (which have $3 + 2 = 5$ boxes), giving $\\binom{5}{5} = 1$ way.\n- Row 3 is empty: all $5$ boxes must be chosen from Rows 1 and 2 (which have $3 + 3 = 6$ boxes), giving $\\binom{6}{5} = 6$ ways.\n\nNo two rows can be empty simultaneously since no single row contains $5$ boxes.\n\nThus, the number of valid ways to select $5$ boxes is:\n$$56 - (1 + 1 + 6) = 48$$\n\nFinally, the $5$ distinct letters can be arranged in the $5$ chosen boxes in $5! = 120$ ways.\n$$\\text{Total ways} = 48 \\times 120 = 5760$$",
+    "keyMatch": true,
+    "usage": {
+      "promptTokenCount": 1241,
+      "candidatesTokenCount": 497,
+      "totalTokenCount": 3344,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 137
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1104
+        }
+      ],
+      "thoughtsTokenCount": 1606,
+      "serviceTier": "standard"
+    }
+  },
+  "nta-603421245": {
+    "answer": "D",
+    "finalValue": "32",
+    "options": {
+      "A": "18",
+      "B": "22",
+      "C": "26",
+      "D": "32"
+    },
+    "solution": "Given the equation: \n$$10 \\int_1^x f(t)\\,dt = 5xf(x) - x^5 - 9$$\nDifferentiating both sides with respect to $x$ using Leibniz's rule:\n$$10f(x) = 5f(x) + 5xf'(x) - 5x^4$$\n$$5xf'(x) - 5f(x) = 5x^4 \\implies xf'(x) - f(x) = x^4$$\nDividing through by $x^2$ gives:\n$$\\frac{d}{dx}\\left(\\frac{f(x)}{x}\\right) = x^2$$\nIntegrating both sides yields:\n$$\\frac{f(x)}{x} = \\frac{x^3}{3} + C \\implies f(x) = \\frac{x^4}{3} + Cx$$\nTo determine the constant $C$, set $x = 1$ in the original equation:\n$$0 = 5(1)f(1) - 1^5 - 9 \\implies 5f(1) = 10 \\implies f(1) = 2$$\nUsing $f(1) = 2$:\n$$2 = \\frac{1}{3} + C \\implies C = \\frac{5}{3}$$\nThus, the function is $f(x) = \\frac{x^4 + 5x}{3}$.\nFor $x = 3$:\n$$f(3) = \\frac{3^4 + 5(3)}{3} = \\frac{81 + 15}{3} = \\frac{96}{3} = 32$$",
+    "keyMatch": true,
+    "usage": {
+      "promptTokenCount": 1250,
+      "candidatesTokenCount": 460,
+      "totalTokenCount": 2434,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1113
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 137
+        }
+      ],
+      "thoughtsTokenCount": 724,
+      "serviceTier": "standard"
+    }
+  },
+  "nta-603421246": {
+    "answer": "7",
+    "finalValue": "7",
+    "options": {},
+    "solution": "Given the quadratic equation $(1-a)x^2 + 2(a-3)x + 9 = 0$ with $a \\neq 1$, for both roots to be positive, the following conditions must be satisfied simultaneously:\n\n1. Discriminant $D \\ge 0$:\n$$\\frac{D}{4} = (a-3)^2 - 9(1-a) = a^2 + 3a = a(a+3) \\ge 0 \\implies a \\in (-\\infty, -3] \\cup [0, \\infty)$$\n\n2. Product of roots $> 0$:\n$$\\frac{9}{1-a} > 0 \\implies 1 - a > 0 \\implies a < 1$$\n\n3. Sum of roots $> 0$:\n$$-\\frac{2(a-3)}{1-a} = \\frac{2(a-3)}{a-1} > 0 \\implies a \\in (-\\infty, 1) \\cup (3, \\infty)$$\n\nTaking the intersection of all three conditions:\n$$a \\in (-\\infty, -3] \\cup [0, 1)$$\n\nComparing this with $(-\\infty, -\\alpha] \\cup [\\beta, \\gamma)$, we have:\n$$-\\alpha = -3 \\implies \\alpha = 3, \\quad \\beta = 0, \\quad \\gamma = 1$$\n\nThus, $2\\alpha + \\beta + \\gamma = 2(3) + 0 + 1 = 7$.",
+    "keyMatch": true,
+    "usage": {
+      "promptTokenCount": 1187,
+      "candidatesTokenCount": 393,
+      "totalTokenCount": 2276,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 137
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1050
+        }
+      ],
+      "thoughtsTokenCount": 696,
+      "serviceTier": "standard"
+    }
+  },
+  "nta-603421253": {
+    "answer": "C",
+    "finalValue": "\\frac{3}{8}Mr^2",
+    "options": {
+      "A": "2 Mr^2",
+      "B": "\\frac{3}{2}Mr^2",
+      "C": "\\frac{3}{8}Mr^2",
+      "D": "\\frac{1}{2}Mr^2"
+    },
+    "solution": "The question specifies a circular ring of mass $M$ and diameter $r$, which means the radius of the ring is $R = \\frac{r}{2}$. The moment of inertia of a ring about any diameter lying in its plane is given by $I_{\\text{dia}} = \\frac{1}{2}MR^2$. By the parallel axis theorem, the moment of inertia about a tangential axis lying in the plane of the ring at a distance $R$ from the center is: $$I = I_{\\text{dia}} + MR^2 = \\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2$$ Substituting $R = \\frac{r}{2}$ into the formula: $$I = \\frac{3}{2}M\\left(\\frac{r}{2}\\right)^2 = \\frac{3}{8}Mr^2$$",
+    "keyMatch": true,
+    "usage": {
+      "promptTokenCount": 1215,
+      "candidatesTokenCount": 297,
+      "totalTokenCount": 1936,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1078
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 137
+        }
+      ],
+      "thoughtsTokenCount": 424,
+      "serviceTier": "standard"
+    }
+  },
+  "nta-603421266": {
+    "answer": "D",
+    "finalValue": "(A) is not correct but (R) is correct",
+    "options": {
+      "A": "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+      "B": "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
+      "C": "(A) is correct but (R) is not correct",
+      "D": "(A) is not correct but (R) is correct"
+    },
+    "solution": "In a polar dielectric substance, individual molecules possess permanent electric dipole moments. However, in the absence of an external electric field, thermal agitation causes these permanent dipoles to be randomly oriented in all directions. As a result, the vector sum of the dipole moments over a macroscopic volume is zero, meaning the net dipole moment is zero. \n\nTherefore, **Assertion (A)** is incorrect because the net dipole moment is zero in the absence of an external field, while **Reason (R)** is correct as the individual dipoles are indeed randomly oriented due to thermal motion.",
+    "keyMatch": true,
+    "usage": {
+      "promptTokenCount": 1217,
+      "candidatesTokenCount": 254,
+      "totalTokenCount": 1678,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 137
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1080
+        }
+      ],
+      "thoughtsTokenCount": 207,
+      "serviceTier": "standard"
+    }
+  }
+}

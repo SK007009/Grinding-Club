@@ -351,6 +351,7 @@ export function painfulSwing(questions: AnalysisQuestion[]): PainfulSwing {
   };
 }
 
+// Older attempts were graded with the original NTA engine.
 function marksFor(status: Verdict): number {
   if (status === "correct") return QUESTION_MARKING.single.correct;
   if (status === "incorrect") return QUESTION_MARKING.single.incorrect;
@@ -411,7 +412,7 @@ export function buildAnalysis(
       status: verdictOf(metric),
       selectedAnswer: metric.selectedAnswer,
       timeSec: metric.timeSec,
-      marks: marksFor(verdictOf(metric)),
+      marks: metric.marks ?? marksFor(verdictOf(metric)),
       answeredBucket: metric.answeredBucket,
       bookmarked: metric.bookmarked,
     };
@@ -526,10 +527,7 @@ export function buildAnalysis(
   const attempted = correct + incorrectRows.length;
   const score = sum(questions, (row) => row.marks);
   const split = scoreSplit(questions);
-  const maxScore = Math.max(
-    attempt.maxScore,
-    questions.length * QUESTION_MARKING.single.correct,
-  );
+  const maxScore = attempt.maxScore ?? questions.length * paper.marking.correct;
 
   const summaries = Object.values(attempt.reattemptResults ?? {});
   const latest = summaries
@@ -727,7 +725,8 @@ function buildPacing(
       timeSec: subjectTime[subject],
       pct: percentOrZero(subjectTime[subject], timeTotal),
       score,
-      maxScore: rows.length * QUESTION_MARKING.single.correct,
+      maxScore: attempt.subjectSplit?.[subject]?.maxScore ??
+        rows.length * QUESTION_MARKING.single.correct,
       accuracy:
         attemptedRows === 0
           ? 0

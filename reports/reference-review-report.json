@@ -1,0 +1,3295 @@
+{
+  "papers": {
+    "jee-main-2025-04-02-shift-2": {
+      "counts": {
+        "correct": 66
+      },
+      "questions": [
+        {
+          "number": 1,
+          "id": "nta-603421226",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 2,
+          "id": "nta-603421227",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 3,
+          "id": "nta-603421228",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 4,
+          "id": "nta-603421229",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 6,
+          "id": "nta-603421231",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 7,
+          "id": "nta-603421232",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 8,
+          "id": "nta-603421233",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 9,
+          "id": "nta-603421234",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 10,
+          "id": "nta-603421235",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 11,
+          "id": "nta-603421236",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 13,
+          "id": "nta-603421238",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 14,
+          "id": "nta-603421239",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 16,
+          "id": "nta-603421241",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 17,
+          "id": "nta-603421242",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 18,
+          "id": "nta-603421243",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 19,
+          "id": "nta-603421244",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 20,
+          "id": "nta-603421245",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 21,
+          "id": "nta-603421246",
+          "status": "correct",
+          "derivedAnswer": "7",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 22,
+          "id": "nta-603421247",
+          "status": "correct",
+          "derivedAnswer": "441",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 23,
+          "id": "nta-603421248",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 24,
+          "id": "nta-603421249",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 25,
+          "id": "nta-603421250",
+          "status": "correct",
+          "derivedAnswer": "21",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 26,
+          "id": "nta-603421251",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 27,
+          "id": "nta-603421252",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 28,
+          "id": "nta-603421253",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 29,
+          "id": "nta-603421254",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 30,
+          "id": "nta-603421255",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 31,
+          "id": "nta-603421256",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 32,
+          "id": "nta-603421257",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 33,
+          "id": "nta-603421258",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 34,
+          "id": "nta-603421259",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 35,
+          "id": "nta-603421260",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 38,
+          "id": "nta-603421263",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 39,
+          "id": "nta-603421264",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 40,
+          "id": "nta-603421265",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 41,
+          "id": "nta-603421266",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 43,
+          "id": "nta-603421268",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 44,
+          "id": "nta-603421269",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 45,
+          "id": "nta-603421270",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 46,
+          "id": "nta-603421271",
+          "status": "correct",
+          "derivedAnswer": "1",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 47,
+          "id": "nta-603421272",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 48,
+          "id": "nta-603421273",
+          "status": "correct",
+          "derivedAnswer": "1",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 49,
+          "id": "nta-603421274",
+          "status": "correct",
+          "derivedAnswer": "45",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 50,
+          "id": "nta-603421275",
+          "status": "correct",
+          "derivedAnswer": "12",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 52,
+          "id": "nta-603421277",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 53,
+          "id": "nta-603421278",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 55,
+          "id": "nta-603421280",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 57,
+          "id": "nta-603421282",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 58,
+          "id": "nta-603421283",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 59,
+          "id": "nta-603421284",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 60,
+          "id": "nta-603421285",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 61,
+          "id": "nta-603421286",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 62,
+          "id": "nta-603421287",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 63,
+          "id": "nta-603421288",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 64,
+          "id": "nta-603421289",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 65,
+          "id": "nta-603421290",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 66,
+          "id": "nta-603421291",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 67,
+          "id": "nta-603421292",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 68,
+          "id": "nta-603421293",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 69,
+          "id": "nta-603421294",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 70,
+          "id": "nta-603421295",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 71,
+          "id": "nta-603421296",
+          "status": "correct",
+          "derivedAnswer": "43",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 72,
+          "id": "nta-603421297",
+          "status": "correct",
+          "derivedAnswer": "23",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 73,
+          "id": "nta-603421298",
+          "status": "correct",
+          "derivedAnswer": "25",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 74,
+          "id": "nta-603421299",
+          "status": "correct",
+          "derivedAnswer": "0",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 75,
+          "id": "nta-603421300",
+          "status": "correct",
+          "derivedAnswer": "184",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        }
+      ],
+      "referenceCounts": {
+        "unavailable": 66
+      }
+    },
+    "jee-main-2024-01-27-shift-1": {
+      "counts": {
+        "correct": 82,
+        "corrected": 1
+      },
+      "questions": [
+        {
+          "number": 1,
+          "id": "nta-533543377",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "19",
+          "referenceEvidence": "If S = {1, 2, â€¦â€¦â€¦â€¦â€¦ 10} and M = P(S)",
+          "issue": ""
+        },
+        {
+          "number": 2,
+          "id": "nta-533543378",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "16",
+          "referenceEvidence": "f : N â€“ {1} â†’ N and f(n) = highest prime factor of 'n'",
+          "issue": ""
+        },
+        {
+          "number": 3,
+          "id": "nta-533543379",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "If |z â€“ i| = |z â€“ 1| = |z + i| , z âˆˆ C",
+          "issue": ""
+        },
+        {
+          "number": 4,
+          "id": "nta-533543380",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "9",
+          "referenceEvidence": "If f(x) = [[cos x, â€“ sin x, 0], [sin x, cos x, 0], [0, 0, 1]]",
+          "issue": ""
+        },
+        {
+          "number": 5,
+          "id": "nta-533543381",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "n-1Cr = (k^2-8) nCr+1",
+          "issue": ""
+        },
+        {
+          "number": 6,
+          "id": "nta-533543382",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "sum of coefficients in (1-3x+10x^2)^n and (1+x^2)^n",
+          "issue": ""
+        },
+        {
+          "number": 7,
+          "id": "nta-533543383",
+          "status": "corrected",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "Find number of common terms in the two given series 4, 9, 14, 19",
+          "issue": "The reference key and solution had a mismatch with the option labeling in the image, but the computed number of terms is 7, which corresponds to option B."
+        },
+        {
+          "number": 8,
+          "id": "nta-533543384",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "f(x) = sin(x-3) / (x-[x])^2 piece-wise function",
+          "issue": ""
+        },
+        {
+          "number": 9,
+          "id": "nta-533543385",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "limits a and b involving nested square roots and trigonometric functions",
+          "issue": ""
+        },
+        {
+          "number": 10,
+          "id": "nta-533543386",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "shortest distance of parabola y^2=4x from circle x^2+y^2-4x-16y+64=0",
+          "issue": ""
+        },
+        {
+          "number": 11,
+          "id": "nta-533543387",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "integral of 1/(sqrt(3+x) + sqrt(1+x)) from 0 to 1",
+          "issue": ""
+        },
+        {
+          "number": 12,
+          "id": "nta-533543388",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "orthocentre of triangle with vertices (1,2), (2,3), (3,1) and related integrals I_1, I_2",
+          "issue": ""
+        },
+        {
+          "number": 13,
+          "id": "nta-533543389",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "dx/dt + ax = 0 and dy/dt + by = 0 with x(0)=2, y(0)=1",
+          "issue": ""
+        },
+        {
+          "number": 14,
+          "id": "nta-533543390",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "20",
+          "referenceEvidence": "Four distinct points (2k, 3k), (1, 0), (0, 1) and (0, 0) lie on a circle",
+          "issue": ""
+        },
+        {
+          "number": 15,
+          "id": "nta-533543391",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "Line 4x + 5y = 20 segment in first quadrant trisected by lines through origin",
+          "issue": ""
+        },
+        {
+          "number": 16,
+          "id": "nta-533543392",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "3",
+          "referenceEvidence": "Ellipse x^2/25 + y^2/16 = 1 with midpoint (1, 2/5)",
+          "issue": ""
+        },
+        {
+          "number": 17,
+          "id": "nta-533543393",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "distance of the centre of the circle from any point on the parabola",
+          "issue": "none"
+        },
+        {
+          "number": 18,
+          "id": "nta-533543394",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "shortest distance between two lines with parameter lambda",
+          "issue": "none"
+        },
+        {
+          "number": 19,
+          "id": "nta-533543395",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "a = i + 2j + k, b = 3(i - j + k), a x c = b and a . c = 3",
+          "issue": "none"
+        },
+        {
+          "number": 20,
+          "id": "nta-533543396",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "Let a1, a2, ..., a10 are 10 observations such that sum is 50 and sum of products is 1100",
+          "issue": "none"
+        },
+        {
+          "number": 21,
+          "id": "nta-533543397",
+          "status": "correct",
+          "derivedAnswer": "5",
+          "referenceMatch": "matched",
+          "referenceNumber": "Unnumbered",
+          "referenceEvidence": "If alpha satisfies the equation x^2 + x + 1 = 0 and (1 + alpha)^7 = A + B*alpha + C*alpha^2",
+          "issue": ""
+        },
+        {
+          "number": 22,
+          "id": "nta-533543398",
+          "status": "correct",
+          "derivedAnswer": "28",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "Let A = [[2,0,1],[1,1,0],[1,0,1]], B=[B_1, B_2, B_3]",
+          "issue": ""
+        },
+        {
+          "number": 23,
+          "id": "nta-533543399",
+          "status": "correct",
+          "derivedAnswer": "2890",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "Let for a differentiable function f:(0, \\infty) \\to R, f(x) - f(y) \\ge \\log_e(x/y) + x - y",
+          "issue": ""
+        },
+        {
+          "number": 24,
+          "id": "nta-533543400",
+          "status": "correct",
+          "derivedAnswer": "9",
+          "referenceMatch": "matched",
+          "referenceNumber": "2",
+          "referenceEvidence": "Let 8 = 3 + 1/4(3+p) + 1/4^2(3+2p) + ...",
+          "issue": ""
+        },
+        {
+          "number": 25,
+          "id": "nta-533543401",
+          "status": "correct",
+          "derivedAnswer": "202",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "f(x) = x^3 + x^2 f'(1) + xf\"(2) + f\"\"(3)",
+          "issue": "none"
+        },
+        {
+          "number": 26,
+          "id": "nta-533543402",
+          "status": "correct",
+          "derivedAnswer": "119",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Area of the region with inequalities involving x and y",
+          "issue": "none"
+        },
+        {
+          "number": 27,
+          "id": "nta-533543403",
+          "status": "correct",
+          "derivedAnswer": "29",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "(2x+3y-2)dx + (4x+6y-7)dy = 0",
+          "issue": "none"
+        },
+        {
+          "number": 28,
+          "id": "nta-533543404",
+          "status": "correct",
+          "derivedAnswer": "5",
+          "referenceMatch": "matched",
+          "referenceNumber": "18",
+          "referenceEvidence": "angle between two vectors alpha i - 2j + 2k and alpha i + 2alpha j - 2k",
+          "issue": "none"
+        },
+        {
+          "number": 29,
+          "id": "nta-533543405",
+          "status": "correct",
+          "derivedAnswer": "12",
+          "referenceMatch": "matched",
+          "referenceNumber": "17",
+          "referenceEvidence": "A = P(X = 3), b = P(X >= 3) and c = P(X >= 6 | X > 3)",
+          "issue": ""
+        },
+        {
+          "number": 30,
+          "id": "nta-533543406",
+          "status": "correct",
+          "derivedAnswer": "48",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "cos(2x) - a sinx = 2a - 7 and r = tan9Â° + tan63Â° + ...",
+          "issue": ""
+        },
+        {
+          "number": 31,
+          "id": "nta-533543407",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "19",
+          "referenceEvidence": "Statement-1: Angular momentum and Plank constant have same dimensions. Statement-2: Moment of force and linear momentum have same dimensions.",
+          "issue": "None"
+        },
+        {
+          "number": 32,
+          "id": "nta-533543408",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Position of an ant in Y-Z plane is given by S = 2t^2 j + 5k",
+          "issue": "None"
+        },
+        {
+          "number": 33,
+          "id": "nta-533543409",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "An object of mass 1000 kg is moving with 6 m/s. Find speed of object if mass 200 kg is added to it",
+          "issue": "None"
+        },
+        {
+          "number": 34,
+          "id": "nta-533543410",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "17",
+          "referenceEvidence": "A banked road of radius 400 m is there with base separation between the rails is 1.5 m, if speed of a car for safe turning is 12 m/s",
+          "issue": "None"
+        },
+        {
+          "number": 35,
+          "id": "nta-533543411",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "Two particles having mass 4g & 25g have same kinetic energy.",
+          "issue": "none"
+        },
+        {
+          "number": 36,
+          "id": "nta-533543412",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "3",
+          "referenceEvidence": "Acceleration due to earth on the surface is g_0. If mass of earth remains same but radius is half",
+          "issue": "none"
+        },
+        {
+          "number": 37,
+          "id": "nta-533543413",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "S_1 -> Viscosity coefficient of gas is less than liquid. S_2 -> Surface tension decreases if insoluble impurities are added.",
+          "issue": "none"
+        },
+        {
+          "number": 38,
+          "id": "nta-533543414",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "Given: m = 0.08 kg s_v = 0.17 kcal/kg-Â°C \\Delta T = 5Â°C",
+          "issue": "none"
+        },
+        {
+          "number": 39,
+          "id": "nta-533543415",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 42,
+          "id": "nta-533543418",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "A proton is moving in gravity free space with constant velocity v and goes undeviated",
+          "issue": ""
+        },
+        {
+          "number": 43,
+          "id": "nta-533543419",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "A rectangular loop of length 2.5 m and width 2 m in magnetic field of 4 T",
+          "issue": ""
+        },
+        {
+          "number": 44,
+          "id": "nta-533543420",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "An EM wave is given by E = 200 sin [1.5 * 10^7 t - 0.05 x]",
+          "issue": ""
+        },
+        {
+          "number": 45,
+          "id": "nta-533543421",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "refractive index equal to cot(A/2) and minimum angle of deviation",
+          "issue": ""
+        },
+        {
+          "number": 46,
+          "id": "nta-533543422",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "convex lens of focal length 40 cm replaced by focal length 20 cm",
+          "issue": ""
+        },
+        {
+          "number": 49,
+          "id": "nta-533543425",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "Spherometer can't be used for measurement of specific rotation of liquid",
+          "issue": ""
+        },
+        {
+          "number": 50,
+          "id": "nta-533543426",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "resistance in right slot of length 10 cm and radius sqrt(7) * 10^-4 m",
+          "issue": ""
+        },
+        {
+          "number": 51,
+          "id": "nta-533543427",
+          "status": "correct",
+          "derivedAnswer": "673",
+          "referenceMatch": "matched",
+          "referenceNumber": "18",
+          "referenceEvidence": "A particle is moving from origin with initial velocity 5 i m/s and constant acceleration (3 i + 2 j) m/s^2.",
+          "issue": ""
+        },
+        {
+          "number": 52,
+          "id": "nta-533543428",
+          "status": "correct",
+          "derivedAnswer": "16",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "Find moment of inertia about an axis passing though one corner and perpendicular to the plane.",
+          "issue": ""
+        },
+        {
+          "number": 53,
+          "id": "nta-533543429",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "ocean bulk modulus compression",
+          "issue": ""
+        },
+        {
+          "number": 54,
+          "id": "nta-533543430",
+          "status": "correct",
+          "derivedAnswer": "12",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "A particle performs SHM with an amplitude 4 cm. Speed of particle at mean position is 10 cm/sec.",
+          "issue": ""
+        },
+        {
+          "number": 55,
+          "id": "nta-533543431",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "A point charge q is placed at a centre of a charged ring of total charge Q.",
+          "issue": ""
+        },
+        {
+          "number": 56,
+          "id": "nta-533543432",
+          "status": "correct",
+          "derivedAnswer": "400",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "10V, 150 uF, resistors 1 ohm, 6 ohm, 2 ohm, 4 ohm bridge circuit.",
+          "issue": ""
+        },
+        {
+          "number": 57,
+          "id": "nta-533543433",
+          "status": "correct",
+          "derivedAnswer": "160",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Two very long wire having current 10A, separation 5cm, finding magnetic field at point P.",
+          "issue": ""
+        },
+        {
+          "number": 58,
+          "id": "nta-533543434",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Mutual inductance between two coils with sinusoidal current variation.",
+          "issue": ""
+        },
+        {
+          "number": 59,
+          "id": "nta-533543435",
+          "status": "correct",
+          "derivedAnswer": "31",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "Two immiscible liquids of refractive indices 8/5 and 3/2 with height 6 cm each",
+          "issue": "none"
+        },
+        {
+          "number": 60,
+          "id": "nta-533543436",
+          "status": "correct",
+          "derivedAnswer": "236",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "nuclear fission process with nuclide A approximately 236 and binding energy per nucleon",
+          "issue": "none"
+        },
+        {
+          "number": 61,
+          "id": "nta-533543437",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "Which of the following is polar solvent",
+          "issue": ""
+        },
+        {
+          "number": 62,
+          "id": "nta-533543438",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "For negative deviation from Raoult's law",
+          "issue": ""
+        },
+        {
+          "number": 63,
+          "id": "nta-533543439",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "Statement-1: (NH4)2CO3 is basic",
+          "issue": ""
+        },
+        {
+          "number": 64,
+          "id": "nta-533543440",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "18",
+          "referenceEvidence": "Statement-1: 4f & 5f series are written separately",
+          "issue": ""
+        },
+        {
+          "number": 65,
+          "id": "nta-533543441",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "17",
+          "referenceEvidence": "Which halogen does not shows variable oxidation state?",
+          "issue": "None"
+        },
+        {
+          "number": 66,
+          "id": "nta-533543442",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "3",
+          "referenceEvidence": "Assertion : Boron has very high melting point (2453 K)",
+          "issue": "None"
+        },
+        {
+          "number": 67,
+          "id": "nta-533543443",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "Which of the following has maximum magnetic moment?",
+          "issue": "None"
+        },
+        {
+          "number": 68,
+          "id": "nta-533543444",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "Electronic configuration of Nd(Z = 60) is",
+          "issue": "None"
+        },
+        {
+          "number": 69,
+          "id": "nta-533543445",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "9",
+          "referenceEvidence": "Order of spin only magnetic moment for [FeF6]-3, [V(H2O)6]+2, [Fe(H2O)6]+2",
+          "issue": ""
+        },
+        {
+          "number": 70,
+          "id": "nta-533543446",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "IUPAC name of 1,1-dimethyl-3-ethyl cyclohexane",
+          "issue": ""
+        },
+        {
+          "number": 71,
+          "id": "nta-533543447",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "Cyclohexene is classified in",
+          "issue": ""
+        },
+        {
+          "number": 73,
+          "id": "nta-533543449",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "The correct statement regarding stereochemistry of SN1 and SN2 reaction",
+          "issue": ""
+        },
+        {
+          "number": 74,
+          "id": "nta-533543450",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 75,
+          "id": "nta-533543451",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 78,
+          "id": "nta-533543454",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "27",
+          "referenceEvidence": "nucleotide dimer linkage",
+          "issue": "none"
+        },
+        {
+          "number": 79,
+          "id": "nta-533543455",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "PbCrO4 + NaOH hot excess",
+          "issue": "none"
+        },
+        {
+          "number": 80,
+          "id": "nta-533543456",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "NaCl + H2SO4 + K2Cr2O7 -> CrO2Cl2 + Na2CrO4",
+          "issue": ""
+        },
+        {
+          "number": 81,
+          "id": "nta-533543457",
+          "status": "correct",
+          "derivedAnswer": "8",
+          "referenceMatch": "matched",
+          "referenceNumber": "2",
+          "referenceEvidence": "Mass of methane required to produce 22 g CO2",
+          "issue": ""
+        },
+        {
+          "number": 82,
+          "id": "nta-533543458",
+          "status": "correct",
+          "derivedAnswer": "16",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "Number of electrons present in all the compound filled subshell having n = 4 and s = +1/2",
+          "issue": ""
+        },
+        {
+          "number": 83,
+          "id": "nta-533543459",
+          "status": "correct",
+          "derivedAnswer": "6",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "Sum of bond order of CO & NO+",
+          "issue": ""
+        },
+        {
+          "number": 84,
+          "id": "nta-533543460",
+          "status": "correct",
+          "derivedAnswer": "1200",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "If 3 moles of an ideal gas at 300 K expand isothermally from 30 dm3 to 45 dm3 against a constant pressure of 80 K pascal",
+          "issue": ""
+        },
+        {
+          "number": 85,
+          "id": "nta-533543461",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "How many of following have +4 oxidation number of central atom: BaSO4, SOCl2, SF4, H2SO3, H2S2O7, SO3",
+          "issue": ""
+        },
+        {
+          "number": 86,
+          "id": "nta-533543462",
+          "status": "correct",
+          "derivedAnswer": "108",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "The mass of silver (Ag = 108 gm/mole) displaces by a quantity of electricity which displaces 5600 ml of O2 at STP",
+          "issue": ""
+        },
+        {
+          "number": 87,
+          "id": "nta-533543463",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "Consider following data : 2HI(g) \\rightarrow H2(g) + I2(g)",
+          "issue": ""
+        },
+        {
+          "number": 88,
+          "id": "nta-533543464",
+          "status": "correct",
+          "derivedAnswer": "4",
+          "referenceMatch": "matched",
+          "referenceNumber": "28",
+          "referenceEvidence": "List of functional groups including $-\\text{OCH}_3$, $-\\text{NO}_2$, $-\\text{CN}$, $-\\text{CH}_3$, $-\\text{NHCOCH}_3$, $-\\text{COR}$, $-\\text{OH}$, $-\\text{COOH}$, $-\\text{Cl}$ with Ans = 4",
+          "issue": "None"
+        },
+        {
+          "number": 89,
+          "id": "nta-533543465",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Structures of aromatic and non-aromatic compounds not present in the reference text.",
+          "issue": "None"
+        },
+        {
+          "number": 90,
+          "id": "nta-533543466",
+          "status": "correct",
+          "derivedAnswer": "4",
+          "referenceMatch": "matched",
+          "referenceNumber": "29",
+          "referenceEvidence": "3-Methylhex-2-ene + HBr in presence of peroxide forming product with 4 stereoisomers",
+          "issue": "None"
+        }
+      ],
+      "referenceCounts": {
+        "matched": 73,
+        "unmatched": 8,
+        "unavailable": 2
+      }
+    },
+    "jee-main-2024-01-29-shift-1": {
+      "counts": {
+        "correct": 69,
+        "manual-correction": 8,
+        "corrected": 6,
+        "new": 2,
+        "needs-review": 4,
+        "bonus": 1
+      },
+      "questions": [
+        {
+          "number": 1,
+          "id": "nta-405859835",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "Let f(x) and g(x) piecewise definitions and range of fog(x)",
+          "issue": "none"
+        },
+        {
+          "number": 2,
+          "id": "nta-405859836",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "9",
+          "referenceEvidence": "Relation R on Z x Z defined by ad - bc divisible by 5",
+          "issue": "none"
+        },
+        {
+          "number": 3,
+          "id": "nta-405859837",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "If z = 1/2 - 2i is such that |z+1| = alpha z + beta(1+i)",
+          "issue": "none"
+        },
+        {
+          "number": 4,
+          "id": "nta-405859838",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "Let A be a square matrix such that AA^T = I then 1/2 A[(A+A^T)^2 + (A-A^T)^2]",
+          "issue": "none"
+        },
+        {
+          "number": 5,
+          "id": "nta-405859839",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "Let A = [[1, 0, 0], [0, alpha, beta], [0, beta, alpha]] and |2A|^3 = 2^{21}",
+          "issue": "none"
+        },
+        {
+          "number": 6,
+          "id": "nta-405859840",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "In an increasing arithmetic progression a_1, a_2 ... if a_6 = 2 and product of a_1, a_5 and a_4 is greatest",
+          "issue": "none"
+        },
+        {
+          "number": 7,
+          "id": "nta-405859841",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "In a 64 terms GP if sum of total terms is seven times sum of odd terms",
+          "issue": "none"
+        },
+        {
+          "number": 8,
+          "id": "nta-405859842",
+          "status": "manual-correction"
+        },
+        {
+          "number": 9,
+          "id": "nta-405859843",
+          "status": "manual-correction"
+        },
+        {
+          "number": 10,
+          "id": "nta-405859844",
+          "status": "manual-correction"
+        },
+        {
+          "number": 11,
+          "id": "nta-405859845",
+          "status": "manual-correction"
+        },
+        {
+          "number": 12,
+          "id": "nta-405859846",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "y(x) = integral (csc x + sin x)/(csc x sec x + tan x sin^2 x) dx",
+          "issue": ""
+        },
+        {
+          "number": 13,
+          "id": "nta-405859847",
+          "status": "corrected",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "Differential equation with sin2x and 1+cos^2(x)",
+          "issue": "Reference solution had typos in integrating factor and substitution steps."
+        },
+        {
+          "number": 14,
+          "id": "nta-405859848",
+          "status": "new",
+          "derivedAnswer": "D",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "unmatched",
+          "issue": "Not present in the provided reference PDF pages."
+        },
+        {
+          "number": 15,
+          "id": "nta-405859849",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 16,
+          "id": "nta-405859850",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 17,
+          "id": "nta-405859851",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "Let a, b, c be three non-zero vectors such that b and c are non-collinear...",
+          "issue": "none"
+        },
+        {
+          "number": 18,
+          "id": "nta-405859852",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "unmatched",
+          "issue": "none"
+        },
+        {
+          "number": 19,
+          "id": "nta-405859853",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "A fair die is thrown until 2 appears. Then the probability, that 2 appears in even number of throws",
+          "issue": "none"
+        },
+        {
+          "number": 20,
+          "id": "nta-405859854",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "4cos Î¸ + 5sin Î¸ = 1 Then find tan Î¸",
+          "issue": "none"
+        },
+        {
+          "number": 21,
+          "id": "nta-405859855",
+          "status": "correct",
+          "derivedAnswer": "13",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 22,
+          "id": "nta-405859856",
+          "status": "correct",
+          "derivedAnswer": "553",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "Rank of the word 'GTWENTY' in dictionary",
+          "issue": ""
+        },
+        {
+          "number": 23,
+          "id": "nta-405859857",
+          "status": "correct",
+          "derivedAnswer": "2041",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "Sum series of binomial coefficients involving 11C1/2 + 11C2/3 + ... + 11C9/10 = n/m",
+          "issue": ""
+        },
+        {
+          "number": 24,
+          "id": "nta-405859858",
+          "status": "correct",
+          "derivedAnswer": "5",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "Let f(x) = 2^x - x^2, x in R. If m and n are respectively the number of points at which the curves intersect the x-axis",
+          "issue": ""
+        },
+        {
+          "number": 25,
+          "id": "nta-405859859",
+          "status": "corrected",
+          "derivedAnswer": "171",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "Area under the curve x^2 + y^2 = 169 and below the line 5x - y = 13",
+          "issue": "The reference question corresponds to question 12 in the text, which gives the answer form with $\\alpha$ and $\\beta$. Matching the expression coefficients yields $\\alpha = 169$ and $\\beta = 2$, giving $\\alpha + \\beta = 171$."
+        },
+        {
+          "number": 26,
+          "id": "nta-405859860",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "Differential equation (1 + y^2)(1 + log_e x) dx + x dy = 0",
+          "issue": "none"
+        },
+        {
+          "number": 27,
+          "id": "nta-405859861",
+          "status": "needs-review",
+          "derivedAnswer": "unmatched",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "The reference material provided does not contain this specific question."
+        },
+        {
+          "number": 28,
+          "id": "nta-405859862",
+          "status": "new",
+          "derivedAnswer": "432",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "Not present in the reference PDF"
+        },
+        {
+          "number": 29,
+          "id": "nta-405859863",
+          "status": "needs-review",
+          "derivedAnswer": "unresolved",
+          "referenceMatch": "unavailable",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "Reference problem is missing from the provided text pages."
+        },
+        {
+          "number": 30,
+          "id": "nta-405859864",
+          "status": "correct",
+          "derivedAnswer": "6344",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Similar variance and mean problem, but different dataset from the quick reference sheet.",
+          "issue": "None"
+        },
+        {
+          "number": 31,
+          "id": "nta-405859865",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "Percentage error in current calculation from voltage and resistance errors",
+          "issue": "none"
+        },
+        {
+          "number": 32,
+          "id": "nta-405859866",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "Time to cover displacement S1 + S2 given constant acceleration starting from rest over specific second intervals",
+          "issue": "none"
+        },
+        {
+          "number": 33,
+          "id": "nta-405859867",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "Ratio of tangential velocities given centripetal acceleration ratio on same path",
+          "issue": "none"
+        },
+        {
+          "number": 34,
+          "id": "nta-405859868",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "Work done against friction for a moving body of 100 kg over 10 m distance with friction coefficient 0.4.",
+          "issue": "none"
+        },
+        {
+          "number": 35,
+          "id": "nta-405859869",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "27",
+          "referenceEvidence": "Force magnitude from potential energy function at a given point",
+          "issue": ""
+        },
+        {
+          "number": 36,
+          "id": "nta-405859870",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "2",
+          "referenceEvidence": "Distance from surface of Earth where gravitational weight is equal at equal distances above and below.",
+          "issue": ""
+        },
+        {
+          "number": 37,
+          "id": "nta-405859871",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "3",
+          "referenceEvidence": "Capillary rise comparison for hot versus cold water dipping sequence statements.",
+          "issue": ""
+        },
+        {
+          "number": 38,
+          "id": "nta-405859872",
+          "status": "bonus"
+        },
+        {
+          "number": 39,
+          "id": "nta-405859873",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "Ratio of hydrogen pressure to oxygen pressure for given masses",
+          "issue": ""
+        },
+        {
+          "number": 40,
+          "id": "nta-405859874",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "Solid sphere of radius 4a at origin with two charges -2q and 5q, find electric flux",
+          "issue": ""
+        },
+        {
+          "number": 41,
+          "id": "nta-405859875",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "Charge flow through a conductor with time-varying current in first 10 seconds / 20 seconds.",
+          "issue": "none"
+        },
+        {
+          "number": 42,
+          "id": "nta-405859876",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "Circuit with galvanometer resistance 10 ohms and galvanometer current 3 mA, finding resistance of shunt",
+          "issue": ""
+        },
+        {
+          "number": 43,
+          "id": "nta-405859877",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Maximum current through inductor connected to charged capacitor with C=100 uF and L=6.4 mH.",
+          "issue": "The previous draft correctly derived 1.5 A but incorrectly matched it to option A instead of option C."
+        },
+        {
+          "number": 44,
+          "id": "nta-405859878",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "None"
+        },
+        {
+          "number": 45,
+          "id": "nta-405859879",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "Focal length of biconvex lens when submerged in a liquid.",
+          "issue": "None"
+        },
+        {
+          "number": 46,
+          "id": "nta-405859880",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "None"
+        },
+        {
+          "number": 47,
+          "id": "nta-405859881",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 48,
+          "id": "nta-405859882",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "Voltage regulator circuit with zener diode breakdown voltage 3 V, finding current through zener diode",
+          "issue": ""
+        },
+        {
+          "number": 49,
+          "id": "nta-405859883",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "Object distance for convex mirror with image half the height",
+          "issue": ""
+        },
+        {
+          "number": 50,
+          "id": "nta-405859884",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "Circuit with galvanometer resistance and current or deflection falling when shunt is applied",
+          "issue": ""
+        },
+        {
+          "number": 51,
+          "id": "nta-405859885",
+          "status": "manual-correction"
+        },
+        {
+          "number": 52,
+          "id": "nta-405859886",
+          "status": "manual-correction"
+        },
+        {
+          "number": 53,
+          "id": "nta-405859887",
+          "status": "manual-correction"
+        },
+        {
+          "number": 54,
+          "id": "nta-405859888",
+          "status": "correct",
+          "derivedAnswer": "9",
+          "referenceMatch": "matched",
+          "referenceNumber": "16",
+          "referenceEvidence": "A particle executing simple harmonic motion along x-axis... ratio of kinetic energy and total energy at x = A/3",
+          "issue": "none"
+        },
+        {
+          "number": 55,
+          "id": "nta-405859889",
+          "status": "correct",
+          "derivedAnswer": "8",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "Electron moving with speed of 1 m/s at distance of 1 m from a large sheet of charge",
+          "issue": "none"
+        },
+        {
+          "number": 56,
+          "id": "nta-405859890",
+          "status": "needs-review",
+          "derivedAnswer": "3",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "A 16 ohm wire is bend to form a square loop with 9V battery and capacitor",
+          "issue": "Reference provided 25.92 microJoules which corresponds to a different circuit configuration."
+        },
+        {
+          "number": 57,
+          "id": "nta-405859891",
+          "status": "correct",
+          "derivedAnswer": "6",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 58,
+          "id": "nta-405859892",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "None"
+        },
+        {
+          "number": 59,
+          "id": "nta-405859893",
+          "status": "needs-review",
+          "derivedAnswer": "unmatched",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "Question not found in the reference material."
+        },
+        {
+          "number": 60,
+          "id": "nta-405859894",
+          "status": "correct",
+          "derivedAnswer": "17",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "Stationary hydrogen atom de-excites from first excited state to ground state, find recoil speed",
+          "issue": "none"
+        },
+        {
+          "number": 61,
+          "id": "nta-405859895",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "20",
+          "referenceEvidence": "For Rb(37) which of the following set of quantum numbers are correct for valence electron?",
+          "issue": ""
+        },
+        {
+          "number": 62,
+          "id": "nta-405859896",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Which of the following statement is incorrect?",
+          "issue": ""
+        },
+        {
+          "number": 63,
+          "id": "nta-405859897",
+          "status": "manual-correction"
+        },
+        {
+          "number": 64,
+          "id": "nta-405859898",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "Statement 1: Ionisation energy decreases in a period. Statement 2: In a period Z dominates over screening effect",
+          "issue": ""
+        },
+        {
+          "number": 65,
+          "id": "nta-405859899",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "Matching ores with chemical formulas",
+          "issue": "None"
+        },
+        {
+          "number": 66,
+          "id": "nta-405859900",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "Statements on group 14 electronegativity and metallic character",
+          "issue": "None"
+        },
+        {
+          "number": 67,
+          "id": "nta-405859901",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "Decomposition products of KMnO4",
+          "issue": "None"
+        },
+        {
+          "number": 68,
+          "id": "nta-405859902",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "Oxidation state of iodine in alkaline KMnO4 oxidation product of iodide",
+          "issue": "None"
+        },
+        {
+          "number": 69,
+          "id": "nta-405859903",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "Coordination compound with bridging carbonyl ligand",
+          "issue": "none"
+        },
+        {
+          "number": 70,
+          "id": "nta-405859904",
+          "status": "corrected",
+          "derivedAnswer": "A",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Match List I with List II containing coordination complexes and biological catalysts",
+          "issue": "The existing draft had a confused analysis trying to match elements but ultimately pointed to Option A."
+        },
+        {
+          "number": 71,
+          "id": "nta-405859905",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "Lassaigne test element identification via blood red color with FeCl3",
+          "issue": "none"
+        },
+        {
+          "number": 72,
+          "id": "nta-405859906",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "Effect occurring between lone pair and pi-bond",
+          "issue": "none"
+        },
+        {
+          "number": 73,
+          "id": "nta-405859907",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "Energy difference between actual structure and most stable resonating structure",
+          "issue": ""
+        },
+        {
+          "number": 74,
+          "id": "nta-405859908",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "2",
+          "referenceEvidence": "Halogenation of cyclohexene yielding A and B",
+          "issue": "none"
+        },
+        {
+          "number": 75,
+          "id": "nta-405859909",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 76,
+          "id": "nta-405859910",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "9",
+          "referenceEvidence": "Find product P of the multi-step organic reaction sequence",
+          "issue": ""
+        },
+        {
+          "number": 77,
+          "id": "nta-405859911",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "3",
+          "referenceEvidence": "Reaction of methoxybenzene derivative with excess conc HBr",
+          "issue": "NTA key or draft option mismatch for the substitution product position"
+        },
+        {
+          "number": 78,
+          "id": "nta-405859912",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "Type of amino acid obtained from protein hydrolysis",
+          "issue": "none"
+        },
+        {
+          "number": 79,
+          "id": "nta-405859913",
+          "status": "corrected",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "18",
+          "referenceEvidence": "Oxidation state of chromium in compound X formed by reaction of K2Cr2O7 and H2O2",
+          "issue": "NTA key gave +3 incorrectly; chromium maintains a +6 oxidation state in $\\text{CrO}_5$"
+        },
+        {
+          "number": 80,
+          "id": "nta-405859914",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "16",
+          "referenceEvidence": "Intermediate identification in aniline bromination reaction",
+          "issue": "none"
+        },
+        {
+          "number": 81,
+          "id": "nta-405859915",
+          "status": "correct",
+          "derivedAnswer": "4",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "Calculate the molarity of a % w/w solution with density and solute molar mass",
+          "issue": "none"
+        },
+        {
+          "number": 82,
+          "id": "nta-405859916",
+          "status": "correct",
+          "derivedAnswer": "1",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "Species with bond order equal to 1 and paramagnetic",
+          "issue": "none"
+        },
+        {
+          "number": 83,
+          "id": "nta-405859917",
+          "status": "correct",
+          "derivedAnswer": "4",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "Compounds with one lone pair in central atom",
+          "issue": "none"
+        },
+        {
+          "number": 84,
+          "id": "nta-405859918",
+          "status": "correct",
+          "derivedAnswer": "73",
+          "referenceMatch": "matched",
+          "referenceNumber": "28",
+          "referenceEvidence": "Osmotic pressure temperature dependence value of x",
+          "issue": "none"
+        },
+        {
+          "number": 85,
+          "id": "nta-405859919",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "matched",
+          "referenceNumber": "29",
+          "referenceEvidence": "Kc for given equilibrium reaction given Kp",
+          "issue": "none"
+        },
+        {
+          "number": 86,
+          "id": "nta-405859920",
+          "status": "correct",
+          "derivedAnswer": "46",
+          "referenceMatch": "matched",
+          "referenceNumber": "27",
+          "referenceEvidence": "Mass of Zn deposited by current through ZnSO4 solution",
+          "issue": "none"
+        },
+        {
+          "number": 87,
+          "id": "nta-405859921",
+          "status": "correct",
+          "derivedAnswer": "30",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "Calculate net activation energy given Knet and individual activation energies",
+          "issue": "none"
+        },
+        {
+          "number": 88,
+          "id": "nta-405859922",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "Compounds containing sulphur atom",
+          "issue": "none"
+        },
+        {
+          "number": 89,
+          "id": "nta-405859923",
+          "status": "correct",
+          "derivedAnswer": "1",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 90,
+          "id": "nta-405859924",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "Identify which given compound gives a positive Fehling solution test",
+          "issue": "none"
+        }
+      ],
+      "referenceCounts": {
+        "matched": 62,
+        "missing": 9,
+        "unmatched": 16,
+        "unavailable": 3
+      }
+    },
+    "jee-main-2024-01-30-shift-1": {
+      "counts": {
+        "correct": 61,
+        "corrected": 16,
+        "needs-review": 5,
+        "manual-correction": 6,
+        "new": 2
+      },
+      "questions": [
+        {
+          "number": 1,
+          "id": "nta-533543827",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "If the domain of the function f(x) = cos^{-1}((2-|x|)/4) + {log_e(3-x)}^{-1}",
+          "issue": "none"
+        },
+        {
+          "number": 2,
+          "id": "nta-533543828",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "For a non-zero complex number z satisfying z^2 + i\\bar{z} = 0",
+          "issue": "none"
+        },
+        {
+          "number": 3,
+          "id": "nta-533543829",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 4,
+          "id": "nta-533543830",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 5,
+          "id": "nta-533543831",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "Two integers x and y are chosen with replacement from the set {0, 1, 2, 3, ..., 10}. Then the probability that |x-y|>5, is :",
+          "issue": "none"
+        },
+        {
+          "number": 6,
+          "id": "nta-533543832",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "Let S_n denote the sum of first n terms of an arithmetic progression. If S_20=790 and S_10=145, then S_15-S_5 is :",
+          "issue": "none"
+        },
+        {
+          "number": 7,
+          "id": "nta-533543833",
+          "status": "corrected",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "The maximum area of a triangle whose one vertex is at (0, 0) and the other two vertices lie on the curve y=-2x^2+54 at points (x, y) and (-x, y), where y > 0, is :",
+          "issue": "The provided reference solution incorrectly mixed up the derivative computation and obtained 5832, whereas the correct function is $y = -2x^2 + 54$ and the maximum area is 108."
+        },
+        {
+          "number": 8,
+          "id": "nta-533543834",
+          "status": "needs-review",
+          "derivedAnswer": "unresolved",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "The question in the image does not match any available problems in the reference text."
+        },
+        {
+          "number": 9,
+          "id": "nta-533543835",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Let g: R -> R be a non constant twice differentiable function such that g'(1/2) = g'(3/2).",
+          "issue": "None"
+        },
+        {
+          "number": 10,
+          "id": "nta-533543836",
+          "status": "manual-correction"
+        },
+        {
+          "number": 11,
+          "id": "nta-533543837",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "The area (in square units) of the region bounded by the parabola y^2=4(x-2) and the line y=2x-8",
+          "issue": "None"
+        },
+        {
+          "number": 12,
+          "id": "nta-533543838",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Let y=y(x) be the solution of the differential equation secx dy+{2(1-x)tanx+x(2-x)} dx = 0 such that y(0)=2",
+          "issue": "None"
+        },
+        {
+          "number": 13,
+          "id": "nta-533543839",
+          "status": "needs-review",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "A line passes through (9,0), making angle 30Â° with positive direction of x-axis rotated by angle of 15Â°",
+          "issue": "none"
+        },
+        {
+          "number": 14,
+          "id": "nta-533543840",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "circles (x + 1)^2 + (y + 2)^2 = r^2 and x^2 + y^2 - 4x - 4y + 4 = 0 intersect at two distinct points",
+          "issue": "none"
+        },
+        {
+          "number": 15,
+          "id": "nta-533543841",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "ellipse whose length of minor axis is equal to half of length between foci",
+          "issue": "none"
+        },
+        {
+          "number": 16,
+          "id": "nta-533543842",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "foot of perpendicular from (1, 2, 3) on line with different denominators",
+          "issue": "Reference had a different set of numbers, resolved via direct calculation."
+        },
+        {
+          "number": 17,
+          "id": "nta-533543843",
+          "status": "needs-review",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "unmatched",
+          "issue": "The reference does not contain this exact question, but calculation of parallelogram area using diagonals yields $\\frac{1}{2}\\sqrt{410}$ corresponding to option C."
+        },
+        {
+          "number": 18,
+          "id": "nta-533543844",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "Let a=a1 i + a2 j + a3 k and b=b1 i + b2 j + b3 k",
+          "issue": "None"
+        },
+        {
+          "number": 19,
+          "id": "nta-533543845",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "Let M denote the median of the following frequency distribution",
+          "issue": "None"
+        },
+        {
+          "number": 20,
+          "id": "nta-533543846",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "unmatched",
+          "issue": "The reference question text corresponds to trigonometric analysis leading to $n$, and the quadratic roots analysis places the roots in $(-\\infty, 0)$."
+        },
+        {
+          "number": 21,
+          "id": "nta-533543847",
+          "status": "corrected",
+          "derivedAnswer": "44",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "Set A = {1, 2, 3, 4, 5, 6, 7} and power set P(A) with condition a in f(a)",
+          "issue": "The draft in the eSaral reference incorrectly computed $128^7 = (2^7)^7 = 2^{49}$ instead of noting the condition $a \\in f(a)$, which reduces the choices for each $f(a)$ to $2^6 = 64$, leading to $2^{42}$."
+        },
+        {
+          "number": 22,
+          "id": "nta-533543848",
+          "status": "correct",
+          "derivedAnswer": "60",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "Let alpha, beta in N be roots of the equation x^2 - 70x + lambda = 0",
+          "issue": "none"
+        },
+        {
+          "number": 23,
+          "id": "nta-533543849",
+          "status": "correct",
+          "derivedAnswer": "138",
+          "referenceMatch": "matched",
+          "referenceNumber": "21",
+          "referenceEvidence": "Number of integral terms in the binomial expansion of (7^(1/2) + 11^(1/6))^824",
+          "issue": "none"
+        },
+        {
+          "number": 24,
+          "id": "nta-533543850",
+          "status": "correct",
+          "derivedAnswer": "353",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "unmatched",
+          "issue": "none"
+        },
+        {
+          "number": 25,
+          "id": "nta-533543851",
+          "status": "correct",
+          "derivedAnswer": "155",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "integral of greatest integer of square root term from 0 to 9",
+          "issue": "none"
+        },
+        {
+          "number": 26,
+          "id": "nta-533543852",
+          "status": "correct",
+          "derivedAnswer": "97",
+          "referenceMatch": "matched",
+          "referenceNumber": "9",
+          "referenceEvidence": "differential equation with 1-x^2 and y(0)=0",
+          "issue": "none"
+        },
+        {
+          "number": 27,
+          "id": "nta-533543853",
+          "status": "correct",
+          "derivedAnswer": "182",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "hyperbola latus rectum subtending pi/3 at centre",
+          "issue": "none"
+        },
+        {
+          "number": 28,
+          "id": "nta-533543854",
+          "status": "correct",
+          "derivedAnswer": "16",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "shortest distance between two pairs of lines",
+          "issue": "none"
+        },
+        {
+          "number": 29,
+          "id": "nta-533543855",
+          "status": "needs-review",
+          "derivedAnswer": "11",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "A group of 40 students appeared in an examination of 3 subjects...",
+          "issue": "The draft in the reference solved a different set of numbers; the actual image states atmost 11 passed both Math and Physics, atmost 15 passed Physics and Chemistry, and atmost 15 passed Math and Chemistry, leading to a maximum intersection of 11."
+        },
+        {
+          "number": 30,
+          "id": "nta-533543856",
+          "status": "correct",
+          "derivedAnswer": "15",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 31,
+          "id": "nta-533543857",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "19",
+          "referenceEvidence": "Match the two columns. Surface tension, Viscosity, Angular momentum, Rotational kinetic energy",
+          "issue": ""
+        },
+        {
+          "number": 32,
+          "id": "nta-533543858",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "3",
+          "referenceEvidence": "A particle of mass m is projected with speed v at an angle of 30Â° with the horizontal",
+          "issue": ""
+        },
+        {
+          "number": 33,
+          "id": "nta-533543859",
+          "status": "corrected",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "8",
+          "referenceEvidence": "A spherical body of mass 100 g dropped from height 10 m and rebounding to height 5 m.",
+          "issue": "The reference key used symbolic g without substitution and an unsimplified unit format, leading to option D while the evaluated value matches option A."
+        },
+        {
+          "number": 34,
+          "id": "nta-533543860",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "2",
+          "referenceEvidence": "Find the acceleration of 2 kg block shown in the diagram. (neglect friction)",
+          "issue": ""
+        },
+        {
+          "number": 35,
+          "id": "nta-533543861",
+          "status": "corrected",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "6",
+          "referenceEvidence": "A ball is released from a height of 1 m on a smooth hemispherical surface, find its velocity at a height of 0.5 m.",
+          "issue": "The reference solution incorrectly wrote the final answer as $10\\text{ m/s}$ instead of $\\sqrt{10}\\text{ m/s}$."
+        },
+        {
+          "number": 36,
+          "id": "nta-533543862",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "17",
+          "referenceEvidence": "gravitational potential and field are given as $-6.4 \\times 10^7$ and $6.4$ (or similar values depending on numbering variant)",
+          "issue": ""
+        },
+        {
+          "number": 37,
+          "id": "nta-533543863",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "If the area of cross-section is halved and length of wire having young's modulus Y is doubled...",
+          "issue": "none"
+        },
+        {
+          "number": 38,
+          "id": "nta-533543864",
+          "status": "new",
+          "derivedAnswer": "D",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Two thermodynamical processes are shown in the figure. The molar heat capacity for process A and B...",
+          "issue": "Question not present in the provided eSaral PDF text extract."
+        },
+        {
+          "number": 39,
+          "id": "nta-533543865",
+          "status": "manual-correction"
+        },
+        {
+          "number": 40,
+          "id": "nta-533543866",
+          "status": "manual-correction"
+        },
+        {
+          "number": 41,
+          "id": "nta-533543867",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "18",
+          "referenceEvidence": "Wire has resistance of 60 ohms at 27Â°C connected to 220 V dc supply, current 2.75 A",
+          "issue": "None"
+        },
+        {
+          "number": 42,
+          "id": "nta-533543868",
+          "status": "manual-correction"
+        },
+        {
+          "number": 43,
+          "id": "nta-533543869",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "AC circuit with source voltage E = 25 sin 1000 t and power factor 1/sqrt(2) changed to E = 20 sin 2000 t",
+          "issue": "none"
+        },
+        {
+          "number": 44,
+          "id": "nta-533543870",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "16",
+          "referenceEvidence": "Electromagnetic wave electric field given as E = E_0 sin(omega t - kz) i",
+          "issue": "none"
+        },
+        {
+          "number": 45,
+          "id": "nta-533543871",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "diffraction pattern of light of wavelength 400 nm diffracting from a slit of width 0.2 mm",
+          "issue": "none"
+        },
+        {
+          "number": 46,
+          "id": "nta-533543872",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "Maximum wavelength of light source such that photoelectron can be ejected from material of work function 3 eV",
+          "issue": "none"
+        },
+        {
+          "number": 47,
+          "id": "nta-533543873",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "4",
+          "referenceEvidence": "The ratio of kinetic energy & potential energy in 5th excited state of Hydrogen atom",
+          "issue": ""
+        },
+        {
+          "number": 48,
+          "id": "nta-533543874",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Find current through zener diode if its breakdown voltage is 5 V",
+          "issue": "The reference used a different breakdown voltage and different load resistance, leading to a mismatched numerical calculation."
+        },
+        {
+          "number": 49,
+          "id": "nta-533543875",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "In given circuit find potential difference across 700 omega resistance i.e. V0",
+          "issue": "The reference solution contains typographical and arithmetic errors in evaluating the total resistance and the output voltage."
+        },
+        {
+          "number": 50,
+          "id": "nta-533543876",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "In an electric transformer, 220 V is applied on primary coil having number of turn 100",
+          "issue": ""
+        },
+        {
+          "number": 51,
+          "id": "nta-533543877",
+          "status": "manual-correction"
+        },
+        {
+          "number": 52,
+          "id": "nta-533543878",
+          "status": "correct",
+          "derivedAnswer": "250",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "mass 5 kg, radius 2 m, omega 10 rad/s",
+          "issue": "none"
+        },
+        {
+          "number": 53,
+          "id": "nta-533543879",
+          "status": "correct",
+          "derivedAnswer": "2",
+          "referenceMatch": "matched",
+          "referenceNumber": "28",
+          "referenceEvidence": "three blocks P, Q and R each has mass 3 kg",
+          "issue": "none"
+        },
+        {
+          "number": 54,
+          "id": "nta-533543880",
+          "status": "new",
+          "derivedAnswer": "400",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "closed organ pipe fundamental frequency 30 Hz to 110 Hz",
+          "issue": "none"
+        },
+        {
+          "number": 55,
+          "id": "nta-533543881",
+          "status": "needs-review",
+          "derivedAnswer": "50",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 56,
+          "id": "nta-533543882",
+          "status": "correct",
+          "derivedAnswer": "6",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 57,
+          "id": "nta-533543883",
+          "status": "correct",
+          "derivedAnswer": "35",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 58,
+          "id": "nta-533543884",
+          "status": "correct",
+          "derivedAnswer": "32",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 59,
+          "id": "nta-533543885",
+          "status": "correct",
+          "derivedAnswer": "10",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "Distance between virtual image, which is of twice of size of object placed in front of mirror and object is 45 cm.",
+          "issue": ""
+        },
+        {
+          "number": 60,
+          "id": "nta-533543886",
+          "status": "correct",
+          "derivedAnswer": "6",
+          "referenceMatch": "matched",
+          "referenceNumber": "26",
+          "referenceEvidence": "Electron in an hydrogen atom is excited to an energy level having energy â€“ 0.85 eV.",
+          "issue": ""
+        },
+        {
+          "number": 61,
+          "id": "nta-533543887",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "11",
+          "referenceEvidence": "Statement-I: For hydrogen atom, 3p and 3d are degenerate.",
+          "issue": ""
+        },
+        {
+          "number": 62,
+          "id": "nta-533543888",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "13",
+          "referenceEvidence": "Column-I containing BrF5, H2O, ClF3, SF4 and shapes.",
+          "issue": ""
+        },
+        {
+          "number": 63,
+          "id": "nta-533543889",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "16",
+          "referenceEvidence": "What happen to freezing point of benzene, when small amount of naphthalene is added to benzene?",
+          "issue": ""
+        },
+        {
+          "number": 64,
+          "id": "nta-533543890",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "10",
+          "referenceEvidence": "What is the Geometry of Aluminium chloride in aqueous solution?",
+          "issue": ""
+        },
+        {
+          "number": 65,
+          "id": "nta-533543891",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "Assertion (A) : While moving from N to P covalent radius increases significantly...",
+          "issue": ""
+        },
+        {
+          "number": 66,
+          "id": "nta-533543892",
+          "status": "corrected",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "15",
+          "referenceEvidence": "Match the following and select the correct option. List I: Mn2+, V+, Cr+, Fe2+",
+          "issue": "Reference list mapping had minor typos in option numbering compared to question layout."
+        },
+        {
+          "number": 67,
+          "id": "nta-533543893",
+          "status": "corrected",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Diamagnetic Lanthanoid ions",
+          "issue": "Question differs slightly from the mock key set, re-evaluated correctly based on standard lanthanoid configurations."
+        },
+        {
+          "number": 68,
+          "id": "nta-533543894",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "Choose the correct statements from the following regarding coordination compounds and metallurgy",
+          "issue": "Detailed evaluation of coordination chemistry facts revealed multiple incorrect statements in options D and E."
+        },
+        {
+          "number": 69,
+          "id": "nta-533543895",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 70,
+          "id": "nta-533543896",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 71,
+          "id": "nta-533543897",
+          "status": "corrected",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "5",
+          "referenceEvidence": "Which of the following compound or ion is most stable?",
+          "issue": "The reference marked option (3) as correct which corresponds to option C in the test image, but the aromatic species with 2 \\pi electrons is the cyclopropenyl cation shown in option D."
+        },
+        {
+          "number": 72,
+          "id": "nta-533543898",
+          "status": "corrected",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "12",
+          "referenceEvidence": "Consider the following sequence of reactions CH3-C\\equivCH -> A -> CH3-C\\equivC-CH2-CH2-CH3",
+          "issue": "The reference used a 3-carbon alkyl halide in option (3), but the product contains a 6-carbon chain requiring 1-bromobutane ($4$ carbons in $B$). Option A matches the correct reactant structure."
+        },
+        {
+          "number": 73,
+          "id": "nta-533543899",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "none"
+        },
+        {
+          "number": 74,
+          "id": "nta-533543900",
+          "status": "correct",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "14",
+          "referenceEvidence": "Assertion (A) : While moving from N to P covalent radius increases...",
+          "issue": "none"
+        },
+        {
+          "number": 75,
+          "id": "nta-533543901",
+          "status": "correct",
+          "derivedAnswer": "B",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Consider the following sequence of reactions... Select the option with correct A and B respectively.",
+          "issue": "none"
+        },
+        {
+          "number": 76,
+          "id": "nta-533543902",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "1",
+          "referenceEvidence": "What is the name of given reaction? Acyl chloride is hydrogenated over catalyst...",
+          "issue": "none"
+        },
+        {
+          "number": 77,
+          "id": "nta-533543903",
+          "status": "corrected",
+          "derivedAnswer": "D",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": "Reference does not contain this exact question."
+        },
+        {
+          "number": 78,
+          "id": "nta-533543904",
+          "status": "correct",
+          "derivedAnswer": "D",
+          "referenceMatch": "matched",
+          "referenceNumber": "2",
+          "referenceEvidence": "Sugar which does not give reddish brown precipitate with Fehling's reagent",
+          "issue": "None"
+        },
+        {
+          "number": 79,
+          "id": "nta-533543905",
+          "status": "corrected",
+          "derivedAnswer": "C",
+          "referenceMatch": "matched",
+          "referenceNumber": "17",
+          "referenceEvidence": "A mixture is heated with dilute H2SO4 and the lead acetate paper turns black by the evolved gas",
+          "issue": "Reference has only the MCQ, whereas the question is framed as Statement I and Statement II."
+        },
+        {
+          "number": 80,
+          "id": "nta-533543906",
+          "status": "correct",
+          "derivedAnswer": "A",
+          "referenceMatch": "matched",
+          "referenceNumber": "7",
+          "referenceEvidence": "Following is a confirmatory test for aromatic primary amines. Identify reagent (A) and (B)",
+          "issue": "None"
+        },
+        {
+          "number": 81,
+          "id": "nta-533543907",
+          "status": "correct",
+          "derivedAnswer": "7",
+          "referenceMatch": "matched",
+          "referenceNumber": "27",
+          "referenceEvidence": "The mass of sodium acetate required to prepare 250 mL of 0.35 M aqueous solution",
+          "issue": "none"
+        },
+        {
+          "number": 82,
+          "id": "nta-533543908",
+          "status": "correct",
+          "derivedAnswer": "8",
+          "referenceMatch": "matched",
+          "referenceNumber": "23",
+          "referenceEvidence": "Maximum number of hybrid orbitals formed when 2s and 2p orbitals of a single atom are mixed",
+          "issue": "none"
+        },
+        {
+          "number": 83,
+          "id": "nta-533543909",
+          "status": "correct",
+          "derivedAnswer": "200",
+          "referenceMatch": "matched",
+          "referenceNumber": "22",
+          "referenceEvidence": "Find work done in following cyclic process (in J)",
+          "issue": "none"
+        },
+        {
+          "number": 84,
+          "id": "nta-533543910",
+          "status": "corrected",
+          "derivedAnswer": "9",
+          "referenceMatch": "matched",
+          "referenceNumber": "28",
+          "referenceEvidence": "The pH at which Mg(OH)2 begins to precipitate from a solution containing Mg2+",
+          "issue": "The reference used Ksp = 1e-12 leading to pH = 9, but here Ksp = 1e-11 with [Mg2+] = 0.10 M, giving [OH-] = 1e-5 and pH = 9."
+        },
+        {
+          "number": 85,
+          "id": "nta-533543911",
+          "status": "manual-correction"
+        },
+        {
+          "number": 86,
+          "id": "nta-533543912",
+          "status": "correct",
+          "derivedAnswer": "11",
+          "referenceMatch": "matched",
+          "referenceNumber": "25",
+          "referenceEvidence": "0.05 cm thickness coating of silver",
+          "issue": "none"
+        },
+        {
+          "number": 87,
+          "id": "nta-533543913",
+          "status": "correct",
+          "derivedAnswer": "24",
+          "referenceMatch": "matched",
+          "referenceNumber": "24",
+          "referenceEvidence": "rate of First order reaction is 0.04 mol L-1 s-1 at 10 minutes",
+          "issue": "none"
+        },
+        {
+          "number": 88,
+          "id": "nta-533543914",
+          "status": "correct",
+          "derivedAnswer": "11",
+          "referenceMatch": "matched",
+          "referenceNumber": "9",
+          "referenceEvidence": "Unununium",
+          "issue": "none"
+        },
+        {
+          "number": 89,
+          "id": "nta-533543915",
+          "status": "correct",
+          "derivedAnswer": "7",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        },
+        {
+          "number": 90,
+          "id": "nta-533543916",
+          "status": "correct",
+          "derivedAnswer": "3",
+          "referenceMatch": "unmatched",
+          "referenceNumber": "",
+          "referenceEvidence": "",
+          "issue": ""
+        }
+      ],
+      "referenceCounts": {
+        "matched": 57,
+        "unmatched": 27,
+        "missing": 6
+      }
+    }
+  },
+  "definition": "AI-assisted review with NTA keys provided. Reference matches and verdicts are model-reported. No independent expert accuracy measurement.",
+  "usage": {
+    "inputTokens": 1006131,
+    "outputTokens": 108157,
+    "estimatedUSD": 0.572232,
+    "note": "Successful checkpointed calls only, at assumed standard rates. Excludes probes, failed requests, and billing adjustments."
+  },
+  "scanIndexUsage": {
+    "inputTokens": 12738,
+    "outputTokens": 3952,
+    "estimatedUSD": 0.013701
+  },
+  "combinedEstimatedUSD": 0.585933,
+  "limitations": [
+    "April 2025 matching eSaral reference unavailable.",
+    "Model-assisted review included NTA keys; accuracy of derivations is unmeasured.",
+    "Nine new solutions withheld pending review.",
+    "Costs exclude probes and failed requests."
+  ]
+}

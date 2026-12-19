@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "id": "nta-405859865",
+      "derivedAnswer": "C",
+      "solution": "The percentage error in measurement of $R$ is given by $\\frac{\\Delta R}{R} \\times 100 = \\left(\\frac{\\Delta V}{V} + \\frac{\\Delta I}{I}\\right) \\times 100 = \\left(\\frac{5}{200} + \\frac{0.2}{20}\\right) \\times 100 = (0.025 + 0.01) \\times 100 = 3.5\\%$.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "matched",
+      "referenceNumber": "26",
+      "referenceEvidence": "Voltage and resistance for a resistor are measured as V = 200 \\pm 5 volts and R = 20 \\pm 0.2 \\Omega."
+    },
+    {
+      "id": "nta-405859866",
+      "derivedAnswer": "A",
+      "solution": "Given $S_1 = \\frac{1}{2}a(p-1)^2$ and $S_2 = \\frac{1}{2}ap^2$. The total displacement is $S_1 + S_2 = \\frac{1}{2}a((p-1)^2 + p^2) = \\frac{1}{2}a(2p^2 - 2p + 1)$. For a displacement $S_1 + S_2$ in time $t$, $\\frac{1}{2}at^2 = \\frac{1}{2}a(2p^2 - 2p + 1)$, giving $t = \\sqrt{2p^2 - 2p + 1} \\text{ s}$.",
+      "verdict": "correct",
+      "issue": "",
+      "referenceMatch": "matched",
+      "referenceNumber": "4",
+      "referenceEvidence": "If a particle starting from rest having constant acceleration covers distance S_1 in first (p - 1) seconds and S_2 in first p seconds"
+    }
+  ],
+  "usage": {
+    "promptTokenCount": 9167,
+    "candidatesTokenCount": 523,
+    "totalTokenCount": 9690,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 8764
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 403
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

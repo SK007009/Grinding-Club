@@ -1,0 +1,310 @@
+
+---PAGE 1---
+1 CHEMISTRY 
+SECTION - A
+Multiple Choice Questions:   This section contains 20
+multiple choice questions. Each question has 4 choices
+(1), (2), (3) and (4), out of which   ONLY ONE   is correct. 
+Choose the correct answer : 
+1.   What is the name of given reaction?
+(1) Etard reaction
+(2) Stephen’s reaction
+(3) Wolff Kishner reduction
+(4) Rosenmund reaction 
+Answer (4)
+Sol.   Acyl   chloride   is   hydrogenated   over   catalyst,
+palladium   or   barium   sulphate.   This   reaction   is
+called Rosenmund reaction.
+2.   Which of the given compound will not give Fehling
+test?
+(1) Lactose
+(2) Maltose
+(3) Sucrose
+(4) Glucose 
+Answer (3)
+Sol.   Sucrose is non-reducing sugar. It does not reduce
+Fehling solution.
+3.   Find final product of reaction given below
+(1)   (2)
+(3)   (4) 
+Answer (1)
+Sol. 
+4.   Which of the following has allylic halogen?
+(1)
+(2)
+(3)
+(4) 
+Answer (3) JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 Sol.   The carbon next to an alkene is known as allylic
+carbon and halogen attached to allylic carbon is
+known as allylic halogen.
+e.g.
+5.   Which of the following compound or ion is most
+stable?
+(1)   (2)
+(3)   (4) 
+Answer (3)
+Sol.   is most stable due to aromatic character. It
+has 2  e –   and follow (4n + 2)  e –   Huckel rule.
+6.   Which   of   the   following   set   contains   both
+diamagnetic ions?
+(1) Ni 2+ ; Cu 2+   (2) Eu 3+ ; Gd 3+ 
+(3) Cu + ; Zn 2+   (4) Ce 4+ ; Pm 3+ 
+Answer (3)
+Sol.   Cu : 4 s 1 3 d 10 ; Cu +   : 4 s 0 3 d 10 
+Zn : 4 s 2 3 d 10 ; Zn 2+   : 4 s 0 3 d 10 
+7.   Consider the following sequence of reactions
+Select the option with correct A and B respectively.
+(1) HNO 3 , Phenol   (2) NaNO 2 /HCl, Phenol
+(3) HNO 3 , Aniline   (4) NaNO 2 /HCl, Aniline 
+Answer (2)
+Sol. 
+8.   Which of the following is the correct structure for the
+given IUPAC name “3-Methylpent-2-enal”
+(1)   (2)
+(3)   (4) 
+Answer (2)
+Sol. 
+Functional   group   should   get   lowest   possible
+number.
+9.   The group number of Unununium is
+(1) 11   (2) 12
+(3) 6   (4) 14 
+Answer (1)
+Sol.   Group number = 11 (Atomic number = 111)
+10.   What is the Geometry of Aluminium chloride in
+aqueous solution?
+(1) Square planar   (2) Octahedral
+(3) Tetrahedral   (4) Square pyramidal 
+Answer (2)
+Sol.   AlCl 3   exists as 
+[Al(H 2 O) 6 ]Cl 3   in aqueous solution.
+11.   Statement-I:   For hydrogen atom, 3 p   and 3 d   are
+degenerate. 
+Statement-II:   Degenerate   orbitals   have   same
+energy.
+(1) Both statement-I and II are correct
+(2) Both statement-I and II are incorrect
+(3) Statement-I is correct, statement-II is incorrect
+(4) Statement-I is incorrect, statement-II is correct 
+Answer (1)
+Sol.   For hydrogen atom energy of orbitals only depends
+on value of principal quantum number
+1 s   < 2 s   = 2 p   < 3 s   = 3 p   = 3 d   < 4 s   = 4 p   = 4 d   = 4 f 
+Degenerate orbitals have same energy. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 12.   Consider the following sequence of reactions 
+Na   B
+3   3   2   2   3 CH   – C   CH   A   CH   – C   C – CH   – CH   – CH             
+Select A and B respectively
+(1) CH 3   – CH = CH 2 , CH 3   – CH 2   – Cl
+(2) CH 3   – C      CNa, CH 3   – CH 2   – Cl
+(3) CH 3   – C      CNa, CH 3   – CH 2   – CH 2   – Cl 
+(4) CH 3   – C      C – CH 3 , CH 3   – CH 2   – CH 2   – Cl 
+Answer (3)
+Sol. 
+13.   Choose the correct option. 
+Column-I   Column-II
+(Molecule)   (Shape) 
+a.   BrF 5   (i)   See-saw
+b.   H 2 O   (ii)   T-shape
+c.   ClF 3   (iii) Bent
+d.   SF 4   (iv) Square pyramidal
+(1) a(iv), b(iii), c(ii), d(i)   (2) a(iv), b(iii), c(i), d(ii)
+(3) a(iii), b(iv), c(ii), d(i)   (4) a(iii), b(iv), c(i), d(ii) 
+Answer (1)
+Sol.   BrF 5   –   Square pyramidal
+H 2 O   –   Bent
+ClF 3   –   T-shape
+SF 4   –   See-saw
+14.   Assertion (A) : While moving from N to P covalent
+radius increases significantly but from As to Bi only
+a small increase is observed.
+Reason   (R)   :   For   a   particular   oxidation   state
+covalent radii and ionic generally radii increases
+down the group.
+(1) Both (A) and (R) are correct and (R) is the
+correct explanation of (A)
+(2) Both (A) and (R) are correct but (R) is not the
+correct explanation of (A)
+(3) (A) is correct but (R) is incorrect
+(4) (A) is incorrect but (R) is correct 
+Answer (2)
+Sol.   Covalent   and   ionic   (in   a   particular   state)   radii
+increases   in   size   down   the   group.   There   is   a
+considerable increase in covalent radius from N to
+P. However, from As to Bi only a small increase in
+covalent   radii   is   observed.   This   is   due   to   the
+presence of completely filled   d   and   f -orbitals in
+heavier elements. (lanthanoid contraction)
+15.   Match the following and select the correct option. 
+List I   List II 
+a.   Mn 2+   (i)   3d 3   4 s 1 
+b.   V +   (ii)   3 d 5   4 s 0 
+c.   Cr +   (iii) 3 d 6   4 s 0 
+d.   Fe 2+   (iv) 3 d 4   4 s 1 
+(1) a    (i), b    (ii), c      (iii), d      (iv)
+(2) a    (iv), b    (iii), c      (ii), d      (i)
+(3) a    (ii), b    (i), c      (ii), d      (iii)
+(4) a    (ii), b    (i), c      (iii), d      (iv) 
+Answer (3)
+Sol.   Mn 2+   : 3 d 5   4 s 0 
+V +   : 3 d 3   4 s 1 
+Cr +   : 3 d 5   4 s 0 
+Fe 2+   : 3 d 6   4 s 0 
+16.   What happen to freezing point of benzene, when
+small amount of naphthalene is added to benzene?
+(1) Increases
+(2) Decreases
+(3) Remains unchanged
+(4) First decreases and then increases 
+Answer (2)
+Sol.   When small amount of naphthalene is added to
+benzene, depression in freezing point takes place
+and freezing point of benzene decreases.
+17.   A mixture is heated with dilute H 2 SO 4   and the lead
+acetate paper turns black by the evolved gas. The
+mixture contains
+(1) Sulphite   (2) Sulphide
+(3) Sulphate   (4) Thiosulphate 
+Answer (2)
+Sol.   2   4 dil H SO
+2 
+Sulphide   H S(g)   
+2 H S
+3   2   2   3   2 Black 
+Pb(CH CO )   PbS   CH CO H      
+18.
+19.
+20. 
+SECTION - B 
+Numerical   Value   Type   Questions:   This   section
+contains 10 Numerical based questions. The answer to
+each question should be rounded-off to the nearest
+integer. 
+21.   Find   out   sum   of   coefficients   of   all   the   species
+involved in balance equation 
+–   –   Alkaline
+4   Medium 
+2MnO   I      
+Answer (9) JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 Sol.   I –   + H 2 O +   4 2MnO       2MnO 2   + 2OH –   +   3 IO  
+Sum of coefficients = 9
+22.   Find work done in following cyclic process (in J). 
+Answer (200)
+Sol.   Work done in cyclic process 
+= area inside the figure
+=   1
+2   × 20 × 20 = 200 J
+23.   Maximum number of hybrid orbitals formed when
+2 s   and 2 p   orbitals of a single atom are mixed. 
+Answer (4)
+Sol.   When 2 s   and 2 p   orbitals are mixed, maximum 4
+hybrid orbitals are formed 
+mixed together
+to form 
+4   sp 3   hybrid orbitals are formed of same energy.
+24.   The rate of first order reaction is 0.04 mol lit –1   sec –1 
+at   10   sec   and   0.03   mol   lit –1   sec –1   at   20   sec.
+Calculate half-life of first order reaction (in sec). 
+Answer (24)
+Sol. 
+    k 10   10k 0
+k(20)
+0 
+k   C e 0.04   e
+0.03   k   C e 
+
+ 
+
+   
+ 
+4
+10k   ln   3 
+   
+      
+    
+1   4
+k   ln
+10   3 
+   
+      
+    
+1
+2 
+ln2
+t   k 
+ 
+ln2   10
+4
+ln   3 
+   
+   
+   
+    
+= 24 sec.
+25.   The number of atoms in a silver plate having area
+0.05 cm 2   and thickness 0.05 cm is ______ × 10 19 
+Density of silver is 7.9 g/cm 3 
+Answer (11)
+Sol.   Volume = Area × Thickness
+= 0.05 × 0.05 cm 3 
+= 0.0025 cm 3 
+Mass of silver = 7.9 × 0.0025 g
+Moles of silver =   7.9   0.0025
+108 
+ 
+Number of silver atoms
+=   23 7.9   0.0025   6.022   10
+108 
+       
+   Number of silver atoms = 0.001101 × 10 23 
+= 11.01 × 10 19 
+26.   The ratio of magnitude of potential energy and
+kinetic energy for 5 th   excited state of hydrogen atom
+is 
+Answer (2)
+Sol.   According to Bohr model, PE = –2KE
+27.   250 mL solution of CH 3 COONa of molarity 0.35 M
+is   prepared.   What   is   the   mass   of   CH 3 COONa
+required in grams? (Nearest integer) 
+Answer (7)
+Sol.   Molarity =   Number of moles of solute
+Volume of solution in litre 
+Moles of solute =   Weight
+Molecular weight 
+3 
+W   1000
+0.35   M W(CH COONa)   25 
+    
+0.35   82   250
+W   1000 
+   
+ 
+7175
+W   1000 
+   = 7.175 g
+Mass of CH 3 COONa required to prepare 250 mL of
+0.35 M solution is 7.175 g.
+28.   The K sp   of Mg(OH) 2   is 1 × 10 –12 , 0.01 M Mg 2+   ion
+will precipitate at the limiting pH equal to ______
+(at 25°C). 
+Answer (9)
+Sol.   2
+2 Mg(OH) (s)   Mg   (aq)   2OH (aq)     
+     
+K sp   = [Mg 2+ ](OH – ] 2 
+K sp   = 0.01 [OH – ] 2 
+12   2 1   10   [OH ]
+0.01 
+        
+10 
+[OH ]   1   10     
+    
+[OH – ] = 10 –5 
+pOH = 5
+pH = 14 –5 = 9
+29.
+30. JEE Mains Shift-1 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

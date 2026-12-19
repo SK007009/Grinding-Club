@@ -1,0 +1,234 @@
+
+---PAGE 1---
+1 CHEMISTRY 
+1.   Which of the following has maximum magnetic moment?
+(1) 3d 3   (2) 3d 6   (3) 3d 7 
+Ans.   (2) 
+2.   Mass of methane required to produce 22 g CO 2   upon combustion is ______. 
+Ans.   (8) 
+Sol.   Moles of CO 2   =   22
+44   = 0.5   ü   4 CH n   0.5    ü   4 CH m   8g  
+3.   Assertion : Boron has very high melting point (2453 K)
+Reason : Boron has strong crystalline lattice. 
+Ans.   A-T ; R-T ;
+Exp.      Right 
+4.   Sum of bond order of CO & NO +   is : 
+Ans.   (6) 
+Sol.   CO : 3 ; NO +   : 3 
+5.   How many of following have +4 oxidation number of central atom:
+BaSO 4 , SOCl 2 , SF 4 , H 2 SO 3 , H 2 S 2 O 7 , SO 3 
+Ans.   (3) 
+Sol.   SOCl 2 , SF 4 , H 2 SO 3 
+6.   PbCrO 4   + NaOH (hot excess)      ?
+Product is :
+(1) dianionic ; CN = 4   (2) tetra-anionic ; CN = 6
+(3) dianionic ; CN = 6   (4) tetra-anionic ; CN = 4 
+Ans.   (4) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 2---
+2 7.   For negative deviation from Raoult's law :
+(1) BP increases ; VP increases   (2) BP decreases ; VP increases
+(3) BP decreases ; VP decreases   (4) BP increases ; VP decreases 
+Ans.   (4) 
+8.   NaCl + H 2 SO 4   + K 2 Cr 2 O 7      Products
+Above reaction gives red fumes (A) which on hydrolysis with aqueous NaOH gives yellow
+solution (B). Compounds (A) and (B) are : 
+Ans.   CrO 2 Cl 2 , Na 2 CrO 4 
+Sol.   NaCl + H 2 SO 4   + K 2 Cr 2 O 7      CrO 2 Cl 2   + Na 2 SO 4   + K 2 SO 4   + H 2 O
+(A)
+CrO 2 Cl 2   + NaOH (aq.)      Na 2 CrO 4   + NaCl + H 2 O
+(B) 
+9.   Order of spin only magnetic moment for
+[FeF 6 ] – 3   [V(H 2 O) 6 ] +2   [Fe(H 2 O) 6 ] +2 
+(P)   (Q)   (R)
+(1) P > R > Q   (2) P > Q > R   (3) R > Q > P   (4) Q > P > R 
+Ans.   (1) 
+Sol.   P : [FeF 6 ] – 3      3d 5   (WFL)      n = 5 ;      =   35 
+Q : [V(H 2 O) 6 ] +2      3d 3      n = 3 ;   15   
+R : [Fe(H 2 O) 6 ] +2      3d 6   (WFL)      n = 4 ;   24   
+10.   Electronic configuration of Nd(Z = 60) is : 
+Ans.   [Xe] 4f   4   6s 2 
+11.   Statement-1:   (NH 4 ) 2 CO 3   is basic. 
+Statement-2:   Acidic nature of salt of WA & WB is dependent on K a   of WA & K b   of WB. 
+Ans.   (S 1      T ; S 2      T) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 3---
+3 12.   Number of electrons present in all the compound filled subshell having n = 4 and s = +1/2. 
+Ans.   (16) 
+13.   Consider following data :
+2HI(g)      H 2 (g) + I 2 (g)
+Experiment-1   Experiment-2   Experiment-3
+HI(mole/litre)   0.005   0.01   0.02
+Rate (mol L – 1   s – 1 )   7.5 ◊ 10 – 4   3 ◊ 10 – 3   1.2 ◊ 10 – 2 
+Find order of reaction. 
+Ans.   (2) 
+Sol.   Rate = K[HI] x   x = order 
+û   ý
+û   ý 
+2   1
+1   2 
+x 
+HI (Rate)
+(Rate)   HI 
+ö   ö
+ ÷   ÷ ÷   ÷
+ø   ø 
+x 3
+4 
+3   10   0.01
+7.5   10   0.005 
+
+ 
+   ö   ö
+  ÷   ÷    ø   ø 
+4 = 2 x 
+ü x = 2 
+14.   If 3 moles of an ideal gas at 300 K expands isothermally from 30 dm 3   to 45 dm 3   against constant
+pressure of 80 K pascal then the amount of heat transfer is ___ joule. 
+Ans.   (1200)
+Sol.   Process      Isothermal, irreversible       E = 0
+P ext   = Constant = 80 kPa
+Expansion   V 1   = 30 dm 3   V 2   = 45 dm 3 
+ E = 0 = q + W
+q =   – W
+q =   – [ – P(V 2   – V 1 )]
+q = 80 kPa [45 dm 3   –   30 dm 3 ]
+= 80 ◊ 10 3   Pa ◊ 15 ◊ 10 – 3   m 3 
+= 1200 J JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 4---
+4 15.   The mass of silver (Ag = 108 gm/mole) displaces by a quantity of electricity which displaces
+5600 ml of O 2   at STP will be : 
+Ans.   (108) 
+Sol.   mole ◊ valency factor = mole ◊ valency factor 
+W   5600
+1   4
+108   22400 
+       
+W = 108 g 
+16.   Which of the following has +4 oxidation state ?
+(1) H 2 S 2 O 7   (2) H 2 SO 3 
+Ans.   (2) 
+Sol.   H 2 S 2 O 3 
++2 + x   –   6 = 0
+x = +4 
+17.   Which halogen does not shows variable oxidation state ?
+(1) F 2   (2) Cl 2   (3) Br 2   (4) I 2 
+Ans.   (1) 
+Sol.   F : Only ( – 1) in compounds
+(    is not EN) 
+18.   Statement-1:   4f & 5f series are written separately in periodic table in order to preserve principle
+of classification. 
+Statement-2:   s-Block elements can be found on earth in pure form. 
+Ans.   First statement is correct and second is not correct. 
+19.   Which of the following compound is most acidic?
+(1) 
+O 
+H 
+O 
+(2) 
+O 
+(3) 
+O   O 
+(4) 
+O 
+O 
+Ans.   (3) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 5---
+5 (1) 
+NH 2 
+(2) 
+H 
+N   (3) 
+H 
+N   (4) 
+H 
+N 
+Ans.   (3) 
+21.   The correct statement regarding stereochemistry of S N 1 and S N 2 reaction is
+(1)   S N 1   –   Racemisation
+S N 2   –   Retention
+(2)   S N 1   –   Racemisation
+S N 2   –   Inversion
+(3) S N 1   –   Retention
+S N 2   –   Inversion
+(4)   S N 1   –   Inversion
+S N 2   –   Retention 
+Ans.   (2) 
+22.   Which of the following has maximum enol content?
+(1) 
+O 
+O   O 
+(2) 
+O 
+(3) 
+O 
+O 
+(4) 
+O 
+O 
+O 
+Ans.   (1) 
+23.   The correct order of acidic strength of the following compounds is
+(I) 
+OH 
+NO 2 
+(II) 
+OH 
+NO 2 
+NO 2 
+(III) 
+OH 
+(IV)   OH   (V) 
+OH 
+OCH 3 
+(1) II > I > III > V > IV   (2) II > I > V > III > IV
+(3) I > II > III > V > IV   (4) V > IV > III > I > II 
+Ans.   (1) 
+20.   Which of the following is the strongest Bronsted base? JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 6---
+6 24.   The correct IUPAC name of following compound is 
+(1) 1,1-Dimethyl-3-ethyl cyclohexane
+(2) 3-Ethyl-1,1-dimethyl cyclohexane
+(3) 1-Ethyl-3,3-dimethyl cyclohexane
+(4) 3,3-Dimethyl-1-ethyl cyclohexane 
+Ans.   (2)
+25.   Cyclohexene is classified in
+(1) Benzenoid aromatic   (2) Alicyclic
+(3) Benzenoid non aromatic   (4) Acyclic 
+Ans.   (2) 
+26.   Which of the following is polar solvent
+(1) CCl 4   (2) CHCl 3   (3) CH 2 =CH 2   (4) CO 2 
+Ans.   (2) 
+27.   When nucleotide forms dimer the linkage present between is
+(1) Disulphide linkage   (2) Glycosidic linkage
+(3) Phosphodiester linkage   (4) Peptide linkage 
+Ans.   (3) JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 
+---PAGE 7---
+7 28.   How many groups show meta directing effect on benzene ring?
+(1) 
+N H – C – CH 3 
+O 
+(2) 
+OH 
+(3) 
+C O R 
+(4) 
+Cl 
+(5) 
+COOH 
+(6) 
+OCH 3 
+(7) 
+N O 2 
+(8) 
+CN 
+(9) 
+CH 3 
+Ans.   (4)
+29.   HBr
+Peroxide   Products 
+How many products including stereoisomers are obtained in above reaction? 
+Ans.   4
+Sol. 
+HBr 
+Peroxide 
+Br 
+*   * JEE | NEET | Class 8 - 10 Download eSaral App www.esaral.com JEE Mains Shift-1 Answer Key 

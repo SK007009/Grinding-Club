@@ -1,0 +1,63 @@
+{
+  "models": {
+    "first": "gemini-3.5-flash-lite",
+    "independentRetry": "gemini-3.8-flash",
+    "guided": "gemini-3.5-flash-lite"
+  },
+  "totals": {
+    "questions": 165,
+    "firstGenerated": 164,
+    "rawLetterOrNumberMatches": 96,
+    "firstValueMatches": 119,
+    "independentRetryMatches": 5,
+    "guidedMatches": 27,
+    "manuallySolved": 16,
+    "publishedDrafts": 149,
+    "reviewRequired": 0,
+    "dropped": 0
+  },
+  "papers": {
+    "jee-main-2025-04-02-shift-2": {
+      "questions": 75,
+      "firstGenerated": 74,
+      "rawLetterOrNumberMatches": 39,
+      "firstValueMatches": 52,
+      "independentRetryMatches": 5,
+      "guidedMatches": 11,
+      "manuallySolved": 9,
+      "publishedDrafts": 66,
+      "reviewRequired": 0,
+      "dropped": 0
+    },
+    "jee-main-2024-01-27-shift-1": {
+      "questions": 90,
+      "firstGenerated": 90,
+      "rawLetterOrNumberMatches": 57,
+      "firstValueMatches": 67,
+      "independentRetryMatches": 0,
+      "guidedMatches": 16,
+      "manuallySolved": 7,
+      "publishedDrafts": 83,
+      "reviewRequired": 0,
+      "dropped": 0
+    }
+  },
+  "tokenUsage": {
+    "first": {
+      "input": 198915,
+      "output": 91215
+    },
+    "independentRetry": {
+      "input": 6110,
+      "output": 5558
+    },
+    "guided": {
+      "input": 51493,
+      "output": 20307
+    }
+  },
+  "estimatedStandardUSD": 0.379352,
+  "additionalProbeEstimatedUSD": 0.001335,
+  "costNote": "List-price estimate from successful responses; excludes failed requests and billing adjustments.",
+  "accuracyDefinition": "First-pass value agreement uses AI-transcribed choices. Guided drafts received the NTA answer. No expert validation of derivations."
+}

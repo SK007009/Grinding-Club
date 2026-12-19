@@ -1,0 +1,20 @@
+{
+  "jee-main-2024-01-29-shift-1": {
+    "8": "Put $c=\\pi/2$. The numerator has derivative $-3x^2\\cos x$. Applying l'Hôpital twice gives the limit $3c^2/2=3\\pi^2/8$ (D).",
+    "9": "Write $f(x)=g(x)\\tan x$. Then $f'(0)=g(0)=2\\sqrt{\\tan^{-1}(1)}=\\sqrt{\\pi}$ (B).",
+    "10": "On $[1/2,1]$, $f'(x)=3\\sqrt2(4x^2-1)$ is positive except at the left endpoint. The endpoint values have opposite signs. Also $f(\\cos(\\pi/12))=0$ by the triple-angle identity. Both statements hold (A).",
+    "11": "Pair the integrand at $x$ and $-x$. The resulting integral is $\\int_0^{\\pi/2}(x^2\\cos x+1+\\sin^2x)\\,dx=\\pi^2/4-2+3\\pi/4$. Thus $a=3$ (D).",
+    "51": "To clear the fourth step, the ball must travel at least $0.4$ m horizontally before falling $0.4$ m. The fall time is $\\sqrt{2(0.4)/10}$ s. Hence the limiting speed is $0.4/\\sqrt{0.08}=\\sqrt2$ m/s, so $x=2$.",
+    "52": "For a solid cylinder rolling without slipping, $a=g\\sin\\theta/(1+I/(mR^2))=\\frac23g\\sin60^\\circ=10/\\sqrt3$ m/s². Thus $x=10$.",
+    "53": "Bernoulli's equation gives $\\Delta P=\\frac12\\rho(v_{\\rm upper}^2-v_{\\rm lower}^2)$. Thus $F=\\frac12(1.2)(70^2-65^2)(2)=810$ N.",
+    "63": "Balancing atoms and charge gives $\\mathrm{Cl_2+2OH^-\\to ClO^-+Cl^-+H_2O}$. Hence $(a,b,c,d)=(1,2,1,1)$ (C)."
+  },
+  "jee-main-2024-01-30-shift-1": {
+    "10": "The sum is a Riemann sum for $\\int_0^1 dx/[(1+x^2)(1+3x^2)]$. Partial fractions give $-\\frac12\\tan^{-1}(1)+\\frac{\\sqrt3}{2}\\tan^{-1}(\\sqrt3)=\\pi(4\\sqrt3-3)/24$, equal to $13\\pi/[8(4\\sqrt3+3)]$ (D).",
+    "39": "Equal rms speeds imply $T_H/M_H=T_O/M_O$. With $T_O=320$ K, $T_H=320(2/32)=20$ K (A).",
+    "40": "For a dipole at fixed angle, $V=(1/4\\pi\\epsilon_0)p\\cos\\theta/r^2$. Thus $V\\propto 1/r^2$ (B).",
+    "42": "Each loop contributes $B=\\mu_0 I/(2a)$. The fields are perpendicular, so their resultant is $\\sqrt2 B=\\mu_0 I/(\\sqrt2a)$ (A).",
+    "51": "The acceleration is $50$ m/s². The displacement in the next second exceeds the preceding one by $a(1\\text{ s})^2=50$ m. Hence the distance is $125+50=175$ m, assuming no reversal.",
+    "85": "The balanced equation is $\\mathrm{2MnO_4^-+6I^-+4H_2O\\to 3I_2+2MnO_2+8OH^-}$. Thus $z=8$."
+  }
+}

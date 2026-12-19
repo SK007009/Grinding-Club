@@ -33,6 +33,7 @@ export interface MistakeSnapshot {
   options: QuestionOption[];
   correctAnswer: string;
   diagramRef: string | null;
+  imageStatementOnly?: boolean;
   /** Printed/global number used for the `Q{n}` label. */
   questionNumber?: number;
   /** Inline worked solution, so custom-PDF mistakes render without a sidecar. */
@@ -383,6 +384,7 @@ export function collectMistakeEntries(
         options: Array.isArray(options) ? options : [],
         correctAnswer: metric.correctAnswer || question?.correctAnswer || "",
         diagramRef: question?.diagram?.src ?? null,
+        ...(question?.imageStatementOnly ? { imageStatementOnly: true } : {}),
         questionNumber,
         solution: (question?.solution ?? "").trim(),
       },
@@ -442,7 +444,12 @@ function normalizeSnapshot(
     if (row.id !== "A" && row.id !== "B" && row.id !== "C" && row.id !== "D") {
       continue;
     }
-    options.push({ id: row.id, text: asTrimmedString(row.text) });
+    options.push({
+      id: row.id, text: asTrimmedString(row.text),
+      ...(typeof row.diagramRef === "string" && row.diagramRef.trim()
+        ? { diagramRef: row.diagramRef.trim() } : {}),
+      ...(row.imageOnly === true ? { imageOnly: true } : {}),
+    });
   }
 
   return {
@@ -453,6 +460,7 @@ function normalizeSnapshot(
       typeof item.diagramRef === "string" && item.diagramRef.trim()
         ? item.diagramRef.trim()
         : null,
+    ...(item.imageStatementOnly === true ? { imageStatementOnly: true } : {}),
     questionNumber: toPositiveInteger(item.questionNumber, fallbackNumber),
     solution: asTrimmedString(item.solution),
   };

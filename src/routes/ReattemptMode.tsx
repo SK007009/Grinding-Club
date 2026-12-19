@@ -16,7 +16,8 @@ import {
   resolveQuestionSolution,
   type QuestionSolution,
 } from "../lib/hostedPapers";
-import { isCorrectAnswer, QUESTION_MARKING } from "../lib/scoring";
+import { isCorrectAnswer } from "../lib/scoring";
+import { markingForQuestion } from "../lib/paperRules";
 import {
   getAttemptRecord,
   updateAttemptRecord,
@@ -286,14 +287,16 @@ export default function ReattemptMode() {
   const answeredCount = Object.values(solves).filter(
     (solve) => solve.revealed,
   ).length;
+  const freshMarksFor = (qId: string, status: FreshSolve["status"]) => {
+    const question = paper.questions.find((q) => q.id === qId);
+    if (!question) return 0;
+    const marking = markingForQuestion(paper, question);
+    return status === "correct" ? marking.correct :
+      status === "incorrect" ? marking.incorrect : marking.unattempted;
+  };
   const gained = Object.entries(solves).reduce((total, [qId, solve]) => {
     const original = analysis.questions.find((row) => row.qId === qId);
-    const fresh =
-      solve.status === "correct"
-        ? QUESTION_MARKING.single.correct
-        : solve.status === "incorrect"
-          ? QUESTION_MARKING.single.incorrect
-          : 0;
+    const fresh = freshMarksFor(qId, solve.status);
     return total + Math.max(0, fresh - (original?.marks ?? 0));
   }, 0);
 
@@ -311,12 +314,7 @@ export default function ReattemptMode() {
     for (const [qId, solve] of Object.entries(nextSolves)) {
       if (!solve.revealed) continue;
       const original = analysis.questions.find((row) => row.qId === qId);
-      const freshMarks =
-        solve.status === "correct"
-          ? QUESTION_MARKING.single.correct
-          : solve.status === "incorrect"
-            ? QUESTION_MARKING.single.incorrect
-            : 0;
+      const freshMarks = freshMarksFor(qId, solve.status);
 
       score += freshMarks;
       if (solve.status === "correct") correct += 1;
@@ -537,10 +535,10 @@ export default function ReattemptMode() {
             </div>
 
             <div className="space-y-4 p-5">
-              <MathText
+              {!current.question?.imageStatementOnly && <MathText
                 text={current.question?.question ?? ""}
                 className="text-[13.5px] leading-[1.9] text-twilight-ink"
-              />
+              />}
 
               {current.question?.diagram && (
                 <figure className="inline-block rounded border border-twilight-line bg-twilight-surface p-2">
@@ -548,7 +546,7 @@ export default function ReattemptMode() {
                     src={current.question.diagram.src}
                     alt={current.question.diagram.alt}
                     loading="lazy"
-                    className="max-h-[280px] w-auto object-contain"
+                    className={current.question.imageStatementOnly ? "h-auto w-full object-contain" : "max-h-[280px] w-auto object-contain"}
                   />
                 </figure>
               )}
@@ -588,7 +586,7 @@ export default function ReattemptMode() {
                           {option.id}
                         </span>
                         <span className="min-w-0 flex-1 pt-0.5 text-[13px] text-twilight-body">
-                          {option.diagramRef ? (
+                          {current.question?.imageStatementOnly ? option.id : option.diagramRef ? (
                             <span className="flex flex-col items-start gap-1.5">
                               <span className="flex items-center justify-center rounded border border-twilight-line bg-twilight-surface p-2">
                                 <img
@@ -598,7 +596,7 @@ export default function ReattemptMode() {
                                   className="max-h-[150px] w-auto object-contain"
                                 />
                               </span>
-                              {!/^\[diagram option [a-d]\]$/i.test(
+                              {!option.imageOnly && !/^\[diagram option [a-d]\]$/i.test(
                                 option.text.trim(),
                               ) && <InlineMathText text={option.text} />}
                             </span>

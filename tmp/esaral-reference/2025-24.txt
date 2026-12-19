@@ -1,0 +1,1675 @@
+
+---PAGE 1---
+1 Mem ory Ba sed 
+An sw er s   &   Solutio n s 
+fo r 
+JEE ( Main ) - 202 5   (On line)   Ph as e - 1 
+( P hy sic s ,   C he m ist r y   a nd   M a t h e ma t i c s) 
+2 4 / 0 1 / 2 0 2 5 
+M orning 
+T ime :   3   h r s.   M.M . :   30 0 
+IMP O RT ANT   INS T RUCT I O NS : 
+( 1)   T he   te s t   i s   of   3 ho u r s   du r at i on . 
+( 2)   Th is   t es t   pa pe r   c o ns i s ts   o f   75   qu es t i on s .   E ac h   s ub j ec t   ( P CM)   ha s   25   q ue s ti on s .   T he   ma x i mu m   m ark s 
+are 30 0. 
+( 3)   T hi s   q ue s ti on   pa pe r   c o nta i ns   T h r ee   P a r t s .   P ar t - A   i s   P hy s i c s ,   P ar t - B   i s   C he mi s tr y   an d   P a r t - C   i s 
+Ma t h emat ic s .   E ac h   pa r t h as   on l y   t wo s ec ti on s :   S ec t i o n - A   and   S ec t ion - B . 
+( 4)   S ec t ion   -   A :   A tt em pt   a l l   qu es ti on s . 
+( 5)   S ec t ion   -   B :   A tt em pt   a l l   qu es ti on s . 
+( 6)   S ec t ion   -   A   ( 01   –   20)   c on t ai ns   2 0   mu l ti pl e   c ho i c e   qu es ti on s   w hi c h   h av e   o n ly   o n e   corr ec t   answ e r . 
+E ac h q ue s ti on   c arr i es   + 4 m ar ks   for c orr ec t a ns wer   an d   – 1 m ar k   for wr o ng   an s we r . 
+( 7)   S ec t ion   -   B   ( 21   –   25 )   con t ains   5   Nu m er i ca l   va lu e   ba s ed   qu es t i on s .   T he   an s wer   to   ea c h   q ue s ti on 
+s ho ul d b e   r o un d ed   off   to   th e   n ea r es t   int ege r . E ac h q u es ti on   c arr i es   + 4 mar ks   f or c orr ec t a ns wer   an d 
+– 1 ma r k   f or wr on g a ns w er. JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com 
+---PAGE 2---
+2 P HY S IC S 
+S E CTIO N   -   A 
+M u l tiple   Ch o i c e   Q u e sti o n s:   T h is   s e ctio n   co n ta in s   20   m u ltip le 
+ch o ice   q u e s tio n s .   E ach   q u e s ti o n   h as   4   ch o ice s   (1) ,   (2) ,   (3)   a n d 
+(4) ,   o u t   o f   wh ich   ONLY ON E   is   co rre ct. 
+Ch o o se   th e   c o r r e c t   an swe r : 
+1.   I t   I   =   I A   s i n  t   +   I B   c o s  t ,   t h e n   f i n d   r m s   v a l u e   o f   c u r r e n t 
+(1)   I rms   =   I A   +   I B 
+(2) 
+(3) 
+(4) 
+A n swe r   ( 3) 
+S o l . 
+as 
+2.   W h a t   i s   r e l a t i v e   s h i f t   o f   f o c a l   l e n g t h   o f   a   l e n s   w h e n   o p t i c a l 
+p o w e r   i s   i n c r e a s e d   f r o m   0 . 1   D   t o   2 . 5   D 
+(1) 
+(2) 
+(3) 
+(4) 
+A n swe r   ( 1) 
+S o l .   f   = 
+So,   f 1   =   10   m   = 
+. 
+S o 
+3.   S a t e l l i t e   A   i s   l a u n c h e d   i n   a   c i r c u l a r   o r b i t   o f   r a d i u s   R .   S a t e l l i t e 
+B   i s   l a u n c h e d   i n   c i r c u l a r   o r b i t   o f   r a d i u s   1 . 0 3 R .   T i m e   p e r i o d 
+o f   B   i s   g r e a t e r   t h a n   A   b y   a p p r o x i m a t e l y 
+(1)   9%   (2)   4.5% 
+(3)   3%   (4)   2.5% 
+A n swe r   ( 2) 
+=   4.5% 
+4.   A n   e l e c t r o n   j u m p s   f r o m   p r i n c i p l e   q u a n t u m   s t a t e   A   t o   C   b y 
+r e l e a s i n g   p h o t o n   o f   w a v e l e n g t h   2 0 0 0   Å   a n d   f r o m   s t a t e   B 
+to   C   b y   r e l e a s i n g   o f   p h o t o n   o f   w a v e l e n g t h   6 0 0 0   Å ,   t h e n 
+f i n a l   t h e   w a v e l e n g t h   o f   p h o t o n   f o r   t r a n s i t i o n   f r o m   A   to   B . 
+(1)   3000   Å   (2)   4000   Å 
+(3)   8000   Å   (4)   2000   Å 
+A n swe r   ( 1) 
+S o l .   E AC   =   E AB   +   E BC 
+ =   300 0   Å 
+C   C   C   3   –   1   1 
+2 0 0 0 Å   6 0 0 0 Å   6 0 0 0 
+=   +      = 
+    
+T   R 
+T   R 
+1 0 0   1 0 0 
+2 
+   =       
+3   0 . 0 3  
+T   R 2 
+T   R 
+=   3     
+T   Gm 
+2   r 3 
+S o l .   =    
+f 
+f 
+|   |   2 4 
+25 1 
+= 
+ 
+25 p 
+1   1 0   m 
+2 
+A nd   f 2   =   = 
+1 
+p 1 
+p 
+1 
+10 
+11 
+25 
+21 
+10 
+13 
+25 
+24 
++ 
+=   I   I 
+I   A   B 
+2 
+2   2 
+r m s 
+I   =    2 
+I 0 
+r ms 
+I 
+I 
+B 
+A 
+t an       
+    
+    
+ = 
+I   I   I   t =   +      +    A   B   s in 
+(   ) 
+2   2 
+=   + I   I   I A   B 
+1 
+2 
+2   2 
+rms 
++ 
+=   I   I 
+I   A   B 
+2 
+2   2 
+r m s 
+=   + I   I   I 2   2 
+rms   A   B JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 5.   An   e le ctro n   o f   m as s   m   e n ter s   in   a   re gion   o f   u n if o rm 
+the   d e - B r og l i e w av el e ng t h   at   a t i m e   t   is 
+(3)   (4) 
+A n swe r   ( 3) 
+…( i ) 
+6.   For   an   id e al   m o n o   at o m ic   gas   u n d e rgoin g   an   is o b ar ic 
+p ro ce s s ,   t h e   r at io   o f   is 
+(1) 
+(2) 
+(3) 
+(4) 
+A n swe r   ( 1) 
+S o l .   In   a n   is o b ar ic p ro ce s s , 
+ Q   =   nC p  T 
+ U   =   nC v  T 
+for a m on oa to mi c 
+7.   In   a   p ro ce s s   p re s s u re   o f   th e   gas   is   d ire ctly   p ro p o rtio n al 
+to   t e m p e ra tu re   t h e n   ch o o s e   c o rre ct   o p tio n . 
+A :   Pro ce s s   is   is o ch o ric. 
+B :   Wo rk   d o n e   in   p ro ce s s   is   zero. 
+C :   In tern al   e n e rgy   in cr e as e   w ith   in cr e as e   in 
+tem p e ra tu re . 
+(1)   A a n d   B   ar e   co rre ct 
+(2)   A a n d   C a re   co rre ct 
+(3)   A,   B a n d   C a re   co rre ct 
+(4)   B a n d   C a re   co rre ct 
+A n swe r   ( 3) 
+S o l .   P   ×   T 
+V   is   co n s ta n t 
+Wo rk   = 0 
+ U   is   p o s itiv e 
+Q 
+U   C 
+C p 
+v 
+5 
+3 
+=   =      = 
+ 
+ 
+4 
+5 
+3 
+4 
+5 
+7 
+3 
+5 
+U  
+Q  
+m V 
+1   e   E   t 
+2   2 
+0 
+2   2   2 
+0 
+0 = 
++ 
+ 
+mV   m V 
+h 
+e   E   t 
+1   2   2 
+0 
+0 
+2   2 
+0 
+= 
++ 
+m   V   m 
+h 
+e   E   t 
+2 
+2   2   2 
+2   0 
+0 
+= 
++ 
+h 
+m V 
+ =   |   | 
+h 
+P   m   V f |   |   |   | =   = 
+ 
+V   V   m 
+|   |   e   E   t 
+2 
+2   2   2 
+2   0 
+0 =   + 
+m 
+eE   t k 
+V   V   i   0 
+0 =   + 
+m 
+) (   ) e   E   k 
+V   V   i   t 0 
+0 =   +   ( −   − 
+h 
+mV 
+0   0 
+S o l .      = 
+e   E   t 
+1   m V 
+2   2   2 
+0 
+2   2 
+0 
+0 
++ 
+ m V 
+1   e   E   t 
+2   2 
+0 
+2   2   2 
+0 
+0 
++ 
+   m V 
+1   e   E   t 
+2   2 
+0 
+0 
+2   2   2 
+0 
+e   E   t   (2)      + 1   m V 
+2   2   2 
+0 
+0 
+2   2 
+0 (1)      + 
+V   V   i   .   If   the   d e - B r og l i e   wav e l en gth   i s    0   i n i t i a l l y , 0 
+E   E   k   at   t   =   0   w i th   a n   i ni t i a l   v e l oc i ty 
+= 
+0 e le ctri c   f ie ld 
+= − JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 8.   I f   t h e   d i s t a n c e   t w o   p a r a l l e l   p l a t e   o f   a   c a p a c i t o r   i s   d ,   A   i s   t h e 
+a r e a   o f   e a c h   p l a t e ,   a n d   E   i s   t h e   e l e c t r i c   f i e l d .   F i n d   t h e 
+e n e r g y   s t o r e d   i n   c a p a c i t o r 
+A n swe r   ( 1) 
+9.   I n   Y D S E ,   l i g h t s   o f   w a v e l e n g t h   6 0 0   n m   a n d   4 8 0   n m   a r e   u s e d . 
+W h a t   i s   t h e   m i n i m u m   o r d e r   o f   b r i g h t   f r i n g e   o f   4 8 0   n m 
+c o i n c i d e s   w i t h   b r i g h t   f r i n g e   o f   6 0 0   n m . 
+(1)   8   (2)   7 
+(3)   6   (4)   5 
+A n swe r   ( 4) 
+S o,   5 th   ord er of   48 0   nm   na t c he r 
+10.   A   b o d y   o f   m a s s   m   i s   p r o j e c t e d   w i t h   i n i t i a l   v e l o c i t y   v 0   a t   4 5 ° 
+w i t h   h o r i z o n t a l .   F i n d   i t ’ s   a n g u l a r   m o m e n t u m   a t   h i g h e s t 
+p o i n t   a b o u t   p o i n t   o f   p r o j e c t i o n . 
+(1)   (2) 
+(3)   (4) 
+A n swe r   ( 2) 
+S o l . 
+L   = 
+11.   A   Plan o   con v e x   le n s   o f   re f ra c tiv e   in d e x   1.5   &   ra d iu s   o f 
+cu rv at u re   o f   cu rv e d   s u rf ace   o f   20   cm   p r e s e n t   in   air   is 
+h av in g   f o cal   le n gth   o f   f 1 .   T h e r e   is   an o th e r   Plan o   con v e x 
+le n s   o f   re f ra ctiv e   in d e x   o f   1.5   &   ROC   o f   30   c m   p lace d   in 
+liqu id   o f   RI   o f   1.2   h av in g focal   le n gth   o f   f 2   th e   is 
+(1)   (2) 
+(3)   (4) 
+A n swe r   ( 4) 
+12.   A c c e l e r a t i o n   o f   s o l i d   c y l i n d e r   p u r e l y   r o l l i n g   a n   i n c l i n e d 
+p l a n e   o f   i n c l i n a t i o n   o f      is 
+(1) 
+(3) 
+A n swe r   ( 3) 
+S o l . 
++   + 
+    
+=   =   =    
+k 
+r 
+g   g 
+a   g 
+2 1   1   3 1 
+si n   si n   2   si n 
+2 
+2 
+g    si n 
+3 
+g      (4)   1 
+si n 
+3 
+2 
+g    si n 
+2 g      (2)   3 
+si n 
+5 
+2 
+f 
+f 
+4 0   1 
+1 2 0   3 
+1 
+2 
+=   = 
+f   R 1 . 2   1 . 2   3 0   1 2 0 
+1   1 . 5   1   0 . 3   1   1 
+1 
+2           
+        
+=   −   =      = 
+        
+0 . 5 
+f   20   40 1   =   = 
+f   R   20 
+1   1   0 . 5 
+1 . 5   1 
+1 
+    
+    
+=   −   = 
+    
+S o l . 
+(   ) 
+3 
+1 
+3 
+2 
+3 
+2 2 
+1   f 
+f 
+1 
+2 
+g 4   2 
+mv 3 
+0 L   =   = 
+g 
+v mv   2 
+2 2 
+1 
+0 
+2 
+0 
+=    
+ 
+H 
+2 
+mv 0 
+g 2   2 
+mv 0 
+g 4   2 
+mv 2 
+0 
+g 4   2 
+mv 3 
+0 
+g 4 
+mv 3 
+0 
+w   w 5   4 1   2 Cl ea r l y      =    
+d 
+600 D 
+w 2 For   600 n m   = 
+= 
+d 
+480 D 
+w 1 S o l .   For   480 n m 
+= 
+2   E   Ad 
+1   · 2 
+0 S o l .    u   =   E n e rgy   d e n s ity   × v o lu m e   =    
+E   A   d 2 
+0 
+E   A   d   (4) 
+ 3 
+4 
+2 
+0 (3)    
+4   E   A   d 
+1   2 
+0 E   A   d   (2)    
+1 
+2 
+2 
+0 (1)    JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 13.   Find   th e   m ax im u m   p o s s ib le   s p e e d   f o r   th e   giv e n   an gle   o f 
+b an kin g   ‘  ’   o n   a   cu r v e d   r o ad   o f   ra d iu s   r   h av i n g 
+coef f ici e n t   o f   f riction    . 
+(1) 
+(3)   (4) 
+A n swe r   ( 1) 
+S o l . 
+ 
+14.   I n   a   p a r a l l e l   p l a t e   c a p a c i t o r   l e n g t h   l   a n d   w i d t h   b   a r e   3   c m 
+a n d   1   c m   r e s p e c t i v e l y .   S e p a r a t i o n   b e t w e e n   p l a t e s   d   i s   3 
+ m .   B y   w h i c h   o f   t h e   f o l l o w i n g   v a l u e s   c a p a c i t a n c e   i n c r e a s e s 
+b y   a   f a c t o r   o f   1 0 . 
+( A )   l   =   6   c m ,   b   =   5   c m ,   d   =   3    m 
+( B )   l   =   5   c m ,   b   =   2   c m ,   d   =   1    m 
+( C )   l   =   5   c m ,   b   =   1   c m ,   d   =   3 0    m 
+( D )   l   =   1   c m ,   b   =   1   c m ,   d   =   3 0    m 
+(1)   A,   B   (2)   A,   C 
+(3)   B,   C   (4)   B,   C,   D 
+A n swe r   ( 1) 
+S o l . 
+15.   In   SHM   giv e n   b y   e q u at ion   x   =   A s in  t   o f   tim e   p e riod   2 
+s e c   an d   amp litu d e   1   cm ,   ra tio   o f   i n   fi r s t 
+1.2 5 s ec   i s 
+(3)   (4) 
+A n swe r   ( 1) 
+S o l .   x   =   A s in   ×   1. 25 
+X   =   A s in 
+| s |   = 
+d   =   2 A   + 
+16. 
+17. 
+18. 
+19. 
+20. 
+d 
+s   =   + ( 2   2   1 ) 
+| | 
+A 
+2 
+A 
+2 
+4 
+ 5 
+2 
+ 2 
+2   2 
+1 
+2 
+1 
+(1)   + 2   2   1   (2)   − 2   2   1 
+di st an c e 
+di spla c em ent 
+ 
+=         =    C i   3 
+3   1   1 0   1 0 2   2 
+0   0 
+=   d 
+ lb 
+C   0 
+=   d 
+ A 
+C   0 
+v   1   t a n 
+gr 
+−       
+t a n    +    
+= 
+(   ) 
+(   ) 
+v   c o s   s in 
+gr 
+   −       
+s in   c o s    +       
+= 
+(   ) 
+(   ) 
+r   r 
+c o s   s in   c o s   s in v   g   r 2 
+    
+    −   =      +    
+           
+ 
+(   ) 
+m g   m g 
+r   r 
+c o s   s in   c o s   s in 
+m v   m v 2   2 
+      =         +         +    
+N   mg 
+r   c os   sin 
+mv 2 
+A l s o      =      +    
+N   mg 
+r   sin   c os 
+mv 2 
+   =      +    
+gr 
+v   t an 
+1   t an 
+m ax   +       
+   −    
+= 
+(   ) 
+(   ) 
+gr 
+v   1   t an 
+1   t an 
+m ax   −       
++       
+= 
+(   ) 
+(   ) 
+gr 
+v   t an 
+1   t an 
+m ax   −       
+   −    
+= 
+(   ) 
+(   ) 
+gr 
+v   (2) 
+t an 
+1   t an 
+m ax   −       
+   +    
+= 
+(   ) 
+(   ) JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 6---
+6 S E CTIO N   -   B 
+N u m e r i c al   Val u e   Ty p e   Qu e s tion s:   T h is   s e ctio n   con ta in s   5 
+N u m e rical   b as e d   q u e s tio n s .   T h e   an s w e r   to   e ach   q u e s tio n 
+s h o u ld   b e   ro u n d e d - o f f   t o   t h e   n e ar e s t   in tege r. 
+21.   T h e   e l e c t r i c   f l u x   t h r o u g h   t h e   s h a d e d   a r e a   o f   s q u a r e 
+p l a t e   o f   s i d e   a   d u e   t o   p o i n t   c h a r g e   p l a c e d   a t   d i s t a n c e 
+o f   fr om   i t   as   s ho w n i n f i gu r e,   i s   . Then   N   is 
+An sw er   ( 5) 
+S o l. 
+22.   I n   a   s q u a r e   l o o p   o f   s i d e   l e n g t h   a   cu rre n t   o f   5   A   is 
+f lowi n g. F in d   magn e tic f ie ld   a t   it s   cent re   in   (  T ). 
+A n swe r   ( 8) 
+S o l . 
+=   8   ×   10 – 6   T 
+23.   A   w i r e   o f   r e s i s t a n c e   9      i s   b e n t   i n   f o r m   o f   a n   e q u i l a t e r a l 
+t r i a n g l e .   F i n d   e q u i v a l e n t   r e s i s t a n c e   b e t w e e n   t w o   v e r t i c e s 
+o f   t r i a n g l e . 
+A n swe r   ( 2) 
+S o l . 
+24.   W o r k   d o n e   r e q u i r e d   t o   b r e a k   a   d r o p   o f   r a d i u s   R   t o   2 7   d r o p s 
+o f   e q u a l   r a d i u s   i s   1 0   J .   T h e n   w o r k   d o n e   t o   b r e a k   d r o p   o f 
+r a d i u s   R   i n   6 4   d r o p s   o f   e q u a l   r a d i i   i s   X   J ,   t h e n   X   is 
+A n swe r   ( 15) 
+X   =   15   J 
+25.   A   p a r t i c l e   m o v e s   o n   a   s t r a i g h t   l i n e   u n d e r   t h e   i n f l u e n c e 
+o f   a   f o r c e   F   =      +    x 2   w h e r e   x   i s   t h e   d i s p l a c e m e n t ,   a n d 
+   =   – 1 2   S I   u n i t s .   I f   t h e   t o t a l   w o r k   d o n e   f o r   a 
+d i s p l a c e m e n t   x   =   1 m   i s   1 2   J ,   t h e n      i s   _ _ _ _ _   S I   u n i t s . 
+A n swe r   ( 16) 
+   =   16 
+12   3 
+=      −   12 
+=      +   3 
+ 
+(   ) x   d x 
+0 
+1   2 
+=      +     
+F   dx 
+0 
+x 
+1 
+S o l .   w   =    
+R 
+S   R   x 
+R 
+S   R 
+4 
+3 
+6 4   4   –   4 
+2 7   4   –   4   1 0   2 3 
+2   2 
+2   2 
+    
+    
+    
+        
+    
+=   = 
+    
+    
+    
+    
+        
+        
+R 
+R 
+R   ; fo r   6 4   →   4 
+R 
+S o l .   For   27   →   3 
+9 
+R   3   6   2 eq   =   =    
+ 
+3   6 R eq   = 
+4 
+4   1 0   5 
+4   · 2   2   2 
+7 
+         
+     
+=       
+    − 
+i 
+B 
+4   2   2 
+4   sin 4 5   sin 4 5 
+1 
+0 
+    
+    
+ 
+    
+    
+ 
+=      +    
+    
+    
+(   ) 
+m, 
+2 
+1 
+Q   Q   Q   Q 1   1   1   1   5 
+6   4   6   4   6   4   2   4 8 0   0   0                        
+                +   +      = 
+                
+48 
+NQ 
+0  
+a 
+2 JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 7---
+7 CH E MISTRY 
+S E CTIO N   -   A 
+M u l tiple   Ch o i c e   Q u e sti o n s:   T h is   s e ctio n   co n ta in s   20   m u ltip le 
+ch o ice   q u e s tio n s .   E ach   q u e s ti o n   h as   4   ch o ice s   (1) ,   (2) ,   (3)   a n d 
+(4) ,   o u t   o f   wh ich   ONLY ON E   is   co rre ct. 
+Ch o o se   th e   c o r r e c t   an swe r   : 
+1.   Wh ich   o f   t h e   follo w in g is   t h e   s tro n ge s t   o xid is in g a ge n t? 
+(1)   Eu 2+ 
+(2)   Ce 2+ 
+(3)   Ce 4+ 
+(4)   Eu 3 + 
+A n swe r   ( 3 ) 
+S o l .   Ce 4+ /C e 3 +      1.74   V,   Ce 4+   is   s tr o n g   o xid is in g   agent   w h e re 
+as   Eu 2+   is   s tro n g red u cing   agent   as   it   con v e rt s   to   E u 3+ . 
+Since   o xid is in g   agent   its e lf   ge ts   re d u ce d ,   Ce 4+   is   m o s t 
+e as ily   re d u ce d   a m o n g t h e s e . 
+2.   T h e   d i f f e r e n ce   in   m e ltin g   p o in t   an d   b o ili n g   p o in t   o f 
+o xy ge n   a n d   s u lp h u r   can   b e   exp lain e d   b y 
+(1)   E le ctro n e gat iv ity 
+(2)   E le ctro n   ga in   en th alp y 
+(3)   Ato m ici ty 
+(4)   Io n is at ion   en e rgy 
+A n swe r   ( 3 ) 
+S o l .   It   can   b e   e xp lain e d   o n   b as is   o f   Ato m ici ty   as   o xy ge n 
+e xis ts   a s   O 2   w h ile   s u lp h u r   as   S 8 . 
+3.   Rib o s e   p re s e n t   in   DN A is 
+( A )   A   p e n to s e   s u gar 
+( B )   Pres e n t   in   p y ra n o s e   form 
+( C )      an o m e ri c ca rb o n   is   p re s e n t 
+( D )   Pres e n t   in   D   con f igur at ion 
+(E )   A   re d u cing   s u gar   in   fre e   for m 
+Cho o s e   t h e   co rre ct   s ta tem e n t   : 
+(1)   A,   C &   E   o n ly 
+(2)   A,   D &   E   o n ly 
+(3)   A,   B,   C,   D &   E 
+(4)   A &   E   o n ly 
+A n swe r   ( 2 ) 
+S o l .   Stru ctu re   o f   Rib o s e   is 
+ - D - 2 d e o xy rib o s e 
+Sta tem e n t   A,   D &   E   a re   co rre c t 
+It   is   p re s e n t   in   f u ra n o s e   f o rm   &    - an o m e ric C   is   p re s e n t 
+4.   Con s id e r   th e   follo w in g r e act io n 
+P r od uc t   P   i s 
+(1)   (2) 
+(3)   (4) 
+A n swe r   ( 1) 
+S o l . 
+C H   —   C   C H   P ii   H C N 
+( ii i) H   /N i 
+i   H g   /H   S O 
+3 
+2 
+2+   2   4 
+   ⎯ ⎯ ⎯ ⎯ ⎯ → 
+(   ) 
+(   ) JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 8---
+8 5.   T h e   mos t   s ta b le   ca rb o cat ion   a m o n g t h e   follo w in g   is . 
+(1) 
+(2) 
+(3) 
+(4) 
+A n swe r   ( 2 ) 
+S o l .   Am o n g   th e   giv e n   carb o cat ion s ,   th e   f o llow in g 
+carb o cat ion   is   m o s t   s t ab le   d u e   to   e xt e n d e d   con ju gat ion 
+an d   t h e re   is   n o   d e s ta b ili s in g facto r. 
+6.   Wh ich   o f   th e   f o llow in g   is   m o s t   re act iv e   to w ar d s 
+n u cle o p h ili c a d d itio n   r e act ion . 
+(1)   Pa ra - n itro   b e n za ld e h y d e 
+(2)   Pa ra - m e th y l b e n za ld e h y d e 
+(3)   Be n za ld e h y d e 
+(4)   Ace to p h e n o n e 
+A n swe r   ( 1) 
+S o l .   T h e   o rd e r   o f   re act iv ity   w ill   b e   d e p e n d e n t   o n   h in d e ra n ce 
+an d   e –   d e f ici e n cy   (  + ) o n   ca rb o n y l ca rb o n . 
+7.   Con s id e r   th e   f o llow in g   s ta tem e n ts   ab o u t   H 2 O,   N H 3   an d 
+CH 4 
+( A )   All ce n tra l a to m s   a re   sp 3   h y b ri d is e d 
+( B )   Ord e r   o f   d ip o le   mo m e n t   is   CH 4   <   N H 3   <   H 2 O 
+( C )   NH 3   in   H 2 O   is   b as ic   in   n at u r e ,   N H 3   an d   H 2 O   ar e 
+Bron s ted - Lo w ry   a cid   an d   b as e   r e s p e ctiv e ly 
+( D )   Bon d   an gle   o f   H 2 O,   N H 3   an d   CH 4   re s p e ctiv e ly   ar e 
+104.5° ,   10 7° a n d   109.5° 
+Wh ich   o f   t h e   a b o v e   s ta tem e n ts   a re   co rre ct 
+(1)   A a n d   B   o n ly 
+(2)   A,   B a n d   C o n ly 
+(3)   A,   B,   C an d   D 
+(4)   A,   B a n d   D   o n ly 
+A n swe r   ( 4 ) 
+S o l . 
+Dip o le   mo m e n t   o f   H 2 O   >   N H 3   >   CH 4 
+Bon d   a n gle   o f   CH 4   >   N H 3   >   H 2 O   →   109.5 >   107° > 104.5 ° 
+8.   Wh ich   o f   th e   f o llow in g   is   m o s t   re act iv e   to w ar d s   aq . 
+H Br? 
+(1)   (P) 
+(2)   (Q) 
+(3)   (R) 
+(4)   (S) 
+A n swe r   ( 1 ) 
+S o l . 
+9.   At   th e   f re e zin g   p o in t   o f   w at e r,   p ro ce s s   is   n o n 
+s p o n ta n e o u s ,   it   b e come s   s p o n ta n e o u s   at   b o ili n g   p o in t 
+(T e m p e ra tu re   v ar ie s   linear ly   w ith   p re s s u re ).   T h e   corr e ct 
+o p tio n   is 
+(1)    H   = +v e 
+ S = + v e 
+(2)    H   =   – ve 
+ H   =   – ve 
+(3)    H   = +v e 
+ S =   – ve 
+(4)    H   =   – ve 
+ S = + v e JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 9---
+9 A n swe r   ( 1 ) 
+S o l .    G   =    H   –   T  S 
+For   p ro ce s s   t o   b e   s p o n ta n e o u s    G   < 0 
+T h e   giv e n   p ro ce s s   b e co m e s   s p o n ta n e o u s   o n   in cre as in g 
+tem p e ra tu re 
+So    H   > 0   an d    S > 0 
+10.   In   th e   p re p ar at ion   o f   p o ta s s iu m   p e r m an gan at e   f ro m 
+p y ro lu s ite   o re   (Mn O 2 ),   th e   f u s ion   o f   p y ro lu s ite   o re   is 
+d o n e   w ith   an   alk ali   m e ta l   h y d ro xid e   like   K OH   in   th e 
+p re s e n ce   o f   air   o r   an   o xid is in g   agent   like   K NO 3 ,   w h i ch 
+f irs t   p ro d u ce s . 
+(1)   K 2 Mn O 6 
+(2)   K 2 Mn O 4 
+(3)   K Mn O 4 
+(4)   K 2 Mn O 
+A n swe r   ( 2) 
+S o l . 
+P ota s s i um   Ma n ga n ate   ( k 2 M nO 4 )   i s   prod uc ed . 
+11.   S - I   : Du m a’ s   m e th o d   is   u s e d   f o r   e s timatio n   o f   n itro ge n 
+S - II   :   In   Du m a’ s   m e th o d   N   p re s e n t   in   comp o u n d   is 
+con v e rted   t o   (N H 4 ) 2 SO 4 
+(1)   S - I   is   co rre ct   s ta tem e n t. 
+S - II   is   in correct   s ta tem e n t 
+(2)   S - I   is   in correct   s ta tem e n t 
+S - II   is   a ls o   in correct   s ta tem e n t 
+(3)   S - I   is   co rre ct   s ta tem e n t 
+S - II   is   a ls o   co rre ct   s ta tem e n t 
+(4)   S - I   is   in correct   s ta tem e n t 
+S - II   is   co rre ct   s ta tem e n t 
+A n swe r   ( 1 ) 
+S o l .   E s timatio n   o f   N   is   d o n e   b y   Du m as   an d   Kje ld ah l   m e th o d . 
+In   Du m as   m e th o d   N   is   o rgan i c   comp o u n d   is   con v e rted 
+to   f re e   N 2   w h e n   comp o u n d   is   h e at e d   w ith   CuO   in 
+at m o s p h e re   o f   CO 2 .   R e le as e d   N 2   is   colle cted   o v e r   an 
+aq u e o u s   s o lu tio n   o f   KOH . 
+12.   An   e le ctro n   ju m p s   f ro m   A   →   C   b y   e m itt in g   a   w av e le n gth 
+o f   2000   Å   an d   als o   ju m p s   f ro m   B   →   C   b y   e m itt in g   a 
+w av e le n gth   o f   60 00   Å,   th e n   w av e le n gth   o f   th at 
+e le ctro n ; i f   it   j u m p s   from A   →   B 
+(1)   4000   Å 
+(2)   3000   Å 
+(3)   8000   Å 
+(4)   5000   Å 
+A n swe r   ( 2 ) 
+S o l . 
+   =   3 0 0 0 Å AB 
+= 
+ 
+1   1 
+3000 AB 
+= 
+    
+1   4 0 0 0 
+1 2   1 0 6 
+AB 
+1   6 0 0 0   2 0 0 0 
+6 0 0 0   2 0 0 0 AB 
+= 
+    
+− 
+=   − 
+ 
+1   1   1 
+2 0 0 0   6 0 0 0 AB 
+=   + 
+ 
+1   1   1 
+2 0 0 0   6 0 0 0 AB 
+                       
+                =   + 
+1   1   1                 
+A C   A B   B C 
+hc   hc   hc 
+A C   A B   B C                        
+                =   + 
+                
+2 M n O   +   4 K O H   +   O   2 K   M n O   2 H   O 2   2   2   4   2 
+P o t a s s iu m 
+M a ng a na t e 
+→   + ⎯ ⎯  
+(   ) JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 10---
+10 gi v en   i nf ormat i o n 
+Fe 2+   +   Ag +   →   Fe 3+   +   A g; 
+Ag +   +   e –   →   Ag ; E ° = x V 
+Fe 2+   +   2e –   →   F e ; E ° = y V 
+Fe 3+   +   3 e –   →   F e ; E ° = z V 
+(1)   x   +   y   –   z 
+(2)   x   +   3y   –   2z 
+(3)   y   –   2x 
+(4)   x   –   3z   +   2y 
+A n swe r   ( 4 ) 
+S o l . 
+1 × w   = 2   ×   y   –   3z 
+w   = 2y   –   3z 
+Fe 2+   +   Ag +   →   Fe 3+   +   A g 
+14.   Con s id e r   th e   giv e n   re act ion s   a n d   ch o o s e   p ro p e r   s o lv e n t. 
+Re act ion - I:   CH 3   –   CH 2   –   CH 2   –   CH 2   –   C l   O H − 
+→ 
+CH 3   –   CH 2   –   CH 2   –   CH 2   –   OH 
+Re act ion   - II:   CH 3   –   CH 2   –   CH 2   –   CH 2   –   Cl   R 3 N 
+→ 
+(1)   Re act ion - I   : p o lar   p ro tic,   Re ac tio n - II   : p o lar   ap ro tic 
+(2)   Re act ion - I   : p o lar   ap ro tic,   Re a ctio n - II   : p o lar   p ro tic 
+(3)   Re act ion - I   :   p o lar   ap ro tic,   R e a ctio n - II   :   p o lar   ap ro tic 
+(4)   Re act ion - I   : p o lar   p ro tic,   Re ac tio n - II   : p o lar   p ro tic 
+A n swe r   ( 3) 
+S o l .   Bot h   re act ion s   p ro ce e d s   th ro u gh   S N 2   m e ch an is m   an d 
+m o s t   s u ita b le   s o lv e n t   w o u ld   b e   p o lar   ap ro tic s o lv e n t. 
+15.   2.32 ×   10 3   kg   o f   F e 3 O 4   re act s   w ith   2.8   ×   10 3   kg   o f   C O 
+acco rd in g t o   t h e   follo w in g r e act ion   : 
+Fe 3 O 4   +   C O   →   CO 2   +   F e 
+If x   kg   o f   Fe is   for m e d .   Find   t h e   v alu e   o f   x ? 
+(1)   2000   k g 
+(2)   1680   k g 
+(3)   2780   k g 
+(4)   1500   k g 
+A n swe r   ( 2 ) 
+S o l .   Balan ce d   r e act ion 
+Fe 3 O 4   +   4 C O   →   4C O 2   +   3Fe 
+G iv e n   mas s   o f   Fe 3 O 4   =   2.32   ×   10 3   kg 
+Mo l. M as s   o f   Fe 3 O 4   =   23 2 gm   =   0.232 kg 
+Mo le s   o f 
+G iv e n   mas s   o f   C O   =   2.8 × 10 3   kg 
+Mo l. M as s   o f   C O   =   28 gm   =   0.028 kg 
+Mo le s   o f   C O   =   10 5   m o l 
+Acc o rd in g t o   b ala n ce d   r e act io n 
+1 mol   Fe 3 O 4   r e q u ire s   4 mol   C O 
+   10 4   m o l   Fe 3 O 4   re q u ir e s   4 × 10 4   m o l C O 
+   C O   is   in   exce s s 
+1 mol   Fe 3 O 4   g iv e s   3 mol   Fe 
+10 4   m o l   Fe 3 O 4   w ill   giv e s   3 × 1 0 4   m o l F e 
+=   1680 k g 
++ 
+1000 
+56 
+3   1 0 4 
+   Ma s s   o f   Fe f o rm e d   =       
+0 . 2 3 2 
+2 . 3 2   1 0 
+F e   O   1 0   m o l 3   4 
+3   4  
+=   = 
+E   E   E   2 y   3 z   x F e   / F e   A g   / A g 
+o   o   o 
+C ell   2   3 =   +   =   −   + +   +   + 
+F e   2 e   F e   E   y 
+F e   F e   3 e   E   z 
+F e   F e   e   E   w   ( say) 2   3   o 
+3   o 
+2   o 
++   →   = 
+→   +   =   − 
+→   +   = +   +   − 
++   − 
++ 
+13.   Cal c u l ate   the   v a l u e   of   ce l l E   for   gi v en   c e l l   ba s ed   on JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 11---
+11 16 .   Cons i d er   the   fo l l ow i ng   r ea c ti o n   of   a   c om pl ex 
+c om po u nd 
+T he   fo r m ul a o f c o mp l ex   i s 
+( 1)   [Co(N H 3 ) 5 C l ] C l 2 
+( 2)   [Co(N H 3 ) 6 ] C l 3 
+( 3)   [Co(N H 3 ) 3 Cl 3 ]   . 3 NH 3 
+( 4)   [Co(N H 3 ) 4 Cl 2 ] C l 
+An sw er   ( 1 ) 
+S o l. 
+17.   Con s id e r   th e   f o llow in g   p lot s   o f   v ap o u r   p re s s u re   o f   a 
+s o lu tio n   con ta in in g   n o n - v o lat ile   s o lu te   v e rs u s 
+tem p e ra tu re   ( in   K )   an d   ch o o s e   th e   correct   grap h   w h ich 
+re p re s e n ts   d e p re s s ion   in   fre e zin g o f   s o lv e n t. 
+(1) 
+(2) 
+(3) 
+(4) 
+A n swe r   ( 1 ) 
+S o l .   Fre e zin g   p o in t   o f   a   s o lv e n t   i s   th e   tem p e ra tu re   w h e n 
+v ap o u r   p re s s u re   o f   s o lid   p h as e   b e come s   e q u al   to 
+v ap o u r   p re s s u re   o f   liqu i d   p h as e .   T h e   s o lu te   n e v e r 
+f re e z e s   an d   alway s   re m ain s   in   s o l u tio n .   G ra p h   (1) 
+re p re s e n ts   th e   correct   p lot   f o r   d e p re s s ion   in   f re e zin g 
+p o in t. 
+18.   A s tu d e n t   s y n th e s is e d   t h e   co m p o u n d   giv e n   b e low 
+By   u s in g   o n e   o f   th e   f o llo w in g   comp o u n d s   av aila b le   in 
+th e   la b   a n d   u s in g followi n g re agent s . 
+Choo s e   th e   s ui ta bl e   c om po un d   wh i c h   c an   be   us e d 
+as   r ea c tan t 
+(1) 
+( 2 ) 
+( 3 ) 
+( 4 ) 
+A n swe r   ( 3 ) 
+Re ac t ant   M e   C O   K   ( i )   B   H   / T H F N B S   P C C 
+M e   C O H   ( ii )   H   O   / O H 2   2 
+3   2   6 
+3 
+→   ⎯ ⎯ → ⎯ ⎯ →   ⎯ ⎯ ⎯ ⎯ →   ⎯ ⎯ ⎯ ⎯ ⎯ 
+−   + 
+− 
+C o   N H   C l   C l   C O   N H   C l   N O   2A g C l 5   5   2 s oln 
+A g N O 
+3   2   3   3 
+3 
+          
+          ⎯ ⎯ ⎯ →   +    
+(   )   (   )   (   ) 
+Co   NH   Cl   Cl   Co   NH   Cl   2 Cl 
+3   mo le   io n s 
+5   5 
+1   mo le 
+H O 
+3   2   3 
+2 
+2 
+                    ⎯⎯ →   + 
+            − + 
+(   )   (   ) JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 12---
+12 S o l .   3 - m e th y lcyclo h e xe n e   is   lik e ly   to   b e   th e   m o s t 
+ap p ro p riat e   re act an t   f o r   th e   s y n th e s is   o f   th e   giv e n 
+comp o u n d . 
+19.   Se le ct   th e   in corre ct   s ta tem e n ts   ab o u t   th e   m o d e rn 
+p e riod ic ta b le . 
+(1)   T h e   Ph y s ical   an d   ch e m i cal   p r o p e rties   o f   e le m e n ts 
+ar e   p e riod ic f u n ctio n   o f   th e ir   at o m ic w e ight 
+(2)   T h e   Ph y s ical   an d   ch e m i cal   p r o p e rties   o f   e le m e n ts 
+ar e   p e riod ic f u n ctio n   o f   th e ir   at o m ic n u m b e rs 
+(3)   N o n - m e ta lli c   e l e m e n ts   ar e   le s s e r   in   n u m b e r   th an 
+m e ta lli c   e le m e n ts 
+(4)   In   p e riod ic ta b le ,   18   grou p s   a r e   p re s e n t 
+A n swe r   ( 1 ) 
+S o l .   Acc o rd in g   to   m o d e rn   p e riod ic   law,   th e   p h y s ical   an d 
+ch e m ical   p ro p e rties   o f   e l e m e n ts   ar e   p e riod ic   f u n ctio n 
+o f   t h e ir a to m ic n u m b e rs . 
+2 0. 
+S E CTIO N   -   B 
+N u m e r i c al   Val u e   Ty p e   Qu e s tion s:   T h is   s e ctio n   con ta in s   5 
+N u m e rical   b as e d   q u e s tio n s .   T h e   an s w e r   to   e ach   q u e s tio n 
+s h o u ld   b e   r o u n d e d - o f f   t o   t h e   n e ar e s t   in tege r. 
+21.   If   th e   K sp   o f   Cr (OH) 3   is   1.6   ×   1 0 – 30   M 4 .   T h e   m o lar   s o lu b ili ty 
+o f   s alt   in   wat e r   is   1.56   ×   10 – x ,   t h e n   v alu e   o f   x   is 
+A n swe r   ( 8 ) 
+K sp   =   s 1 ( 3s ) 3 
+K sp   =   27 s 4 
+=   5. 92   ×   1 0 – 32 
+s   =   1. 56   ×   1 0 – 8 
+22.   Wh e n   x   g   o f   B e n zo ic   acid   r e ac ts   w ith   N aH CO 3 ,   1 1.2   L   o f 
+CO 2   is   re le as e d   at   273   K   an d   1   at m   p re s s u re ,   calcu lat e 
+m as s   o f   b e n zo ic a cid   in   gra m ? 
+A n swe r   ( 61) 
+Mo l es   of   B en z o i c   ac i d =   0. 5   mo l 
+Ma s s   of   b en z o i c   ac i d =   0.5   ×   12 2 g 
+=   61   g 
+2 3 .   H o w   m an y   o f   th e   f o l lowi n g   c at ion   s h o w s   ch ar act e ris tic 
+colo u re d   p p t.   with   K 4 [ F e ( CN) 6 ]? 
+Cu 2+ ,   Ca 2+ ,   Ba 2+ ,   F e 3+ ,   Z n 2+ ,   M g 2+ ,   M n 2+ 
+A n swe r   ( 3 ) 
+S o l . 
+2 4. 
+2 5. 
+Ba   K   [ F e ( C N )   ]   N o   vi sib l e   colo u r cha n g e 2   4   6 +   → + 
+M n   K   [ F e ( C N )   ]   M n   [ F e ( C N )   ] 
+( P al e   pi nk   c o lo ur e d   ppt . ) 
+2   4   6   2   6 +   → + 
+C a   K   [ F e ( C N )   ]   C a   [ F e ( C N )   ] 
+( W hi t e   pp t . ) 
+2   4   6   2   6 +   → + 
+Mg   K   [ F e ( C N )   ]   N o   vi sib l e   colo u r   cha n g e 2   4   6 +   → + 
+Z n   K   [ F e ( C N )   ]   Z n   [ F e ( C N )   ] 
+( W hi t e   pp t . ) 
+2   4   6   2   6 +   → + 
+C u   K   [ F e ( C N )   ]   C u   [ F e ( C N )   ] 
+( C ho c o la t e   br o w n   ppt . ) 
+2   4   6   2   6 +   → + 
+F e   K   [ F e ( C N )   ]   F e   [ F e ( C N )   ] 
+( P r us s ian   bl ue) 
+3   4   6   4   6   3 +   → + 
+0 . 5   m ol 
+2 2 . 4 
+M ol es   of   CO 2   =   = 
+1 1 . 2 
+P h   C   O H   N aH C O   P h   C   O N a   H   O   C O 
+O   O 
+| |   | | 
+3   2   2 S o l . 
+−   −   +   →   −   −   +   + 
+x   8 =   27 
+160   10 – 3 2 
+s 4   = 
+ 
+27 
+1 . 6   1 0   M –3 0   4 
+s 4   =    
+C r   O H   s   C r   aq   +   3 O H   aq 
+s   3s 
+3 +   – 
+3 
+S o l . 
+(   )   (   )   (   )   (   ) JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 13---
+13 MATHEMATICS 
+SECTION - A 
+Multiple Choice Questions:   This section contains 20 multiple
+choice questions. Each question has 4 choices (1), (2), (3) and
+(4), out of which   ONLY ONE   is correct. 
+Choose the correct answer: 
+1.   If the 5 th
+, 6   th   and 7 th   term of the binomial expansion of
+(1 +   x 2
+) n +4   are in A.P. Then the greatest binomial
+coefficient in the expansion of (1 +   x 2
+) n +4   is 
+(1)   10   (2)   35 
+(3)   25   (4)   14 
+Answer (2) 
+Sol.   Binomial coefficient of   + 
++   =   4
+1 
+n 
+r   r T   C 
++   +   + 4   4   4 
+4   5   6 ,   , n   n   n 
+C   C   C   in A.P. 
+⇒   +   +   + 
++   = 
+−   − 
+(   4 )!   (   4 )!   (   4 )! 
+2 
+4 !   !   6 ! (   2 )!   (   1 )!   5! 
+n   n   n 
+n   n   n 
+⇒   Solving   n   = 3 
+⇒   Greatest binomial coefficient in the expansion
+of (1 +   x 2 ) n +4   = (1 +   x 2 )   7 
+⇒   ×   × 
+=   ⇒   =   = 7   7 
+3   4 
+7!   7   6   5   35 
+3 !   4 !   6 
+C   C 
+2.   If A   is   3   ×   3   matrix   such   that   det(A)   = 2.   Then 
+(   ) (   ) (   ) (   ) det   adj   adj   adj   adj A   is 
+(1)   2 32   (2)   2 16 
+(3)   2 8   (4)   2 12 
+Answer (2) 
+Sol.   (   ) (   ) (   ) (   )   − 
+= 
+       
+(   1) 
+ti m e s 
+d et   r 
+n 
+r 
+adj   adj   adj   adj A   A 
+As | A | = 2 
+(   ) (   ) (   ) (   )   − 
+∴   =   4
+(3 1)
+det   |   | adj   adj   adj   adj A   A 
+=   4
+2
+|   | A   = | A |   16 
+= 2 16 
+3.   Evaluate 
+(   ) →   +   +   + 2   2
+0
+lim cos   .   2cos   3cos   –   cos   sin   4 
+x   ecx   x   x   x   x 
+(1)   0   (2)   1 
+(3)   1
+2   5   (4)   1
+–  2   5 
+Answer (4) 
+Sol. 
+(   ) → 
+          +   +   + 
+          
+          +   +   +   +           
++   +   +   + 
+2   2 
+2   2 
+0   2   2 
+2 co s   3 co s   2 co s   3 co s 
+–   co s   s i n   4   co s   s i n   4 
+lim 
+( s i n   )   2 co s   3 co s   co s   s i n   4 x 
+x   x   x   x 
+x   x   x   x 
+x   x   x   x   x 
+→ 
++ 2   2 
+0 
+1   2 co s   3 co s   –   co s   –   s i n   –   4 
+lim   si n 2   5   x 
+x   x   x   x 
+x 
+→ 
+    + 
+    
+    
+2 
+0 
+1   co s   3 co s   –   s i n   –   4 
+lim   si n 2   5   x 
+x   x   x 
+x 
+Apply L’ Hopital 
+→ 
+    
+    
+    0 
+– 2 co s   s i n   –   3 s i n   –   co s 1   lim   co s 2   5   x 
+x   x   x   x 
+x 
+=   1 
+–   2   5 
+4.   If   =   +   +   =   +   − 
+    
+                2   3 ,   3 a   i   j   k   b   i   j   k   and    
+c   is coplanar with    
+a 
+and    
+b   . Also   ⋅   = 
+    5 a c   and    
+c   is perpendicular to    
+b   . Then 
+ 
+c   is 
+(1)   18   (2)   16 
+(3)   5
+14   (4)   11
+6 
+Answer (4) 
+Sol.   =   +   + 
+          2   3 a   i   j   k 
+=   +   − 
+          3 b   i   j   k 
+ 
+c   coplanar with    
+a   and    
+b   (Let   =   +   + 
+          
+1   2   3 c   a i   a   j   a   k   ) JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 14---
+14 ⇒   (   ) ×   ⋅   = 
+         0 a   b   c 
+(   )   (   ) −   +   −   ⋅   +   +   =                 
+1   2   3 5   10   5   0 i   j   k   a i   a   j   a   k 
+⇒   –5 a 1   + 10 a 2   – 5 a 3   = 0 
+⇒   +   = 1   3   2 2 a   a   a   ...(i) 
+⋅   = 
+    0 c b   and   ⋅   = 
+    5 a c 
++   −   = 1   2   3 3   0 a   a   a   ...(ii) 
+( a 1   + 2 a 2   + 3 a 3 ) = 5   ...(ii) 
+Solving (i), (ii) and (iii) 
+=   =   = 1   2   3
+1   2   7
+,   ,
+6   3   6 
+a   a   a 
+⇒   =   +   + 
+       
+ 1   2   7
+6   3   6 
+c   i   j   k 
+⇒   = 
+   11
+6 
+c 
+5.   The area of the region bounded by   S ( x ,   y ) such that 
+S   = {( x ,   y ) :   x 2   + 4 x   + 2   ≤   y   ≤   | x   + 2|} is (in sq. units) 
+(1)   24
+5   (2)   5 
+(3)   20
+3   (4)   7 
+Answer (3) 
+Sol.   x 2   + 4 x   + 2   ≤   y   ≤   | x   + 2| 
+− 
+=   −   +   +   −   ×   × ∫ 
+0   2
+1
+4
+1
+[2   (   4   2)]   4   2
+2 
+A   x   x   dx 
+− 
+    − 
+=   −   −     
+    
+    
+0
+3   2
+4
+2   4
+3 
+x   x 
+    
+=   −   −   −     
+    
+64 
+0   32   4 
+3 
+=   −   −   = 
+64   20 
+32   4 
+3   3 
+6.   If       
++   =     
++       + 
+2   2 1   1 
+dy   x   x 
+y 
+dx   x   x 
+;   y (0) = 0, then   y (1) is 
+(1)   2
+3   (2)   2
+3 
+(3)   2
+3   (4)   2
+3 
+Answer (3) 
+Sol.       
+−   =     
++       + 
+2   2 1   1 
+dy   x   x 
+y 
+dx   x   x 
+If =   + 
++ ∫   =   =   + 
+2 
+2 
+1   l n (1   )   2 1   2   1 
+x   dx   x 
+x 
+e   e   x 
+Solution will be   +   =   ⋅   + 
++ 
+∫ 
+2   2
+2
+1   1
+1 
+x 
+y   x   x   dx 
+x 
++   =   + 
+3/2
+2   2
+1   3 
+x 
+y   x   c 
+y (0) = 0   ⇒   c   = 0 
+=   + 
+3/2
+2
+2
+3   1 
+x 
+y   x 
+Now   =   2
+(1)   3 
+y 
+7.   If   α   and   β   are real numbers such that sec   2
+(tan   –1 ( α ) ) +
+cosec   2
+(cot   –1
+( β )) = 36 and   α   +   β   = 8, then ( α 2   +   β ) is
+( α   <   β ) 
+(1)   23   (2)   14 
+(3)   24   (4)   27 JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 15---
+15 Answer (2) 
+Sol.   Let tan   –1   α   =   A   ⇒   tan A   =   α 
+cot   –1 β   =   B   ⇒   cot B   =   β 
+sec 2 A   + cosec 2 B   = 36 
+(1 + tan   2 A ) + (1 + cot   2 B ) = 36 
+⇒   1 +   α 2   + 1 +   β 2   = 36 
+⇒   α 2   +   β 2   = 34 
+α   +   β   = 8 
+( α   +   β )   2   = 34 + 2 αβ   = 64 
+⇒   αβ   = 15 
+⇒   α ,   β   are roots of equation 
+x 2   – 8 x   + 15 = 0 
+( x   – 3) ( x   – 5) = 0 
+⇒   x   = 3, 5 
+⇒   α   = 3,   β   = 5 
+⇒   α 2   +   β   = 14 
+8.   Two persons   A   and   B   throws a pair of dice alternatively.
+For   A   to win he should throw sum of 5 before   B   throws
+sum of 8. If   A   throws first, then the probability that   A 
+wins, is 
+(1)   8
+19   (2)   9
+19 
+(3)   8
+17   (4)   9
+17 
+Answer (2) 
+Sol.   For sum 5, (1, 4), (2, 3) (3, 2), (4, 1)   ⇒   =   4
+( )   36 
+P   A 
+For sum 8, (2, 6), (3, 5) (4, 4), (5, 3), (6, 2)   ⇒   =   5
+( )   36 
+P B 
+⇒   =   = 
+32   31 
+(   )   ,   ( ) 
+36   36 
+P   A   P   B 
+P (A wins) = 
++   +   + ( )   ( )   (   )   ( )   ( )   (   )   ( )   (   )   ( )   . . . P   A   P   A   P   B   P   A   P   A   P   B   P   A   P   B   P   A 
+=   =   = 
+4 
+( )   9 36 
+32   31   19 1   –   (   )   (   )   1   –   . 
+36   36 
+P   A 
+P   A   P B 
+9.   For a distribution of 10 observations, 
+= 
+= ∑ 
+10
+1
+55 i 
+i 
+x   and 
+= 
+= ∑ 
+10   2
+1
+328 i 
+i 
+x   . If the observations 4 and 5 are replaced by
+6 and 8 respectively, then the new variance is 
+(1)   2.5   (2)   2.7 
+(3)   3.4   (4)   3.6 
+Answer (2) 
+Sol.   +   +   +   +   = 1   2   8 ...   4   5   55, x   x   x 
++   +   +   +   = 2   2   2 
+1   2   8 . . .   16   25   328 x   x   x 
+μ =   +   +   +   +   = 1   2   8 ...   6   8   6, 
+10 
+x   x   x 
++   +   +   +   +   = 2   2   2 
+1   2   8 . . .   36   64   387 x   x   x 
+− 
+⇒   σ   =   −   =   =   = 2   387   387   360   27 
+36   2. 7 
+10   10   10 
+10.   If   S   be the set of 10 distinct primes and let   A   be the set
+of products of two or more elements from the set   S . If 
+P   = {( x ,   y ) :   x   ∈   S   and   y   ∈   A   and   y   is divided by   x }.
+Then   n ( P ) is equal to 
+(1)   5110   (2)   5000 
+(3)   5220   (4)   5420 
+Answer (1) 
+Sol.   S   = { P 1 ,   P 2 ,   P 3   …,   P 10 } 
+A   = {product of distinct elements of   S } 
+If   P   = {( x ,   y ) :   x   ∈   S ,   y   ∈   A   and   y   is divided by   x } then 
+n ( P ) is 
+⇒   since   x   ∈   S. 
+Let   x   =   P i   ∈   S . , selected from   S   in   (   ) 1
+10 C   ways. 
+Now,   x | y   iff   y   contains   P   i   in product. 
+⇒   ( P   i )   is there and at rest one other element as a
+product 
+⇒   (   )       ⋅   ⋅   −   =   ⋅   = 
+    1 
+9 
+10   ( 1 )   ( 2   1 )   10   ( 511 )   5110 C JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 16---
+16 11.   If   −   − 
+=   − ∫ 
+1
+1   1
+0
+(   , )   (1   ) m   n 
+I   m   n   x   x   dx   ,   m ,   n   > 0, then   I (9, 14) +   I (10,
+13) is equal to 
+(1)   I (1, 13) 
+(2)   I (9, 1) 
+(3)   I (9, 13) 
+(4)   I (19, 29) 
+Answer (3) 
+Sol.   Beta function 
+−   −   −   − 
+β   =   −   =   ∈ 
++   − ∫ 
+1
+1   1
+0
+(   1)!(   1)!
+( , )   (1   )   ,
+(   1)! 
+p   q   p   q 
+p q   x   x   d x   p q   I 
+p   q 
+⇒   =   8 !   1 3 ! 
+( 9 ,   14)   2 2! 
+I 
+⋅ 
+=   9 !   1 2! 
+( 10 ,   13 )   2 2! 
+I 
+⇒   +   =   +   ⋅ 
+1 
+( 9 ,   14)   ( 10 ,   13 )   ( 8 !   13 !   9 !   12 ! ) 
+2 2! 
+I   I 
+⇒   =   ⋅   +   = 
+1   8 !   1 2! 
+8 !   12 ! ( 13   9 ) 
+22 !   21 ! 
+−   − 
+=   = 
++   − 
+( 9   1) ! ( 1 3   1) !   ( 9 ,   1 3) 
+( 9   1 3   1) !   I 
+12. 
+13. 
+14. 
+15. 
+16. 
+17. 
+18. 
+19. 
+20. 
+SECTION - B 
+Numerical Value Type Questions:   This section contains 5
+Numerical based questions. The answer to each question
+should be rounded-off to the nearest integer. 
+21.   The number of 3 digit numbers which is divisible by 2
+and 3 but not divisible by 4 and 9? 
+Answer (125) 
+Sol.   Total number divisible by 6 
+102, 108, … 996 
+So total number = 150 
+Number divisible by 36 
+108, …, 972 
+Total number = 25 
+Required number = (divisible by 6) – (divisible by 36) 
+= 150 – 25 = 125 
+22.   The   product   of   all   real   roots   of   equation
+( x 2   – 9 x   + 11)   2   – ( x   – 4) ( x   – 5) = 2 is 
+Answer (99) 
+Sol.   ( x 2   – 9 x   + 11)   2   – ( x   – 4) ( x   – 5) = 2 
+( x 2   – 9 x   + 11)   2   – ( x 2   – 9 x   + 20) = 2 
+Let   x 2   – 9 x   + 11 =   t 
+t 2   – ( t   + 9) = 2 
+t 2   –   t   – 11 = 0 
+±   +   ± 
+=   = 
+1   1   44   1   45
+2   2 
+t 
++ 
+−   +   = 2   1   45 
+9   11   2 
+x   x 
+− 
+−   = 2   45   21 
+9   2 
+x   x 
+    − 
+−   >         
+    
+1 
+45   21 
+:   81   4   0 
+2 
+D 
+Similarly, 
+    − 
+−   +   =           
+    
+2   1   45 
+9   11   2 
+x   x 
+⇒       −   − 
+−   >         
+    
+2 
+21   45 
+:   81   4   0 
+2 
+D JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 17---
+17 ⇒   All roots are real 
+⇒   Product of roots       
+=       
+    
+Constant term
+1 
+−   −   −     
+=   =   =     
+    
+121   ( 20 )   2   121   22   99 
+1   1 
+23.   If   =   +   +   + 
+1   1   1   ...
+2   6   12 
+n S   n   terms. The sum of first six terms
+in   A.P.   with   first   term   equal   to   – p   and   common
+difference   p   is   2025 2026.   S   . The absolute value of
+difference between 20 th   and 15 th   terms in A.P. is 
+Answer (25) 
+Sol.   =   +   +   +   + 
+1   1   1   1
+...
+1. 2   2. 3   3. 4   (   1) 
+n S   n n 
+                      
+=   +   +   +   +                       
++                       
+1   1   1   1   1   1   1   1 
+–   –   –   ...   – 
+1   2   2   3   3   4   1 n   n 
+=   =   ⇒   = 
++   +   2025 
+1   2025 
+1   –   1   1   2026 
+n   S 
+n   n 
+For A.P.   +   =   ×   = 
+6   2025
+(–2   (6 – 1) )   2026   45
+2   2026 
+p   p 
+⇒   =   ⇒   = 
+45 
+3   5 
+3 
+p   p 
+Now for A.P. | a 20   –   a 15 | = |19 × 5 – 14 × 5| = 25 
+24.   If   f(x)   satisfies   the   functional   equation 
++         =   −     
+    
+( )   6   1   35   7  ,
+3   2 
+f x   f   x   x   {   } ∈   −   0 x   R   and   if 
+→ 
+    
++     
+α     0 
+1 
+lim   (   ) 
+x   f x 
+x   exist finitely and is equal to   β , then ( α 
+– 2 β ) is 
+Answer (2) 
+Sol.       
++   =   −     
+    
+1   35   7
+( )   6   3   2 
+f x   f   x   x 
+      +   =   −     
+    
+1   35   7
+6 ( )   3   2 
+x 
+f   f x 
+x 
+    
++   =   −     
+    
+1
+36 ( )   6   70   21 f x   f   x 
+x 
+    
+=   −   −   −     
+    
+35   7
+35 ( )   (70   21)   3   2 
+f x   x   x 
+=   −   − 
+35   35
+35 ( )   70   3   2 
+f x   x   x 
+⇒   =   −   − 
+1   1
+( )   2   3   2 
+f x   x   x 
+→ 
+    
++   −   −   =   β     
+α     0
+1   1   1
+lim   2   3   2 x   x 
+x   x 
+Limit exist finitely iff 
+α   = 3   ⇒   β =   −   1
+2 
+    
+α −   β   =   −   −   =     
+    
+1 
+(   2   )   3   2   4 
+2 
+25. JEE (Main)-2025 : Shift-1 (24-01-2025) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

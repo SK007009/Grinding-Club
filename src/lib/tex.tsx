@@ -27,6 +27,20 @@ function MathSpan({ math, displayMode }: { math: string; displayMode: boolean })
  */
 const MATH_TOKEN = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
 
+/** Repair common double-escaped line breaks outside math. Preserve commands
+ * such as \nabla and \neq. Bare mathematical options are also common in OCR.
+ */
+export function prepareMathText(text: string): string {
+  const cleaned = text.split(MATH_TOKEN).map((part) =>
+    part.startsWith("$") ? part : part.replace(/\\n(?=[^a-z]|$)/g, "\n"),
+  ).join("");
+  if (!cleaned.includes("$") && /^\s*(?:\\[A-Za-z]+|[\d({+\-])/.test(cleaned) &&
+      /\\[A-Za-z]+/.test(cleaned)) return "$" + cleaned.trim() + "$";
+  if (!cleaned.includes("$") && /^\s*[A-Za-z0-9]+[_^]/.test(cleaned) &&
+      !/\s{2,}/.test(cleaned)) return "$" + cleaned.trim() + "$";
+  return cleaned;
+}
+
 const TABLE_DIVIDER = /^\s*\|?\s*:?-{2,}[\s:|-]*$/;
 
 interface MathTextProps {
@@ -149,7 +163,7 @@ function StatementTable({ table }: { table: TableBlock }) {
 }
 
 export function MathText({ text, className }: MathTextProps) {
-  const blocks = useMemo(() => parseStatement(text), [text]);
+  const blocks = useMemo(() => parseStatement(prepareMathText(text)), [text]);
 
   return (
     <div className={className}>
@@ -168,9 +182,10 @@ export function MathText({ text, className }: MathTextProps) {
 
 /** Inline-only variant for option labels and compact metadata. */
 export function InlineMathText({ text }: { text: string }) {
+  const prepared = prepareMathText(text);
   return (
     <span>
-      {text.split(/(\$[^$\n]+?\$)/g).map((part, index) =>
+      {prepared.split(/(\$[^$\n]+?\$)/g).map((part, index) =>
         part.startsWith("$") && part.endsWith("$") && part.length > 2 ? (
           <MathSpan key={index} math={part.slice(1, -1)} displayMode={false} />
         ) : (
