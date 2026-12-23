@@ -1,0 +1,24 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "7": {
+      "answer": "D",
+      "solution": "The integral equation makes $f(x)=ax+b$. Substitution gives $a=1+a/2+b$ and $b=-a/3-b/2$, hence $a=18/13$, $b=-4/13$. Thus $f(6)=8$."
+    },
+    "8": {
+      "answer": "C",
+      "solution": "The left integral is $8/3-\\pi/2$. The two displayed right integrals are $5/6-\\pi/4$ and $5/6$. Subtracting gives $I=1-\\pi/4=\\int_0^1(1-\\sqrt{1-y^2})\\,dy$."
+    },
+    "9": {
+      "answer": "C",
+      "solution": "Separating variables gives $\\arctan y=\\pi/2-2\\arctan(e^x)$, hence $y=-\\sinh x$. Then $y'(0)=-1$ and $y(\\log\\sqrt3)^2=1/3$, giving $6(-1+1/3)=-4$."
+    },
+    "10": {
+      "answer": "D",
+      "solution": "The tangent slopes making 45° with slope 3 are $-2$ and $1/2$. Their contact points are $(a/4,-a)$ and $(4a,4a)$. The line through them has slope $4/3$ and passes through $(a,0)$ for every $a>0$."
+    },
+    "12": {
+      "answer": "B",
+      "solution": "The line passes through $(2,-1,-3)$ with direction $(3,-2,-1)$. The plane conditions give $2p+q=8$ and $3p+2q=1$, hence $p=15$, $q=-22$. Its distance from the origin is $5/\\sqrt{710}=\\sqrt{5/142}$."
+    }
+  }
+}

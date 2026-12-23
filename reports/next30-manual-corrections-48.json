@@ -1,0 +1,52 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "37": {
+      "answer": "D",
+      "solution": "Energy decays as $e^{-2t/RC}$ and charge as $e^{-t/RC}$. Thus $t_1=RC\\ln2/2$ and $t_2=RC\\ln8$, giving $t_1/t_2=1/6$."
+    },
+    "38": {
+      "answer": "D",
+      "solution": "For the same expansion, adiabatic pressure falls fastest, isothermal pressure falls less rapidly and isobaric pressure stays fixed. The areas give $W_2<W_1<W_3$."
+    },
+    "39": {
+      "answer": "B",
+      "solution": "Equal opposite currents produce reinforcing fields at the midpoint. With $r=0.04$ m, $B=\\mu_0 I/(\\pi r)=300$ µT gives $I=30$ A."
+    },
+    "40": {
+      "answer": "B",
+      "solution": "Kepler's law gives $T'=T(3)^{3/2}=7\\sqrt{27}\\approx36$ hours."
+    },
+    "41": {
+      "answer": "C",
+      "solution": "The horizon range is proportional to $\\sqrt h$. Doubling it requires four times the height, an increase of $3(125)=375$ m."
+    },
+    "42": {
+      "answer": "C",
+      "solution": "The angular frequency is $\\pi$ rad/s. For a simple pendulum $\\omega^2=g/l$, so $l=g/\\pi^2$, approximately 99 cm for $g=9.8$ m/s²."
+    },
+    "43": {
+      "answer": "C",
+      "solution": "There are $16/2=8$ mol of hydrogen and $128/32=4$ mol of oxygen. At STP, 12 mol occupies $12(22400)\\approx27\\times10^4$ cm³."
+    },
+    "44": {
+      "answer": "C",
+      "solution": "The electric force can do work and change kinetic energy. Magnetic force is perpendicular to velocity and does no work. The directions stated in II are incorrect."
+    },
+    "45": {
+      "answer": "D",
+      "solution": "The friction is $0.02(40)(10)=8$ N. The net driving force is $40-8=32$ N, so $a=32/(40+4)=8/11$ m/s²."
+    },
+    "46": {
+      "answer": "D",
+      "solution": "The block falls through distance $y_0$, so the lost potential energy $mgy_0$ becomes kinetic energy."
+    },
+    "47": {
+      "answer": "C",
+      "solution": "The normal force is $M(g-a)=Mg/4$. Solving gives $a=3g/4$ downward."
+    },
+    "48": {
+      "answer": "D",
+      "solution": "The field is $\\mathbf E=-\\nabla V=-6x\\hat i$. At $x=1$ it is 6 V/m along the negative x-axis."
+    }
+  }
+}

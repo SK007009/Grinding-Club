@@ -1,0 +1,16 @@
+{
+  "jee-main-2023-04-11-shift-1": {
+    "11": {
+      "answer": "D",
+      "solution": "The two plane directions are $(1,-1,-1)$ and $(1,1,1)$. Their cross product gives intersection direction $(0,-1,1)$. Write $\\vec a=t(0,-1,1)$. Since $\\vec a\\cdot\\vec b=3t=6$, $t=2$. Hence $\\cos\\theta=1/\\sqrt2$ and $|\\vec a\\times\\vec b|=\\sqrt{72-36}=6$."
+    },
+    "20": {
+      "answer": "C",
+      "solution": "Put $z=xy$. The equation gives $dz/dx=1-z^2$ and $z(1)=2$. Integration gives $\\ln|(z+1)/(z-1)|=2x+C$. At $x=2$ the ratio is $3e^2$, so $y(2)=z(2)/2=(1+3e^2)/[2(3e^2-1)]$."
+    },
+    "39": {
+      "answer": "A",
+      "solution": "Voltage sensitivity equals current sensitivity divided by coil resistance. The resistance is constant, so voltage sensitivity also increases by $25\\%$."
+    }
+  }
+}

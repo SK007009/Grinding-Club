@@ -1,0 +1,36 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "83": {
+      "answer": "3",
+      "solution": "For glucose, $\\Delta T_b=K_bm$ and $\\Delta T_f=K_fm$. Thus $K_b/K_f=(4/1.5)/(4/4.5)=3$."
+    },
+    "84": {
+      "answer": "7",
+      "solution": "The hydrogen electrode at pH 3 has $E_H=-0.18$ V. For copper, $E_{Cu}=0.34+0.03\\log[\\mathrm{Cu^{2+}}]$. Thus $0.31=0.52-0.03x$ and $x=7$."
+    },
+    "85": {
+      "answer": "216",
+      "solution": "The Arrhenius exponent is $-E_a/(RT)=-26000/T$. Hence $E_a=26000(8.314)=216164$ J/mol, or 216 kJ/mol."
+    },
+    "86": {
+      "answer": "6",
+      "solution": "Manganese(II) is high-spin $d^5$ with five unpaired electrons. The spin-only moment is $\\sqrt{5(5+2)}=\\sqrt{35}\\approx6$ B.M."
+    },
+    "87": {
+      "answer": "5",
+      "solution": "Two chloride ions precipitate outside the coordination sphere. The complex is $[\\mathrm{Co(NH_3)_5Cl}]\\mathrm{Cl_2}$, so $x=5$."
+    },
+    "88": {
+      "answer": "1",
+      "solution": "Among the alcohol constitutional isomers, butan-2-ol has a stereogenic carbon. The others have none, so there is one chiral alcohol structure."
+    },
+    "89": {
+      "answer": "8",
+      "solution": "Oxidation gives cyclohexanone. Phenylmagnesium bromide addition followed by hydrolysis and dehydration gives 1-phenylcyclohexene. The six phenyl carbons and two alkene carbons are $sp^2$."
+    },
+    "90": {
+      "answer": "4",
+      "solution": "Self-aldol condensation of cyclohexanone gives an enone after dehydration. One carbonyl and one carbon–carbon double bond contribute four $\\pi$ electrons."
+    }
+  }
+}

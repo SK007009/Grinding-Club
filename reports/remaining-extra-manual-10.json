@@ -1,0 +1,44 @@
+{
+  "jee-main-2022-06-24-shift-1": {
+    "35": {
+      "answer": "D",
+      "solution": "At the highest point, t = u sin θ/g. The range R = 2u² sin θ cos θ/g = 2gt² cot θ. With g = 10, θ = cot⁻¹(R/(20t²))."
+    },
+    "52": {
+      "answer": "10",
+      "solution": "For the symmetric lenses, R = f = 15 cm. The outer surfaces and the two glass–liquid surfaces give total power 2/15 − 2(1.25−1)/15 = 1/10 cm⁻¹. Hence f = 10 cm."
+    },
+    "53": {
+      "answer": "750",
+      "solution": "The output voltage change is ΔI_c R_L = 1.5 mA × 5 kΩ = 7.5 V. The magnitude of voltage gain is 7.5/0.010 = 750."
+    },
+    "54": {
+      "answer": "242",
+      "solution": "The peak voltage is 220√2 V and X_L = 2πfL = 20π Ω. Thus I_peak = 11√2/π A, giving a = 242."
+    },
+    "55": {
+      "answer": "3",
+      "solution": "The first secondary maximum is approximately at y = 1.5 λD/a. Its displacement is 1.5 × (5 × 10⁻⁹) × 2/(0.5 × 10⁻³) = 3 × 10⁻⁵ m."
+    },
+    "70": {
+      "answer": "C",
+      "solution": "Diborane is electron deficient and acts as a Lewis acid. It can be prepared from BF₃ and NaBH₄. It has two bridging three-centre bonds and is nonplanar, so only C and D are true."
+    },
+    "76": {
+      "answer": "D",
+      "solution": "NaCN replaces Br to form the benzylic nitrile. Its carbanion adds to cyclohexanone, and hydrogenation reduces the nitrile to CH₂NH₂. The product retains the tertiary alcohol shown in D."
+    },
+    "85": {
+      "answer": "154",
+      "solution": "The Arrhenius slope against 1000/T is −Eₐ/(1000R). Thus Eₐ = 18.5 × 1000 × 8.31 J mol⁻¹ = 153.735 kJ mol⁻¹, or 154."
+    },
+    "87": {
+      "answer": "7",
+      "solution": "The bridged Co₂(CO)₈ structure has one Co–Co bond and six terminal CO ligands. Thus X + Y = 1 + 6 = 7."
+    },
+    "89": {
+      "answer": "3",
+      "solution": "The carbonyl carbon, the conjugated β carbon, and the nitrile carbon are electrophilic centres. Their count is 3."
+    }
+  }
+}

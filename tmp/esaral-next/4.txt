@@ -1,0 +1,203 @@
+
+---PAGE 1---
+1 JEE-Main-31-01-2024 (Memory Based)
+[MORNING SHIFT]
+Chemistry 
+Question:   Which of the following is amphoteric? 
+Options: 
+(a) GeO & GeO   2
+(b) SnO   2   & PbO   2
+(c) SiO 2   & GeO   2
+(d) CO & SiO 
+Answer: (b)
+Solution:   The dioxides –CO 2   , SiO 2   and GeO 2   are acidic, whereas SnO   2   and PbO 2   are
+amphoteric in nature. Among monoxides, CO is neutral, GeO is distinctly acidic whereas
+SnO and PbO are amphoteric. 
+Question : Match the following. 
+List - I   (Reactants)   List - II   (Products) 
+A)   Glucose + HI   i) Gluconic acid 
+B) Glucose + NaBH 4   ii) n - Hexane 
+C) Glucose + Br 2   -   H 2 O   iii)Sorbitol 
+D) Glucose + HNO 3   iv) Saccharic acid 
+Options: 
+(a) A - iii, B - ii; C - i; D - iv
+(b) A - ii, B - iii; C - i; D - iv
+(c) A - i, B - iii; C - ii; D - iv
+(d) A - ii, B - iii; C - iv; D - i 
+Answer: (b)
+Solution: JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 Question:   Find out the final product C. 
+Options: 
+(a) Propan - 1 - ol
+(b) Propan - 2 - ol
+(c) Propene
+(d) Propane 
+Answer: (c)
+Solution: 
+Question:   Which Compound is white in colour in aqueous medium? 
+Options: 
+(a) ZnSO 4
+(b) CuSO   4
+(c) FeSO 4
+(d) FeCl   3 
+Answer: (a)
+Solution:   Zn salts are colourless due to completely filled d orbital. 
+Question:   On which factor electrical conductivity of electrolytic cell does not depend 
+Options: 
+(a) Concentration of electrolyte JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 (b) Amount of electrolyte added
+(c) Temperature
+(d) Nature of electrode 
+Answer: (d)
+Solution:   It depends on the nature of the electrolyte and concentration of the electrolyte. 
+Question:   Decreasing order of electron gain enthalpy of the following elements (magnitude
+only)
+Sulphur - A, Bromine - B, Fluorine - C, Argon - D 
+Options: 
+(a) A > B > C > D
+(b) D > C > B > A
+(c) C > B > A > D
+(d) A > B > D > C 
+Answer: (c)
+Question:   If one faraday of electricity is used in the discharging of Cu   2+   , then find the mass
+(in g) of Cu deposited 
+Options: 
+(a) 31.75 g
+(b) 45.9 g
+(c) 65.3 g
+(d) 27.5 g 
+Answer: (a)
+Solution: 
+Cu   +2   + 2e –   → Cu
+Two moles of electrons are required to deposit one mole Cu. Therefore, the weight of copper
+that will get deposited on passing 2 faradays of electricity is 63.5g.
+1F = 63.5/2 g
+31.75g 
+Question: Statement I:   Dichromates are generally made from cromates 
+Statement II:   Manganate ions are diamagnetic 
+Options: 
+(a) Both statement I and statement II are false
+(b) Statement I is true but statement II is false
+(c) Statement I is false but statement II is true
+(d) Both statement I and statement II are true 
+Answer: (b)
+Solution:   Potassium dichromate is a very important chemical used in leather industry and as
+an oxidant for preparation of many azo compounds. Dichromates are generally prepared from
+chromate, which in turn are obtained by the fusion of chromite ore (FeCr   2   O   4   ) with sodium or
+potassium carbonate in free access of air. The reaction with sodium carbonate occurs as
+follows:
+4 FeCr 2   O 4   + 8 Na   2   CO 3   + 7 O   2   → 8 Na   2   CrO 4   + 2 Fe 2   O   3   + 8 CO   2
+The yellow solution of sodium chromate is filtered and acidified with sulphuric acid to give a
+solution from which orange sodium dichromate, Na 2   Cr 2   O   7   . 2H   2 O can be crystallised.
+2Na 2   CrO   4   + 2 H   +   → Na   2 Cr 2   O   7   + 2 Na +   + H 2   O JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 Question:   Which have highest electron gain enthalpy? 
+Options: 
+(a) F
+(b) Cl
+(c) Br
+(d) l 
+Answer: (b)
+Solution:   Electron-electron repulsion is very high in fluorine which resists the addition of an
+electron. Thus, electron gain enthalpy follows the order: Cl > F > Br > I. 
+Question:   Which of the following give positive deviation from Raoult’s Law ? 
+Options: 
+(a) Ethanol + acetone
+(b) Benzene + toluene
+(c) Acetone + chloroform
+(d) Chloroethane + bromoethane 
+Answer: (b) 
+Question: Assertion:   Noble gas have very high boiling point. 
+Reason:   Noble gas have weak dispersion forces 
+Options: 
+(a) Both A and R are true and R is the correct explanation of A.
+(b) Both A and R are true but R is not the correct explanation of A.
+(c) A is true but R is false.
+(d) A is false but R is true. 
+Answer: (d)
+Solution:   Noble gases have weak Vander waals forces present in them both in the liquid and
+solid state. and have very low melting and boiling point due to this reason. 
+Question: Statement-I:   Pka value of Phenol and ethanol is 10.0 and 15.9 respectively. 
+Statement-II:   Ethanol is more Acidic than phenol. 
+Options: 
+(a) Both statement I and statement II are false
+(b) Statement I is true but statement II is false
+(c) Statement I is false but statement II is true
+(d) Both statement I and statement II are true 
+Answer: (b)
+Solution:   Greater the pK   a   value. Weaker is the acid Hence, phenol is more acidic than
+ethanol. 
+Question:   Which of the following does not give colour with conc. H   2   SO 4   ? 
+Options: 
+(a) NaBr
+(b) CaF 2
+(c) NaNO   3
+(d) I - 
+Answer: (a)
+Question: JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 Solution:
+Question:   Which of the following have six electron in carbon? 
+Options: 
+(a) Carbocation
+(b) Carbanion
+(c) Carbon free radical
+(d) None of the above 
+Answer: (a)
+Solution: 
+Question:   Adsorption method is used in. 
+Options: 
+(a) Chromatography
+(b) Extracational method
+(c) Distillation method
+(d) Sublimation 
+Answer: (a) 
+Question:   Correct IUPAC name of 
+Options: JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 6---
+6 (a) 7 - Hydroxyheptan - 2 - one
+(b) 6 - Hydroxyheptan - 2 - one
+(c) 2 - Oxoheptan - 7 - ol
+(d) 1 - Hydrogen - 6 - oxoheptane 
+Answer: (a)
+Solution: 
+Question:   White colour compound is 
+Options: 
+(a) Ammonium molybdate
+(b) Ammonium sulphide
+(c) Lead sulphate
+(d) Lead iodide 
+Answer: (c) 
+Question: Statement I:   Alcohols can act as nucleophile as well as electrophile 
+Statement II:   Alcohols react with metals to form alkoxide and liberate H 2   . 
+Options: 
+(a) Both statement I and statement II are false
+(b) Statement I is true but statement II is false
+(c) Statement I is false but statement II is true
+(d) Both statement I and statement II are true 
+Answer: (c)
+Solution: 
+Statement 2 true
+Statement 1 alcohol act as nucleophile and protonated alcohol act as electrophile 
+Question:   How many of the following compounds have sp 3   hybridized central atom?
+H   2   O, NH   3   , SiO   2   , SO   2   , CO and BF 3 
+Answer: 3
+Solution: 
+Question:   Moles of CH 4   required for formation of 22 g of CO   2   is m   ✖   10 -2
+The value of m is : 
+Answer: 50
+Solution: JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 7---
+7 Question:   The total number of different alkanes formed when the following mixture is
+subjected to electrolysis :
+CH   3   COONa (aq) and C   2   H 5   COONa (aq) is ____
+(do not consider disproportionation reaction) 
+Answer: 3
+Solution:   Ethane, Butane & propane 
+Question:   Which of the following are generally used in batteries?
+Zn, Cd, Hg, Mn, Fe 
+Answer: 4
+Question:   Number of Geometrical Isomers of [Pt(en)   2   Cl 2   ] 
+Answer: 2 JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

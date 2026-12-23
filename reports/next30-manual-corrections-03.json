@@ -1,0 +1,55 @@
+{
+  "jee-main-2023-04-06-shift-1": {
+    "76": {
+      "solution": "Hofmann rearrangement converts the side chain $-\\mathrm{CH_2CONH_2}$ to $-\\mathrm{CH_2NH_2}$. Intramolecular attack on the adjacent methyl ester eliminates methanol and forms the five-membered lactam. Option A."
+    },
+    "89": {
+      "solution": "Each carbon can carry 0 to 3 bromine atoms. The two carbons are equivalent, so count unordered pairs $(a,b)$ with $0\\le a\\le b\\le3$. There are $\\binom{5}{2}=10$ pairs. Excluding $(0,0)$ gives 9."
+    }
+  },
+  "jee-main-2023-04-06-shift-2": {
+    "11": {
+      "solution": "Substitute $x\\mapsto\\pi-x$. Since $\\sin(\\pi-x)=\\sin x$, twice the integral is $\\pi^2\\int_0^\\pi\\sin x\\,dx=2\\pi^2$. Thus the integral is $\\pi^2$, option D."
+    },
+    "48": {
+      "solution": "A voltmeter uses a galvanometer in series with a large resistance $R_1$, connected across $R_T$. An ammeter uses a galvanometer shunted by the small $R_2$, in series with the test resistor. This is circuit D."
+    },
+    "80": {
+      "solution": "Morphine is an opioid analgesic and can cause sedation and sleep. It and its derivatives originate from the opium poppy. Statement I is false and II is true, option D."
+    },
+    "85": {
+      "solution": "Assuming the stated addition corresponds to $0.2$ mol per litre, let $x$ be the forward concentration change. Then $20=(0.40+x)/[(0.20-x)(0.30-x)]$. The physical root of $20x^2-11x+0.8=0$ is $x=(11-\\sqrt{57})/40$. Hence $[\\mathrm{PCl_5}]\\approx0.4863$ M, or 49 in the requested units."
+    }
+  },
+  "jee-main-2023-04-08-shift-1": {
+    "68": {
+      "solution": "Li and Mg form normal oxides under ordinary conditions. The six-coordinate radii of Li⁺ and Mg²⁺ are approximately 76 and 72 pm. Both statements are true, option A."
+    },
+    "74": {
+      "solution": "LiBH₄ preferentially reduces the ester to a primary alcohol. The carboxylic acid is recovered after acidic workup, giving C."
+    },
+    "76": {
+      "solution": "Aniline couples with the diazonium salt to give III. HBF₄ and heat give fluorobenzene I, Cu/HCl gives chlorobenzene IV, and CuCN/KCN gives benzonitrile II. The match is B."
+    },
+    "78": {
+      "solution": "Saccharin was the first artificial sweetener, aspartame is heat unstable, alitame has high potency, and sucralose is stable at cooking temperature. The mapping is A."
+    }
+  },
+  "jee-main-2023-04-10-shift-1": {
+    "4": {
+      "solution": "For a $3\\times3$ matrix, $|3A|=54$ and $|\\operatorname{adj}B|=|B|^2$. Thus $|3\\operatorname{adj}(|3A|A^2)|=27(54^3\\cdot4)^2=3^{11}6^{10}$, option D."
+    },
+    "64": {
+      "solution": "Cresols stabilize the froth in sulphide ore flotation. Pine oil acts primarily as a frothing agent, and xanthates as collectors. The answer is C."
+    },
+    "68": {
+      "solution": "The Fe³⁺/Fe²⁺ reduction potential is lower than Mn³⁺/Mn²⁺, so A is false. Oxide stabilizes higher oxidation states, and Cr²⁺ can reduce acid to hydrogen. V²⁺ is d³ with spin-only moment about 3.87 BM. Hence B and C only, option B."
+    },
+    "73": {
+      "solution": "All four orders hold. Steric hindrance disfavors tertiary SN2, benzylic stabilization favors SN1, nitro deactivates electrophilic substitution, and para nitro activates nucleophilic aromatic substitution. Option D."
+    },
+    "74": {
+      "solution": "Hot alkaline permanganate oxidizes the ethyl and vinyl substituents to carboxyl groups. The benzylic ester side chain is oxidized and hydrolysed during workup as well. The tricarboxylic acid is D."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "38": {
+      "answer": "A",
+      "solution": "The mean translational kinetic energy is 3kT/2, so A is true and B is false at constant temperature. D appears to intend constant volume, where P is proportional to T. Under that correction A and D give option A.",
+      "discrepancy": "Statement D says pressure increases at constant pressure, which is contradictory. The stored option A requires interpreting it as constant volume. Verify the original question before relying on this answer."
+    }
+  }
+}

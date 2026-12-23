@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "55": {
+      "answer": "20",
+      "solution": "The observer moves at 5 m/s. The direct sound is $640(315/320)=630$ Hz and the reflected sound is $640(325/320)=650$ Hz. The beat frequency is 20 Hz."
+    },
+    "56": {
+      "answer": "45",
+      "solution": "The density is $2$ C/m³. Gauss's law gives $E=\\rho R/(3\\epsilon_0)=12/(3\\cdot8.85\\times10^{-12})\\approx45\\times10^{10}$ N/C."
+    },
+    "57": {
+      "answer": "4",
+      "solution": "The three equal resistors connect the output to 2, 4 and 6 V. Kirchhoff's current law gives $(V_o-2)+(V_o-4)+(V_o-6)=0$, so $V_o=4$ V."
+    },
+    "58": {
+      "answer": "4",
+      "solution": "Eight identical wires in parallel have resistance $\\rho l/(8A)$. Equating this to $\\rho(2l)/A'$ gives $A'=16A$, so the diameter is $4d$."
+    },
+    "59": {
+      "answer": "3",
+      "solution": "The photon energy is $hc/\\lambda\\approx1240/400=3.1$ eV, which rounds to 3 eV."
+    },
+    "60": {
+      "answer": "150",
+      "solution": "The coverage area is $603000/100=6030$ km². With horizon radius $r^2\\approx2Rh$, $h=6030/(2\\pi\\cdot6400)$ km, or about 150 m."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "jee-main-2024-04-08-shift-2": {
+    "22": "Reflect $(3,10)$ in $2x+y-6=0$ to obtain $(-5,6)$. The line from this point to $(7,2)$ is $x+3y-13=0$. It meets the mirror at $(1,4)$. The incident line through $(3,10)$ and $(1,4)$ is $3x-y+1=0$. Thus $a=3,b=-1$ and $a^2+b^2+3ab=1$."
+  },
+  "jee-main-2024-04-09-shift-1": {
+    "2": "Let $p_n=\\alpha^n+\\beta^n$. Since $\\alpha+\\beta=-2\\sqrt2$ and $\\alpha\\beta=-1$, $p_2=10$. The squared roots have product 1, so $p_4=10^2-2=98$ and $p_6=10^3-3(10)=970$. The required roots are 98 and 97. Their equation is $x^2-195x+9506=0$, option C.",
+    "20": "Use $\\cos\\theta\\cos(\\pi/3-\\theta)\\cos(\\pi/3+\\theta)=\\cos(3\\theta)/4$. The constraint becomes $|\\cos3\\theta|\\le1/2$, so the maximum is $1/2$. The solutions are $\\theta=(1,5,7,11,13,17)\\pi/9$, whose sum is $6\\pi$.",
+    "29": "The centre is $(1/2,k)$ and the radius is $r=\\sqrt{1/4+k^2}$. Its distance from the origin is also $r$. Internal tangency to the circle of radius 3 requires $r=|3-r|$, giving $r=3/2$. Therefore $4(h^2+k^2)=4r^2=9$.",
+    "35": "The work-energy theorem gives $W=\\frac12m(v_d^2-v_0^2)$. With $v_d=\\alpha\\sqrt d$ and $v_0=0$, $W=m\\alpha^2d/2$, option B.",
+    "36": "The orbital radius is $r=6370+318.5=1.05R_e$. The initial energy is $-GM_em/R_e$ and the circular-orbit energy is $-GM_em/(2r)$. The change is $(GM_em/R_e)(1-1/2.1)=11GM_em/(21R_e)$. Hence $x=11$, option C.",
+    "37": "At the threshold of floating, the weight equals the buoyancy when the sphere is fully submerged. Thus $\\sigma(D^3-d^3)=D^3$. Rearranging gives $D/d=[\\sigma/(\\sigma-1)]^{1/3}$, option B.",
+    "38": "For an adiabatic expansion, $TV^{\\gamma-1}$ is constant, so $T_f=T/\\sqrt2$. For one mole $C_V=R/(\\gamma-1)=2R$. The work by the gas is $C_V(T-T_f)=RT(2-\\sqrt2)$, option A.",
+    "39": "From $PV^\\gamma=\\text{constant}$, $P_i/P_f=(V_f/V_i)^\\gamma=(4/5)^{3/2}=8/(5\\sqrt5)$, option B.",
+    "40": "Neglecting edge effects, the three areas $A/3$ form parallel capacitors with separations $d,2d,3d$. Their sum is $C=\\frac{\\epsilon_0 A}{3d}(1+\\frac12+\\frac13)=\\frac{11\\epsilon_0 A}{18d}$, option A."
+  }
+}

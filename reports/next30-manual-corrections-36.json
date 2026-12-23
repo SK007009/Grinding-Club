@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "61": {
+      "answer": "D",
+      "solution": "The mole ratio is $(74/12):(8.7/1):(17.3/14)\\approx5:7:1$. The empirical formula $\\mathrm{C_5H_7N}$ has mass 81; doubling gives $\\mathrm{C_{10}H_{14}N_2}$."
+    },
+    "62": {
+      "answer": "C",
+      "solution": "The allowed azimuthal numbers are $0$ through $n-1$. Statements A, C and D are true. For $l=5$ there are $2l+1=11$ orbitals, so E is false."
+    },
+    "63": {
+      "answer": "A",
+      "solution": "In trigonal-bipyramidal electron geometry the lone pair occupies an equatorial site, minimizing 90° interactions. It has two such bond-pair interactions."
+    },
+    "64": {
+      "answer": "B",
+      "solution": "The Henderson–Hasselbalch relation gives $[A^-]/[HA]=K_a/[H^+]=(1.3\\times10^{-5})/10^{-4}=0.13$."
+    },
+    "65": {
+      "answer": "C",
+      "solution": "CdS sol is negative, starch is macromolecular, hydrated ferric oxide sol is positive and cheese is a gel. Thus A–II, B–III, C–I, D–IV."
+    },
+    "66": {
+      "answer": "B",
+      "solution": "Chlorine heptoxide is acidic, sodium oxide basic, aluminium oxide amphoteric and nitrous oxide neutral. The matching is A–IV, B–II, C–I, D–III."
+    }
+  }
+}

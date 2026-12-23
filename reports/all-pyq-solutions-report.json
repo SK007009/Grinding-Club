@@ -1,0 +1,571 @@
+{
+  "definition": "Full means non-bonus questions have solution text, including unverified drafts. Flags are recorded discrepancies, not an exhaustive independent audit.",
+  "papers": {
+    "jee-main-2024-01-27-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2024-01-29-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        38
+      ],
+      "discrepancies": [
+        59
+      ]
+    },
+    "jee-main-2024-01-30-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2024-01-30-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        5
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2024-01-31-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2024-01-31-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        34
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2024-02-01-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2024-04-06-shift-1": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        6,
+        16
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2024-04-06-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        27
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2024-04-08-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2024-04-08-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2024-04-09-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2025-04-02-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2025-04-03-shift-1": {
+      "status": "full",
+      "worked": 74,
+      "pending": [],
+      "bonus": [
+        37
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2025-04-04-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        49
+      ]
+    },
+    "jee-main-2025-04-07-shift-1": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2025-04-07-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2025-04-08-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-02-shift-1": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-04-shift-1": {
+      "status": "full",
+      "worked": 74,
+      "pending": [],
+      "bonus": [
+        36
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-04-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-05-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-06-shift-1": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-06-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-08-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        64
+      ]
+    },
+    "jee-main-2023-04-06-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-06-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        3
+      ],
+      "discrepancies": [
+        90
+      ]
+    },
+    "jee-main-2023-04-08-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        71
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-08-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        10
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-10-shift-1": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        21,
+        76
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-10-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-11-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-11-shift-2": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        7,
+        38
+      ],
+      "discrepancies": [
+        20
+      ]
+    },
+    "jee-main-2023-04-12-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        1
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-13-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        19
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-13-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2023-04-15-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2026-04-05-shift-1": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        72
+      ]
+    },
+    "jee-main-2022-06-24-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        18
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-24-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-25-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        83,
+        89
+      ]
+    },
+    "jee-main-2022-06-25-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-26-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        10
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-26-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-27-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-27-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        52,
+        72
+      ]
+    },
+    "jee-main-2022-06-28-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-06-28-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        54,
+        57,
+        83
+      ]
+    },
+    "jee-main-2022-06-29-shift-2": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        11,
+        21
+      ],
+      "discrepancies": [
+        65
+      ]
+    },
+    "jee-main-2022-06-30-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        86
+      ]
+    },
+    "jee-main-2022-07-25-shift-1": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        3,
+        30
+      ],
+      "discrepancies": [
+        38
+      ]
+    },
+    "jee-main-2022-07-25-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        83
+      ]
+    },
+    "jee-main-2022-07-26-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-07-26-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        6
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2022-07-27-shift-1": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        12
+      ],
+      "discrepancies": [
+        8
+      ]
+    },
+    "jee-main-2022-07-27-shift-2": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        3,
+        30
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2022-07-28-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-07-28-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-07-29-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        82
+      ]
+    },
+    "jee-main-2022-07-29-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2022-07-30-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        37,
+        68,
+        70
+      ]
+    },
+    "jee-main-2021-02-24-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2021-02-25-shift-1": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": []
+    },
+    "jee-main-2021-02-25-shift-2": {
+      "status": "full",
+      "worked": 89,
+      "pending": [],
+      "bonus": [
+        3
+      ],
+      "discrepancies": []
+    },
+    "jee-main-2021-02-26-shift-1": {
+      "status": "full",
+      "worked": 88,
+      "pending": [],
+      "bonus": [
+        13,
+        83
+      ],
+      "discrepancies": [
+        32
+      ]
+    },
+    "jee-main-2021-02-26-shift-2": {
+      "status": "full",
+      "worked": 90,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        22
+      ]
+    },
+    "jee-main-2026-04-02-shift-2": {
+      "status": "full",
+      "worked": 75,
+      "pending": [],
+      "bonus": [],
+      "discrepancies": [
+        50
+      ]
+    }
+  }
+}

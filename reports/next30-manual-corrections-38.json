@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "73": {
+      "answer": "C",
+      "solution": "Number the chain from the aldehyde carbon. The ketone is at 3, the double bond at 4, methyl at 4 and nitro at 6. The name is 4-methyl-6-nitro-3-oxohept-4-enal."
+    },
+    "74": {
+      "answer": "C",
+      "solution": "Loss of water gives a carbocation adjacent to a quaternary carbon. A methyl shift forms a tertiary carbocation, followed by elimination to the more substituted alkene C."
+    },
+    "75": {
+      "answer": "C",
+      "solution": "The starting material is 4-bromotoluene. Benzylic chlorination gives the benzyl chloride, cyanide substitutes for chloride, and acidic hydrolysis of the nitrile gives 4-bromophenylacetic acid."
+    },
+    "76": {
+      "answer": "C",
+      "solution": "Aldol addition to formaldehyde gives $\\mathrm{HOCH_2C(CH_3)_2CHO}$. Cyanohydrin formation and hydrolysis produce a hydroxy acid that cyclizes to the five-membered lactone C."
+    },
+    "77": {
+      "answer": "C",
+      "solution": "Direct nitration of aniline in mixed acid gives substantial meta and para products. Sulfuric acid protonates nitric acid to generate the nitrating species. Statements B and D are correct."
+    },
+    "78": {
+      "answer": "C",
+      "solution": "Natural rubber is cis-polyisoprene and is elastic. Its chains interact mainly through weak van der Waals forces, so the assertion is true and the reason is false."
+    }
+  }
+}

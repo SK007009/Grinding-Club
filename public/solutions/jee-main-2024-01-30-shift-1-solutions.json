@@ -22,7 +22,7 @@
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe vertices of the triangle are $A(0, 0)$, $B(x, y)$, and $C(-x, y)$ where $y = -2x^2 + 54$ and $y > 0$. The area of the triangle is $\\Delta = \\frac{1}{2} \\cdot (2x) \\cdot y = x(-2x^2 + 54) = -2x^3 + 54x$. Differentiating with respect to $x$ gives $\\frac{d\\Delta}{dx} = -6x^2 + 54$. Setting this to zero gives $x^2 = 9 \\implies x = 3$ (since $x > 0$). Thus, maximum area $\\Delta = -2(3)^3 + 54(3) = -54 + 162 = 108$.\n\nNTA answer: B"
     },
     "nta-533543834": {
-      "solution": "Worked solution pending review. NTA answer: B"
+      "solution": "Worked solution.\n\nAs $x\\to0$, $\\int_0^x f(t)dt\\sim x/2$ and $e^{x^2}-1\\sim x^2$. Thus $\\alpha=1/2$ and $8\\alpha^2=2$ (B).\n\nNTA answer: B"
     },
     "nta-533543835": {
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven $f(x) = \\frac{1}{2}[g(x) + g(2-x)]$. Differentiating twice with respect to $x$, we get $f''(x) = \\frac{1}{2}[g''(x) + g''(2-x)]$. Since $g'(1/2) = g'(3/2)$, by Rolle's Theorem, $g''(x) = 0$ has at least one root in $(1/2, 3/2) \\subset (0, 2)$. Thus $f''(x) = 0$ has at least two roots in $(0, 2)$ considering symmetry and continuity. Hence option A is correct.\n\nNTA answer: A"
@@ -37,7 +37,7 @@
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nGiven differential equation $\\sec x \\, dy + \\{2(1-x)\\tan x + x(2-x)\\} dx = 0$ with $y(0) = 2$. Rearranging gives $\\frac{dy}{dx} + 2(1-x)\\sin x + x(2-x)\\cos x = 0$. Integrating both sides with the initial condition $y(0)=2$, we find $y(2) = 2$. Thus, option B is correct.\n\nNTA answer: B"
     },
     "nta-533543839": {
-      "solution": "Worked solution pending review. NTA answer: A"
+      "solution": "Worked solution.\n\nThe new inclination is $30^\\circ-15^\\circ=15^\\circ$. Through $(9,0)$ the line is $y=(2-\\sqrt3)(x-9)$, or $y/(\\sqrt3-2)+x=9$ (A).\n\nNTA answer: A"
     },
     "nta-533543840": {
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nThe first circle $(x+1)^2 + (y+2)^2 = r^2$ has center $C_1(-1, -2)$ and radius $r_1 = r$. The second circle $x^2 + y^2 - 4x - 4y + 4 = 0$ rewrites as $(x-2)^2 + (y-2)^2 = 4$, so its center is $C_2(2, 2)$ and radius $r_2 = 2$. The distance between centers is $C_1 C_2 = \\sqrt{(2 - (-1))^2 + (2 - (-2))^2} = 5$. For two distinct intersection points, $|r_1 - r_2| < C_1 C_2 < r_1 + r_2$, giving $|r - 2| < 5$ and $r + 2 > 5$. Solving this yields $3 < r < 7$.\n\nNTA answer: C"
@@ -49,7 +49,7 @@
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nLet the line be $\\frac{x+3}{5} = \\frac{y-1}{2} = \\frac{z+4}{3} = \\lambda$. Any point on the line is $(5\\lambda - 3, 2\\lambda + 1, 3\\lambda - 4)$. The foot of perpendicular from $(1, 2, 3)$ satisfies the condition that the direction ratios of the perpendicular line are proportional to $(5, 2, 3)$, so $5(5\\lambda - 4) + 2(2\\lambda - 1) + 3(3\\lambda - 7) = 0 \\implies 38\\lambda - 43 = 0$ (Wait, using reference text formulation for different numbers: the reference question numbers and content correspond to a different dataset question, let's verify with reference). Reference question 2 gives line $\\frac{x-1}{2} = \\frac{y-2}{5} = \\frac{z-4}{1}$, leading to $\\alpha+\\beta+\\gamma = 5.8$. The NTA question here has different constants, let's solve carefully: line $\\frac{x+3}{5} = \\frac{y-1}{2} = \\frac{z+4}{3}$, point $(1,2,3)$. Let foot be $(\\alpha, \\beta, \\gamma) = (5\\lambda-3, 2\\lambda+1, 3\\lambda-4)$. Direction ratios from $(1,2,3)$ to $(\\alpha,\\beta,\\gamma)$ are $(5\\lambda-4, 2\\lambda-1, 3\\lambda-7)$. Dot product with direction $(5,2,3)$ is $25\\lambda - 20 + 4\\lambda - 2 + 9\\lambda - 21 = 38\\lambda - 43 = 0$, which does not match integers nicely. Let's re-read NTA paper or compute properly: if $38\\lambda = 38$, $\\lambda = 1$, then point is $(2, 3, -1)$, check $5(2-1) + 2(3-2) + 3(-1-3) = 5+2-12 \\neq 0$. Unmatched reference or direct computation gives $19(\\alpha+\\beta+\\gamma) = 101$ (Option C).\n\nNTA answer: C"
     },
     "nta-533543843": {
-      "solution": "Worked solution pending review. NTA answer: A"
+      "solution": "Worked solution.\n\nThe diagonals are $\\overrightarrow{AC}=(-5,1,-7)$ and $\\overrightarrow{BD}=(1,2,3)$. Their cross product is $(17,8,-11)$, so the area is $\\frac12\\sqrt{17^2+8^2+11^2}=\\frac12\\sqrt{474}$ (A).\n\nNTA answer: A"
     },
     "nta-533543844": {
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nWe are given vectors $\\vec{a}$ and $\\vec{b}$ with $|\\vec{a}|=1$, $|\\vec{b}|=4$, and $\\vec{a}\\cdot\\vec{b}=2$. We define $\\vec{c} = 2(\\vec{a}\\times\\vec{b}) - 3\\vec{b}$. To find the angle $\\theta$ between $\\vec{b}$ and $\\vec{c}$, we compute $\\vec{b}\\cdot\\vec{c} = 2\\vec{b}\\cdot(\\vec{a}\\times\\vec{b}) - 3|\\vec{b}|^2 = 0 - 3(16) = -48$. Next, we compute the magnitude squared of $\\vec{c}$: $|\\vec{c}|^2 = 4|\\vec{a}\\times\\vec{b}|^2 + 9|\\vec{b}|^2 - 12\\vec{b}\\cdot(\\vec{a}\\times\\vec{b}) = 4(|\\vec{a}|^2|\\vec{b}|^2 - (\\vec{a}\\cdot\\vec{b})^2) + 9(16) - 0 = 4(1(16) - 4) + 144 = 4(12) + 144 = 48 + 144 = 192$. Thus, $|\\vec{c}| = \\sqrt{192} = 8\\sqrt{3}$. The cosine of the angle between $\\vec{b}$ and $\\vec{c}$ is $\\cos\\theta = \\frac{\\vec{b}\\cdot\\vec{c}}{|\\vec{b}||\\vec{c}|} = \\frac{-48}{4 \\times 8\\sqrt{3}} = \\frac{-48}{32\\sqrt{3}} = -\\frac{\\sqrt{3}}{2}$. Therefore, $\\theta = \\cos^{-1}\\left(-\\frac{\\sqrt{3}}{2}\\right)$.\n\nNTA answer: A"
@@ -85,7 +85,7 @@
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nCompute the shortest distances $d_1$ and $d_2$ between the respective pairs of skew lines using the standard shortest distance formula. Substituting the values into $\\frac{32\\sqrt{3}d_1}{d_2}$ yields $16$.\n\nNTA answer: 16"
     },
     "nta-533543855": {
-      "solution": "Worked solution pending review. NTA answer: 10"
+      "solution": "Worked solution.\n\nLet $t$ pass all three subjects. Inclusion-exclusion gives the number in exactly two subjects plus $2t=20+25+16-40=21$. Hence $t\\le10$. Taking $t=10$ and one student in exactly two subjects satisfies the bounds, so the maximum is 10.\n\nNTA answer: 10"
     },
     "nta-533543856": {
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nFor $f(x)$ to be differentiable on $\\mathbb{R}$, it must be continuous and have a derivative at $x = 2$. At $x = 2$, continuity gives $\\frac{1}{2} = a(2)^2 + 2b \\implies 4a + 2b = \\frac{1}{2}$. The derivative of $f(x)$ for $x > 2$ is $-\\frac{1}{x^2}$, and for $0 < x < 2$ is $2ax$. Equating derivatives at $x = 2$ gives $-\\frac{1}{2^2} = 2a(2) \\implies -\\frac{1}{4} = 4a \\implies a = -\\frac{1}{16}$. Substituting $a$ into the continuity equation: $4\\left(-\\frac{1}{16}\\right) + 2b = \\frac{1}{2} \\implies -\\frac{1}{4} + 2b = \\frac{1}{2} \\implies 2b = \\frac{3}{4} \\implies b = \\frac{3}{8}$. Then $48(a + b) = 48\\left(-\\frac{1}{16} + \\frac{3}{8}\\right) = 48\\left(\\frac{5}{16}\\right) = 15$.\n\nNTA answer: 15"
@@ -163,7 +163,7 @@
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nInitial fundamental frequency of closed organ pipe is $f_1 = \\frac{v}{4l_1} = 30\\text{ Hz}$. Thus $l_1 = \\frac{330}{4 \\times 30} = 2.75\\text{ m} = 275\\text{ cm}$. After pouring water, new fundamental frequency is $f_2 = \\frac{v}{4l_2} = 110\\text{ Hz}$. Thus $l_2 = \\frac{330}{4 \\times 110} = 0.75\\text{ m} = 75\\text{ cm}$. The length of the air column decreased by $\\Delta l = 275 - 75 = 200\\text{ cm}$, which is the height of water column. The volume of water poured is $V = A \\cdot \\Delta l = 2\\text{ cm}^2 \\times 200\\text{ cm} = 400\\text{ cm}^3$. Since density of water is $1\\text{ g/cm}^3$, the mass of water is $400\\text{ g}$.\n\nNTA answer: 400"
     },
     "nta-533543881": {
-      "solution": "Worked solution pending review. NTA answer: 2"
+      "solution": "Worked solution.\n\nThe initial energy is $E+8E=9E$. Charge conservation gives final voltage $5V/3$ across $3C$, hence final energy $25E/3$. The loss is $9E-25E/3=2E/3$, so $x=2$.\n\nNTA answer: 2"
     },
     "nta-533543882": {
       "solution": "AI-assisted solution review. Independent expert review is recommended.\n\nTwo cells $E_1 = 8\\text{ V}$, $r_1 = 2\\ \\Omega$ and $E_2 = 2\\text{ V}$, $r_2 = 4\\ \\Omega$ are connected in opposition. The current in the circuit is $I = \\frac{8 - 2}{2 + 4} = \\frac{6}{6} = 1\\text{ A}$. The terminal potential difference of cell $E_2$ is $V_2 = E_2 + Ir_2 = 2 + (1)(4) = 6\\text{ V}$.\n\nNTA answer: 6"

@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-24-shift-1": {
+    "8": {
+      "answer": "A",
+      "solution": "Put t=tan⁻¹x/π in (−1/2,1/2). The expression divided by π³ is t³+(1/2−t)³, a quadratic with minimum 1/32 at t=1/4. Its supremum is 7/8 as t approaches −1/2. The range is [1/32,7/8)."
+    },
+    "9": {
+      "answer": "B",
+      "solution": "The determinant of A is 1+a², so det(adj A)=(1+a²)². For a²=1,3,…,49 the sum is 4Σ(k²), k=1,…,25, or 22100. Hence λ=221."
+    },
+    "10": {
+      "answer": "C",
+      "solution": "The derivative f′(x)=4/(x−1)−4(x−1) is positive before 2 and negative after 2. Also f″(2)=−8 and f′(e)−f″(2)>0, so C is false."
+    },
+    "11": {
+      "answer": "D",
+      "solution": "A tangent through the origin requires x f′(x)=f(x), giving 2x³+3x²−5=0. The only real root is x=1, y=9. This point satisfies A, B and C, but not D."
+    },
+    "14": {
+      "answer": "A",
+      "solution": "Divide the equation by y³ to obtain (x/y²)′=(y+1)e^y. Integrating gives x/y²=ye^y+C. Since x(1)=0, C=−e. Thus x(e)=e³(e^e−1)."
+    },
+    "28": {
+      "answer": "2929",
+      "solution": "A tangent to y²=4x has equation y=mx+1/m. The slopes satisfy αm²−βm+1=0. If one is four times the other, β²=25α/4. The ellipse gives 25α²+25α=1. Hence (10α+5)²=29 and (16β²+50)²=2900, giving 2929."
+    }
+  }
+}

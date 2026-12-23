@@ -1,0 +1,6 @@
+Groq fallback groups 41
+Groq jee-main-2022-06-24-shift-1 Mathematics 1 / 1
+Groq rate limit; waiting 65 seconds
+Groq jee-main-2022-06-24-shift-1 Physics 2 / 8
+Groq rate limit; waiting 65 seconds
+Groq stopped HTTP 429 Request too large for model `qwen/qwen3.8-27b` in organization `org_01m66g619ne7gtrvthmdktc8j3` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 3000. The re

@@ -1,0 +1,16 @@
+{
+  "jee-main-2022-07-28-shift-1": {
+    "15": {
+      "answer": "C",
+      "solution": "Write z=x+iy, a=|z+1|, b=|z−1|. Squaring the given equality gives (a+b)(a−b)=2x(a+b). Since a²−b²=4x, either x=0 or a+b=2. Thus S₂ is the imaginary axis together with the real segment [−1,1]. The closest point to the centre 3 is 1, distance 2. The circle of radius 1/2 is therefore at least 3/2 away."
+    },
+    "46": {
+      "answer": "A",
+      "solution": "For normal adjustment, fₒ+fₑ=30 cm and angular magnification fₒ/fₑ=2. Hence 3fₑ=30 and fₒ=20 cm."
+    },
+    "88": {
+      "answer": "4",
+      "solution": "Acidic manganate disproportionates to permanganate and MnO₂. Mn(IV) is d³, with three unpaired electrons. Its spin-only moment is √[3(3+2)]=√15≈3.87 BM, rounding to 4."
+    }
+  }
+}

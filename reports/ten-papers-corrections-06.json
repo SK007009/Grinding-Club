@@ -1,0 +1,17 @@
+{
+  "jee-main-2025-04-07-shift-2": {
+    "5": "Subtract three times the first equation from the second to get $x=4+12y$. Then $z=3+17y$. Thus $x+y+z=7+30y$. The bounds allow $y=0,1,2$, giving 3 integer solutions, option A.",
+    "6": "For common difference $d$, $a+5d=7$ and $S_7=7$ gives $a+3d=1$. Hence $d=3$, $a=-8$. Now $S_n=n(3n-19)/2=700$, giving $n=25$. Thus $a_{25}=64$, option B.",
+    "7": "The sums are $ar(1+r^2+r^4)=21$ and $ar^7(1+r^2+r^4)=15309$. Their ratio gives $r^6=729$, so $r=3$ and $a=1/13$. Therefore $S_9=(3^9-1)/26=757$, option C.",
+    "8": "There are $\\binom n3+\\binom n4=\\binom{n+1}4=126=\\binom94$ choices, so $n=8$. The ellipse has $a^2=16$, $b^2=8$, hence $e=\\sqrt{1-8/16}=1/\\sqrt2$, option B.",
+    "46": "The removed disc has mass $M/9$ and its centre is $2R/3$ from O. Its moment about the perpendicular axis through O is $\\frac12(M/9)(R/3)^2+(M/9)(2R/3)^2=MR^2/18$. The remaining moment is $MR^2/2-MR^2/18=4MR^2/9$, so $x=9$.",
+    "53": "Separating the ions requires lattice dissociation enthalpy $+z$. Hydration contributes $-x-y$. The enthalpy of solution is $z-(x+y)$, option D.",
+    "54": "Chloroform and acetone show negative deviation and form a maximum-boiling azeotrope. Ethanol and water form a minimum-boiling azeotrope. Benzene and toluene are approximately ideal with $\\Delta V_{mix}=0$. Acetic acid dimerizes in benzene. The match is A–III, B–I, C–IV, D–II, option C.",
+    "55": "Raoult's law gives $y_A/y_B=x_A P_A^0/(x_B P_B^0)=(x_A/x_B)(350/750)$. Therefore $x_A/x_B>y_A/y_B$, option A.",
+    "56": "The higher reduction potentials favour Ag, then Hg, then Cu. In aqueous magnesium nitrate, hydrogen can evolve at the cathode instead of magnesium being deposited. Oxygen evolves at the anode. Statement I is true and II false, option C.",
+    "57": "For $A\\to B+C$, the initial pressure is $P_\\infty/2$ and the remaining partial pressure of A is $P_\\infty-P_t$. The first-order law gives $k=\\frac1t\\ln\\frac{P_\\infty}{2(P_\\infty-P_t)}$, option B.",
+    "58": "The central atoms of $\\mathrm{SO_2}$ and $\\mathrm{NO_2^-}$ each have three electron domains, giving $sp^2$. The central nitrogen in $\\mathrm{N_3^-}$ is linear and $sp$ hybridized. The sequence is $sp^2,sp^2,sp$, option C.",
+    "59": "Atomic radius generally decreases across period 3. Magnesium is larger than aluminium, so $r_{\\mathrm{Mg}}<r_{\\mathrm{Al}}$ is the incorrect trend, option B.",
+    "60": "The inert-pair effect stabilizes $\\mathrm{Tl^+}$ relative to $\\mathrm{Tl^{3+}}$, which is a strong oxidant. $\\mathrm{Al^{3+}}$ is stable and does not reduce easily. A, B, D and E are true, option C."
+  }
+}

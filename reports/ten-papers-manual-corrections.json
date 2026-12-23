@@ -1,0 +1,9 @@
+{
+  "jee-main-2024-02-01-shift-1": {
+    "1": "Let $z=x+iy$. The conditions give $x^2+y^2=2x$ and $(\\sqrt{2}-1)x+y=\\sqrt{2}$. Their intersections are $1+i$ and $1+1/\\sqrt{2}+i/\\sqrt{2}$. The latter has larger modulus, so $z_1=1+1/\\sqrt{2}+i/\\sqrt{2}$ and $z_2=1+i$. Thus $\\sqrt{2}z_1-z_2=\\sqrt{2}$ and $|\\sqrt{2}z_1-z_2|^2=2$, option B.",
+    "5": "For infinitely many solutions the third equation must be a linear combination of the first two. Write $L_3=c_1L_1+c_2L_2$. Matching $x$ and constants gives $2c_1+c_2=3$ and $5c_1-4c_2=7$, hence $c_1=19/13$, $c_2=1/13$. Matching $y,z$ gives $3c_1+\\alpha c_2=-1$ and $-c_1+3c_2=\\beta$, so $\\alpha=-70$, $\\beta=-16/13$. Thus $13\\alpha\\beta=1120$, option B.",
+    "30": "Write $P=(1,2,3)+\\lambda(1,-1,1)$ and $Q=(4,5,6)+\\mu(1,1,-1)$. The shortest segment is perpendicular to both directions. The dot products give $3\\lambda+\\mu=3$ and $\\lambda+3\\mu=-3$, hence $\\lambda=3/2$, $\\mu=-3/2$. Then $P=(5/2,1/2,9/2)$, $Q=(5/2,7/2,15/2)$ and the midpoint is $(5/2,2,6)$. Therefore $2(\\alpha+\\beta+\\gamma)=21$.",
+    "82": "$\\mathrm{PF_5}$ and $\\mathrm{PCl_5}$ are $AX_5$ trigonal bipyramidal. $\\mathrm{Fe(CO)_5}$ is also trigonal bipyramidal. $\\mathrm{BrF_5}$ is square pyramidal, $[\\mathrm{PtCl_4}]^{2-}$ is square planar, and $\\mathrm{BF_3}$ is trigonal planar. The count is 3.",
+    "90": "The white solids are $\\mathrm{SrSO_4}$, $\\mathrm{Mg(NH_4)PO_4}$, $\\mathrm{Mn(OH)_2}$ (fresh precipitate), $\\mathrm{PbSO_4}$ and $\\mathrm{CaC_2O_4}$. The chromates and lead iodide are yellow, silver bromide is pale yellow, and basic ferric acetate is colored. The count is 5."
+  }
+}

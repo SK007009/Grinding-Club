@@ -1,0 +1,14 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "54": {
+      "answer": "0.01",
+      "discrepancy": "The stated expression gives K=0.01. The stored integer key is 0, which makes the denominator zero. The key or units need correction.",
+      "solution": "Since $V_L=2V_R$, $X_L=2R=10\\,\\Omega$. At 50 Hz, $L=X_L/(2\\pi f)=1/(10\\pi)$ H $=100/(\\pi)$ mH. Equating this to $1/(K\\pi)$ mH gives $K=0.01$."
+    },
+    "57": {
+      "answer": "50",
+      "discrepancy": "At 340 Hz and 340 m/s, 125 cm is the fifth harmonic of a closed pipe, not the fundamental. The next shorter resonant length is still 75 cm.",
+      "solution": "The wavelength is 1 m. Closed-pipe resonant lengths are odd multiples of $\\lambda/4$. The next resonance after 125 cm as water rises is 75 cm, requiring a 50 cm rise."
+    }
+  }
+}

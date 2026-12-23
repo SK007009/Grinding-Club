@@ -1,0 +1,665 @@
+
+---PAGE 1---
+=   −    
+   
+    −          −       
+−    
+   
+    (   ) 
+( 
+( 
+− 
+−   =    ∣   ∣ . (   ) 
+( 
+− 
+−    ∣   ∣ (   ) 
+−     −    
+    
+∣   ∣ ( 
+( 
+− 
+∣   ∣ − 
+ (   ) 
+− 
+    =       =    =   = +   = +   −   = =    +  
+       + −   − 
++   −   = = +   = JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   1 
+---PAGE 2---
+− 
+=   +
++  −    +    +    + = =    + −            +          
+          −        +    
+    =   = =   = = +   =   +   = +   = −   +   = − +   +   +   +   +   +   +   +       +
+=   +   −   +    
+    =   +   +   +   +   +   +   +   + + +   +   +   +   +   +   +   + −   =   +   +   +   +   +   +   +   +   −   + ) 
+    +   −
+    −   =   +   −   +
+   
+        +   −   +
+= −   +   +    
+    +   +   +
+= −   +   +       +
+=   +   −   +    
+    JEE | NEET | Class 8 - 10 Download eSaral App JEE-Main-06-04-2024 Evening Shift   www.esaral.com   2 
+---PAGE 3---
+=   +   − =      +       +   =   −    +   =   − =      +      = +   −
+=   = =  + −
+      = −    −   =   −      −   =
+−   − −
+   = −    −   = −   +      +   =
+−  − +   −
+=   = =   −    
+=   −   = −    
+    = −   +   −
+   =
+−   +   − 
+A(2,5) 
+B(8,3)   C(h,k) 
+H(6,1) 
+A 
+B   C 
+9   8 
+7 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   3 
+---PAGE 4---
++   −   −   +
+   =
++   −   −   +    +   −   −   + =   +   −   −   +    +   +   −   −   =    +   +   −   −   =      −    
+=   −    
+    
+ =   + =   +   −   =   − =    = 
+ = 
+        
+    =   =   =    +   = +   −
++   −   =   + +
++ 
++
+=      =
++    +   =   +    =   − −
+−   =   =      =    =   =   − =   − = 
+O   a   1   2 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   4 
+---PAGE 5---
+= + =      +    =   + =    
+=   +   −       
+    = (   ) 
++ 
+=   =   = (   )   (   ) 
++   − 
+=   =   =   =    =   +   +   +    
+=       
+    =                                  
+          
+              
+   
+       
+     
+      
+    (   ) 
++   +   =     
+   
+        
+   
+       =  −
++ +   = −   + =    =    =   +    = JEE | NEET | Class 8 - 10 Download eSaral App JEE-Main-06-04-2024 Evening Shift   www.esaral.com   5 
+---PAGE 6---
++   = −   + 
+= (   ) 
+   
++   = −   +    
+    (   ) 
++   = +   = =     
+   
+    
+   = = =   +   −   +   −   +     =   +   −    =   −       = 
+   =   = (   ) 
+=    =   =   =   = (   ) 
+=    (   )   (   ) 
+   =      +          =         +          =         +         =        
+    +   =   +   +                
+        
+ +   +    
+      +                 
+    =   +   +   +   +   + =   −   +   −   +   −   +   − =   −   − =   = −   = − +   +   =   −   −   = JEE | NEET | Class 8 - 10 Download eSaral App JEE-Main-06-04-2024 Evening Shift   www.esaral.com   6 
+---PAGE 7---
+−    −   −
+=   =
+− −   −   −
+=   =  
+ (   )   (   )   (   ) 
+−   −   −
+−   +   −   +   −  −   −
+−
+=
+−   +   −   +   − −  +
+= − −
+=   = 
+ 
+ 
+ JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   7 
+---PAGE 8---
+PHYSICS 
+1.   Energy supplied   to 1 mole of monoatomic gas is 48 J and changes its temperature by 2°C. 
+Find the work done by gas. 
+Ans.   23 J 
+Sol.   By 1 st   law of thermodynamics 
+ Q =    W +    U 
+48 = W gas 3   25
+1   2
+2   3 
+       
+   W gas   = 48   –   25 
+   W gas   = 23 J 
+2.   If a car is moving   on a banked road of radius R = 300 m and angle of banking 30°, then find 
+the safe speed of the car. 
+Ans.   51.2 m/s 
+Sol. 
+N sin      +      N cos      = 2 
+m v
+R 
+N cos      –      N sin      = mg m ax 
+tan
+V   Rg
+1   tan 
+     + 
+=      
+−         m ax 
+1
+0.2
+3
+V   300   10
+0.2
+1
+3 
+   
++    
+    =   
+   
+−    
+    m ax 
+0.2   0.577
+V   3000
+1   0.1154 
+    +
+=      
+−     m ax 
+0.777
+V   3000
+0.884    
+= 51.2 m/s 
+3 .   If   displacement in terms of time is given by   x 2   = 1 +t 2   and acceleration is a function of x is 
+x – n , then find the value of n. 
+Ans.   3 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   8 
+---PAGE 9---
+Sol.   x 2   = 1 + t 2 dx
+2x   2t
+dt   = 
+…(i) dx   t
+dt   x 
+= 
+Differentiating   eq.   (i) 2 2
+2 
+d x   dx
+x   1
+dt dt 
+   
++   =    
+    
+x (a) + 2 
+t   1
+x 
+      =    
+    
+a = (   ) 
+2
+2   2
+3 
+t
+1   x   t x
+x   x 
+   
+−        −
+       
+a = 3
+3 
+1   x
+x 
+− 
+= 
+n = 3 
+4 .   There is a block of weight   20 0N which is hanged from a chain of mass 10 kg which is 
+connected with   a tree from top. Find the tension at the topmost point of chain. 
+Ans.   300 N 
+Sol. 
+F = 100 + 200 
+= 300 N 
+5 .   Find the refractive index of a   convex   lens whose R 1   and R 2   are 15cm and 30cm respectively 
+and its focus is 20cm. 
+Ans.   μ = 1.5 
+Sol.   R 1   = 15 cm 
+R 2   = 30 cm 
+f = 20 cm 
+μ = ? (   ) 
+1   2 
+1   1   1
+1
+f   R   R 
+   
+=    −   −        
+    (   )   (   ) 
+1   1   1
+1
+20   15   30 
+   
+    =    −   −
+    −
+    (   ) 
+1   1
+1
+20   10 
+   
+=    −      
+    1
+1   2 
+ −   = 
+μ = 1.5 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   9 
+---PAGE 10---
+6 .   If k inetic energy of a particle increases by 36%. What is the percentage change in   momentum 
+of the particle? 
+Ans.   16.62% 
+Sol. 2 
+p
+K   2m 
+= p   2mk    = f   i
+i 
+p   p
+p   100
+p 
+−
+   =    
+= f
+i 
+p   1   100
+p 
+   
+−       
+        f
+i 
+2mk   1   100
+2mk 
+   
+    =   −   
+   
+    F
+i 
+k   1   100
+k 
+   
+    =   −   
+   
+    136   1   100
+100 
+   
+=   −       
+        
+= 16.619 % 
+16.62% increase 
+7 .   Light of wavelength      = 300 nm incident on a metal surface whose work function      = 2.4eV, 
+then find stopping potential. 
+Ans.   1.73 V 
+Sol. s 
+hc
+eV   =   − 
+   , (   ) 
+hc   12400  eV
+in Å 
+=
+    
+Energy of photon = 12400   124  ev
+3000   30 
+= 
+eV s   = 124  eV   2.4eV
+30   − 
+V s   = 1.73 V 
+8 .   If three particles are thrown from same height, 1 st   vertically up with speed u, second 
+vertically down with speed u and third is released from rest. If time taken by the first 
+particle, second particle and third particle is t 1 , t 2   and t 3   respectively. Find relation between 
+t 1 , t 2   and t 3 . 
+Ans. 3   1   2 
+t   t t = 
+Sol.   Case (i)   – H = ut 1   - 2
+1 
+1  gt
+2   …(i) 
+Case (ii)   – H = ut 2   – 2
+2 
+1  gt
+2   …(ii) 
+Case (iii)   – H   = 0   – 2
+3 
+1  gt
+2   …(iii) 
+Multiply equation 1 by t 1   and equation 2 by t 2   and add the equations 
+– Ht 1   –   Ht 2   =   – 1
+2   g t 1 t 2   (t 1   + t 2 ) 
+H = 1
+2   g t 1 t 2 2
+3   1   2 
+1   1
+gt   gt t
+2   2 
+= 3   1   2 
+t   t t = JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   10 
+---PAGE 11---
+9 .   Find moment of inertia about an axis passing through centroid and perpendicular to the 
+plane of triangle 
+Ans.   4 kg m 2 
+Sol. 2 
+1   1
+h   3
+3   3 
+=      = 2   2   2
+com 
+1   1   1
+I   2   4   6
+3   3   3 
+               
+=         +                                
+                1   12
+3 
+=    
+I com   = 4 kg m 2 
+1 0 .   What are the dimensional formula of specific heat and latent heat. 
+Ans.   [S] =   L 2 T – 2 K – 1 , [L] = L 2 T – 2 
+Sol.   dQ = mSdT   dQ = mL dQ
+S   m dT 
+= dQ
+L   m 
+= 2   2 
+ML T
+S   M K 
+− 
+    =     2   2 
+M L T
+L   M 
+− 
+    =     
+= L 2 T – 2 K – 1   [L] = L 2 T – 2 
+1 1 .   If the weight of an object at surface of earth is 300 N   then find the weight of object at depth 
+R/4 from surface of the earth. 
+Ans.   225 
+Sol.   W = mg   for depth 
+300 = mg s   …(i) s 
+d
+g '   g   1   R 
+   
+=   −    
+    s 
+R / 4
+g '   g   1   R 
+   
+=   −    
+    
+= g s   [1   –   1/4] s 
+3
+g '   g
+4 
+= 
+W’ = mg’ 
+   W’ = m s 
+3  g
+4 
+   
+   
+      …(2) 
+Using (1) and (2) W '   3   W '   225
+300   4 
+=      = JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   11 
+---PAGE 12---
+1 2 .   A helium gas having total number of moles = 10 is kept in an insulated container temperature 
+of gas is given as T. Find out total internal energy of He gas. 
+Ans.   15 RT 
+Sol. f
+U   nRT
+2 
+= 3
+2 
+ 
+(10) RT   = 15 RT 
+1 3 .   An EM wave is travelling along the x - axis, the equation of electric field is E = 600sin(kx   –    t) . 
+Find   out intensity of EM wave. 
+Ans.   477.9 watt/ m 2 
+Sol.   I = 1
+2    0 2
+0 
+E C 
+= 1
+2   × 8.85 × 10 – 12   × (600) 2   × 3 × 10 8 
+= 1
+2   × 8.85 × 6 × 6×3 = 477.9   watt/ m 2 . 
+1 4 .   Two identical conducting shell having same charge are placed at finite distance. The force 
+applied by one conductor on another is 16 N. Now an uncharged identical conducting shell 
+is introduced such that it touch one by one the conducting shell respectivel y. Find out final 
+coloumb force acting between the conducting spheres. 
+Ans.   6N 
+Sol.   F = 2
+2 
+kQ
+r   = 16 N 
+When it is touched with first, charge distributed in both the 
+shell 1   2
+2   1 
+Q   R   1
+Q   R 
+=    1   2 
+Q
+Q   Q   2 
+=   = 
+Now the shell is touched with another '
+1 
+Q   Q   3Q
+Q   2   4   4 
+=   +   = '
+2 
+3Q
+Q   4 
+= 
+Now force 2
+2   2 
+Q   3Q
+k   2   4   3   kQ   3
+F '   16   6N
+8   8 r   r 
+       
+                     
+=   =         =    
+   
+    JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   12 
+---PAGE 13---
+1 5 .   Match the following 
+List - 1   List - 2 
+(A)   y axis represents magnetic field. 
+x axis represents distance from centre of axis of wire 
+[x < a] (a = radius of wire) 
+(I) 
+(B)   y axis represents magnetic field. 
+x axis represents distance from centre of axis of wire 
+[x > a] (a = radius of wire)   (II) 
+(C)   y axis represents magnetic field. 
+x axis represents distance from centre of solenoid   (III) 
+(D)   y axis represents magnetic susceptibility. 
+x axis represents intensity of magnetisation   (IV) 
+Ans.   A   →   IV, B   →   II, C   →   III, D   →   I 
+Sol.   A   →   IV, B   →   II, C   →   III, D   →   I 
+Theoretical 
+1 6 .   A bulb is glowing with power equal to 110 W an d   potential difference 220V. Find   the   number 
+of electron   flowing   per unit second 
+Ans.   3.2 × 10 18 
+Sol.   P = VI 
+I = P
+V 
+I = 110   1
+220   2 
+= ne   I
+t   = n   I
+t   e 
+= n
+t 19 
+10
+2   1.6   10 − 
+    n
+t   = 
+3.2 × 10 18 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   13 
+---PAGE 14---
+1 7 .   For   the   given   circuit.   Find   ammeter   reading,   if   shunt   =   10    and   resistance   of   coil   of 
+galvanometer is   240  . A 
+24V 
+140.4  
+Ans.   A = 24
+150 
+Sol.   R eq   of A = 2400
+250   = 48
+5 
+R eq   of ckt = 140.4 + 48
+5 
+= 140.4 + 9.6 
+= 150 b 
+24
+i   A
+150 
+= 
+Reading A = 24
+150 
+1 8 .   If the maximum current is drawn from a LRC circuit of R = 100    , C = 2.5 nF, L = 100 H then 
+find frequency in rad/sec. 
+Ans.   2000 rad/sec 
+Sol.   i is max in resonance condition. 
+X L   = X C 
+ 1
+L   C 
+   =   
+ 2   1
+LC 
+   = 
+ 1
+LC 
+ = 
+ 9 
+1
+100   2.5   10   − 
+ =
+    5 
+10   1000
+50   5 
+=   = 2000 rad / sec .  = 
+1 9 .   Find out the value of maximum wavelength of hydrogen of paschen series in bhor model. 
+Ans.   18.867 × 10 – 7   m 
+Sol.   we know 2
+H   2   2
+1   2 
+1   1   1
+R XZ
+n   n 
+   
+    =   −
+           7   2
+2   2 
+1   1   1
+[1.09   10   ]   (1)
+3   4 
+   
+=         −    
+       7 1   0.053   10 =   
+ 
+   = 18.867 × 10 – 7   m JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   14 
+---PAGE 15---
+20 .   Two waves of intensity I 1   = 4I and I 2   = I produces interference, find the ratio of maximum 
+and minimum intensity. 
+Ans.   8 I 
+Sol.   I max   = (   ) 
+2
+1   2 
+I   I + (   ) 
+2 
+4 I   I   9 I +   = 
+I min   = (   ) 
+2 
+4 I   I   I −   = 
+I max   –   I min   = 9I   –   I = 8 I 
+2 1.   The time period of SHM is 3.14   with amplitude 0.06 m and the maximum velocity of particle 
+is k × 10 – 2   m/s. Find the value of k. 
+Ans.   12 
+Sol.      = 2   2   2
+T   3.14 
+    
+=   =   rad/sec 2
+max 
+v   A   2   0.06   12   10 − 
+=    =      =    
+m/s 
+K = 12 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   15 
+---PAGE 16---
+→     
+=   =   =
+ +
++
+
++ 
+⎯⎯⎯⎯⎯⎯⎯ → ⎯⎯⎯ → ⎯⎯⎯ → ⎯⎯⎯ → + 
+ 
+ JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   16 
+---PAGE 17---
+⎯⎯⎯⎯⎯⎯ → ⎯⎯⎯⎯⎯⎯ → ⎯⎯⎯ → ⎯⎯⎯ → JEE | NEET | Class 8 - 10 Download eSaral App JEE-Main-06-04-2024 Evening Shift   www.esaral.com   17 
+---PAGE 18---
++ 
+⎯⎯⎯⎯⎯ ⎯ → − −   − −   − ⎯⎯⎯ → ⎯⎯⎯ → ⎯⎯⎯ → −   − ⎯⎯⎯ → −   − − → − 
+    =  = 
+→ ⎯⎯⎯⎯→   ⎯⎯⎯⎯→ 
+– 
+→ 
+→ =   =    
+=   =             JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   18 
+---PAGE 19---
+=   =   =
+−        
+−   −   + 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ → ⎯⎯⎯⎯⎯ → ⎯⎯⎯ → ⎯⎯⎯ → − 
+=   =    (   ) 
+=   − JEE | NEET | Class 8 - 10 Download eSaral App JEE-Main-06-04-2024 Evening Shift   www.esaral.com   19 
+---PAGE 20---
+       
+=       
+    =   −
+              
+=   −    
+               
+=      
+       
+ 
+→ 
+→ 
+→ 
+→ JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   20 
+---PAGE 21---
+→   →   →   →   →   →   →   → 
+→   →   →   →   →   →   →   → 
+→ 
+→ 
+→ 
+→ 
+    
+    JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Evening Shift   www.esaral.com   21 

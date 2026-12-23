@@ -1,0 +1,31 @@
+{
+  "stopReason": "Gemini HTTP 429",
+  "billingTierVerified": false,
+  "accuracyNote": "Answer agreement with the NTA key is model-guided and does not verify derivations.",
+  "papers": {
+    "jee-main-2024-01-30-shift-2": {
+      "questions": 90,
+      "drafts": 62,
+      "pending": 27,
+      "bonus": 1
+    },
+    "jee-main-2024-01-31-shift-1": {
+      "questions": 90,
+      "drafts": 63,
+      "pending": 27,
+      "bonus": 0
+    },
+    "jee-main-2024-01-31-shift-2": {
+      "questions": 90,
+      "drafts": 65,
+      "pending": 24,
+      "bonus": 1
+    }
+  },
+  "usage": {
+    "inputTokens": 664808,
+    "outputTokens": 85792,
+    "estimatedUSD": 0.413922,
+    "note": "Assumed paid list rates for successful checkpointed calls; actual billing unknown."
+  }
+}

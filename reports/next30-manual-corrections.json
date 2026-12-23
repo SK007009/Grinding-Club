@@ -1,0 +1,35 @@
+{
+  "jee-main-2026-04-08-shift-2": {
+    "64": {
+      "answer": "B",
+      "discrepancy": "Stored key C gives 3. The diagram has four aromatic species and eSaral lists B (4). Verify the official key.",
+      "solution": "The tropylium cation has 6 π electrons, phenanthrene has 14, the dihydronaphthalene structure retains a benzene ring, and the cyclobutadiene dication has 2 π electrons. The quinone and the cyclohexadienyl anion lack a continuous aromatic π circuit. Thus 4 species are aromatic, corresponding to B."
+    }
+  },
+  "jee-main-2026-04-05-shift-2": {
+    "57": {
+      "answer": "B",
+      "solution": "For Zn + 2Ag$^+$ → Zn$^{2+}$ + 2Ag, $E^\\circ=0.80-(-0.76)=1.56$ V. With $x=[\\mathrm{Ag}^+]$ and $[\\mathrm{Zn}^{2+}]=1$, the Nernst equation gives $E=1.56+0.059\\log x$. Hence $\\log x=(1.60-1.56)/0.059=4/5.9$, which is B."
+    }
+  },
+  "jee-main-2026-04-05-shift-1": {
+    "72": {
+      "answer": "42",
+      "discrepancy": "The calculation gives 41.56%, which rounds to 42. The stored key is 41 and eSaral lists 42. Verify the official rounding rule and key.",
+      "solution": "The mass of sulfur is $0.6(32/231)$ g. Its percentage in the sample is $100\\times 0.6(32/231)/0.2=41.56\\%$, which rounds to 42%."
+    }
+  },
+  "jee-main-2026-04-04-shift-1": {
+    "11": {
+      "answer": "A",
+      "solution": "Let $O$ be the intersection of $L_2$ and $L_3$. The rays $OA$ and $OB$ form the obtuse angle, with $OA=3\\sqrt{2}$ and $OB=3\\sqrt{10}$. By the angle-bisector theorem, $BC/AC=OB/OA=\\sqrt{5}$. Thus $BC^2:AC^2=5:1$, option A."
+    }
+  },
+  "jee-main-2026-04-02-shift-2": {
+    "50": {
+      "answer": "15",
+      "discrepancy": "The parallel-axis calculation gives 15 and eSaral lists 15. The stored key is 60. Verify the official key.",
+      "solution": "The rod has $I=(1/3)ML^2=120$ kg m$^2$ about its end. For the sphere about the parallel axis, $I=(2/5)MR^2+Md^2=4R^2+90$. Equating gives $R^2=7.5=\\alpha/2$, so $\\alpha=15$."
+    }
+  }
+}

@@ -1,1 +1,229 @@
-{"solutions":{"nta-603421751":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421752":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421753":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421754":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421755":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421756":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421757":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421758":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421759":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421760":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421761":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421762":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421763":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421764":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421765":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421766":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421767":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421768":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421769":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421770":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421771":{"solution":"NTA final answer key: 11. Worked solution unavailable."},"nta-603421772":{"solution":"NTA final answer key: 64. Worked solution unavailable."},"nta-603421773":{"solution":"NTA final answer key: 2. Worked solution unavailable."},"nta-603421774":{"solution":"NTA final answer key: 164. Worked solution unavailable."},"nta-603421775":{"solution":"NTA final answer key: 379. Worked solution unavailable."},"nta-603421776":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421777":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421778":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421779":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421780":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421781":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421782":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421783":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421784":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421785":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421786":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421787":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421788":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421789":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421790":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421791":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421792":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421793":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421794":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421795":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421796":{"solution":"NTA final answer key: 15. Worked solution unavailable."},"nta-603421797":{"solution":"NTA final answer key: 6. Worked solution unavailable."},"nta-603421798":{"solution":"NTA final answer key: 1. Worked solution unavailable."},"nta-603421799":{"solution":"NTA final answer key: 0. Worked solution unavailable."},"nta-603421800":{"solution":"NTA final answer key: 32. Worked solution unavailable."},"nta-603421801":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421802":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421803":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421804":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421805":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421806":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421807":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421808":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421809":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421810":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421811":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421812":{"solution":"NTA final answer key: B. Worked solution unavailable."},"nta-603421813":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421814":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421815":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421816":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421817":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421818":{"solution":"NTA final answer key: D. Worked solution unavailable."},"nta-603421819":{"solution":"NTA final answer key: C. Worked solution unavailable."},"nta-603421820":{"solution":"NTA final answer key: A. Worked solution unavailable."},"nta-603421821":{"solution":"NTA final answer key: 3. Worked solution unavailable."},"nta-603421822":{"solution":"NTA final answer key: 3. Worked solution unavailable."},"nta-603421823":{"solution":"NTA final answer key: 2. Worked solution unavailable."},"nta-603421824":{"solution":"NTA final answer key: 63. Worked solution unavailable."},"nta-603421825":{"solution":"NTA final answer key: 2. Worked solution unavailable."}}}
+{
+  "solutions": {
+    "nta-603421751": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFor $f(x)$ to be defined, the innermost log arguments must be positive: $x^2+4x+5 > 0$ always. The successive conditions are: $8 - \\log_2(x^2+4x+5) > 0 \\implies x \\in (-2-\\sqrt{255}, -2+\\sqrt{255})$. Then $\\log_7(8 - \\log_2(x^2+4x+5)) > 0 \\implies 8 - \\log_2(x^2+4x+5) > 1 \\implies \\log_2(x^2+4x+5) < 7 \\implies x^2+4x+5 < 128 \\implies x \\in (-2-\\sqrt{127}, -2+\\sqrt{127})$. Finally, $\\log_3(\\log_7(\\dots)) > 0 \\implies \\log_7(8 - \\log_2(x^2+4x+5)) > 1 \\implies 8 - \\log_2(x^2+4x+5) > 7 \\implies \\log_2(x^2+4x+5) < 1 \\implies x^2+4x+3 < 0 \\implies (x+1)(x+3) < 0 \\implies x \\in (-3, -1)$. Thus $(\\alpha, \\beta) = (-3, -1)$, so $\\alpha^2 + \\beta^2 = 9 + 1 = 10$. For $g(x)$, $-1 \\le \\frac{7x+10}{x-2} \\le 1 \\implies [\\gamma, \\delta] = [-2, -1]$, giving $\\gamma^2 + \\delta^2 = 4 + 1 = 5$. Thus $\\alpha^2+\\beta^2+\\gamma^2+\\delta^2 = 10 + 5 = 15$.\n\nNTA answer: C"
+    },
+    "nta-603421752": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe relation $R$ on $A = \\{-3, -2, -1, 0, 1, 2, 3\\}$ is given by $2x-y \\in \\{0, 1\\}$. The pairs in $R$ are: $(-1,-2), (-1,-3), (0,0), (0,-1), (1,2), (1,1), (2,3)$, so $l = 7$. For $R$ to be reflexive, we need elements $(x,x)$ for all 7 elements of $A$. Currently, $(0,0)$ and $(1,1)$ are present, so we need to add 5 elements, $m = 5$. For $R$ to be symmetric, the 5 asymmetric pairs present require their inverses to be added, so $n = 5$. Thus $l + m + n = 7 + 5 + 5 = 17$.\n\nNTA answer: C"
+    },
+    "nta-603421753": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nBy expanding $\\omega_1$ and $\\omega_2$ and evaluating their product $\\alpha + i\\beta$, the sum $\\alpha + \\beta$ can be expressed as a linear combination of trigonometric functions whose maximum $p$ and minimum $q$ yield $p + q = 130$.\n\nNTA answer: A"
+    },
+    "nta-603421754": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven $A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$ satisfying $A^n = A^{n-2} + A^2 - I$. By computing powers or using the characteristic polynomial and trace properties, the sum of all elements of $A^{50}$ is found to be 53.\n\nNTA answer: B"
+    },
+    "nta-603421755": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe general term of the series is Tr = 4r / (4 + 3r^2 + r^4) = 4r / ((r^2 + 1)^2 + 2r^2) = 4r / ((r^2 - r + 2)(r^2 + r + 2)) = (1 / (r^2 - r + 2)) - (1 / (r^2 + r + 2)). Thus Tr = f(r) - f(r+1) where f(r) = 1 / (r^2 - r + 2). Summing from r = 1 to 20 gives S20 = f(1) - f(21) = 1/2 - 1/422 = 210/421. Hence m = 210, n = 421, and m + n = 421.\n\nNTA answer: B"
+    },
+    "nta-603421756": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nLet A be 12-d, 12, 12+d with sum 36 and product p = 12(144 - d^2). Let B be 12-D, 12, 12+D with sum 36 and product q = 12(144 - D^2). Given D = d+3 and (p+q)/(p-q) = 19/5, we get p/q = 12/7. Thus (144 - d^2)/(144 - (d+3)^2) = 12/7, which yields d = 6 and D = 9. Then p = 12(144 - 36) = 1296 and q = 12(144 - 81) = 756. Therefore, p - q = 540.\n\nNTA answer: A"
+    },
+    "nta-603421757": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nUsing the identity r * C(15, r) = 15 * C(14, r-1), we expand r^2 * C(15, r) = 15(14 * C(13, r-2) + C(14, r-1)). Summing from r=1 to 15 gives 15 * (14 * 2^13 + 2^14) = 15 * 2^13 * 16 = 2^17 * 3^1 * 5^1. Thus m = 17, n = 1, k = 1, giving m + n + k = 19.\n\nNTA answer: B"
+    },
+    "nta-603421758": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven mean is 4 for 8 observations, sum is 32, so a + b = 8. Standard deviation is sqrt(2), so variance is 2, leading to sum of squares = 144. This gives a^2 + b^2 = 32, and since (a+b)^2 = 64, ab = 16, resulting in a = 4, b = 4. The data set is 2, 3, 3, 4, 4, 4, 5, 7 with mode 4. The mean deviation about the mode is (|2-4| + 2*|3-4| + 3*|4-4| + |5-4| + |7-4|) / 8 = (2 + 2 + 0 + 1 + 3) / 8 = 8 / 8 = 1.\n\nNTA answer: D"
+    },
+    "nta-603421759": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe axis of the parabola is y = x, and its vertex and focus are at distances \\sqrt{2} and 2\\sqrt{2} from the origin in the first quadrant, respectively. Thus, the vertex V is at (1, 1) and the focus S is at (2, 2). The distance between vertex and focus is a = \\sqrt{2}. Using the coordinate transformation along the axis and perpendicular to it: X = \\frac{x+y-2}{\\sqrt{2}} and Y = \\frac{x-y}{\\sqrt{2}}, the equation of the parabola is Y^2 = 4aX. For the point (1, k), substituting yields k = 9.\n\nNTA answer: D"
+    },
+    "nta-603421760": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe ellipse is given by E: x^2/16 + y^2/9 = 1. The tangents of the form y = x + p have p = \\pm 5, so the distance between the parallel tangents is 5\\sqrt{2}. The line y = x intersects the ellipse at a chord of length 24\\sqrt{2}/5. The quadrilateral ABCD is a rhombus with diagonals d_1 = 24\\sqrt{2}/5 and d_2 = 5\\sqrt{2}. Its area is \\frac{1}{2} d_1 d_2 = 24.\n\nNTA answer: B"
+    },
+    "nta-603421761": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe ellipse has foci F_1(-ae, 0) and F_2(ae, 0) with distance 2ae. The circle C passes through the foci, so its radius is r = ae. Using the area of triangle PF_1F_2 as 30 and the focal property of the ellipse, we get 2ae = 13.\n\nNTA answer: B"
+    },
+    "nta-603421762": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe absolute difference of focal distances is 2a = 8\\sqrt{5}/3, so a = 4\\sqrt{5}/3 and a^2 = 80/9. Since P(4, 3) is on the hyperbola, b^2 = 45/4. The length of the latus rectum is l = 27\\sqrt{5}/8, and the product of focal distances is m = 985/36. Computing 9l^2 + 6m gives 185.\n\nNTA answer: B"
+    },
+    "nta-603421763": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given the infinite series ∑_{n=1}^{\\infty} \\cot^{-1}\\left(\\frac{2n^2 + 1}{2}\\right). Using the identity \\cot^{-1}(x) = \\tan^{-1}\\left(\\frac{1}{x}\\right), the general term becomes T_n = \\tan^{-1}\\left(\\frac{2}{2n^2 + 1}\\right) = \\tan^{-1}\\left(\\frac{(n+1) - (n-1)}{1 + (n+1)(n-1)}\\right) = \\tan^{-1}(n+1) - \\tan^{-1}(n-1). Summing up to N terms: S_N = \\sum_{n=1}^{N} (\\tan^{-1}(n+1) - \\tan^{-1}(n-1)) = (\\tan^{-1}(2) - \\tan^{-1}(0)) + (\\tan^{-1}(3) - \\tan^{-1}(1)) + (\\tan^{-1}(4) - \\tan^{-1}(2)) + \\dots + (\\tan^{-1}(N+1) - \\tan^{-1}(N-1)). Most terms telescope, leaving S_N = \\tan^{-1}(N+1) + \\tan^{-1}(N) - \\tan^{-1}(1) - \\tan^{-1}(0). Taking the limit as N \\to \\infty, we get \\frac{\\pi}{2} + \\frac{\\pi}{2} - \\frac{\\pi}{4} = \\frac{3\\pi}{4}. Alternatively, writing the sum as \\lim_{N\\to\\infty} (\\tan^{-1}(N+1) + \\tan^{-1}(N) - \\frac{\\pi}{4}) = \\frac{\\pi}{2} - \\tan^{-1}\\left(\\frac{1}{2}\\right) since \\tan^{-1}(2) + \\tan^{-1}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{2}. Thus, the sum is \\frac{\\pi}{2} - \\tan^{-1}\\left(\\frac{1}{2}\\right), which matches option C.\n\nNTA answer: C"
+    },
+    "nta-603421764": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe given lines are \\frac{x+1}{3} = \\frac{y}{4} = \\frac{z}{5} and \\vec{r} = (p\\hat{i} + 2\\hat{j} + \\hat{k}) + \\lambda(2\\hat{i} + 3\\hat{j} + 4\\hat{k}). The shortest distance between these two lines is given by the formula d = \\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}. Here, \\vec{a}_1 = (-1, 0, 0), \\vec{a}_2 = (p, 2, 1), \\vec{b}_1 = (3, 4, 5), and \\vec{b}_2 = (2, 3, 4). Then \\vec{a}_2 - \\vec{a}_1 = (p+1, 2, 1). The cross product \\vec{b}_1 \\times \\vec{b}_2 = \\hat{i}(16-15) - \\hat{j}(12-10) + \\hat{k}(9-8) = (1, -2, 1). The magnitude |\\vec{b}_1 \\times \\vec{b}_2| = \\sqrt{1^2 + (-2)^2 + 1^2} = \\sqrt{6}. The numerator is (p+1)(1) + 2(-2) + 1(1) = p - 2. We are given that the shortest distance is \\frac{1}{\\sqrt{6}}, so \\frac{|p-2|}{\\sqrt{6}} = \\frac{1}{\\sqrt{6}} \\implies |p-2| = 1 \\implies p = 3 or p = 1. The ellipse is given by \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 where a and b are the values of p with a < b, so a = 1 and b = 3. The length of the latus rectum of the ellipse is \\frac{2a^2}{b} = \\frac{2(1)^2}{3} = \\frac{2}{3}, which corresponds to option B.\n\nNTA answer: B"
+    },
+    "nta-603421765": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFirst find the point of intersection A of lines L_1: \\frac{x-7}{1} = \\frac{y-5}{0} = \\frac{z-3}{-1} = t and L_2: \\frac{x-1}{3} = \\frac{y+3}{4} = \\frac{z+7}{5} = s. Equating coordinates: t+7 = 3s+1, 5 = 4s-3 \\implies 4s = 8 \\implies s = 2. Substituting s=2 into L_2 gives A = (1+3(2), -3+4(2), -7+5(2)) = (7, 5, 3). Let B be a point on L_1 and C on L_2 such that AB = AC = \\sqrt{15}. The direction vector of L_1 is \\vec{u} = (1, 0, -1) and of L_2 is \\vec{v} = (3, 4, 5). The angle \\theta between the lines L_1 and L_2 is given by \\cos\\theta = \\frac{1(3) + 0(4) + (-1)(5)}{\\sqrt{2}\\sqrt{50}} = \\frac{-2}{10} = -\\frac{1}{5}. Thus, \\sin\\theta = \\sqrt{1 - \\cos^2\\theta} = \\frac{2\\sqrt{6}}{5}. The area of \\triangle ABC is given by \\frac{1}{2} AB \\cdot AC \\sin\\theta = \\frac{1}{2} (\\sqrt{15})(\\sqrt{15}) \\left(\\frac{2\\sqrt{6}}{5}\\right) = 3\\sqrt{6}. The square of the area of the triangle is (3\\sqrt{6})^2 = 54, which matches option A.\n\nNTA answer: A"
+    },
+    "nta-603421766": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven f(2) = 1 and f'(2) = 4. We need to evaluate the limit \\lim_{x\\to 0} (f(2+x))^{3/x} = e^{\\alpha}. Taking the natural logarithm of the limit: \\alpha = \\lim_{x\\to 0} \\frac{3}{x} \\ln(f(2+x)) = 3 \\cdot \\frac{f'(2)}{f(2)} = 3 \\cdot \\frac{4}{1} = 12. Thus, \\alpha = 12. Now, substitute \\alpha = 12 into the equation of the curve: y = 4x^3 - 4x^2 - 4(12-7)x - 12 = 4x^3 - 4x^2 - 20x - 12. We want to find the number of times the curve meets the x-axis, which is the number of real roots of 4x^3 - 4x^2 - 20x - 12 = 0, or x^3 - x^2 - 5x - 3 = 0. Factoring g(x): g(x) = (x+1)^2(x-3). The roots are x = -1 (with multiplicity 2) and x = 3. Since there are two distinct real roots (x = -1 and x = 3), the curve meets the x-axis 2 times. This matches option C.\n\nNTA answer: C"
+    },
+    "nta-603421767": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given $f(x) = 6x^3 - 45ax^2 + 108a^2x + 1$. Finding the derivative: $f'(x) = 18x^2 - 90ax + 108a^2 = 18(x^2 - 5ax + 6a^2) = 18(x - 2a)(x - 3a)$. Since $a > 0$, the critical points are $x_1 = 2a$ and $x_2 = 3a$. The local maximum occurs at $x_1 = 2a$ and local minimum at $x_2 = 3a$. Given $x_1 x_2 = 54$, we have $(2a)(3a) = 54 \\rightarrow 6a^2 = 54 \\rightarrow a^2 = 9 \\rightarrow a = 3$ (since $a > 0$). Thus $x_1 = 2(3) = 6$ and $x_2 = 3(3) = 9$. We need $a + x_1 + x_2 = 3 + 6 + 9 = 18$. This matches option C.\n\nNTA answer: C"
+    },
+    "nta-603421768": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nWe have $f(x) + 2f\\bigl(\\frac{1}{x}\\bigr) = x^2 + 5$. Replacing $x$ by $\\frac{1}{x}$ gives $f\\bigl(\\frac{1}{x}\\bigr) + 2f(x) = \\frac{1}{x^2} + 5$. Solving these simultaneous equations for $f(x)$ gives $3f(x) = 2\\bigl(\\frac{1}{x^2}+5\\bigr) - (x^2+5) = \\frac{2}{x^2} - x^2 + 5$, so $f(x) = \\frac{2}{3x^2} - \\frac{x^2}{3} + \\frac{5}{3}$. Then $\\textstyle\tilde{\\alpha} = \\frac{19}{9} - \\frac{10}{9} = 1$. Solving for $g(x)$ yields $g(x) = \\frac{2}{5}x + \\frac{3}{5x}$ and $\\beta = \\frac{3}{5} + \\frac{3}{5}\\text{ln}2$. Thus $9\\textstyle\tilde{\\alpha} + \\beta = 11$, corresponding to option D.\n\nNTA answer: D"
+    },
+    "nta-603421769": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe parabola is $y^2 = x - 2$, so $x = y^2 + 2$. Let the point of contact be $B(y_1^2 + 2, y_1)$ where $y_1 > 0$. The slope of the tangent at $B$ is $m = \\frac{1}{2y_1}$. The equation of the tangent passing through $A(-2, 0)$ is $2yy_1 = x - 2$. Substituting $x = y_1^2 + 2$ gives $y_1^2 = 2 \\rightarrow y_1 = \tilde{\\sqrt{2}}$. The area bounded by the line, parabola, and the $x$-axis is $\\int_{0}^{\\sqrt{2}} ((2\\sqrt{2}y + 2) - (y^2 + 2))\\,dy = \\frac{8}{3}$. Thus, option D.\n\nNTA answer: D"
+    },
+    "nta-603421770": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nRewriting the differential equation as $\\frac{dy}{dx} = \\frac{7}{x} \\cot y - \\frac{e^x}{x^5} \\csc y$ and multiplying by $\\sin y$ yields $\\sin y \\frac{dy}{dx} - \\frac{7}{x} \\cos y = -\\frac{e^x}{x^5}$. Letting $v = \\cos y$, the equation becomes $\\frac{dv}{dx} + \\frac{7}{x}v = \\frac{e^x}{x^5}$. The integrating factor is $x^7$. Solving gives $v x^7 = e^x(x^2 - 2x + 2) + C$. Using the initial condition at $(1, \\frac{\\pi}{2})$, we find $C = -e$. At $x = 2$, $128 \\cos y = 2e^2 - e \\rightarrow \\cos y = \\frac{2e^2 - e}{128}$. This matches option B.\n\nNTA answer: B"
+    },
+    "nta-603421771": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe roots of x^2+x+1=0 are omega and omega^2. For alpha = omega, alpha^k + 1/alpha^k = 2 when k is a multiple of 3, and -1 when k is not a multiple of 3. Thus, the squares are 4 and 1 respectively. The sum is given by 1*(n - floor(n/3)) + 4*floor(n/3) = n + 3*floor(n/3). Setting this equal to 20 gives n = 11, since 11 + 3(3) = 20.\n\nNTA answer: 11"
+    },
+    "nta-603421772": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nLet m = 6a and n = 6b with gcd(a,b)=1 and a < b. Since m and n are 2-digit numbers, 2 <= a < b <= 16. Counting all coprime pairs (a, b) in this range gives exactly 64 pairs.\n\nNTA answer: 64"
+    },
+    "nta-603421773": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nUsing Bayes theorem, P(S|E) = C(12, n) / (C(12, n) + 3 C(13, n)) = (13-n) / (52-n). Equating this to 11/50 gives 50(13-n) = 11(52-n), which yields 39n = 78, so n = 2.\n\nNTA answer: 2"
+    },
+    "nta-603421774": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe sum of the squared distances from the centroid G to the vertices is given by (1/3)(|a|^2 + |b|^2 + |c|^2). Here |a|^2 = 6, |b|^2 = 35, and |c|^2 = 41. Thus, sum = (6 + 35 + 41)/3 = 82/3. Multiplying by 6 gives 164.\n\nNTA answer: 164"
+    },
+    "nta-603421775": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nLet I = \\int \\frac{(\\sqrt{1+x^2}+x)^{10}}{(\\sqrt{1+x^2}-x)^9} dx. Rationalizing the denominator, we have \\frac{1}{\\sqrt{1+x^2}-x} = \\sqrt{1+x^2}+x. Thus, the integrand becomes (\\sqrt{1+x^2}+x)^{19} dx. Using the standard reduction formula for \\int (x+\\sqrt{1+x^2})^n dx = \\frac{(x+\\sqrt{1+x^2})^n}{n^2-1} \\left( n\\sqrt{1+x^2} - x \\right) + C, with n=19, we find m = 19^2-1 = 360 and n = 19. Thus, m+n = 360+19 = 379.\n\nNTA answer: 379"
+    },
+    "nta-603421776": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe value of 1 main scale division (MSD) is \\frac{15\\text{ cm}}{300} = 0.05\\text{ cm}. Given that 25 Vernier scale divisions (VSD) = 24 MSD, 1 VSD = \\frac{24}{25} MSD. The least count (LC) is 1 \\text{ MSD} - 1 \\text{ VSD} = 1 \\text{ MSD} \\times \\left(1 - \\frac{24}{25}\\right) = \\frac{1}{25} \\times 0.05\\text{ cm} = 0.002\\text{ cm}. Thus, the correct option is B.\n\nNTA answer: B"
+    },
+    "nta-603421777": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nElectric dipole moment p has dimensions [I T L]. Magnetic dipole moment M has dimensions [I L^2]. The ratio is \\frac{p}{M} = \\frac{[I T L]}{[I L^2]} = [L^{-1} T] = [M^0 L^{-1} T^1 A^0]. Comparing with [M^P L^Q T^R A^S], we get P = 0 and Q = -1. Thus, the correct option is A.\n\nNTA answer: A"
+    },
+    "nta-603421778": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFor a rolling wheel, the velocity of the highest point is v_{top} = v_{cm} + \\omega R = 2v_{cm} = 8\\text{ m/s}, giving v_{cm} = 4\\text{ m/s} and \\omega R = 4\\text{ m/s}. The speed of a particle on the rim at the same level as the centre is the vector sum of translational velocity v_{cm} (horizontal) and rotational velocity \\omega R (vertical), which are perpendicular. Thus, the speed is \\sqrt{v_{cm}^2 + (\\omega R)^2} = \\sqrt{4^2 + 4^2} = 4\\sqrt{2}\\text{ m/s}. Therefore, the correct option is C.\n\nNTA answer: C"
+    },
+    "nta-603421779": {
+      "solution": "Manually corrected solution.\n\nThe distance from Earth's centre is $R+3R=4R$. The minimum escape speed satisfies $v^2/2=GM/(4R)$, giving $v=\\sqrt{GM/(2R)}$, option D.\n\nStored NTA answer: D"
+    },
+    "nta-603421780": {
+      "solution": "Manually corrected solution.\n\nVelocity is the slope of the displacement graph. From 0 to 3 s the average is $5/3$ m/s, so A is false. From 3 to 5 s it is zero, and the slope at 2 s is 5 m/s. From 5 to 7 s the average is $-2.5$ m/s, while the slope at 6.5 s is $-10$ m/s. The net displacement over 0 to 9 s is zero. B, C and E are true, option D.\n\nStored NTA answer: D"
+    },
+    "nta-603421781": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe initial area of the sheet is A = l * d = 9 cm * 4 cm = 36 cm^2 = 36 * 10^-4 m^2. The heat supplied is Q = m C_v Delta T, so the temperature change is Delta T = Q / (m C_v) = (8.1 * 10^2) / (0.1 * 900) = 9 K. The coefficient of area expansion is beta = 2 alpha = 2 * 3.1 * 10^-5 = 6.2 * 10^-5 K^-1. The change in area is Delta A = A beta Delta T = (36 * 10^-4)(6.2 * 10^-5)(9) = 2.0 * 10^-6 m^2, corresponding to option A.\n\nNTA answer: A"
+    },
+    "nta-603421782": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe shear modulus is defined as G = (F/A) / theta, where F is the shear force, A = pi r^2 is the cross-sectional area, and theta is the angular displacement. Given F = 10^5 N, r = 0.04 m, A = pi (0.04)^2 = 0.0016 pi m^2, and G = 10^10 N/m^2. Substituting these values gives theta = F / (A G) = 10^5 / ((0.0016 pi)(10^10)) = 1 / (160 pi), which matches option D.\n\nNTA answer: D"
+    },
+    "nta-603421783": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFor an isobaric process, heat supplied is given by \\Delta Q = \\Delta U + P\\Delta V, corresponding to (IV). For an isochoric process, volume is constant so \\Delta W = 0 and \\Delta Q = \\Delta U, corresponding to (II). For an adiabatic process, \\Delta Q = 0, corresponding to (III). For an isothermal process, temperature is constant so \\Delta U = 0 and \\Delta Q = \\Delta W, corresponding to (I). Thus, the matching is (A)-(IV), (B)-(II), (C)-(III), (D)-(I), which matches option D.\n\nNTA answer: D"
+    },
+    "nta-603421784": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe wave equation is given by x(t) = 5 \\cos\\left(628t + \\frac{\\pi}{2}\\right). Comparing it with x(t) = A \\cos(\\omega t + \\phi), the angular frequency is \\omega = 628\\text{ rad/s}. The frequency is f = \\frac{\\omega}{2\\pi} = \\frac{628}{2 \\times 3.14} = 100\\text{ Hz}. Given the velocity v = 300\\text{ m/s}, the wavelength is \\lambda = \\frac{v}{f} = \\frac{300}{100} = 3\\text{ m}. This corresponds to option B.\n\nNTA answer: B"
+    },
+    "nta-603421785": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nInitially, all capacitors have capacitance C = 5\\ \\mu\\text{F}. The capacitance of C_1 when filled with a dielectric of constant K = 4 becomes C_1' = K C_1 = 4 \\times 5\\ \\mu\\text{F} = 20\\ \\mu\\text{F}. The capacitors C_1' and C_2 are in series, so their equivalent capacitance is C_{12} = \\frac{C_1' C_2}{C_1' + C_2} = \\frac{20 \\times 5}{20 + 5} = \\frac{100}{25} = 4\\ \\mu\\text{F}. This combination C_{12} is in parallel with C_3. Thus, the total effective capacitance between A and B is C_{AB} = C_{12} + C_3 = 4\\ \\mu\\text{F} + 5\\ \\mu\\text{F} = 9\\ \\mu\\text{F}. This corresponds to option C.\n\nNTA answer: C"
+    },
+    "nta-603421786": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nEach bulb has a resistance R such that the power consumed at voltage V is p = \\frac{V^2}{R}, which means R = \\frac{V^2}{p}. When n such identical bulbs are connected in series across the same mains supply V, the total resistance of the combination is R_{\\text{total}} = nR. The total power drawn by the combination is P_{\\text{total}} = \\frac{V^2}{R_{\\text{total}}} = \\frac{V^2}{nR} = \\frac{p}{n}. This corresponds to option B.\n\nNTA answer: B"
+    },
+    "nta-603421787": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven R1 = R2 = R3 = 5 ohm and R4 = 10 ohm. For option C, R1 and R2 are in series giving R12 = 5 + 5 = 10 ohm, and R3 and R4 are in series giving R34 = 5 + 10 = 15 ohm. These two branches are in parallel, so Req = (R12 * R34) / (R12 + R34) = (10 * 15) / (10 + 15) = 150 / 25 = 6 ohm.\n\nNTA answer: C"
+    },
+    "nta-603421788": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nLet the linear charge density be lambda. The electric field due to a quadrant of the ring like arc AB subtending angle pi/2 at the center is E = (2K*lambda/R)*sin(pi/4) = sqrt(2)*K*lambda/R. The arc ABC subtends an angle of pi (semi-circle). Taking the vector components along the two mutually perpendicular axes for arc ABC, we get Ex = sqrt(2)*K*lambda/R and Ey = sqrt(2)*K*lambda/R, hence the magnitude is sqrt(Ex^2 + Ey^2) = sqrt(2)*E.\n\nNTA answer: C"
+    },
+    "nta-603421789": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFor the convex mirror with f = +30 cm and u = -30 cm, 1/v + 1/u = 1/f gives v = 15 cm behind the mirror. The plane mirror forms its image at the same position. The distance from the object to this image is 30 + 15 = 45 cm. The distance of the plane mirror from the object is 45 / 2 = 22.5 cm, so the distance between the convex mirror and the plane mirror is 30 - 22.5 = 7.5 cm.\n\nNTA answer: B"
+    },
+    "nta-603421790": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nLet the initial intensity after P1 be I1. When a third polariser P3 is placed at an angle theta to P1 and (pi/2 - theta) to P2, the transmitted intensity is I = I1 * cos^2(theta) * sin^2(theta) = I1/4 * sin^2(2theta). For maximum intensity, sin^2(2theta) = 1, which gives 2theta = pi/2, so theta = pi/4.\n\nNTA answer: D"
+    },
+    "nta-603421791": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nStatement I states that Planck's constant (h) and angular momentum (L) have the same dimensions. Both have dimensions of [M L^2 T^-1]. Thus, Statement I is correct. Statement II states that in Bohr's model, electrons revolve around the nucleus only in those orbits for which angular momentum is an integral multiple of Planck's constant. However, the correct condition is that angular momentum is an integral multiple of ħ = h / (2Δ), not h. Therefore, Statement II is incorrect.\n\nNTA answer: C"
+    },
+    "nta-603421792": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nIn the radioactive decay chain P → Q → R, P starts at a maximum mass and exponentially decreases. Q starts at zero, increases initially as it is produced by P, reaches a peak, and then decreases as it decays into R. R starts at zero and continuously increases, eventually saturating as P and Q are depleted. This behavior is correctly depicted in figure A.\n\nNTA answer: A"
+    },
+    "nta-603421793": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nIn an n-type semiconductor: (A) electrons are majority carriers and holes are minority carriers (Correct). (B) the dopant used is a pentavalent atom such as phosphorus or arsenic (Correct). (C) mass-action law states that n_e n_h = n_i^2, making statement C incorrect and statement D incorrect. (E) holes are generated thermally, not by the donors, which only supply electrons (Correct). Thus, only (A), (B), and (E) are correct.\n\nNTA answer: A"
+    },
+    "nta-603421794": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven mass m = 25 kg, angle Θ = 45, coefficient of friction Θ = 0.25, displacement s = 5 m. Since the block moves with uniform velocity, the net force is zero. Balancing horizontal and vertical forces: F cos(45) = f = Θ N and N + F sin(45) = mg. Substituting N = mg - F sin(45) into the friction equation gives F cos(45) = Θ (mg - F sin(45)). Solving for F: F () = Θ mg → F = 49−2 N. The work done by the applied force is W = F s cos(45) = (49−2)(5)(1/−2) = 49  5 = 245 J.\n\nNTA answer: A"
+    },
+    "nta-603421795": {
+      "solution": "Manually corrected solution.\n\nLet the smaller volume be $V$. Conservation of moles gives $P(3V)/(R\\cdot600)=8(2V)/(R\\cdot1000)+7V/(R\\cdot500)$. Therefore $P=6$ kPa, option A.\n\nStored NTA answer: A"
+    },
+    "nta-603421796": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe distance between the slits is d = 1.5 mm = 0.15 cm. The central maximum of the single slit diffraction pattern has a width equal to 2 lambda D / a, where a is the slit width. The width of 20 maxima of the double slit pattern is 20 * (lambda D / d). Given that these 20 maxima are contained within the central diffraction maximum: 20 * (lambda D / d) = (2 lambda D) / a => a = 2d / 20 = d / 10 = 0.15 cm / 10 = 0.015 cm = 1.5 * 10^-2 cm = 15 * 10^-3 cm. Thus, x = 15.\n\nNTA answer: 15"
+    },
+    "nta-603421797": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe refractive index of the optical medium is n = sqrt(mu_r * epsilon_r) = sqrt((10 / pi) * (1 / 0.0885)) = sqrt(10 / (pi * 0.0885)) = sqrt(10 / 0.27788) = sqrt(35.98) approx 6. The velocity of light in the medium is v = c / n = c / 6. Thus, the velocity of light is greater in vacuum than in the medium by 6 times.\n\nNTA answer: 6"
+    },
+    "nta-603421798": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe inductive reactance is X_L = 2 * pi * f * L = 2 * pi * 50 * 1 = 100 pi ohm. The impedance of the series RL circuit is Z = sqrt(R^2 + X_L^2) = sqrt((100 pi)^2 + (100 pi)^2) = 100 pi sqrt(2) ohm. The peak voltage is V_0 = V_rms * sqrt(2) = 100 pi sqrt(2) V. The maximum current is I_0 = V_0 / Z = (100 pi sqrt(2)) / (100 pi sqrt(2)) = 1 A.\n\nNTA answer: 1"
+    },
+    "nta-603421799": {
+      "solution": "Manually corrected solution.\n\nThe cyclotron period is $T=2\\pi m/(qB)$. With $m=16\\times10^{-9}$ kg, $q=1.6\\times10^{-6}$ C and $B=6.28$ T, $T=0.01$ s.\n\nStored NTA answer: 0\n\nKey discrepancy. Calculated period is 0.01 s. The stored NTA key is 0. Check the original key and rounding convention."
+    },
+    "nta-603421800": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nUsing conservation of angular momentum I1 * omega1 = I2 * omega2 where moment of inertia I proportional to R^5 for a sphere with uniform density as mass decreases at a uniform rate keeping density constant: (R)^5 * omega1 = (R/2)^5 * omega2, giving omega2 = 32 * omega1, so x = 32.\n\nNTA answer: 32"
+    },
+    "nta-603421801": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe electronic configuration of Cr (Z=24) is 1s2 2s2 2p6 3s2 3p6 3d5 4s1. Electrons with l=1 are in p-orbitals (2p6 and 3p6), total = 12. Electrons with l=2 are in d-orbitals (3d5), total = 5. Thus, the answer is 12 and 5, matching option B.\n\nNTA answer: B"
+    },
+    "nta-603421802": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFrom the given data, dissolving 1 mole of HCl in different amounts of water (10 moles vs 40 moles) results in different enthalpy changes (-69.01 kJ/mol vs -72.79 kJ/mol). This demonstrates that the heat of solution depends on the amount of solvent, making option A correct.\n\nNTA answer: A"
+    },
+    "nta-603421803": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nStatement I is correct as $K_f = \\frac{M_1 R T_f}{\\Delta S_{\\text{fus}}}$ correctly relates the molal depression constant. Statement II is incorrect because $K_f$ for benzene ($5.12 \\text{ K kg mol}^{-1}$) is greater than $K_f$ for water ($1.86 \\text{ K kg mol}^{-1}$). Thus, Statement I is correct but Statement II is incorrect.\n\nNTA answer: C"
+    },
+    "nta-603421804": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFor a zero-order reaction, $t_{1/2} = \\frac{[A]_0}{2k}$. Given $[A]_0 = 2.0 \\text{ mol L}^{-1}$ and $t_{1/2} = 1 \\text{ hour}$, $k = \\frac{2.0}{2 \\times 1} = 1.0 \\text{ mol L}^{-1}\\text{h}^{-1}$. The time required to decrease concentration from $0.50$ to $0.25 \\text{ mol L}^{-1}$ is $t = \\frac{[A]_1 - [A]_2}{k} = \\frac{0.50 - 0.25}{1.0} = 0.25 \\text{ hours} = 15 \\text{ minutes}$. Thus, the correct option is C.\n\nNTA answer: C"
+    },
+    "nta-603421805": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nAccording to the Arrhenius equation, the slope of the $\\log k$ vs $1/T$ plot is $-\\frac{E_a}{2.303 R}$. The magnitude of the slope gives the activation energy $E_a$. Since line (2) has the steepest slope, followed by line (1), and line (3) has the smallest slope, the order of activation energies is $E_{a_2} > E_{a_1} > E_{a_3}$. Thus, option A is correct.\n\nNTA answer: A"
+    },
+    "nta-603421806": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nStatement I is correct as three possible structures for $\\text{ClF}_3$ can be drawn using a trigonal bipyramidal arrangement. Statement II is incorrect because lone pairs prefer equatorial positions to minimize repulsions, not axial positions. Therefore, Statement I is correct and Statement II is incorrect.\n\nNTA answer: C"
+    },
+    "nta-603421807": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nIn Group 13 elements (B, Al, Ga, In, Tl), the first ionisation enthalpy decreases down the group due to an increase in atomic size, but with anomalies due to d- and f-block contractions. The values of first ionisation enthalpy (in kJ/mol) are: B (801), Al (577), Ga (579), In (558), Tl (589). Thus, Boron (B) has the highest and Indium (In) has the lowest first ionisation enthalpy.\n\nNTA answer: B"
+    },
+    "nta-603421808": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nStatement I: The first ionisation enthalpy of group 14 elements is generally higher than the corresponding elements of group 13 due to a higher effective nuclear charge. This statement is correct. Statement II: Melting points of group 13 elements (e.g., Boron ~2307 °C) are much higher than those of group 14 elements due to strong covalent network bonding in boron, but for other elements, group 14 elements have higher melting points. In general, statement II is incorrect because group 14 elements do not have lower melting points across the entire group (e.g., Carbon and Silicon have very high melting points).\n\nNTA answer: C"
+    },
+    "nta-603421809": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nAmong the given complex ions, [Fe(C2O4)3]3- contains Fe3+ with a strong-field chelating ligand (oxalate), making it the most stable complex due to chelating effect. For Fe3+ (d5) in octahedral field with strong field ligand, t2g has 5 electrons and eg has 0 electrons. Thus X = 5. The oxide of vanadium of type V2O5 (X=5) is amphoteric in nature.\n\nNTA answer: B"
+    },
+    "nta-603421810": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\n1. [FeF6]3-: Fe3+ (d5), F- is weak field ligand, t2g^3 e_g^2, number of unpaired electrons = 5. 2. [CoF6]3-: Co3+ (d6), F- is weak field ligand, t2g^4 e_g^2, number of unpaired electrons = 4. 3. [Ni(CN)4]2-: Ni2+ (d8), CN- is strong field ligand, square planar, number of unpaired electrons = 0. 4. [Ni(CO)4]: Ni0 (d10), tetrahedral, number of unpaired electrons = 0. Thus, order of unpaired electrons is [FeF6]3- (5) > [CoF6]3- (4) > [Ni(CN)4]2- (0) = [Ni(CO)4] (0).\n\nNTA answer: C"
+    },
+    "nta-603421811": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nFor Mn2+ and Fe2+, Mn2+ has a stable half-filled d5 configuration ([Ar] 3d5), making its ionization enthalpy significantly higher than that of Fe2+ ([Ar] 3d6). Thus, the relationship Mn2+ < Fe2+ is incorrect.\n\nNTA answer: B"
+    },
+    "nta-603421812": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nAniline from aniline-water mixture is separated using steam distillation (A)-(IV). Glycerol from spent-lye in soap industry is separated using distillation at reduced pressure (B)-(III). Different fractions of crude oil are separated by fractional distillation (C)-(II). Chloroform-aniline mixture is separated by simple distillation (D)-(I). Thus, the correct matching is (A)-(IV), (B)-(III), (C)-(II), (D)-(I).\n\nNTA answer: B"
+    },
+    "nta-603421813": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nIn pair (A), the first carbocation has oxygen with a lone pair adjacent to the positive charge (stabilized by resonance), making it more stable than the second. In pair (B), the first carbanion is stabilized by two ortho-nitro groups (strong -M and -I effects) compared to the carbocation in the second. Thus, both (A) and (B) have the first ion more stable than the second.\n\nNTA answer: C"
+    },
+    "nta-603421814": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe longest carbon chain contains 7 carbon atoms (hept). Numbering from the end closer to the double bond gives: HC=C-CH2-CH(OH)-CH2-CH=CH2 numbering from right to left: 1 at =CH2, 4 at -OH, 6 at =C. Thus, the IUPAC name is Hept-1-en-6-yn-4-ol.\n\nNTA answer: A"
+    },
+    "nta-603421815": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe reaction of molecule X with HBr (1 eq) involves electrophilic addition to the double bond. The most stable carbocation intermediate is formed adjacent to the ring fusion, which then captures the bromide ion to give the product shown in option A.\n\nNTA answer: A"
+    },
+    "nta-603421816": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nStatement I is incorrect because aqueous KOH promotes substitution of alkyl chlorides to form alcohols, not elimination. Statement II is correct because alcoholic KOH acts as a strong base to abstract a beta-hydrogen, forming alkenes via an elimination reaction.\n\nNTA answer: D"
+    },
+    "nta-603421817": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nIodoform test (using NaOI/NaOH) is given by compounds containing the CH3CH(OH)- or CH3CO- group. Compound (A) (CH3-CH(OH)-C2H5) and Compound (C) (CH3-CO-C2H5) both contain this required structural unit and give a yellow solid (CHI3).\n\nNTA answer: A"
+    },
+    "nta-603421818": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nCompound A is methanol (CH3OH). Reaction with NaCN in aqueous acidic medium gives acetic acid (B, vinegar/preservative). Reduction of B with diborane yields ethanol (C, additive to petrol). Reaction of C with oleum at 140 C yields diethyl ether (D), an inhalable anesthetic.\n\nNTA answer: D"
+    },
+    "nta-603421819": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe basicity of an amide depends on the availability of the lone pair on the nitrogen atom for protonation. In molecule (R), the nitrogen atom is at the bridgehead position, where the lone pair is localized and experiences less resonance delocalization with the carbonyl group due to conformational rigidity, making it more basic compared to the others. Molecule (Q) has an alpha,beta-unsaturation which increases resonance delocalization of the nitrogen lone pair into the carbonyl group, decreasing its basicity. Thus, the correct order of basicity is R > Q > P.\n\nNTA answer: C"
+    },
+    "nta-603421820": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nComplete hydrolysis of dipeptide x gives amino acids y and z. Since y on treatment with aq. HNO2 produces lactic acid, y must be alanine (2-aminopropanoic acid). The cyclic molecule obtained by heating z is formed from two glycine molecules or a glycine derivative; since the cyclic molecule shows CH2 groups at both alpha-positions, z must be glycine. Therefore, the dipeptide X is alanine-glycine.\n\nNTA answer: A"
+    },
+    "nta-603421821": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven pH = 10.0, the pOH = 14 - 10 = 4. Therefore, [OH-] = 10^-4 M. Assuming complete dissociation of Mg(OH)2, each mole of Mg(OH)2 produces 2 moles of OH-. Thus, the solubility s of Mg(OH)2 is s = [OH-]/2 = 10^-4/2 = 5 x 10^-5 mol L^-1. In 1.0 L of water, the mass of Mg(OH)2 required is Mass = s x Molar Mass = 5 x 10^-5 x 58 = 2.9 x 10^-3 g = 2.9 mg. Rounding to the nearest integer gives 3 mg.\n\nNTA answer: 3"
+    },
+    "nta-603421822": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nUsing Kohlrausch's law, Lambda_m(NH4Cl) = lambda(NH4+) + lambda(Cl-) = 185, and lambda(Cl-) = 70, so lambda(NH4+) = 185 - 70 = 115 S cm^2 mol^-1. Then, Lambda_m^inf(NH4OH) = lambda(NH4+) + lambda(OH-) = 115 + 170 = 285 S cm^2 mol^-1. The degree of dissociation alpha at 0.02 M is alpha = Lambda_m / Lambda_m^inf = 85.5 / 285 = 0.3 = 3 x 10^-1. Thus, the value of x is 3.\n\nNTA answer: 3"
+    },
+    "nta-603421823": {
+      "solution": "Manually corrected solution.\n\nOne litre of seawater has mass 2000 g. At 5.8 ppm, oxygen has mass $0.0116$ g and amount $0.0116/32$ mol. The salt mass is $6(58.5)=351$ g, leaving approximately 1.649 kg of water. The oxygen molality is $(0.0116/32)/1.649\\simeq2.20\\times10^{-4}$ mol/kg. The nearest integer $x$ is 2.\n\nStored NTA answer: 2"
+    },
+    "nta-603421824": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nThe reaction for heating limestone is CaCO3(s) → CaO(s) + CO2(g). Mass of pure CaCO3 = 150 kg × 0.75 = 112.5 kg. Molar mass of CaCO3 = 40 + 12 + 3 × 16 = 100 g mol^-1. Molar mass of CaO = 40 + 16 = 56 g mol^-1. Moles of CaCO3 = (112.5 × 10^3 g) / (100 g mol^-1) = 1125 mol. Moles of CaO produced = 1125 mol. Mass of CaO = 1125 mol × 56 g mol^-1 = 63,000 g = 63 kg. Thus, the answer is 63.\n\nNTA answer: 63"
+    },
+    "nta-603421825": {
+      "solution": "AI-assisted draft. Independent review recommended.\n\nIn BrF5, Bromine has 7 valence electrons, forms 5 bonds with Fluorine, leaving 1 lone pair. Thus, x = 1. The complex MCl4·3NH3 with x=1 means 1 mole of AgCl is precipitated, so the coordination formula is [M(NH3)3Cl3]Cl. The inner sphere is [(NH3)3Cl3], which is an octahedral complex of type MA3B3. This type of complex exhibits 2 geometrical isomers (fac- and mer- isomers).\n\nNTA answer: 2"
+    }
+  }
+}

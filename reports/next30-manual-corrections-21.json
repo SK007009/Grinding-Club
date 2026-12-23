@@ -1,0 +1,20 @@
+{
+  "jee-main-2022-06-28-shift-1": {
+    "14": {
+      "answer": "C",
+      "solution": "The circle has center $(1,2)$. The tangents at $O$ and $P$ are $x+2y=0$ and $x=1+\\sqrt5$. Their intersection is $Q=(1+\\sqrt5,-(1+\\sqrt5)/2)$. The determinant area is $(5+3\\sqrt5)/2$."
+    },
+    "15": {
+      "answer": "B",
+      "solution": "The intersection line has direction $(1,1,1)$. The perpendicular distance from $P$ to it is $\\sqrt{14-4/3}=\\sqrt{38/3}$. Since $PQ=PR=\\sqrt{18}$, half the base is $\\sqrt{18-38/3}=4/\\sqrt3$. The area is $4\\sqrt{38}/3$."
+    },
+    "16": {
+      "answer": "A",
+      "solution": "Write the family as $u(5x+8y+13z-29)+v(8x-7y+z-20)=0$. The planes through $(2,1,3)$ and $(0,1,2)$ have normals proportional to $(2,-1,1)$ and $(1,1,2)$ respectively. Their acute angle satisfies $\\cos\\theta=3/6=1/2$, so $\\theta=\\pi/3$."
+    },
+    "17": {
+      "answer": "B",
+      "solution": "Use $\\mathbf a=(1,3,-1)+t(-6,5,-1)$ and $d=6+7t$. The given point gives $10.5+2.5t=6+7t$, hence $t=1$. Thus $\\mathbf a=(-5,8,-2)$, $d=13$ and $|13\\mathbf a|^2/d^2=93$."
+    }
+  }
+}

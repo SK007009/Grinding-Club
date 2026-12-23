@@ -1,0 +1,29 @@
+{
+  "jee-main-2022-07-27-shift-1": {
+    "7": {
+      "answer": "B",
+      "solution": "At −1 the left limit is 3 and the right limit is 2−a, so a=−1. The sine terms integrate to zero over the four unit intervals from 0 to 4. The floor terms sum to 1+0−1−2=−2."
+    },
+    "8": {
+      "answer": "C",
+      "solution": "Numerical integration of the displayed integrand gives I≈1.53624.",
+      "discrepancy": "This value lies between 5π/12 and π/2, outside all displayed intervals. The stored C does not contain it. Verify the printed limits and options."
+    },
+    "9": {
+      "answer": "C",
+      "solution": "The curves meet at (0,±2). Integrate the right circle boundary −2√3+√(16−y²) minus the parabola (y²−4)/8 from −2 to 2. The area is (4−12√3+8π)/3."
+    },
+    "10": {
+      "answer": "A",
+      "solution": "The two solutions are y₁=eˣ−x−1 and y₂=2eˣ−x−1. Their difference eˣ never vanishes."
+    },
+    "11": {
+      "answer": "D",
+      "solution": "The tangent at (a,b) is by=4(x+a). Through (5,7) this gives 7b=20+b²/2, hence b=4,10 and a=2,25/2. The products are 40 and 25, summing to 65."
+    },
+    "13": {
+      "answer": "B",
+      "solution": "The k-component of (a×b)×i is 4−5α=23/2, so α=−3/2. The magnitude |b×2j|=√(4α²+16)=5."
+    }
+  }
+}

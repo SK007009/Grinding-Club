@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "31": {
+      "answer": "C",
+      "solution": "For constant acceleration from rest, $s(t)=at^2/2$. The distance in the next interval is $s(2t)-s(t)=3s(t)=30$ m."
+    },
+    "32": {
+      "answer": "D",
+      "solution": "Use $\\Delta D=\\alpha D\\Delta T$. The required rise is $0.011/(6.230\\cdot1.4\\times10^{-5})\\approx126$ K, so the final temperature is about 153°C."
+    },
+    "33": {
+      "answer": "D",
+      "solution": "The net force is proportional to $x/(x^2+d^2/4)^{3/2}$. Differentiation gives $d^2/4-2x^2=0$, hence $x=d/(2\\sqrt2)$."
+    },
+    "34": {
+      "answer": "D",
+      "solution": "For light going from B to A, $\\sin\\theta_c=n_A/n_B=v_B/v_A=3/4$. Total internal reflection requires $\\theta>\\sin^{-1}(3/4)$."
+    },
+    "35": {
+      "answer": "A",
+      "solution": "Two alpha decays reduce mass number by 8 and atomic number by 4. Beta-minus decay increases atomic number by 1; gamma decay changes neither. The result is $174,71$."
+    },
+    "36": {
+      "answer": "D",
+      "solution": "The higher angular frequency produces the highest photon energy. Using $E=h\\omega/(2\\pi)$, the maximum kinetic energy is $4.14\\times10^{-15}(9\\times10^{15})/(2\\pi)-2.50\\approx3.42$ eV."
+    }
+  }
+}

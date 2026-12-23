@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "31": {
+      "answer": "A",
+      "solution": "Using the displayed numerical ratios, $T_2/T_1=(v_2/v_1)/(a_2/a_1)=n^2/m$ and $L_2/L_1=(v_2/v_1)^2/(a_2/a_1)=n^3/m^3$."
+    },
+    "32": {
+      "answer": "B",
+      "solution": "Integrate $\\alpha=6t^2-2t$ twice. The initial conditions give $\\omega=2t^3-t^2+10$ and $\\theta=t^4/2-t^3/3+10t+4$."
+    },
+    "33": {
+      "answer": "C",
+      "solution": "The work is $-\\int_{0.5}^{1.5}12x\\,dx=-12$ J. The initial kinetic energy is 16 J, leaving 4 J. Since $m=2$ kg, the final speed is 2 m/s."
+    },
+    "34": {
+      "answer": "C",
+      "solution": "The height is $\\sqrt{34-9}=5$ m. Taking moments about the foot gives $F_w(5)=100(1.5)$, so $F_w=30$ N. The floor reaction has magnitude $\\sqrt{100^2+30^2}$ N, giving the ratio $3/\\sqrt{109}$."
+    },
+    "35": {
+      "answer": "B",
+      "solution": "The flow rate is 25 kg/s. Half the potential energy rate gives $0.5(25)(10)(40)=5000$ W, enough for 50 lamps."
+    },
+    "36": {
+      "answer": "C",
+      "solution": "The new masses are $2m/3$ and $4m/3$. Their product is $8m^2/9$, so the gravitational force becomes $8F/9$."
+    }
+  }
+}

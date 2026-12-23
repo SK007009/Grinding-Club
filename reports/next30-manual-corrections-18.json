@@ -1,0 +1,25 @@
+{
+  "jee-main-2022-06-26-shift-1": {
+    "87": {
+      "answer": "3",
+      "solution": "The complex giving two moles of AgCl is $[\\mathrm{Ni(H_2O)_6}]\\mathrm{Cl_2}$, with two outer-sphere chloride ions. Nickel(II) is $d^8$ with two unpaired electrons in an octahedral field. Its spin-only moment is $\\sqrt{2(2+2)}=\\sqrt8\\approx3$ B.M."
+    }
+  },
+  "jee-main-2022-06-27-shift-1": {
+    "68": {
+      "answer": "C",
+      "solution": "Lithium aluminium hydride transfers hydride to beryllium chloride. The reaction can be written $2\\mathrm{BeCl_2}+\\mathrm{LiAlH_4}\\to2\\mathrm{BeH_2}+\\mathrm{LiCl}+\\mathrm{AlCl_3}$. Option C lists these products."
+    }
+  },
+  "jee-main-2022-06-27-shift-2": {
+    "46": {
+      "answer": "A",
+      "solution": "Cutting along the principal axis reduces aperture without changing the surface curvatures, so $L_1$ retains power $P$. For a symmetric biconvex lens, the two plano-convex pieces $L_2,L_3$ each have power $P/2$. The claim that $L_1$ has power $P/2$ is incorrect."
+    },
+    "72": {
+      "answer": "A",
+      "solution": "The first structure is the cyclopropenyl cation, as shown in the reference diagram. It has a continuous conjugated ring with two $\\pi$ electrons, satisfying Hückel's $4n+2$ rule. It is aromatic and especially stable.",
+      "discrepancy": "The hosted screenshot crops the positive charge above option A. Restore the top of the diagram to make the structure unambiguous."
+    }
+  }
+}

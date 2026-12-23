@@ -1,0 +1,32 @@
+{
+  "jee-main-2022-07-27-shift-1": {
+    "38": {
+      "answer": "A",
+      "solution": "Newton's cooling law is proportional to small temperature differences. The radiation ratio is (293/283)^4≈1.15. Carnot efficiency is 1−100/400=75%. Quadrupling a small temperature difference quadruples the cooling rate."
+    },
+    "63": {
+      "answer": "A",
+      "solution": "The 2s electron in lithium experiences greater effective nuclear attraction than in hydrogen. Its orbital energy is lower, consistent with the decrease in same-subshell energy as nuclear charge increases."
+    },
+    "64": {
+      "answer": "C",
+      "solution": "SO₂ is more readily liquefied and adsorbed than CH₄. Gases with higher critical temperatures generally adsorb more readily, so the reason is false."
+    },
+    "66": {
+      "answer": "D",
+      "solution": "Zinc has a higher first ionisation enthalpy than gallium. The statement claiming gallium has the higher value is incorrect."
+    },
+    "75": {
+      "answer": "A",
+      "solution": "HCl converts the benzylic CH₂OH to CH₂Cl. NaI substitutes iodide at the benzylic carbon, leaving the phenolic OH unchanged."
+    },
+    "76": {
+      "answer": "B",
+      "solution": "Phenol-formaldehyde gives novolac, butadiene and styrene give Buna-S, glycol and phthalic acid give glyptal, and glycol with terephthalic acid gives Dacron."
+    },
+    "78": {
+      "answer": "C",
+      "solution": "Morphine is a narcotic analgesic, chloroxylenol is an antiseptic, the hydrazine derivative is an antidepressant, and saccharin is a high-intensity sweetener. The matching is III, IV, I, II."
+    }
+  }
+}

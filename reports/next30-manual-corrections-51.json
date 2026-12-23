@@ -1,0 +1,24 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "61": {
+      "answer": "B",
+      "solution": "The value is $(0.02858\\cdot0.112)/0.5702\\approx0.005613$ before rounding. The least precise factor has three significant figures, giving 0.00561."
+    },
+    "62": {
+      "answer": "B",
+      "solution": "The 2s wavefunction has one radial node. Squaring it yields nonnegative density with one zero and a second lobe, as in B."
+    },
+    "63": {
+      "answer": "B",
+      "solution": "Each species has ten electrons. Each central atom has four bonding pairs and no lone pairs in the usual Lewis structure, giving tetrahedral geometry."
+    },
+    "64": {
+      "answer": "A",
+      "solution": "At 610 K, $RT/V\\approx0.5$ atm per mole. Total pressure 6 atm corresponds to 12 mol, so 3 mol of $\\mathrm{PCl_5}$ dissociate. The partial pressures of $\\mathrm{PCl_5,PCl_3,Cl_2}$ are 1, 1.5 and 1.5 atm, giving $K_p=2.25$."
+    },
+    "66": {
+      "answer": "A",
+      "solution": "Oxygen has a paired 2p orbital, increasing electron repulsion relative to nitrogen's half-filled 2p subshell. Removing a paired electron is easier, so both statements are true and the reason explains the assertion."
+    }
+  }
+}

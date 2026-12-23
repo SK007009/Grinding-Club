@@ -1,0 +1,16 @@
+{
+  "jee-main-2023-04-11-shift-1": {
+    "41": {
+      "answer": "A",
+      "solution": "Initially $E_1=CV^2/2$. Charge conservation gives final voltage $V/2$ across capacitance $2C$. Thus $E_2=(2C)(V/2)^2/2=E_1/2$."
+    },
+    "62": {
+      "answer": "A",
+      "solution": "$\\mathrm{H_3O^+}$ is trigonal pyramidal, acetylide is linear, $\\mathrm{NH_4^+}$ is tetrahedral and $\\mathrm{ClO_2^-}$ is bent. The matching is A–III, B–II, C–I, D–IV."
+    },
+    "72": {
+      "answer": "B",
+      "solution": "On silica, the compound with the largest TLC $R_f$ is least strongly retained and elutes first under comparable conditions. The spot heights give $R_f(A)>R_f(C)>R_f(B)$, so the order is A, C, B."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "jee-main-2022-06-30-shift-1": {
+    "14": {
+      "answer": "D",
+      "solution": "The common tangent has slope 1/2 and intercept c=1/4 from equal signed distances of the three centres. Hence r²=c²/(1+1/4)=1/20 and 20(r²+c)=6."
+    },
+    "24": {
+      "answer": "4",
+      "solution": "For 0<α<2 the first region has area 2−α²/2. Setting this to 3/2 gives α=1. The second area is ∫₋₁¹(x+2)dx=4."
+    },
+    "34": {
+      "answer": "C",
+      "solution": "Equal maximum heights imply equal vertical speed components. Thus √3 sin θ=√2 sin 60°, giving sin θ=1/√2 and θ=45°."
+    },
+    "35": {
+      "answer": "B",
+      "solution": "At terminal speed the buoyant force (4πr³/3)σg balances Stokes drag 6πηrv. Therefore η=2r²σg/(9v)."
+    },
+    "37": {
+      "answer": "B",
+      "solution": "Using K=p²/(2m), KB/KA=2²×5/8=5/2. Thus KA:KB=2:5."
+    },
+    "42": {
+      "answer": "D",
+      "solution": "For λ=4 cm and f=100 Hz, k=2π/λ=π/2 cm⁻¹ and ω=200π s⁻¹. A wave moving along +x has phase kx−ωt."
+    },
+    "63": {
+      "answer": "A",
+      "solution": "Henry's law gives p=KH xgas=KH(1−xwater). A has the largest KH and C the smallest, corresponding to p and s."
+    },
+    "67": {
+      "answer": "A",
+      "solution": "The Ellingham slope is −ΔS. Formation consumes gas, giving positive slope. Melting of Mg increases reactant entropy and steepens the slope."
+    },
+    "71": {
+      "answer": "A",
+      "solution": "A free sulfate counterion forms BaSO₄ with BaCl₂. Chloride coordinated to cobalt does not precipitate with AgNO₃ under the usual test."
+    },
+    "86": {
+      "answer": "2",
+      "solution": "The stored key treats NO as neutral, giving iron oxidation state +2. Brown-ring nitrosyl is electronically non-innocent and is also commonly described as Fe(I)–NO⁺.",
+      "discrepancy": "Oxidation-state assignment depends on the formal treatment of NO. The usual Fe(I)–NO⁺ convention gives +1, while the stored key uses +2."
+    }
+  }
+}

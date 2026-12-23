@@ -1,0 +1,19 @@
+{
+  "jee-main-2023-04-13-shift-2": {
+    "1": {
+      "solution": "The argument $x^2/(x^2+1)$ spans $[0,1)$, so $4\\sin^{-1}$ of it spans $[0,2\\pi)$, option D."
+    },
+    "16": {
+      "solution": "Project $P-(4,5,8)$ onto $d=(-3,-12,-3)$. The parameter is $108/162=2/3$, giving $N=(2,-3,6)$. Its plane distance is $|4+6+6+5|/3=7$, option B."
+    },
+    "19": {
+      "solution": "Mean minus variance is $np^2=1$. The probability condition gives $(n-1)p=3(1-p)$, hence $p=1/2,n=4$. Then $n^2P(X>1)=16[1-(1+4)/16]=11$, option D."
+    },
+    "51": {
+      "solution": "The increase in kinetic energy is (1/2)m(4u²−u²)=3E, so n=3."
+    },
+    "62": {
+      "solution": "Combustion releases heat. The adiabatic system heats up, while the diathermic container can transfer heat to the surroundings. Option A assumes thermal equilibration with the surroundings."
+    }
+  }
+}

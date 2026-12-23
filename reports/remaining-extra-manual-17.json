@@ -1,0 +1,108 @@
+{
+  "jee-main-2021-02-26-shift-1": {
+    "2": {
+      "answer": "A",
+      "solution": "Conservation of momentum and kinetic energy gives vQ=2Mu/(M+m), approaching 2u when m≪M."
+    },
+    "3": {
+      "answer": "D",
+      "solution": "A central gravitational force conserves angular momentum, so the areal velocity is constant. Only E holds."
+    },
+    "9": {
+      "answer": "A",
+      "solution": "Equal heat flow through both sheets gives (θ−θ₁)/R₁=(θ₂−θ)/R₂. Solving yields θ=(θ₁R₂+θ₂R₁)/(R₁+R₂)."
+    },
+    "10": {
+      "answer": "C",
+      "solution": "Centripetal force is 4π²mR/T². Equating it to a force proportional to R⁻³ gives T²∝R⁴, hence T∝R²."
+    },
+    "11": {
+      "answer": "A",
+      "solution": "Two equal springs in series have effective stiffness K/2. Since T∝1/√K, the period increases by √2."
+    },
+    "12": {
+      "answer": "D",
+      "solution": "Integrating the perpendicular field gives E=kQ/[a√(a²+L²/4)]. With a=√3 L/2 this is Q/(2√3 πε₀L²)."
+    },
+    "17": {
+      "answer": "D",
+      "solution": "Fringe spacing is λD/d=(500×10⁻⁹)(1)/(2×10⁻³)=0.25 mm."
+    },
+    "31": {
+      "answer": "D",
+      "solution": "Angular nodes equal l=2, and radial nodes equal n−l−1=2. Hence n=5 and the orbital is 5d."
+    },
+    "33": {
+      "answer": "C",
+      "solution": "The configurations correspond to Be, O, N and B. Their first ionization enthalpies match 899, 1314, 1402 and 801 kJ/mol respectively."
+    },
+    "34": {
+      "answer": "A",
+      "solution": "Kernite contains boron, cassiterite tin, calamine zinc, and cryolite fluorine."
+    },
+    "35": {
+      "answer": "D",
+      "solution": "Heavy water is used in exchange studies, enriched by electrolysis, and has a higher boiling point. Its viscosity is greater than that of ordinary water."
+    },
+    "36": {
+      "answer": "C",
+      "solution": "The reactions are 2NH₃+H₂O+CO₂→(NH₄)₂CO₃, then carbonate with water and CO₂ gives bicarbonate. NaCl yields NaHCO₃ and NH₄Cl."
+    },
+    "37": {
+      "answer": "B",
+      "solution": "PbO₂ is an amphoteric oxidizing agent and the positive active material in a lead-acid battery."
+    },
+    "40": {
+      "answer": "A",
+      "solution": "Chloroform and aniline have widely separated boiling points, permitting simple distillation. In steam distillation, aniline vaporizes below its normal boiling point."
+    },
+    "67": {
+      "answer": "B",
+      "solution": "The numerator simplifies to 2 sin h. Using sin h/h→1 and the factor outside the fraction gives 4/3."
+    },
+    "68": {
+      "answer": "B",
+      "solution": "The slope is y′=2x³−15x²+36x−19. Its derivative is 6(x−2)(x−3), so the local maximum slope occurs at x=2, where y=2."
+    },
+    "69": {
+      "answer": "C",
+      "solution": "For g(x)=1/(1+3ˣ), g(x)+g(−x)=1. Symmetry gives half the integral of cos²x over [−π/2,π/2], or π/4."
+    },
+    "70": {
+      "answer": "C",
+      "solution": "Subtract 1 from each digit. The seven resulting digits in {0,1,2} sum to 3. There are C(7,3)+7·6=77 possibilities."
+    },
+    "71": {
+      "answer": "B",
+      "solution": "The constant term is C(10,5)x(1−x)^(1/2). Differentiation gives its maximum at x=2/3, with value 2·10!/[3√3(5!)²]."
+    },
+    "72": {
+      "answer": "B",
+      "solution": "The equivalence class consists of all points with squared distance 1²+(−1)²=2 from the origin."
+    },
+    "73": {
+      "answer": "B",
+      "solution": "For A=[[a,b],[b,c]], trace(A²)=a²+2b²+c²=1. Thus b=0 and exactly one of a,c is ±1, giving four matrices."
+    },
+    "74": {
+      "answer": "A",
+      "solution": "Partition [0,x] into n equal intervals. The inequality gives |f(x)−f(0)|≤n(x/n)²=x²/n, hence f(x)=1 for all x."
+    },
+    "75": {
+      "answer": "C",
+      "solution": "C(n,7)=C(n,9) implies n=16. The probability of two heads is C(16,2)/2¹⁶=15/2¹³."
+    },
+    "76": {
+      "answer": "C",
+      "solution": "Since arcsin x+arccos x=π/2, the common ratio gives πc/(a+b)=2 arctan y. The double-angle identity yields (1−y²)/(1+y²)."
+    },
+    "77": {
+      "answer": "D",
+      "solution": "The middle fifth term is 5 for the positive increasing progression. Since t₂+t₆=12.5, r²+r⁻²=2.5, giving r²=2. Then t₄+t₆+t₈=5+10+20=35."
+    },
+    "78": {
+      "answer": "C",
+      "solution": "The series equals 1+Σₙ≥₁(5n−3)/3ⁿ=1+5·3/4−3·1/2=13/4."
+    }
+  }
+}

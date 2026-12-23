@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-28-shift-2": {
+    "64": {
+      "answer": "D",
+      "solution": "From f(1)=3 and f(3)=4, 4a+b=1/2. The sum condition gives f(0)+f(−2)=7, hence a−2b=1/2. Thus a=1/6, b=−1/6, c=3 and λ=4."
+    },
+    "65": {
+      "answer": "B",
+      "solution": "For |x|<1 the limit is cos(2πx). For |x|>1 it is −sin(x−1)/(x−1). Direct evaluation at ±1 shows discontinuities there, so the continuity set excludes −1 and 1."
+    },
+    "68": {
+      "answer": "D",
+      "solution": "At t=π/4, x=y=2, x′=−2, y′=2, x″=y″=−6. Hence dy/dx=−1 and d²y/dx²=−3. The requested ratio is −2/3."
+    },
+    "70": {
+      "answer": "B",
+      "solution": "Integrate the horizontal width from y=1 to 2: ∫[ln(2/y)−(eʸ−e²)]dy=1+e−ln 2."
+    },
+    "71": {
+      "answer": "D",
+      "solution": "The integrating factor is r=√((x−1)/(x+1)), so (ry)′=(x−1)/(x+1). Integrating and applying y(2)=1/√3 gives √7 y(8)=19−6 ln 3."
+    },
+    "72": {
+      "answer": "A",
+      "solution": "The family is x²+y²+gx−4=0. Differentiate to obtain 2x+2yy′+g=0, then eliminate g to get 2xyy′+x²−y²+4=0."
+    }
+  }
+}

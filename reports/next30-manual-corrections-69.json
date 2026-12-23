@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "79": {
+      "answer": "B",
+      "solution": "Receptor antagonists bind to receptors and block activation by the natural ligand."
+    },
+    "80": {
+      "answer": "C",
+      "solution": "Heating glycerol with KHSO4 dehydrates it to acrolein. Acrolein has a pungent, irritating odour, so statement II is false."
+    },
+    "81": {
+      "answer": "2",
+      "solution": "N2 and O2^2− have all electrons paired. Each other listed species has one or more unpaired electrons. The count is 2."
+    },
+    "82": {
+      "answer": "104",
+      "solution": "By Hess's law, ΔHf(propane) = 3(−393.5) + 4(−285.8) − (−2220.0) = −103.7 kJ/mol. Its magnitude rounds to 104."
+    },
+    "83": {
+      "answer": "22",
+      "solution": "The initial dry-gas pressure is 4 − 0.4 = 3.6 atm. Doubling the volume halves it to 1.8 atm. Saturated water vapour remains at 0.4 atm if liquid water is present, giving 2.2 atm = 22 × 10^-1 atm."
+    },
+    "84": {
+      "answer": "4",
+      "solution": "E°cell = 0.008 − (−0.763) = 0.771 V. Nernst gives 0.801 = 0.771 − (0.06/n) log(10^-2) = 0.771 + 0.12/n. Thus n = 4."
+    }
+  }
+}

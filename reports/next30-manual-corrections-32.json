@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "43": {
+      "answer": "C",
+      "solution": "For equal currents, $F/L=\\mu_0 I^2/(2\\pi d)$. Thus $I^2=(2\\times10^{-6})(0.20)/(2\\times10^{-7})=2$, giving $I\\approx1.4$ A."
+    },
+    "44": {
+      "answer": "D",
+      "solution": "Halving turns halves the emf. The wire length halves and its cross-sectional area quadruples, so resistance becomes $R/8$. The power $\\mathcal E^2/R$ therefore doubles."
+    },
+    "45": {
+      "answer": "B",
+      "solution": "For propagation along $+x$, $\\mathbf E$ along $+y$ requires $\\mathbf B$ along $+z$. The wavenumber is $2\\pi/0.008=250\\pi$ m⁻¹ and $B_0=60/c=2\\times10^{-7}$ T."
+    },
+    "46": {
+      "answer": "B",
+      "solution": "At the old central maximum the additional path $(\\mu-1)x\\lambda$ must be an integer multiple of $\\lambda$. With $\\mu=1.5$, the smallest positive $x$ is 2."
+    },
+    "47": {
+      "answer": "B",
+      "solution": "Einstein's equation gives $K_1=hc/(3\\lambda_2)-\\phi=(K_2-2\\phi)/3<K_2/3$ for positive work function."
+    },
+    "48": {
+      "answer": "C",
+      "solution": "Radioactive decay obeys $N=N_0e^{-\\lambda t}$, so the log plot has slope $-\\lambda=-1/\\tau$. The product $\\lambda T_{1/2}=\\ln2$ is constant and ordinary external conditions do not control decay. Statements B and C are intended, with C referring to the slope magnitude."
+    }
+  }
+}

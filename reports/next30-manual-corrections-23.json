@@ -1,0 +1,36 @@
+{
+  "jee-main-2022-06-28-shift-1": {
+    "38": {
+      "answer": "A",
+      "solution": "By superposition, a positive charge can increase the field magnitude at a point where its field reinforces the original field. In a nonuniform field the forces on a dipole generally do not cancel."
+    },
+    "43": {
+      "answer": "C",
+      "solution": "The resolving power of a circular aperture is $D/(1.22\\lambda)$. With $D=0.244$ m and $\\lambda=2.44\\times10^{-7}$ m, this is approximately $8.2\\times10^5$."
+    },
+    "44": {
+      "answer": "A",
+      "solution": "For the electron $K=h^2/(2m\\lambda_e^2)$, while for the photon $E=hc/\\lambda_p$. Equating energies gives $\\lambda_p=(2mc/h)\\lambda_e^2$."
+    },
+    "45": {
+      "answer": "D",
+      "solution": "Energy conservation gives final kinetic energy $K_f=K_p+Q$ for the available reaction energy. A physically allowed reaction requires nonnegative available energy, represented by option D."
+    },
+    "46": {
+      "answer": "C",
+      "solution": "The diode network pulls the base low if either input is low. The common-emitter transistor inverts the AND output, giving $Y=\\overline{AB}$."
+    },
+    "47": {
+      "answer": "B",
+      "solution": "A diode has two terminals and conducts appreciably in the forward direction. A multimeter shows low resistance in one polarity and high resistance in the other."
+    },
+    "48": {
+      "answer": "A",
+      "solution": "Electrons have higher mobility than holes. In comparable transistors this allows an n-p-n device to carry greater current, so the reason explains the assertion."
+    },
+    "50": {
+      "answer": "D",
+      "solution": "The beat frequency is $40/12$ Hz. Since $f=v/\\lambda$, $v=(40/12)/(1/4.08-1/4.16)=707.2$ m/s."
+    }
+  }
+}

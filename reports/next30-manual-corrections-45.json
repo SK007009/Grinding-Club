@@ -1,0 +1,24 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "19": {
+      "answer": "C",
+      "solution": "Negating an implication gives $(p\\lor q)\\land\\neg(\\neg r\\lor p)$, which simplifies to $\\neg p\\land q\\land r$."
+    },
+    "20": {
+      "answer": "C",
+      "solution": "Expand $(1+8)^n$ and $(1+5)^n$. After dividing by 64 and 25 respectively, the terms for $k=2$ cancel. The difference is $\\sum_{k=3}^n\\binom nk(8^{k-2}-5^{k-2})$."
+    },
+    "22": {
+      "answer": "14",
+      "solution": "The integrating factor is $e^{2x}(x-1)^2$. Integration gives $y=(e^{2x}/2+C)/[e^{2x}(x-1)^2]$. The initial value gives $C=1/2$, and $y(3)=(e^6+1)/(8e^6)$, so $\\alpha+\\beta=14$."
+    },
+    "23": {
+      "answer": "2223",
+      "solution": "The common terms are $9,21,\\ldots,225$, an arithmetic progression of 19 terms. Their sum is $19(9+225)/2=2223$."
+    },
+    "24": {
+      "answer": "4",
+      "solution": "Put $u=\\sin x$. Then $u^2+u-1=0$, with admissible root $(\\sqrt5-1)/2$. There are two solutions in each of the first two positive-sine half cycles below 10, giving four."
+    }
+  }
+}

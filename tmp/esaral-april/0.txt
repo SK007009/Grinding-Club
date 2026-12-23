@@ -1,0 +1,1708 @@
+
+---PAGE 1---
+MATHEMATICS 
+1. 
+(   ) 
+2   2 4
+2
+3   3 0
+cos x sin x   dx
+cos x   sin x 
+π
+Ι = ∫
++ 
+Ans.   (   1
+6   ) 
+Sol. 
+(   ) 
+2   2 4
+2
+6   3 0
+cos x sin x   dx
+cos   x 1   tan x 
+π
+∫
++ 
+(   ) 
+2   2
+4
+0   2
+3
+sec   x tan x dx
+1   tan x 
+π
+∫
++ 
+1 + tan 3   x = t 
+3tan 2   x sec 2
+x dx = dt 
+2
+2
+1
+1   1   dt
+3   t 
+⇒   ∫ 
+2
+1
+1   1   1   1
+3t   3   2 
+   
+−   = −   −    
+    
+1
+6 
+= 
+2.   An equilateral triangle of side 12. A circle is embedded inside the triangle. And a square is
+embedded inside the circle. If area and perimeter of the square is ‘m’ and ‘n’ respectively
+then find m + n 2
+. 
+Ans.   (408) 
+Sol. 
+12 12 
+12 
+2   3 
+24 
+2   3 
+2
+3   (12)
+4 r   18 
+×
+= 
+3   36
+r   18 
+×
+= 
+r =   2   3 
+Area = 24 
+Perimeter =   4   24 
+m + n 2   = 24 + 16 × 24 = 24 × 17 = 408 
+JEE(Main)-2024 | 06 April 2024 (Shift-1 Morning) | Question Paper with Solutions | Memory Based JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   1 
+---PAGE 2---
+3.   Solve:   (   )   ( ) 
+1
+2   tan   x dy
+1   x   y   e   , y 1   0
+dx 
+−
++   +   =   =   then y(0) = 
+Ans.   2
+1   e
+2   2 
+π
+− 
+Sol. 
+1
+tan   x
+2   2
+dy   y   e
+dx   1   x   1   x 
+−
++   =
++   + 
+I.F. =   –1
+tan   x
+e 
+(   ) 1
+1
+2
+tan   x
+tan   x
+2
+e
+y   e   dx
+1   x 
+−
+−
+⋅   = ∫   + 
+1
+tan   x   t −   = 
+2t
+e   dt = ∫ 
+1
+1   2 tan   x
+tan   x   e
+ye   c
+2 
+−
+−
+⇒   =   + 
+1
+1
+tan   x
+tan   x e
+y   c   e
+2 
+−
+−
+−
+=   +   ⋅ 
+/4
+/4 e
+x   1,   y   0   0   ce
+2 
+π
+−π
+=   =   ⇒   =   + 
+/2
+e
+c   2 
+π
+= − 
+/2
+1   e
+Y(0)   2   2 
+π
+=   − 
+4.   Find the range of ‘x’ for which f(x) = x x   (x > 0) is strictly increasing. 
+Ans.   1  ,
+e 
+   
+∞  
+    
+Sol.   y = x x 
+lny = xlnx 
+1 dy   1
+x   ln x   1
+y dx   x 
+=   ⋅   +   ⋅ 
+x
+y '   x (1   ln x) =   + 
+–1
+y '   0   ln x   –1   x   e ≥   ⇒   ≥   ⇒   ≥ 
+1
+x   ,
+e 
+   
+∴   ∈   ∞  
+    
+5.   Let A = {100, 101, 102, …., 700}. Find number of numbers in set A which are neither divisible
+by 3 nor by 4. 
+Ans.   (300) 
+Sol.   No. of numbers divisible by 3 = 200 
+No. of numbers divisible by 4 = 151 
+No. of numbers divisible by 12 = 50 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   2 
+---PAGE 3---
+∴   No. of numbers neither divisible by 3 nor by 4 = 601 – (200 + 151 – 50) = 300 
+6.   Given that   dy
+2x nx   y   3 nx
+dx   +   =       , and y(1) = 0, find y. 
+Ans.   y =    nx 
+Sol.   dy
+2xln x   y   3 nx,   y(1)   0
+dx   +   =   =  
+dy   1   3
+y
+dx   2xln x   2x 
+⇒   +   ⋅   = 
+1   1   dx   1/2ln(ln x) 2   x ln x
+I F.   e   e ⋅ ∫
+⋅   =   = 
+ln x   t
+1   dx   dt
+x 
+    =
+   
+    ⋅   =    
+    
+1/2
+ln(ln x)
+e   ln x =   = 
+Solution of Differential Equation - 
+3   ln x
+y   ln x   dx
+2   x 
+⋅   =   ⋅ ∫ 
+ln x   t
+1   dx   dt
+x 
+    =
+   
+    ⋅   =    
+    
+3
+y   ln x   t   dt
+2 
+⇒   ⋅   =   ⋅ ∫ 
+3
+2
+3   2
+y   ln x   t   c
+2   3 
+=   ×   + 
+3/2
+y   ln x   (ln x)   c =   + 
+Given y(1) = 0 
+⇒   C = 0 
+⇒   (   ) 3/2
+y   1nx   ln x = 
+Hence, Solution of D.E.   ⇒   y = lnx 
+7.   Let 
+(   ) 
+2
+2
+r
+n
+r   1   2
+A   2r   2   n
+3r   2   3   n n   1 
++ α
+=   − β
+−   − 
+find 2A   10   – A   8   . 
+Ans.   (4 α   + 2 β ) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   3 
+---PAGE 4---
+Sol. 
+2
+2
+r
+n
+1   2
+n
+A   2   1   2   2
+3r   2   3   n(n   1)
+r
+r 
++ α
+β
+=   −
+−   − 
+Apply   1   1   2
+R   R   R →   − 
+2
+r
+0   0   / 2
+n
+A   2   r   1   2   2
+3r   2   3   n(n   1) 
+α + β
+β
+=   −
+−   − 
+r
+A   2   (3r   3r   2)
+2 
+        β
+∴   =   α +   −   +            
+        
+r
+A   4   2 
+    β
+=   α +    
+    
+8
+A   4   2 
+    β
+=   α +    
+    
+10
+A   4   2 
+    β
+=   α +    
+    
+10   8
+2A   – A   4   4   2
+2 
+    β
+=   α +   =   α +   β    
+    
+8.   In an octagon how many triangles are possible so that no side of triangle is side of octagon? 
+Ans.   (16) 
+Sol.   Method – 1 
+No. of possible triangles =   6   4
+3   1
+c   –   c 
+= 20 – 4 
+= 16 
+Method – 2 
+x 1 
+x 2 
+x 3 
+x 1   + x 2   + x 3   = 5   1
+x   1 ≥   ,   2
+x   1 ≥   ,   3
+x   1 ≥ 
+No. of possible triangles =   2   1
+4c   8c   8   6   16
+3   3 
+×   ×
+=   = 
+9.   A variable line is passing through (4, – 9), slope of line is positive and it make intercepts on
+x and y-axis on point A and B. Find the minimum area of triangle OAB. 
+Ans.   (72) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   4 
+---PAGE 5---
+Sol.   y + 9 = m(x – 4) 
+A O 
+B 
+(0,–9–4m) 
+9
+4   0 ,
+m 
+   
++    
+    
+1   9
+Area of   OAB   4   ( 9   4m)
+2   m 
+   
+∆   =   +   −   −    
+    
+1   81
+36   16m   36
+2   m 
+=   +   +   + 
+1   81
+72   16m
+2   m 
+=   +   + 
+Area of   ∆ OAB will be minimum when,   9
+m   4 
+= 
+(min)
+1
+Area of   OAB   | 72   36   36 |
+2 
+∆   =   +   + 
+1  (144)   72
+2 
+=   = 
+10.   If mean of 20 observation is 10, SD = 2. One of the observation which is 12 is replaced by 8.
+Find the value of new SD? 
+Ans.   3.96 
+Sol.   i
+i
+x   10   x   200
+20 
+∑   =   = ∑ 
+i new
+x   196 = ∑ 
+new mean =   196
+20 
+2
+i
+x   100   4
+20 
+∑   −   = 
+2
+i
+x   2080 = ∑ 
+2
+i new
+x   2080   80   2000 =   −   = ∑ 
+2
+2   2000   196
+20   20 
+   
+σ   =   −    
+    
+100 – 96.04 
+3.96 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   5 
+---PAGE 6---
+11.   Let f :   →       is defined by   (   )   2
+2
+x   2x   15
+f x   x   4x   9 
+−   −
+=   −   +   then f is 
+(1) one-one onto   (2) many-one onto 
+(3) many-one into   (4) one-one into 
+Ans.   (3) 
+Sol. 
+2
+2
+x   2x   15
+y   x   4x   9 
+−   −
+=   −   + 
+for, x 2   – 4x + 9 
+D < 0, cannot be factorised 
+∴   f(x) is many one. 
+2   2
+yx   4xy   9y   x   2x   15 −   +   =   −   − 
+2
+x (y   1)   x( 4y   2)   9y   15   0 −   +   −   +   +   +   = 
+D < 0 as   x   R ∈ 
+(   )   (   ) (   ) 
+2
+–4y   2   – 4 y – 1   9y   15   0 +   +   < 
+16y   2   + 4 – 16y – 36y   2   + 36y – 60y + 60 < 0 
+–20y   2   – 40y + 64 < 0 
+–5y   2   – 10y + 16 < 0 
+2
+5y   10y   16   0 +   −   > 
+D < 0 
+∴   Range   ≠   R 
+∴   not onto 
+∴   f(x) is many-one into. 
+12.   A company have two branches A and B. ‘A’ produce 60% of total production and remain by
+‘B’. Branch ‘A’ produce 80% good quality product and branch ‘B’ produce 90% good quality
+product. Randomly a product is selected and that was of good quality. P is the probability
+that selected product is from branch ‘B’ find value of 126P. 
+Ans.   (54) 
+Sol.   Production of A = 60% 
+Production of B = 40% 
+Probability that product is of Branch   60
+A   100 
+= 
+Probability that product is of Branch   40
+B   100 
+= 
+Let E be the probability that the product is good. 
+Total probability that the product is good 
+60   80   40   90
+100   100   100   100 
+=   ×   +   × 
+Now JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   6 
+---PAGE 7---
+E   40   90 P(B) P   B B   100   100 P   60   80   40   90 E   E   E
+P(A). P   P(B) P   100   100   100   100 A   B 
+   
+⋅         ×           =   =                       ×   +   × +   ⋅          
+          
+0.4   0.9
+0.6   0.8   0.4   0.9 
+×
+=   ×   +   × 
+3
+7 
+= 
+B
+126 P   54
+E 
+   
+∴   =    
+    
+126P = 54 
+13.   Find the shortest distance between two lines   x   3   y   15   z   9
+2   7   5 
+−   +   −
+=   =
+−   and   x   1   y   1   z   9
+2   1   3 
++   −   −
+=   =   −   . 
+Ans.   (   4   3   ) 
+Sol. 
+4   16   0
+2   7   5
+2   1   3   192
+ˆ ˆ   ˆ   256   256   256 i   j   k
+2   7   5
+2   1   3 
+−
+−
+−   =   +   +
+−
+− 
+4   3 = 
+14.   If in the expansion of (x + y)   n 
+T 2   = 15 
+T 3   = 10 
+T 4   =   10
+3 
+for n = 5. Find the value of   (   ) 3   5   5
+n   x   243y +   + 
+Ans.   (143) 
+Sol.   n   n   1
+2   1
+T   C (x)   y   15 −
+=   = 
+n   n   2   2
+3   2
+T   C x   y   10 −
+=   = 
+n   n   3   3
+4   3
+10
+T   C x   y   3 
+−
+=   = 
+5   4
+1
+C x y   15 =   3   2
+2
+5c x y   10 = 
+4
+5x y   15 =   3   2
+10 x y   10 = 
+x 4   y = 3   x 3
+y   2   = 1 
+1/5
+x   9 =   3/2
+1
+y   x 
+= 
+3/5
+1
+y   3 
+∴   = JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   7 
+---PAGE 8---
+3   5   5
+n   x   243y ∴   +   + 
+243
+125   9   27 
+=   +   + 
+= 125 + 9 + 9 
+= 143 
+15.   Let S = {1, 2, 3, …, 20} be a given set. Relation R   1   is define as R 1   = {(x, y) : 2x – 3y = 2} and R 2
+as R 2   = {(x, y) : 4x = 5y} (x, y   ∈   S). If m denotes number of elements required to make R 1
+symmetric and n denote the number of elements to make R   2   symmetric. Then find m + n. 
+Ans.   (10) 
+Sol.   (   ) {   } 1
+R   x, y   : 2x – 3y   2 =   = 
+2(x   1)
+y   3 
+−
+= 
+∴   R 1   = {(4,2), (7,4), (10,6), (13,8), (16,10), (19,12)} 
+To make it Symmetric 
+(2,4), (4,7), (6,10), (8,13), (10,16), (12,19) are required 
+∴   m = 6 
+R   2   = {(x,y) : 4x = 5y} 
+4
+y   x
+5 
+= 
+R 2   = {(5,4), (10,8), (15,12), (20,16)} 
+To make it symmetric 
+(4,5), (8,10), (12,15), (16,20) are required 
+∴   n = 4 
+m + n = 10 
+16.   Given a function   (   )   3   1
+x   sin   ;   x   0
+f x   x
+0;   x   0 
+         ≠       
+=       
+   =  
+, then find   2
+f "      
+   
+π     
+Ans.   ( 
+2
+24
+2 
+− π
+π   ) 
+Sol.   (   ) 3   2   2 1
+f (x)   x   cos   1 / x   sin(1 / x) 3x
+x 
+′      
+=   ⋅   −   +   ⋅    
+    
+2   ) f   1
+(x)   x   cos   3x sin(1 / x
+x 
+′      
+= −   ⋅   +    
+    
+2
+2   2
+1   1   1   1   1   1
+f (x)   x   sin   cos   3x   cos   3 sin   .2x
+x   x   x   x x   x 
+′′                                  
+=   ⋅   ⋅   −   −   +   ⋅   −   +                                
+                                
+1   1   1   1   1
+f (x)   sin   cos   3cos   6x sin
+x   x   x   x   x 
+′′                        
+= −   −   −   +                      
+                      
+1   1   1   1
+f (x)   sin   4cos   6x   sin
+x   x   x   x 
+′′                  
+= −   −   +   ⋅                
+                JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   8 
+---PAGE 9---
+2   12
+f   1   0
+2 
+′′         π
+= −   ×   −   +    
+π   π     
+2
+24
+f   2
+2 ′′         − π
+=       π  π  
+17.   Let   α ,   β   be the distinct roots of the quadratic equation x   2   – (t   2   – 5t + 6)x + 1 = 0 and
+a n   =   α n   +   β n   , then the minimum value of   2023   2025
+2024
+a   a
+a 
++   is 
+Ans.   (   1
+4 
+−   ) 
+Sol.   (   ) 2   2
+x   t   5t   6 x   1   0 −   −   +   +   = 
+(   ) 2
+2025   2024   2023
+a   t   5t   6 a   a   0 ∴   −   −   +   +   = 
+(   ) 2 2023   2025
+2024
+a   a   t   5t   6
+a 
++
+⇒   =   −   + 
+2 2023   2025
+2024
+a   a   25   25
+t   5t   6
+a   4   4 
++
+⇒   =   −   +   −   + 
+2
+2023   2025
+2024
+a   a   5   1
+t
+a   2   4 
++            
+⇒   =   −   +   −          
+          
+1
+Minimum value is   4 
+∴   − 
+18.   Let the area of the region enclosed by curves y = 3x, 2y = 27 – 3x and   y   3x   x   x =   −   be A.
+Then 10A is equals to 
+Ans.   (162) 
+Sol. 
+Area of triangle AOB =   1   9   9
+2   ×   × 
+81
+2 
+= 
+Area of curve =   (   ) 9   3/2
+0   3x   x   dx − ∫ 
+9
+2
+5/2
+0
+x   2
+3   x
+2   5 
+   
+=   −    
+    
+81   2
+3   243
+2   5 
+=   ×   −   × 
+O   (0,0)   M   B (9,0) 
+2y = 27   –   3x 
+A(3, 9) 
+y = 3x JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   9 
+---PAGE 10---
+1   2   5   4
+243   243
+2   5   10 
+          −
+=   −   =          
+          
+243
+10 
+= 
+Area of required region =   81   243
+2   10 
+− 
+=   405   243   162
+10   10 
+−   = 
+= 16.2 
+19.   If   1   1   1   1
+cot   3   cot   4   cot   5   cot   n   4 
+−   −   −   −   π
++   +   +   =   . Then n = 
+Ans.   (47) 
+Sol.   –1   –1   –1   –1 1   1   1   1
+tan   tan   tan   tan
+3   4   5   n   4 
+                        π
++   +   +   =                      
+                      
+–1   –1   –1
+1   1
+1   1 3   4 tan   tan   tan
+1   5   n   4
+1 –  12 
+   
++                   π
+    +   +   =          
+               
+   
+    
+–1   –1   –1 7   1   1
+tan   tan   tan
+11   5   n   4 
+                  π
++   +   =                
+                
+–1   –1 23   1
+tan   tan
+24   n   4 
+            π
++   =          
+          
+–1
+23   1
+24   n tan   23   4
+1 –  24n 
+   
++       π
+=    
+   
+   
+    
+–1   23n   24
+tan   24n – 23   4 
+    +   π
+=    
+    
+23n   24   1
+24n – 23 
++   = 
+23n + 24 = 24n – 23 
+n = 47 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   10 
+---PAGE 11---
+PHYSICS 
+1.   A particle mass m is situated on earth surface, find minimum kinetic energy so that it can
+escape from earth’s surface. 
+Ans.   GMm
+R 
+Sol.   e
+2GM
+V   R 
+= 
+Kinetic energy =   2
+e
+1  mV
+2 
+1   2GM
+m
+2   R 
+=   ×   ⇒   GMm
+R 
+2.   Which of the following do not explain wave theory of particle? 
+(1) Reflection   (2) Diffraction 
+(3) Photoelectric effect   (4) Interference 
+Ans.   (3) 
+Sol.   Photoelectric effect can not be explain by wave theory of light. 
+3.   Which of the above phenomena represent particle nature 
+(1) Interference   (2) Diffraction   (3) Polarisation   (4) Photelectric effect 
+Ans.   (4) 
+Sol.   Photoelectric effect can not be explain by wave theory of light. 
+4.   In a prism the ratio of minimum deviation and prism angle is 1 and refractive index of prism
+is   3   .   Find the prism angle. 
+Ans.   A = 60° 
+Sol.   Given   μ   =   3 
+=   min   1
+A 
+δ   = 
+=   min   A δ   = 
+= 
+min A
+sin   2
+A
+sin  2 
+    + δ
+       
+    μ = 
+= 
+A   A
+sin   2
+3   A
+sin  2 
+    +
+   
+    = 
+= 
+A   A
+2 sin   cos
+2   2
+A
+sin  2 
+=   A
+3   2cos  2 
+= 
+=   3   A
+cos
+2   2 
+= 
+=   30
+2 
+Α  =   ° 
+A = 60° JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   11 
+---PAGE 12---
+5.   Speed of wave in a medium is 1.5 × 10   8   m/s. Relative permittivity of medium ( μ r ) is 2. Find
+the value of relative permeability. 
+Ans.   2 
+Sol. 
+0
+1   1
+C   and v =   =
+με   με 
+μ   =   μ 0 μ r ,   ε   =   ε 0 ε r 
+8
+0   r   0   r
+1
+1.5   10 ⇒   ×   =
+μ μ × ε   × ε 
+0   0   r   r   8   2
+1
+(1.5   10 ) 
+⇒ μ ε   × μ ε   =   × 
+r 2   8   2
+1   1
+2
+C   (1.5   10 ) 
+⇒   ×   × ε   =   × 
+2
+r   8
+1   C
+2   1.5   10 
+   
+⇒ ε   =   ×     
+×     
+2
+8   2
+r   8
+1   3   10   1   (2)   2
+2   2 1.5   10 
+    ×
+⇒ ε   =   ×   =   ×   =         ×     
+6.   There is a pulley block system where m   2   > m 1   and acceleration of block m 1   is   g
+2 
+upward.
+Find the ratio of m 1   to m   2 . 
+Ans.   3   2   2 − 
+Sol.   2   1
+1   2
+m   m
+a   g
+m   m 
+    −
+=         +     
+⇒ 
+1
+2
+1
+2
+m
+1   m g   g
+m 2   1   m 
+   
+−    
+    =     
+    +    
+    
+⇒ 
+1
+2
+1
+2
+m
+1   m 1
+m 2   1   m 
+   
+−        
+    =      
++        
+    
+⇒   1   1
+2   2
+m   m
+1   2   2
+m   m 
+   
++   =   −          
+    
+⇒   (   )   1
+2
+m
+2   1   2   1
+m 
++   =   − 
+⇒   1
+2
+m   2   1
+m   2   1 
+−
+=
++ 
+⇒   1
+2
+m   2   1   2   1
+m   2   1   2   1 
+−   −
+=   ×
++   − 
+=   3   2   2 − JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   12 
+---PAGE 13---
+7.   A particle is performing SHM with A = 0.6 m and time period (T) =   π .   Find the maximum
+velocity. 
+Ans.   1.2 m/s 
+Sol.   T =   π 
+2 π  = π
+ω 
+ω   = 2 rad/s 
+Maximum velocity =   ω A = 2 × 0.6 = 1.2 m/s. 
+8.   Find the ratio of shortest wavelength of Lyman to Balmer series? 
+Ans.   1
+4 
+Sol.   2
+2   2
+1   2
+1   1   1
+RZ   n   n 
+   
+    =   −
+    λ       
+2
+2
+L
+1   1   1
+RZ   1 
+   
+=   −    
+λ   ∞     
+…..(i) 
+And 
+2
+2
+B
+1   1   1
+RZ   2 
+   
+=   −    
+λ   ∞     
+…..(ii) 
+From (i) and (ii) 
+L
+B
+1
+1 4
+1   4 
+λ   =   =
+λ 
+9.   The initial velocity of a particle is 100 m/s. After some time it changes to 40 m/s. What is
+the percentage change in it kinetic energy? Mass of particle is 40 gm. 
+Ans.   –84% 
+Sol.   %   ∆ K =   f   i
+i
+K   K   100
+K 
+−   × 
+= 
+2   2
+f   i
+2
+i
+1   1
+mv   mv
+2   2   100
+1  mv
+2 
+−
+× 
+= 
+2
+f
+i
+V   1   100
+V 
+       
+    −   ×                     
+= 
+2
+f
+i
+V   1   100
+V 
+       
+    −   ×                     
+= 
+2
+2   1   100
+5 
+       
+    −   ×    
+            
+=   4   1   100
+25 
+   
+−   ×    
+    
+= –   21   100
+25   × 
+= –84% (–ve sign indicate it will decrease) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   13 
+---PAGE 14---
+10.   In the circuit below potential at B and potential at D are same, then find the value of
+resistance x. 
+Ans.   x = 3 Ω 
+Sol.   If V   B   = V   D 
+AB   CD   BC   AD R   R   R   R ×   =   ×   (wheatstone bridge type) 
+As shown in circuit 
+R AB   = 6 Ω 
+R BC   =   1
+2   Ω 
+R CD   = 0.5 Ω 
+R AB   = x + 3 Ω 
+Using formula 
+6(0.5) = (0.5) (x + 3) 
+⇒   x + 3 = 6 
+x = 3 Ω 
+11.   There are 3 infinite sheets of charge density – σ , –2 σ   and   σ   respectively. Then find the electric
+field at point P (as shown in figure) [Sheets are non-conducting]. 
+Ans.   net P
+0
+2
+E   σ
+=  ε 
+Sol. 
+−σ   – 2 σ   σ 
+P 
+• 
+1   2   3 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   14 
+---PAGE 15---
+3
+0
+E   2 
+σ
+=   ε
+←  
+1
+0
+E   2 
+σ
+=   ε
+← 
+2
+0
+2
+E   2 
+σ
+=   ε
+←  
+Net electric field at P 
+P ←  
+E   net   = 
+0
+4
+2 
+σ
+ε 
+⇒   net P
+0
+2
+E   σ
+=  ε 
+12.   He gas and O   2   gas are at same temperature find the ratio of their rms speed of molecules. 
+Ans.   2   2 
+Sol.   V   rms   =   3RT
+M 
+V   rms   =   1
+M 
+∝ 
+(   )
+(   )   2
+2
+O rms   He
+He rms   O
+M V
+M V   = 
+32
+4 
+=   2   2 
+13.   Which of the following materials is not semiconductor. 
+(1) Germanium   (2) Silicon   (3) Graphite   (4) Copper oxide 
+Ans.   (3) 
+Sol.   Theoretical. 
+14.   If the 4 masses m, m/2, 2m, 4m have same momentum. Which of the following will have
+maximum kinetic energy? 
+Ans.   m
+2 
+Sol.   KE = 
+2
+P
+2m 
+KE   ∝   1
+m 
+m
+2   has maximum K.E. 
+15.   Match the column 
+Quantity   Dimensional Formula 
+(i)   Torque   (a) [M   1   L   2
+T –2
+] 
+(ii)   Magnetic field   (b) [M   1   A   –1   T –2
+] 
+(iii)   Magnetic moment   (c) [M   0
+L   2
+T 0
+A   1   ] 
+(iv)   Permeabilty   (d) [M   1   L   1   T –2
+A   –2
+] JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   15 
+---PAGE 16---
+Ans.   (i) → (a); (ii) → (b); (iii) → (c); (iv) → (d) 
+Sol.   Theoritical. 
+16.   Find out the truth table? 
+Ans.   Below (Truth table) 
+Sol. 
+Truth table 
+A   B   A   A.B   Final 
+0   0   1   0   1 
+0   1   1   0   1 
+1   0   0   0   0 
+1   1   0   1   1 
+17.   Given   m
+T   2   K 
+=   π   , if m decreases by 1% and time period (T) increases by 2%. Find percentage
+change in K? 
+Ans.   K decreases by 5% 
+Sol.   m
+T   2   K 
+=   π 
+dT   1 dm   1 dK
+T   2 m   2 K 
+=   − 
+dT   1   1   dK
+( 1%)
+T   2   2   K 
+   
+=   −   −      
+    
+1   1   dK
+2%   2   2   K 
+   
+= −   −      
+    
+dK   5%
+K   = − 
+K decreases by 5%. 
+18.   A train starting from rest first accelerates up to speed 80 km/h for time t then it moves
+with a constant speed for time 3t. The average speed of the train for this duration of journey
+will be: 
+Ans.   70 km/h 
+Sol. JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   16 
+---PAGE 17---
+V   average   =   Total dis tance
+Total time 
+= 
+(   ) 1   t   80   80   3t
+2
+4t 
+   
+×   ×   +   ×    
+    
+=   40t   240t
+4t 
++ 
+=   280   70
+4   =   km/h 
+19.   A big drop is made out of 1000 small drops, if the ratio of total surface energy of droplets
+and surface energy of big drop is 10/x. Then find the value of x. 
+Ans.   x = 100 
+Sol.   V   i   = V   f 
+⇒   3   3 4   4
+1000   r   R
+3   3 
+×   π   =   π 
+⇒   3   3
+R   1000r = 
+⇒   R 3   = (10r)   3 
+⇒   R = 10r 
+surface energy final   10
+surface energy initial   x 
+= 
+⇒ 
+2
+2
+T(4 R )   10
+x 1000   T(4 r ) 
+π   =
+×   π 
+⇒ 
+2
+2
+(10r)   10
+x 1000   r   =
+× 
+⇒   100   10
+1000   x 
+=   ⇒   x = 100 
+20.   The frequency of electron in the first Bohr orbit in the H-atom is: 
+Ans.   ν   = 6530 × 10   12   Hz 
+Sol.   v =   h
+2 mr π 
+ν   =   2   2
+v   L
+2 r   4   mr 
+=
+π   π 
+Solving by putting the values,   ν   = 6530 × 10   12   Hz 
+21.   While measuring diameter of a wire using a screw gauge the following readings were noted
+as main scale reading is 1 mm and circular scale reading is equal to 42 division. Pitch
+of screw gauge is 1mm and it has 100 divisions on circular scale. The diameter of wire is 
+x
+50   mm. The value of x is: 
+Ans.   71 
+Sol.   Least count =   Pitch
+No of division on circular scale 
+=   1mm
+100 
+= 0.01 mm JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   17 
+---PAGE 18---
+Diameter of wire = 1 mm + 42 × 0.01 mm 
+= 1.42 mm 
+22.   A hydrogen atom having E energy in ground state, when it is revolving in radius of orbit
+r = 8.48 Å. Its energy become   E
+x   . Find the value of x. 
+Ans.   x = 16 
+Sol.   r = 0.529 
+2
+2
+n
+z   Å (for hydrogen z = 1) 
+r = 0.529 n 2 
+⇒   8.48 Å = 0.529n   2 
+n 2   = 16 
+n = 4 
+and we know that, 
+T.E. = –13.6 
+2
+2
+z
+n   eV 
+At n = 1   ⇒   T.E. = –13.6 = E 
+At n = 4   ⇒   T.E. =   2
+13.6
+4 
+−   =   E
+x 
+=   E   E
+x   16 
+= 
+x = 16 
+23.   Energy incident on metal surface is 2.48 eV and the stopping potential is 0.5 V. Find the
+work function. 
+Ans.   φ   = 1.98 eV 
+Sol.   eV   s   = K.E   max 
+s
+h
+V   e 
+ν − φ
+= 
+0.5 eV = 2.48 eV –   φ 
+φ   = (2.48 – 0.5)eV 
+φ   = 1.98 eV 
+24.   Statement-1:   Inductor has maximum current at resonance frequency. 
+Statement-2:   Current in purely resistive circuit can never be less than current in series in
+LRC circuit. 
+(1) Only statement -1 is correct. 
+(2) Only statement -2 is correct. 
+(3) Both of the statements are correct. 
+(4) None of the statements is correct 
+Ans.   (3) 
+Sol.   Theoretical 
+25.   A thin spherical shell (conducting) having charge density   σ . Find the electric field at the
+surface of the shell. 
+Ans. 
+0
+E   σ
+=  ε 
+Sol.   Theoretical JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   18 
+---PAGE 19---
+CHEMISTRY 
+1.   Total number of O - atoms in the product (P) formed 
+CH 3   C  C   CH 3 3
+4 
+(1) Na/Liq. NH
+(2) KMnO /KOH/273K 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ →   (P) 
+Ans.   ( 02.00 ) 
+Sol.   CH 3   C  C   CH 3 3 Na/Liq. NH 
+⎯⎯⎯⎯⎯⎯ → H 
+C 
+H 3 C 
+C 
+H   C H 3 4 KMnO 
+⎯⎯⎯⎯⎯ → H 
+H 
+OH 
+HO 
+CH 3 
+CH 3 
+( ± ) 
+2.   Which N - base is not present   in D.N.A. 
+(1) N 
+N 
+NH 2 
+N 
+N 
+| 
+H   (2) O 
+N 
+| 
+H 
+N   H 
+H 3 C 
+O 
+(3) NH 2 
+N 
+| 
+H 
+N 
+O   (4) O 
+N 
+| 
+H 
+N   H 
+O 
+Ans.   ( 4 ) 
+Sol.   (1) Ad e nine   (2)   Thymine 
+(3) Cytosine   (4) Uracil 
+In D.N.A. N - base is present in   Ad e nine, Thymine,   Cytosine,   Guanine 
+3.   In given reaction which one is correct intermediate OH 
++ CHCl 3   + NaOH   ⎯ ⎯ → 
+(1) O   Na + 
+CHCl 2   (2) OH 
+CH O 
+(3) OH 
+CH Cl 2   (4) O   Na + 
+C OO   Na + 
+Ans.   ( 1 ) 
+Sol.   Given reaction is Reimer Tiemann reaction OH 
++ NaOH   ⎯ ⎯ → O   Na + JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   19 
+---PAGE 20---
+CHCl 3   + NaOH   ⎯ ⎯ → C 
+Cl 
+Cl   Singlet Carbene O   Na + 
++   C   ⎯ ⎯ → 
+Cl 
+Cl 
+O 
+H 
+CCl 2 
+   ⎯ ⎯ → 
+O   Na + 
+C H Cl 2 
+( Int erm edi ate ) 
+⎯ ⎯ → OH 
+O   Na + 
+CHO 
+4.   Match the following 
+Hybridisation   Structure 
+(P) sp 3 d 2   (A) Octahedral 
+(Q) sp 3   (B) Trigonal Bipyramidal 
+(R)   dsp 2   (C) Tetrahedral 
+(S)   sp 3 d   (D) Square planar 
+(1) P → A, Q → C, R → D, S → B   (2) P → B, Q → A, R → C, S → D 
+(3) P → B, Q → D, R → A, S → C   (4) P → C, Q → A, R → D, S → B 
+Ans.   (1) 
+Sol.   P → A, Q → C, R → D, S → B is the correct match. 
+5.   Find the sum of magnetic moment of basic and   amphoteric oxides of Cr. 
+CrO, Cr 2 O 3 , CrO 3 
+Ans.   ( 0 8.77) 
+Sol.   CrO   →   Basic   →   Cr +2   →   d 4 ,      = 3.87 B.M. 
+Cr 2 O 3   →   Amphoteric   →   Cr 3+   →   d 3 ,      = 4.90 B.M. 
+Sum of magnetic moment = 3.87 + 4.90 = 8.77   9 B.M. 
+6 .   For   nucleophilic addition reaction most reactive aldehyde is? 
+(1)   HCHO   (2)   CH 3   CHO   (3)   C 2 H 5   CHO   (4)   C 3 H 7   CHO 
+Ans.   ( 1 ) 
+Sol.   (i)   Minimum hindrance increase rate of nucleophilic addition reaction of aldehyde 
+(ii)   +I group around carbonyl decrease rate of   nucleophilic addition reaction. 
+7 . ( 1 )   B r 2 
+( 2 )   Alc. KOH/  
+( 2 ) 
+( 1 )   B r 2 
+[ X ] 
+O   Na + 
+( 1   e q. ) 
+[ Y ] 
+Find sum of total    - electrons in product [X] and [Y] 
+Ans.   ( 08.00 ) 
+Sol. Alc. KOH/  
+O   Na + 
+(1 eq.) 
+⎯ ⎯ → 
+Br 2 
+Br 
+Br 
+( Y ) 
+Br 
+O   CH   C  CH 
+(X) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   20 
+---PAGE 21---
+8 . NH 2 
+9.3 ( gm ) 2 
+Yield   Yield 
+NaNO   HCl 
+0 C   100%(X)   100%(Y) 
++
+ ⎯⎯⎯⎯⎯⎯⎯ →   ⎯⎯⎯⎯⎯→ 
+Find out mass of   (Y) 
+Ans.   ( 19.80 ) 
+Sol. 2 
++ 
+= 
+Y = Ph   N=N   Ph   OH 
+Molecular weight of Y = 198 gm/mol 
+Mole of Ph   NH 2   = 9.3
+93   = 0.1 
+100% Yield mole formed of X and Y is 0.1 
+Mass of Y = 198 × 0.1 = 19.8 
+9.   Which of the   following are element of lanthanide series. 
+Eu, Cm, Cr, Yb, Lu, Cd 
+Ans.   (3) 
+Sol.   Eu, Yb, Lu 
+10.   [Co(CN) 6 ] 3   ,   [Co(NH 3 ) 5 Cl] 2+ ,   [Co(NH 3 ) 5 (H 2 O)] 3+ ,   [Co(H 2 O) 4 ] 2+ 
+I   II   III   IV 
+Arrange them in increasing order of wave number absorbed 
+(1) I > III > II > IV   (2) I > II > III > IV   (3) IV > III > II > I   (4) I > II > IV > III 
+Ans.   (1) 
+Sol.    o   order of given compounds is I > III > II > IV 
+11 .   Match the Lists 
+List   I   List   II 
+(P) CCl 4   (A) Antiseptic 
+(Q) DDT   (B) Refrigerator 
+(R) CFC   (C) Insectiside 
+(S) CHI 3   (D) Fire extinguisher 
+(1)   P → C, Q → D, R → B, S → A   (2)   P → D, Q → C, R → B, S → A 
+(3)   P → B, Q → C, R → D, S → A   (4)   P → A, Q → B, R → D, S → C 
+Ans.   ( 2 ) 
+Sol.   P → D, Q → C, R → B, S → A is   the correct match. 
+1 2 .   Statement   I:   2,4,6 - trinitro toluene   is known as picric acid 
+Statemetn   II:   Phenol can be converted into picric acid by addition of concentrated HNO 3   in 
+phenol - 2,4 - disulphonic acid. 
+In the light of the above statements, choose the   most appropriate answer from the options 
+given below: 
+(1) Both Statement - I and Statement - II are false 
+(2) Statement - I is false but Statement - II is true 
+(3) Both Statement   I and Statement - II are true 
+(4) Statement - I is true but Statement - II is false 
+Ans.   ( 2 ) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   21 
+---PAGE 22---
+Sol. OH   OH 
+SO 3 H 
+OH 
+NO 2 
+NO 2 O 2 N 
+⎯ ⎯ ⎯ ⎯ ⎯ ⎯ → Co nc. H 2 SO 4 
+SO 3 H 
+⎯ ⎯ ⎯ ⎯ ⎯ ⎯ → Co nc. H NO 3 
+( Pic ric   acid) 
+13.   Match the following 
+Compound   Structure 
+(P) SF 4   (A) T - shape 
+(Q) 4 
+NH +   (B) See - saw 
+(R) 3 BrO −   (C) Tetrahedral 
+(S) 3 BrF   (D)   Pyramidal 
+(1) P → B , Q → C , R → D , S → A   (2) P → B, Q → A, R → C, S → D 
+(3) P → B, Q → D, R → A, S → C   (4) P → C, Q → A, R → D, S → B 
+Ans.   (1) 
+Sol.   P → B , Q → C , R → D , S → A   is the correct match of structure. 
+14. H 2
+4   2   4 KMnO   C O   A   B 
++ 
+− 
++   ⎯⎯⎯ →   + 
+Find change in oxidation state of Mn. 
+(1)   5   (2) 4   (3) 3   (4) 6 
+Ans.   (1) 
+Sol. H 2   2
+4   2   4   2 KMnO   C O   Mn   CO 
++ 
+−   + 
++   ⎯⎯⎯ →   + 
+Mn +7      Mn +2 
+Change = 5 
+15.   Match the following 
+Compound   Structure 
+(P) SO 2 Cl 2   (A) Paramagnetic 
+(Q) NO   (B) Diamagnetic 
+(R) 3 NO −   (C) Tetrahedral 
+(S) 3 
+I −   (D) Linear 
+(1) P → B,C; Q → A,D; R → B; S → B,D   (2) P → A,B; Q → B,C; R → B; S → B,D 
+(3) P → B, Q → D, R → A, S → C   (4) P → C, Q → A, R → D, S → B 
+Ans.   (1) 
+Sol.   P → B,C; Q → A,D; R → B; S → B,D is the correct match of properties JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   22 
+---PAGE 23---
+16.   Which one is correct metamer of NH   C
+O 
+(1) NH   C
+O   (2) H 2 N   C 
+O 
+(3) NH   C   H
+O   (4) H 2 N   C
+O 
+Ans.   ( 1 ) 
+Sol. NH   C
+O   is the correct metamer of NH   C
+O 
+17.   Given a NaOH solution of molality = 3m having density = 1.12gm/ml. 
+Find the molarity of solution 
+Ans.   (3M) 
+Sol.   M olality = 3m 
+3 moles   in 1kg solvent 
+Weight of   3 moles of NaOH      3x40 = 120g 
+Mass of solution = 1000 + 120 = 1120gm 
+Density = W/V 
+V = w/density = 1120/1.12 = 1000ml = 1L 
+Molarity = moles/volume = 3/1 = 3M 
+1 8 .   Functional group in   sulphonic acid 
+(1)   SO 3 H   (2)   SO 4 H   (3)   SO 2   (4) H 3 C 
+S 
+O 
+CH 3 
+Ans.   ( 1 ) 
+Sol.   In sulphonic acid   SO 3 H group is present. 
+19.   Find the number of process in which electron gain enthalpy is negative 
+(A)   Al(g) + e ⎯⎯⎯ →   Al   (g) 
+(B)   Be(g) + e ⎯⎯⎯ →   Be   (g) 
+(C)   O(g) + 2e ⎯⎯⎯ →   O 2   (g) 
+(D)   Na(g) + e ⎯⎯⎯ →   Na   (g) 
+(E)   N(g) + e ⎯⎯⎯ →   N   (g) 
+Ans.   ( 02.00 ) 
+Sol.   Al and Na are only metals (and rest others are non metal) so, they do not accept electron 
+thus: 
+Al(g) + e ⎯⎯⎯ →   Al   (g) 
+Na(g) + e ⎯⎯⎯ →   Na   (g) 
+Have negative electron gain enthalpy JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   23 
+---PAGE 24---
+20.   A gas   initially at 298K and 5 atm expands adiabatically until it is in equilibrium with constant 
+external pressure of 1 atm. The final temperature (in kelvin) of the gas is: (Given C V   = 5  R
+2   . ) 
+Ans.   (230.0) 
+Sol. 2   1   2   1
+ext
+2   1 
+T   T   T   T
+P
+1   P   P 
+    −   = −   −          −       2   2 T   298   T   298
+1
+1.4   1   1   5 
+    −   = −   −         −       2   2 T   298   23.84   0.4T −   =   − 2 T   230 = 
+21.   Match the following 
+Cation   Group Reagent 
+(P) Al 3+   (A) Dilute HCl 
+(Q) Mn 2+   (B) H 2 S gas with dil. HCl 
+(R) Pb 2+   (C) NH 4 OH with NH 4 Cl 
+(S) Cu 2+   (D) H 2 S gas with NH 4 OH 
+(1) P → C, Q → D, R → A,B; S → B   (2) P → B, Q → A, R → C, S → D 
+(3) P → B, Q → D, R → A, S → C   (4) P → A,B; Q → A, R → D, S → B 
+Ans.   (1) 
+Sol.   P → C, Q → D, R → A,B; S → B   is the correct match. 
+22.   Assertion (A):   Ga is used in thermometer 
+Reason (R):   Melting point of Ga is low where as boiling point is high 
+(1) Both A and R are correct and R is the correct explanation of A. 
+(2) Both A and R are correct, but R is not the correct explanation of A. 
+(3) A is correct but, R is incorrect. 
+(4) R is correct but, A is incorrect. 
+Ans.   ( 1 ) 
+Sol.   Both A and R are correct and R is the correct explanation of A. 
+23.   For the first order reaction, find ratio for completion of 99.9% to completion of 90% of the 
+reaction. 
+Ans.   (3) 
+Sol.   l n[A] t   = ln[A] 0   – kt 
+Kt =   ln 0
+t 
+A
+A 
+       
+        99.9
+90 
+1
+kt   ln  0.001
+1
+kt   ln  0.1 
+=
+= 3
+99.9
+1
+90 
+t   ln 10
+t   ln 10 
+−
+− 
+= 
+= 3 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   24 
+---PAGE 25---
+24.   During electrolysis of dilute solution if we add H 2 O. What happen to molar conductivity 
+(1) Increase   (2) Remains unchanged 
+(3) Decrease   (4) Depend on electrolyte 
+Ans.   (1) 
+Sol.   On dilution molar conductivity increases 
+25.   A sample contain mixture of helum and oxygen gas the ratio of root mean square speed of 
+helium and oxygen sample is. 
+(1) 1
+4   (2) 1
+2   2   (3) 2   2
+1   (4) 1
+32 
+Ans.   (3) 
+Sol. rms
+O 
+3RT
+V   M 
+= rms
+O 
+1
+V   M 
+ 2
+2 
+O He
+O   He 
+M V   32   2 2 : 1
+V   M   4 
+=   =   = 
+26.   The ratio of the shortest wavelength of Balmer series to the shortest wavelength of the 
+lyman series of hydrogen atom is 
+(1) 4 : 1   (2) 1 : 4   (3) 1 : 2   (4) 2 : 1 
+Ans.   (1) 
+Sol.   n =      →   n = 1 C
+2   2
+1   2 
+h   1   1
+13.6   n   n 
+   
+    =   −
+           2   2
+1   1
+2   2 
+n   2   4 : 1
+n   1 
+          
+=   =   =                          JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-06-04-2024 Morning Shift   www.esaral.com   25 

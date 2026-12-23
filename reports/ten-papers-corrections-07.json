@@ -1,0 +1,6 @@
+{
+  "jee-main-2025-04-08-shift-2": {
+    "1": "There are $4^2-3^2=7$ pairs with maximum 3 and $5^2-4^2=9$ with maximum 4. Thus $|R|=16$, so $S_1$ is false. The relation is symmetric, lacks $(0,0)$, and contains $(0,3),(3,0)$ without $(0,0)$. It is neither reflexive nor transitive. Only $S_2$ is true, option D.",
+    "41": "For light entering through the liquid, the plane surface has zero power. The liquid–glass interface contributes $(1.5-1.3)/(-30)$ cm$^{-1}$ and the glass–air interface contributes $(1-1.5)/(-20)$ cm$^{-1}$. The total power is $11/600$ cm$^{-1}$, so $f=600/11$ cm, option A."
+  }
+}

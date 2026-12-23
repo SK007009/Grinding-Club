@@ -1,0 +1,249 @@
+
+---PAGE 1---
+JEE-Main-31-01-2024 (Memory Based) 
+[MORNING SHIFT] 
+Physics 
+Question:   Find the energy released in kilowatt-hour if 4 gram of mass converts to energy.
+Given speed of light is 
+C = 3 × 10 8   m/s 
+Options: 
+(a) 10   6   Kwh 
+(b) 10   7   Kwh 
+(c) 10   8   Kwh 
+(d) 10   9   Kwh 
+Answer: (c) 
+Question:   Find the value of m if the 10 kg block accelerates at 2 m/s   2   down the plane when
+coefficient of friction is ¼ at all the surfaces 
+Options: 
+(a) 4.5 kg 
+(b) 3.5 kg 
+(c) 2.5 kg 
+(d) 1.5 kg 
+Answer: (a) 
+Question:   A particle ‘P’ is released from a fixed height ‘H’ from the ground if falls on an
+incline at its top point. After striking the plane its velocity becomes horizontal. Find the ratio
+H/h so that total time of flight becomes maximum 
+Options: JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-1 (31-01-2024)   www.esaral.com   1 
+---PAGE 2---
+(a) 4 
+(b) 6 
+(c) 2 
+(d) 8 
+Answer: (c) 
+Question:   A uniform magnetic field B   0   exists going inside the screen as shown. The two
+infinite parallel wires are joined to the semicircular wire of radius R as shown, and carry
+current I. Find the force on the wire if only the semicircular wire is present in the magnetic
+field region. 
+Options: 
+(a) 2 IRB   0 
+(b) I RB   0 
+(c) 4 I RB   0 
+(d) 0 
+Answer: (a) 
+Question:   A capacitor connected with a battery has a change Q. The charge increases to 2.5
+Q it a dielectric material with dielectric, constant ‘k’ is inserted. The value of ‘k’ is 
+Options: 
+(a) 0.4 
+(b) 2.5 
+(c) 1 
+(d) 5 
+Answer: (b) 
+Question:   In a region of space, the peak electric field due to electromagnetic wave is 50 N/C.
+Find the average energy density in this region. 
+Options: 
+(a) 1.1 × 10   -8   J/m   3 
+(b) 2.1 × 10 -8   J/m   3 
+(c) 5.5 × 10   -9   J/m   3 
+(d) 2.2 × 10 -8   J/m   3 
+Answer: (a) 
+Question:   Two charges ‘q’ and 3q are separated by a distance ‘r’ if ‘x’ is the distance from
+‘q’ where the electric field is zero, find x 
+Options: 
+(a) 0.37r JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-1 (31-01-2024)   www.esaral.com   2 
+---PAGE 3---
+(a)   1   2
+1   2   ,   2 
+α   α
+α   α   +
++ 
+(b)   1   2   1   2
+,
+2   2 
+α   α   α   α +   + 
+(c)   1   2
+1   2 ,
+2 
+α   α   α   α
++   + 
+(d) α 1   + α 2 , α 1   + α 2 
+Answer: (b) 
+Question:   If t = αx 2   + βx & v sphere velocity. Find Acceleration of particle 
+Options: 
+Answer: (2av 3   ) 
+Question : If the error in the length and cross sectional diameter of a wire is both 1%, then the
+error in the resistance will be: 
+Options: 
+(a) 2% 
+(b) 3% 
+(c) 4% 
+(d) 5% 
+Answer: (b) 
+JEE (Main)-2024 : Shift-1 (31-01-2024)   3 
+(b) 0.73r
+(c) 1.7r   30-01-2024 
+(d) 1.4r 
+Answer: (a)
+Question:   Light from two sources of intensities in ratio 1:9 and phase difference 60 degrees
+meet on the screen. Find the ratio of net intensity when they are coherent versus when they
+are not 
+Options: 
+(a) 8/5
+(b) 5/8
+(c) 13/10
+(d) 10/13 
+Answer: (c)
+Question:   Bulk modulus of rubber is 9 × 10 8   N/m 2 . To what depth a rubber ball is taken so
+that its volume decreases by 0.02 %. Density of water 10 3   kg/m 3 , g = 10 m/s 2 
+Options: 
+(a) 5 m
+(b) 18 m
+(c) 180 m
+(d) 100 
+Answer: (b)
+Question:   Two equal resistances with temperature coefficients of resistances α 1   and α 2 
+respectively are first joined in series and then joined in parallel. The equivalent temperature
+coefficients in the two cases will be 
+Options: 
+(b) 0.73r
+(c) 1.7r
+(d) 1.4r 
+Answer: (a)
+Question:   Light from two sources of intensities in ratio 1:9 and phase difference 60 degrees
+meet on the screen. Find the ratio of net intensity when they are coherent versus when they
+are not 
+Options: 
+(a) 8/5
+(b) 5/8
+(c) 13/10
+(d) 10/13 
+Answer: (c)
+Question:   Bulk modulus of rubber is 9 × 10 8   N/m   2   . To what depth a rubber ball is taken so
+that its volume decreases by 0.02 %. Density of water 10 3   kg/m   3   , g = 10 m/s   2 
+Options: 
+(a) 5 m
+(b) 18 m
+(c) 180 m
+(d) 100 
+Answer: (b)
+Question:   Two equal resistances with temperature coefficients of resistances α 1   and α 2
+respectively are first joined in series and then joined in parallel. The equivalent temperature
+coefficients in the two cases will be 
+Options: 
+(b) 0.73r
+(c) 1.7r
+(d) 1.4r 
+Answer: (a)
+Question:   Light from two sources of intensities in ratio 1:9 and phase difference 60 degrees
+meet on the screen. Find the ratio of net intensity when they are coherent versus when they
+are not 
+Options: 
+(a) 8/5
+(b) 5/8
+(c) 13/10
+(d) 10/13 
+Answer: (c)
+Question:   Bulk modulus of rubber is 9 × 10 8   N/m 2 . To what depth a rubber ball is taken so
+that its volume decreases by 0.02 %. Density of water 10 3   kg/m 3 , g = 10 m/s 2 
+Options: 
+(a) 5 m
+(b) 18 m
+(c) 180 m
+(d) 100 
+Answer: (b)
+Question:   Two equal resistances with temperature coefficients of resistances α 1   and α 2 
+respectively are first joined in series and then joined in parallel. The equivalent temperature
+coefficients in the two cases will be 
+Options: 
+---PAGE 4---
+Question:   What is the below logic gate circuit equivalent to 
+Options: 
+(a) AND gate 
+(b) OR gate 
+(c) NAND gate 
+(d) NOR gate 
+Answer: (b) 
+Question:   A spherical ball is released from rest in a long cylinder filled with glycerine. The
+graph of its velocity vs time is 
+Options: 
+(a) 
+(b) 
+(c) 
+(d) 
+Answer: (a) 
+Question:   A Prism has a refractive index of   .
+2 
+A
+cot 
+μ =   Find the minimum deviation if it is
+kept in air. A is angle of 
+Prism 
+Options: 
+(a)   2   2 
+A 
+π  − JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-1 (31-01-2024)   www.esaral.com   4 
+---PAGE 5---
+(b) π   - 2A 
+(c) π   - A 
+(d)   2   A 
+π  − 
+Answer: (b) 
+Question:   Given two isobaric process compare the pressures ? 
+Options: 
+(a) P1 <P2 
+(b) P1 >P2 
+(c) P1 = P2 
+(d) None of the above 
+Answer: (b) 
+Question:   Four particles each of mass 'm' are placed at the four vertices of a square of side
+'a'. Find the net force on any one of the particle ? 
+Options: 
+Answer:   (   ) 
+2
+2
+.   2   2   1
+2 
+G m
+a   + 
+Question:   If the stopping potential for light of wavelength λ is 8 Volts then find the threshold
+wavelength if the stopping potential becomes 2 Volts for a wavelength of 3λ ? 
+Options: 
+(a) λ 
+(b) 2λ 
+(c) 3λ 
+(d) 9λ 
+Answer: (d) 
+Question:   An artillery of mass M   1   carries a shell of M   2   mass. Initially both are at rest. If
+artillery fires the shell on smooth ground in the horizontal direction then the ratio of KE of 
+artillery & shell will be 
+Options: 
+(a) M   1   /M   2 
+(b) M   2   /M   1 
+(c) M   1   +M   2   /M   2 
+(d) M   1   +M   2   /M   1 
+Answer: (b) 
+Question:   A block is performing SHM of amplitude A. When it is at 2A/3 from mean
+position, its velocity is tripled. Find the new amplitude of motion.   '   3 
+A
+A   = JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-1 (31-01-2024)   www.esaral.com   5 
+---PAGE 6---
+Options: 
+(a) 7 
+(b) 6 
+(c) 5 
+(d) 3 
+Answer: (a) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-1 (31-01-2024)   www.esaral.com   6 

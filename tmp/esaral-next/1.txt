@@ -1,0 +1,153 @@
+
+---PAGE 1---
+JEE-Main-30-01-2024 (Memory Based) 
+[EVENING SHIFT] 
+Chemistry 
+Question:   Why KMnO 4   shows colour ? 
+Options: 
+(a) Due to d-d transition 
+(b) Due to metal to ligand charge transfer 
+(c) Due to ligand to metal charge transfer 
+(d) Due to F - center 
+Answer: (c) 
+Solution:   The transition of a nonbonding 2p oxygen electron to the vacant molecular orbital
+of a tetrahedral complex causes the lowest energy Ligand to Metal charge transfer. 
+Question:   C is added to solution of A and B, find mole fraction of C 
+Options: 
+(a) nc   / (n   A   + nB   + nc   ) 
+(b) nc   / (n   A   - nB   + nc   ) 
+(c) nc   / (n   A   - nc   + nB   ) 
+(d) nc   / (n   A   + nB   ) 
+Answer: (a) 
+Solution: 
+Question:   IUPAC name of compound: 
+Options: 
+(a) 2-Methylbutyne 
+(b) 3-Methylbut-1-yne 
+(c) 2-Methylbutene 
+(d) 3-Mehtylbutane 
+Answer: (b) 
+Solution: JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   1 
+---PAGE 2---
+Question:   Which reagent on reacting with phenol gives salicylaldehyde ? 
+Options: 
+(a) CO 2   , NaOH 
+(b) CHCl   3   , NaOH 
+(c) CCl   4   , NaOH 
+(d) H 2   O, H + 
+Answer: (b) 
+Solution: 
+Question:   Which of the following has a square pyramidal shape ? 
+Options: 
+(a) CIF 3 
+(b) BrF 5 
+(c) XeF 4 
+(d) NH 3 
+Answer: (b) 
+Solution: JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   2 
+---PAGE 3---
+Question: Statement I : NH 3   has lower dipole moment than NF 3 
+Statement II : In NF 3   flow of electron is in same direction. 
+Options: 
+(a) Both statement I and statement II are false 
+(b) Statement I is true but statement II is false 
+(c) Statement I is false but statement II is true 
+(d) Both statement I and statement II are true 
+Answer: (a) 
+Solution: 
+Question:   Identify A and B 
+Options: 
+(a) 
+(b) 
+(c) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   3 
+---PAGE 4---
+(d) None of the above 
+Answer: (a) 
+Solution: 
+Question:   What happens when phenol is treated with chloroform in presence of NaOH at 343
+K followed by hydrolysis ? 
+Options: 
+(a) Salicylic Acid 
+(b) Salicylaldehyde 
+(c) Benzaldehyde 
+(d) Benzoic acid 
+Answer: (c) 
+Solution: 
+Question:   When m - chlorobenzaldehyde is treated with 50% KOH solution, the product(s)
+obtained is 
+Options: 
+(a) 
+(b) 
+(c) 
+(d) JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   4 
+---PAGE 5---
+Answer: (b) 
+Solution: 
+Question:   Correct IUPAC name the given compound is : 
+Options: 
+(a) 3- aminobutanenitrile 
+(b) 3- amino cyano butane 
+(c) 2- aminobutanenitrile 
+(d) 1- aminobutanenitrile 
+Answer: (a) 
+Question:   Find B 
+Options: 
+(a) p-hydroxy azobenzene 
+(b) o-hydroxy azobenzene 
+(c) m-hydroxy azobenzene 
+(d) Azodye 
+Answer: (a) 
+Solution: 
+Question:   In the given reaction A and B respectively are 
+CrO 2   Cl 2   + NaOH → A + NaCl + H 2   O 
+H 2   SO 4   + A + H 2   O 2   → B 
+Options: 
+(a) Na 2   CrO 4,   and CrO 5 
+(b) CrO 5   and Na 2   CrO 3 
+(c) Na 2   CrO 4   and CrO 3 JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   5 
+---PAGE 6---
+(d) Na 2   Cr 2   O 7   and Na 2   CrO 4 
+Answer: (a) 
+Solution: 
+Question:   _____ is based on the difference in the solubility of different components of a
+mixture with a solvent. 
+Options: 
+(a) Filtration 
+(b) Sublimation 
+(c) Crystallization 
+(d) Chromatography 
+Answer: (d) 
+Question:   What is the structure of Mn 2   (CO) 10   ? 
+Options: 
+(a) Two square pyramidal units joined by bridging CO ligands 
+(b) Two square pyramidal units joined by Mn-Mn Bond 
+(c) Two tetrahedral units joined by Mn-Mn Bond 
+(d) Two square planer units joined by Mn-Mn Bond 
+Answer: (b) 
+Solution: 
+Question: Statement I:   H 2   Te is more acidic than H 2   5 
+Statement II:   H 2   Te has more BDE than H 2   5 
+Options: 
+(a) Statement I and II both are correct 
+(b) Statement I and II both are incorrect 
+(c) Statement I is incorrect and Statement II is correct 
+(d) Statement I is correct and Statement II is incorrect 
+Answer: (d) 
+Solution:   The bond dissociation enthalpy of H 2   Te is lower than that of H 2   S, and H 2   Te is
+more acidic 
+Question:   Total optically active compound will show by these compound JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   6 
+---PAGE 7---
+Solution: 
+Number of d and 1 isomers = 2 n-1   = 2 2-1   = 2 
+Number of meso forms = 2 n/2-1   = 2 2/2-1   = 1 
+Total number of stereoisomers = 2 + 1 = 3. 
+Question:   Number of spectral lines in the He +   for transition from n = 5 to n = 1 
+Solution: 
+JEE-Main-30-01-2024 EVENING SHIFT   www.esaral.com   7 
+JEE | NEET | Class 8 - 10 Download eSaral App 

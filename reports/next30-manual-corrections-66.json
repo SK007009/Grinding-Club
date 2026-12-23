@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "61": {
+      "answer": "C",
+      "solution": "Each mole of SO2Cl2 produces one H2SO4 and two HCl. Complete neutralisation requires 2 + 2 = 4 mol NaOH per mole of SO2Cl2. Thus 16/4 = 4 mol."
+    },
+    "62": {
+      "answer": "C",
+      "solution": "For n = 3, the allowed azimuthal quantum numbers are 0, 1 and 2. Option C has l = 3, which is forbidden."
+    },
+    "63": {
+      "answer": "C",
+      "solution": "The acid mass is 0.5 × 1.05 = 0.525 g per litre. With molar mass 46 g/mol, molality is approximately 0.0114 mol/kg. From ΔTf = i Kf m, i = 0.0405/(1.86 × 0.0114) ≈ 1.9."
+    },
+    "64": {
+      "answer": "C",
+      "solution": "Both reactants contain 0.002 mol, leaving NH4Cl at 0.002/0.060 = 0.0333 M. Ka(NH4+) = 10^-14/10^-5 = 10^-9. Hence [H+] ≈ √(Ka C) = 5.77 × 10^-6 M and pH ≈ 5.24."
+    },
+    "65": {
+      "answer": "C",
+      "solution": "The Haber reaction uses promoted iron, methanation uses Ni, formaldehyde formation uses Cu, and methanol synthesis uses Cu/ZnO–Cr2O3. The matching is III, IV, I, II."
+    },
+    "66": {
+      "answer": "D",
+      "solution": "The electron count is 86 + 14 + 1 + 2 = 103. The systematic temporary name for element 103 is unniltrium."
+    }
+  }
+}

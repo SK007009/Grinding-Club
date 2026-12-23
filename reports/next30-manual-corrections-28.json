@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "19": {
+      "answer": "C",
+      "solution": "Write $\\mathbf a=(x,y,z)$. The cross product condition gives $y=2$ and $2z-x=-13$. Perpendicularity yields $3x+y/2+2z=0$, so $(x,y,z)=(3,2,-5)$. The scalar projection is $(6+4-5)/3=5/3$."
+    },
+    "20": {
+      "answer": "A",
+      "solution": "Here $\\tan\\alpha=1$ in quadrant III and $\\tan\\beta=-4/3$ in quadrant II. The addition formula gives $\\tan(\\alpha+\\beta)=-1/7$. The sum lies in quadrant IV modulo $2\\pi$."
+    },
+    "21": {
+      "answer": "125",
+      "solution": "The line has point $(6,1,2)$ and direction $(3,2,3)$. The perpendicular foot from $P$ is $H=(51,1,7)/11$, so $Q=2H-P=(91,-20,-19)/11$. Then $R=(3P+Q)/4$, giving $22(\\alpha+\\beta+\\gamma)=125$."
+    },
+    "22": {
+      "answer": "0",
+      "solution": "If one mark is below 50, its deviation from 62 is greater than 12. The other six deviations sum to its opposite, so their squared sum is at least one sixth of its square. The variance would exceed $144(1+1/6)/7=24$, contradicting 20. No student can fail."
+    },
+    "23": {
+      "answer": "10",
+      "solution": "The first circle has center $(\\sqrt2,3\\sqrt2)$ and radius squared 6. Its diameter is a chord of the second circle, whose center is $(2\\sqrt2,2\\sqrt2)$. The squared distance between centers is 4, so the second radius squared is $6+4=10$."
+    },
+    "24": {
+      "answer": "11",
+      "solution": "The numerator is $2(x-1)^2+o((x-1)^2)$. For a finite nonzero limit the denominator and its derivative vanish at 1, giving $a+b=5$ and $a=8$. Thus $b=-3$ and $a-b=11$. The quadratic denominator coefficient is $-1$, so the limit is $-2$."
+    }
+  }
+}

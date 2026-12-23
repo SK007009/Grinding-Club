@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "49": {
+      "answer": "A",
+      "solution": "The series current is $2E/(2+2r)$ and the parallel current is $E/(2+r/2)$. Equating them gives $r=2\\,\\Omega$."
+    },
+    "50": {
+      "answer": "B",
+      "solution": "The maximum range is $u^2/g=100$ m. A vertical throw reaches $u^2/(2g)=50$ m."
+    },
+    "51": {
+      "answer": "180",
+      "solution": "The least count is 0.01 cm. The observed reading is $1.7+5(0.01)=1.75$ cm. Correcting the −0.05 cm zero error gives 1.80 cm, or $180\\times10^{-2}$ cm."
+    },
+    "52": {
+      "answer": "20",
+      "solution": "The terminal speed is $2r^2(\\rho_s-\\rho_w)g/(9\\eta)=20$ m/s. Free fall to this speed requires $h=v^2/(2g)=20$ m."
+    },
+    "53": {
+      "answer": "104",
+      "solution": "The wavelength is $336/400=0.84$ m. The third resonance is one wavelength longer than the first, so its length is $20+84=104$ cm."
+    },
+    "54": {
+      "answer": "8",
+      "solution": "The voltmeter puts $2000\\,\\Omega$ in parallel with $500\\,\\Omega$, giving $400\\,\\Omega$. The voltage across that branch is $20(400)/(600+400)=8$ V."
+    }
+  }
+}

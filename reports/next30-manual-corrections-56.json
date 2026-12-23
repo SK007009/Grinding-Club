@@ -1,0 +1,24 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "1": {
+      "answer": "B",
+      "solution": "There are $5+4+3+2+1=15$ ordered pairs of positive values with sum at most 6. The third value is fixed by the sum and $f(4)$ has 6 choices, giving 90."
+    },
+    "2": {
+      "answer": "B",
+      "solution": "The roots are the nontrivial fifth roots of unity. Since $2021\\equiv1\\pmod5$, their powers sum to $-1$."
+    },
+    "4": {
+      "answer": "B",
+      "solution": "The third coefficient row is the first plus twice the second when $\\sin3\\theta+2\\cos2\\theta=2$. The right sides then disagree. With $s=\\sin\\theta$, the condition reduces to $s(3-4s^2-4s)=0$. The admissible values $s=0,1/2$ give 3+4=7 angles."
+    },
+    "5": {
+      "answer": "C",
+      "solution": "As $n\\to\\infty$, $\\sqrt{n^2-n-1}=n-1/2+o(1)$. For the limit to vanish, $\\alpha=-1$ and $\\beta=1/2$. Thus $8(\\alpha+\\beta)=-4$."
+    },
+    "6": {
+      "answer": "B",
+      "solution": "On $[-3,0]$ the polynomial factor has negative derivative, and the exponent has derivative $12(x-5)(x+3)\\le0$. The positive product decreases, so its maximum occurs at $x=-3$."
+    }
+  }
+}

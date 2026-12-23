@@ -1,0 +1,9 @@
+{
+  "jee-main-2022-06-27-shift-2": {
+    "52": {
+      "answer": "3",
+      "discrepancy": "The hosted image omits the original instruction to round x to the nearest integer. Restore that instruction.",
+      "solution": "Treat the wheel as a hoop, so $I=mr^2$ and $\\omega=v/r$. The block rises through the same height $h$. Energy conservation gives $(12-3)gh=\\frac12(12+3)v^2+\\frac12(12)v^2$. Thus $v^2=2gh/3$, and $x=8/3$, which rounds to 3 as requested in the original paper."
+    }
+  }
+}

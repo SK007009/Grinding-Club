@@ -1,0 +1,77 @@
+{
+  "definition": "AI drafts received a second model pass and were checked against the stored NTA key. Manual corrections are included. This is not an independently measured accuracy rate.",
+  "papers": {
+    "jee-main-2024-02-01-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2024-04-06-shift-2": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2024-04-08-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2024-04-08-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2024-04-09-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2025-04-03-shift-1": {
+      "questions": 75,
+      "worked": 74,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2025-04-04-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2025-04-07-shift-1": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2025-04-07-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2025-04-08-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    }
+  },
+  "keyDiscrepancies": [
+    {
+      "paper": "jee-main-2025-04-04-shift-2",
+      "question": 49,
+      "issue": "Calculated period is 0.01 s. The stored NTA key is 0. Check the original key and rounding convention."
+    }
+  ],
+  "usage": {
+    "inputTokens": 2049009,
+    "outputTokens": 429804,
+    "note": "Successful checkpointed calls only. Retries and probes are excluded."
+  }
+}

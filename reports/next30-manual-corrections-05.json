@@ -1,0 +1,67 @@
+{
+  "jee-main-2023-04-12-shift-1": {
+    "5": {
+      "solution": "The first 50 coefficients sum to $\\sum_{k=0}^{49}(-1)^k\\binom{100}{k}=(-1)^{49}\\binom{99}{49}$ by Pascal's identity. This is option B."
+    },
+    "16": {
+      "solution": "The determinant of the three vectors is zero. Writing $x=a-1,y=b-1,z=c-1$ gives $xyz+xy+yz+zx=0$. Divide by $xyz$ to obtain $1/(1-a)+1/(1-b)+1/(1-c)=1$, option B."
+    },
+    "17": {
+      "solution": "Since $\\vec c$ is parallel to $\\vec a+\\vec b=(\\lambda+3,0,1)$, set $\\vec c=t(\\lambda+3,0,1)$. The two dot products give $t(\\lambda^2+3\\lambda-1)=-17$ and $t(3\\lambda+11)=-20$. Hence $20\\lambda^2+9\\lambda-207=0$, and the integer root is 3. Thus $t=-1$, $\\vec c=(-6,0,-1)$, and $|\\vec c\\times(3,1,1)|^2=46$, option A."
+    },
+    "18": {
+      "solution": "Each die has variance $35/12$. Independence gives $\\mathrm{Var}(\\alpha-\\beta)=35/6$. The divisors of 35 sum to $(1+5)(1+7)=48$, option C."
+    },
+    "19": {
+      "solution": "Let $s=(A+C)/2$ and $d=(A-C)/2$. The given condition implies $\\cos d=2\\cos s$. The sine rule gives $\\sin A/\\sin C=3/7$, hence $2\\sin s\\cos d=-5\\cos s\\sin d$. Thus $\\sin d=-4\\sin s/5$ and $\\cos^2s=3/28$. Consequently $\\cos A-\\cos C=-2\\sin s\\sin d=10/7$, option B."
+    },
+    "21": {
+      "solution": "Reflexivity fixes the diagonal and transitivity forces (1,3). The remaining reverse pairs can be absent, or just (2,1), or just (3,2). Including (3,1) or both other reverse pairs forces symmetry. There are 3 relations."
+    },
+    "23": {
+      "solution": "Enumerate strings of length 9 with three each of a, b and c. Count those containing a consecutive distinct AP triple abc or cba at least once. A dynamic count by remaining multiplicities and the last two symbols gives 944."
+    },
+    "34": {
+      "solution": "The carrier frequency is 500 Hz and the modulating frequency is 2 Hz. Amplitude modulation produces the carrier and sidebands 498 and 502 Hz. Option A."
+    },
+    "42": {
+      "solution": "Volume is constant, so $R=\\rho L^2/V$. Reducing length to $L/4$ gives $R'=160/16=10\\,\\Omega$, option A."
+    },
+    "45": {
+      "solution": "After removing $F_1$, the resultant of the perpendicular forces is $\\sqrt{8^2+6^2}=10$ N. Hence $a=10/5=2$ m/s², option A."
+    },
+    "46": {
+      "solution": "The two apparent depths add to $24/\\mu$. Thus $\\mu=24/(12+4)=3/2$, option D."
+    },
+    "50": {
+      "solution": "Optical communication uses shorter wavelengths than radar microwaves. Infrared photons have higher energy than microwave photons. The assertion is false and the reason true, option D."
+    },
+    "60": {
+      "solution": "The mass defect is $238.05060-234.04360-4.00260=0.00440$ u. Hence $Q=0.00440(931.5)=4.10$ MeV, approximately 4 MeV."
+    },
+    "65": {
+      "solution": "The densities in g/cm³ are approximately K 0.86, Na 0.97, Rb 1.53 and Cs 1.93. Thus K < Na < Rb < Cs, option A."
+    },
+    "69": {
+      "solution": "Boron forms a strong covalent network, accounting for its hardness. Its melting and boiling points are the highest in group 13. Both statements are true, option A."
+    },
+    "71": {
+      "solution": "The 5f orbitals are less shielded and more available for bonding than the 4f orbitals. Both statements are true and the reason explains the assertion, option A."
+    },
+    "75": {
+      "solution": "Ozonolysis cleaves the double bond of 2-hexene. Aqueous oxidative workup gives acetic and butanoic acids, option A."
+    },
+    "77": {
+      "solution": "An intramolecular aldol condensation forms a five-membered ring. Dehydration gives the conjugated cyclopentene ketone shown in C."
+    },
+    "79": {
+      "solution": "N,N-Dimethylaniline undergoes electrophilic para nitrosation by NO⁺. The product is a para-nitroso derivative, making the N-nitroso ammonium description incorrect, option D."
+    },
+    "80": {
+      "solution": "Neoprene is synthetic rubber, nylon 2–nylon 6 is biodegradable, polyacrylonitrile is an addition polymer, and Dacron is a polyester. The match is B."
+    },
+    "89": {
+      "solution": "Four amino acid residues contribute four carbonyl carbons. Phenylalanine contributes six aromatic carbons. The total number of sp² carbons is 10."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "31": {
+      "answer": "A",
+      "solution": "Dynamic viscosity has dimensions pressure × time, or momentum divided by area. In the given base quantities this is $[PA^{-1}T^0]$."
+    },
+    "32": {
+      "answer": "A",
+      "solution": "Electric displacement has units C/m², the same as surface charge density."
+    },
+    "33": {
+      "answer": "B",
+      "solution": "The arc angle is $3\\pi/4$, so the radius is $60/(3\\pi/4)=80/\\pi$ m. The chord is $\\sqrt{2r^2(1-\\cos135^\\circ)}\\approx47$ m."
+    },
+    "34": {
+      "answer": "B",
+      "solution": "The work equals the kinetic-energy change. With $v(0)=4$ and $v(2)=16$ m/s, $W=(0.5/2)(16^2-4^2)=60$ J."
+    },
+    "35": {
+      "answer": "D",
+      "solution": "For rolling without slipping, $v^2=2gh/(1+I/(MR^2))$. The cylinder and sphere have ratios $1/2$ and $2/5$, so $v_c/v_s=\\sqrt{14/15}$."
+    },
+    "36": {
+      "answer": "B",
+      "solution": "The force from B is $10000G/13^2\\approx59.2G$. The perpendicular components from A and C cancel along AC and add toward B, contributing about $41.8G$. The total is approximately $100G$."
+    }
+  }
+}

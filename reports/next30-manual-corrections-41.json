@@ -1,0 +1,9 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "83": {
+      "answer": "434",
+      "discrepancy": "The stored key 330 uses the free glycine molar mass (75 g/mol). A linear polyglycine chain loses water at each peptide bond, giving approximately 434 residues.",
+      "solution": "The osmotic pressure gives $M=mRT/(\\pi V)=2.5(0.083)(300)/(0.00503\\cdot0.5)\\approx24752$ g/mol. A chain of $n$ glycine units has mass $75n-18(n-1)=57n+18$. Thus $n\\approx(24752-18)/57\\approx434$."
+    }
+  }
+}

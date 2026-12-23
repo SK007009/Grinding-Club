@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "85": {
+      "answer": "1",
+      "solution": "The half-life is 240 s at both initial pressures. For a first-order reaction t1/2 = ln(2)/k is independent of initial concentration."
+    },
+    "86": {
+      "answer": "0",
+      "solution": "The cyanide complex has the strongest ligand field and hence absorbs the highest-energy (shortest-wavelength) light. Co(III) is low-spin d6 with no unpaired electrons, so its spin-only moment is 0 BM."
+    },
+    "87": {
+      "answer": "5",
+      "solution": "Co3+ does not act as a reducing agent to liberate hydrogen from dilute acid. Gaseous Co3+ is d6 with four unpaired electrons, giving μ = √(4×6) ≈ 4.90 BM."
+    },
+    "88": {
+      "answer": "56",
+      "solution": "The acid amount is 0.0025 × 2 = 0.005 mol H2SO4, neutralising 0.010 mol NH3. Nitrogen mass = 0.010 × 14 = 0.14 g. Percentage = 100 × 0.14/0.25 = 56."
+    },
+    "89": {
+      "answer": "0",
+      "solution": "The formula has three degrees of unsaturation. An acyclic arrangement H2C=CH–C≡C–NH2 satisfies C4H5N with all carbon atoms sp or sp2, so zero sp3 carbons is possible. Other isomers can contain sp3 carbon; the formula alone does not specify a unique count."
+    },
+    "90": {
+      "answer": "2",
+      "solution": "The ketone enolate undergoes intramolecular acyl substitution on the ester, forming a cyclic diketone. The two substituted ring-junction carbons remain stereogenic, giving two chiral carbons in the depicted keto form."
+    }
+  }
+}

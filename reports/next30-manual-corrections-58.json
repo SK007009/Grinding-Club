@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "13": {
+      "answer": "C",
+      "solution": "The moving radius is $\\beta$. External tangency gives $\\alpha^2+(\\beta-1)^2=(\\beta+1)^2$, so $\\beta=\\alpha^2/4$. The area below $y=4$ is $\\int_{-4}^4(4-x^2/4)dx=64/3$."
+    },
+    "14": {
+      "answer": "C",
+      "solution": "The reference plane has normal $(2,3,5)\\times(3,7,8)=(-11,-1,5)$. A normal to the requested plane is $(1,-1,2)$, perpendicular to that normal and to $(9,-1,-5)$. Its equation is $x-y+2z=21$. The squared distance is $8^2/6=32/3$."
+    },
+    "15": {
+      "answer": "C",
+      "solution": "The side vectors satisfy $\\mathbf a+\\mathbf b+\\mathbf c=0$. Thus the cross-product sum in S1 is zero, making S1 false. Also $-\\mathbf a\\cdot\\mathbf b=|\\mathbf b|^2+\\mathbf b\\cdot\\mathbf c=24$, so $\\cos\\angle ACB=24/(6\\sqrt2\\cdot2\\sqrt3)=\\sqrt{2/3}$. S2 is true."
+    },
+    "16": {
+      "answer": "C",
+      "solution": "Mean and variance are 16 and 8 since their sum is 24, product 128 and variance cannot exceed mean. Thus $p=1/2$, $n=32$. The probability is $(\\binom{32}1+\\binom{32}2)/2^{32}=33/2^{28}$."
+    },
+    "17": {
+      "answer": "A",
+      "solution": "The quadratic is positive for every real $x$ iff $\\alpha^2<4\\beta$. For $\\alpha=1,2,3,4,5,6$ the counts of admissible $\\beta$ are 6,5,4,2,0,0. The probability is $17/36$."
+    },
+    "18": {
+      "answer": "C",
+      "solution": "The equality requires $\\sin x\\ge0$ and $\\sin^2x=\\cos^2x$. The solutions are $\\pi/4$ and $3\\pi/4$ modulo $2\\pi$. Four periods give 8 solutions."
+    }
+  }
+}

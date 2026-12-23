@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-26-shift-1": {
+    "47": {
+      "answer": "B",
+      "solution": "The two blocks have total initial kinetic energy m v². At maximum elongation this equals kx²/2. With m=0.25 kg and k=2 N/m, x=v/2."
+    },
+    "50": {
+      "answer": "B",
+      "solution": "The least count is 0.5/50=0.01 mm, so the diameter is 1.57 mm=0.157 cm. The curved area πdL≈3.35 cm², giving 3.4 cm² to two significant figures."
+    },
+    "52": {
+      "answer": "5",
+      "solution": "The total moment of inertia is 3mR²/2. The attached mass loses 2mgR in potential energy, so ω²=8g/(3R)=80/(3R). Comparing with 16x/(3R) gives x=5."
+    },
+    "53": {
+      "answer": "2",
+      "solution": "Y=FL/(πr²ΔL)≈1.99×10^11 Pa. Its fractional uncertainty is 2(0.01/0.4)+0.02/0.4=0.10, so ΔY≈2×10^10 Pa."
+    },
+    "56": {
+      "answer": "20",
+      "solution": "The bridge gives P/Q=40/60=2/3, hence Q=6 Ω. At the new balance, (4+x)/6=80/20=4, giving x=20 Ω."
+    },
+    "59": {
+      "answer": "5",
+      "solution": "The Lyman first wavelength is 4/(3R). The third Paschen wavelength is 12/R and the second Balmer wavelength is 16/(3R). Their difference is 20/(3R)=5λ."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "13": {
+      "answer": "C",
+      "solution": "The side intersection is $(1,1)$. Using the orthocenter $(7/3,7/3)$ and perpendicular altitudes gives the other vertices $(2,3)$ and $(3,2)$. The centroid is $(2,2)$, at distance $2\\sqrt2$."
+    },
+    "14": {
+      "answer": "B",
+      "solution": "Reflecting $(1,2,1)$ across $x+2y+2z=16$ gives $(3,6,5)$. The plane through it and the line is $2x-z=1$. Point $(1,2,1)$ lies on it."
+    },
+    "15": {
+      "answer": "A",
+      "solution": "The vectors $\\overrightarrow{AB}=(1,\\alpha-4,1)$ and $\\overrightarrow{AC}=(2,-6,2)$ are collinear only for $\\alpha=1$. The smallest positive noncollinear value is 2. The median vector is $(3/2,-4,3/2)$, of length $\\sqrt{82}/2$."
+    },
+    "16": {
+      "answer": "A",
+      "solution": "A symmetric relation on two elements is determined by its two loops and the paired off-diagonal entries. Four loop-only choices and the full relation are transitive. The probability is $5/16$."
+    },
+    "17": {
+      "answer": "A",
+      "solution": "The mean is 13 and the variance is $(1208+2a^2-86a)/5$. For an integer variance, $2a^2+4a+3\\equiv0\\pmod5$ is required. Its discriminant is a nonsquare modulo 5, so no natural $a$ works."
+    },
+    "18": {
+      "answer": "D",
+      "solution": "Let the tower height be $h$ and horizontal separation $d$. Then $h/d=\\tan60^\\circ=\\sqrt3$. The pole top is seen from the tower top at 30° depression, so $(h-20)/d=1/\\sqrt3$. Thus $h=30$ m."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "jee-main-2022-06-24-shift-1": {
+    "1": {"solution":"The circle |z−(1−i)|=1 has centre 1−i. Distances from its points to 1+i range continuously from 1 to 3. The portion with distance between 1 and 2 is an arc containing infinitely many points. Hence D.","answer":"D"}
+  },
+  "jee-main-2024-01-29-shift-1": {
+    "27": {"solution":"The diameters intersect at the centre (1, −1). The line through the given points is 7x − 3y + 10 = 0. Its perpendicular foot from the centre is (−41/29, 1/29). Thus 17β − α = 58/29 = 2.","answer":"2"},
+    "29": {"solution":"Write P=(t,t−2,t) and Q=(2s−2,s,s). Since Q−P=k(2,1,2), the last two coordinates give k=−2 and s−t=−4. The first gives t=6, s=2. The vector from P to (1,2,12) is (−5,−2,6), perpendicular to (2,1,2). Its squared length is 65.","answer":"65"},
+    "56": {"solution":"Each side has resistance 4 Ω. The battery sees 4 Ω in parallel with 12 Ω, or 3 Ω. Including internal resistance, current is 9/4 A and terminal voltage is 27/4 V. The diagonal spans two of the three series sides, giving 4.5 V. The capacitor energy is (1/2)(4 μF)(4.5 V)^2=40.5 μJ, so x=81.","answer":"81"},
+    "59": {"solution":"The two paths differ by 2√(D²+d²)−2D. For the first dark fringe this equals λ/2. Hence d²=Dλ/2+λ²/16. With D=0.2 m and λ=400 nm, d≈0.200 mm.","answer":"0.2","discrepancy":"The displayed question gives approximately 0.200 mm, while the stored key is 0. Check the original rounding instructions and accepted numerical precision."}
+  }
+}

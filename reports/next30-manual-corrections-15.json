@@ -1,0 +1,16 @@
+{
+  "jee-main-2023-04-15-shift-1": {
+    "49": {
+      "answer": "A",
+      "solution": "For the voltmeter, $R=V/I_g-G=50/0.001-54=49946\\,\\Omega\\approx50\\,\\mathrm{k\\Omega}$. For the ammeter, $r=I_gG/(I-I_g)=0.001(54)/0.009=6\\,\\Omega$. Statements A and C hold."
+    },
+    "62": {
+      "answer": "A",
+      "solution": "Bohr's condition is $mvr=n\\hbar$, so angular momentum is quantized. A definite classical orbit also assigns position and momentum simultaneously, in conflict with the uncertainty principle. Both statements are correct."
+    },
+    "83": {
+      "answer": "23",
+      "solution": "In 100 mL of solution there are 30 g glucose and $120-30=90$ g water. Thus $n_w=5$ mol and $n_g=1/6$ mol. Raoult's law gives $p=24[5/(5+1/6)]=720/31\\approx23.23$ mm Hg, or 23 to the nearest integer."
+    }
+  }
+}

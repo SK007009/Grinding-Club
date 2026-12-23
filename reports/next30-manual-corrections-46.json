@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "25": {
+      "answer": "12",
+      "solution": "The two areas give $a(a-b)=30$ and $b(a-b)=18$. Subtracting yields $(a-b)^2=12$."
+    },
+    "26": {
+      "answer": "4",
+      "solution": "Consider $h(x)=f(x)g'(x)$. Since $f,g$ are even, $h$ is odd and vanishes at $0,\\pm1/4,\\pm1/2$. Rolle's theorem gives at least four zeros of $h'=f'g'+fg''$."
+    },
+    "27": {
+      "answer": "5",
+      "solution": "The term with index $k$ has exponent $(15-2k)/5$. For $x^{-1}$, $k=10$ and $m=\\binom{15}{10}2^5$. For $x^{-3}$, $k=15$ and $n=-1$. Thus $mn^2=\\binom{15}{5}2^5$, giving $r=5$."
+    },
+    "28": {
+      "answer": "1086",
+      "solution": "For last digit $d=1,\\ldots,9$, put $k=\\lfloor9/d\\rfloor$. The leading digit has $k$ choices and each middle digit $k+1$ choices. Summing $k(k+1)^2$ over $d$ gives 1086."
+    },
+    "29": {
+      "answer": "1",
+      "solution": "Since $M^2=-\\alpha^2I$, the geometric sum gives $(I-M^2)N=-\\alpha^2(1+\\alpha^{98})I$. Thus $\\alpha^2(1+\\alpha^{98})=2$, whose positive solution is 1."
+    },
+    "30": {
+      "answer": "18",
+      "solution": "Write $f(x)=Ax^2+Bx+C$ and $g(x)=ux+v$. Comparing coefficients gives $u=2$, $A=2$, $B=3$, $v=-1$ and $C=1$. Therefore $f(2)+g(2)=15+3=18$."
+    }
+  }
+}

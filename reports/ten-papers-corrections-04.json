@@ -1,0 +1,9 @@
+{
+  "jee-main-2025-04-07-shift-1": {
+    "20": "Divide by $x(x^2+e^x)$. An integrating factor is $g(x)=(x^2+e^x)/x^2$, since $g'/g=e^x(x-2)/[x(x^2+e^x)]$. Thus $(gy)'=1$. The condition $y(1)=0$ gives $gy=x-1$, so $y(2)=4/(4+e^2)$, option C.",
+    "21": "Let $f_n$ count subsets with no consecutive elements. Splitting on whether $n$ is included gives $f_n=f_{n-1}+f_{n-2}$, with $f_0=1$, $f_1=2$. Hence $f_2=3$, $f_3=5$, $f_4=8$, $f_5=13$.",
+    "22": "A matrix $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ is singular exactly when $ad=bc$. Count ordered pairs by their product. For $\\{2,3,6,9\\}$ the product multiplicities are $1,2,1,2,4,2,1,2,1$ for $4,6,9,12,18,27,36,54,81$. The sum of their squares is 36.",
+    "23": "The foci are $(\\pm3,0)$, so $a^2+b^2=9$. The latus rectum at $(3,0)$ has endpoints $(3,\\pm b^2/a)$. Their vectors from $(-3,0)$ are perpendicular, giving $36-b^4/a^2=0$, so $b^2=6a$. Then $a=3(\\sqrt2-1)$ and $a^2b^2=6a^3=810\\sqrt2-1134$. Hence $\\alpha+\\beta=1944$.",
+    "24": "Reflexivity requires the three diagonal pairs. The off-diagonal pairs containing $(1,2)$ that can be added while keeping transitivity and at most six total elements are $\\{12\\}$, $\\{12,13\\}$, $\\{12,32\\}$, $\\{12,13,23\\}$, $\\{12,13,32\\}$ and $\\{12,31,32\\}$. Here $ij$ denotes $(i,j)$. All six are nonsymmetric, so the count is 6."
+  }
+}

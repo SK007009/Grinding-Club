@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "43": {
+      "answer": "C",
+      "solution": "The central field of the large square is $B=2\\sqrt2\\mu_0 I/(\\pi L)$. Since $L\\gg l$, it is nearly uniform over the small loop, giving $M=2\\sqrt2\\mu_0 l^2/(\\pi L)$."
+    },
+    "44": {
+      "answer": "B",
+      "solution": "For an ideal capacitor $I_{rms}=\\omega C V_{rms}$. Thus $C=6.9\\times10^{-6}/(600\\cdot230)=50$ pF."
+    },
+    "45": {
+      "answer": "A",
+      "solution": "The primary rainbow has red on the outer, upper edge and violet on the inner, lower edge. It involves one internal reflection."
+    },
+    "46": {
+      "answer": "A",
+      "solution": "The thickness $d$ satisfies $t_2-t_1=d(1/v_B-1/v_A)$. Since $v_A=2v_B$, this equals $d/v_A$, so $d=5\\times10^{-10}v_A$ m."
+    },
+    "47": {
+      "answer": "C",
+      "solution": "Let the work function be $\\phi$. The condition is $1230/500-\\phi=2(1230/800-\\phi)$, giving $\\phi=0.615$ eV."
+    },
+    "48": {
+      "answer": "A",
+      "solution": "Bohr's angular-momentum condition $pr=nh/(2\\pi)$ gives $p=nh/(2\\pi r)$."
+    }
+  }
+}

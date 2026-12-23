@@ -1,0 +1,14 @@
+{
+  "jee-main-2022-06-25-shift-1": {
+    "83": {
+      "answer": "4",
+      "discrepancy": "The value 4 follows a hydrogenic approximation for the outer electron with n=2 and Z=3. Neutral lithium has electron shielding, so this is an exam-model approximation.",
+      "solution": "Using the intended hydrogenic estimate for the outer electron, $|E|=2.2\\times10^{-18}(3^2/2^2)=4.95\\times10^{-18}$ J. Then $\\lambda=hc/|E|\\approx4.02\\times10^{-8}$ m, giving 4."
+    },
+    "89": {
+      "answer": "766",
+      "discrepancy": "The screenshot gives c=3.08×10^8 m/s, yielding 766. The stored key 746 corresponds to c=3.00×10^8 m/s. Correct the constant or key.",
+      "solution": "For the tetrahedral complex, $\\Delta_t=hc/\\lambda=3.4034\\times10^{-19}$ J using the displayed constant. With $\\Delta_t=(4/9)\\Delta_o$, $\\Delta_o=(9/4)\\Delta_t=765.765\\times10^{-21}$ J, which rounds to 766."
+    }
+  }
+}

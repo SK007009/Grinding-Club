@@ -1,0 +1,17 @@
+{
+  "jee-main-2023-04-11-shift-2": {
+    "5": {
+      "answer": "D",
+      "solution": "The determinant is $\\lambda^3+x(\\lambda+\\lambda^2+\\lambda^3)$. Comparing constants gives $\\lambda^3=729/8$, hence $\\lambda=9/2$. The roots $9/2$ and $3/2$ have sum 6 and product $27/4$, giving $4x^2-24x+27=0$."
+    },
+    "17": {
+      "answer": "B",
+      "solution": "Coplanarity gives $[\\vec a-\\vec d,\\vec b-\\vec d,\\vec c-\\vec d]=0$. Expanding and using cyclic invariance yields $[\\vec a\\,\\vec b\\,\\vec c]=[\\vec d\\,\\vec c\\,\\vec a]+[\\vec b\\,\\vec d\\,\\vec a]+[\\vec c\\,\\vec d\\,\\vec b]$."
+    },
+    "20": {
+      "answer": "A",
+      "discrepancy": "The displayed options do not include the converse $r\\Rightarrow((\\neg p)\\land q)$. Option A is the contrapositive, which matches the stored key. The question wording or options need correction.",
+      "solution": "The converse of $P\\Rightarrow r$ is $r\\Rightarrow P$, with $P=(\\neg p)\\land q$. Thus the converse is $r\\Rightarrow((\\neg p)\\land q)$. Option A instead gives the equivalent contrapositive of the original implication."
+    }
+  }
+}

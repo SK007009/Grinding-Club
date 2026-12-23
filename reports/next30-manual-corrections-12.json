@@ -1,0 +1,20 @@
+{
+  "jee-main-2023-04-11-shift-2": {
+    "67": {
+      "answer": "A",
+      "solution": "Balance phosphorus, chlorine, sulfur and oxygen: $\\mathrm{P_4+8SOCl_2\\to4PCl_3+2S_2Cl_2+4SO_2}$. Thus A is $\\mathrm{PCl_3}$, B is $\\mathrm{S_2Cl_2}$ and $x=4$."
+    },
+    "73": {
+      "answer": "A",
+      "solution": "Magnesium ammonium phosphate is white, potassium hexanitritocobaltate(III) is yellow, manganese(IV) oxyhydroxide is brown, and ferric ferrocyanide is Prussian blue. The matching is A–II, B–III, C–I, D–IV."
+    },
+    "74": {
+      "answer": "D",
+      "solution": "In D bromine is bonded directly to an alkene carbon. The vinylic carbon–bromine bond does not readily ionize in the silver nitrate test. The other structures can form stabilized cations and release bromide."
+    },
+    "76": {
+      "answer": "A",
+      "solution": "Clemmensen reduction converts the aldehyde to a methyl group. Acidic heating dehydrates the benzylic alcohol to the conjugated alkene $\\mathrm{C_6H_5CH=C(CH_3)CH_2CH_3}$, the structure labeled B."
+    }
+  }
+}

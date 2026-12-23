@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "55": {
+      "answer": "14",
+      "solution": "Energy conservation gives $mv^2/2=mu^2/2-e(0.4\\,\\mathrm V)$. With the given values $v\\approx4.67\\times10^5$ m/s, so $x=14$."
+    },
+    "56": {
+      "answer": "8",
+      "solution": "The displacement current is $I_d=\\epsilon_0(A/d)dV/dt$. Thus $d=8.85\\times10^{-12}(0.004)(10^6)/(4.425\\times10^{-6})=0.008$ m, giving $x=8$."
+    },
+    "57": {
+      "answer": "8",
+      "solution": "The rod has $I_1=ML^2/3$. The ring has radius $L/(2\\pi)$ and diameter-axis moment $I_2=MR^2/2=ML^2/(8\\pi^2)$. Their ratio is $8\\pi^2/3$."
+    },
+    "58": {
+      "answer": "20",
+      "solution": "A remaining fraction $6.25\\%=1/16$ corresponds to four half-lives. The elapsed time is $4(5)=20$ years."
+    },
+    "59": {
+      "answer": "600",
+      "solution": "The change in fringe width is $\\Delta\\beta=\\lambda\\Delta D/d$. Hence $\\lambda=(3\\times10^{-5})(10^{-3})/(5\\times10^{-2})=6\\times10^{-7}$ m, or 600 nm."
+    },
+    "60": {
+      "answer": "5",
+      "solution": "In-phase current implies series resonance. The frequency is $1/(2\\pi\\sqrt{LC})\\approx503$ Hz, or approximately $5\\times10^2$ Hz."
+    }
+  }
+}

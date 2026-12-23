@@ -1,0 +1,24 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "37": {
+      "answer": "B",
+      "solution": "The isothermal step gives $P_2=P_1/2$. In the adiabatic step, $P_3=P_2(1/2)^{1.5}=3.536\\times10^6$ Pa."
+    },
+    "39": {
+      "answer": "A",
+      "solution": "The effective spring constants are $2k$ and $3k$, and the masses are $3m$ and $m$. Thus $T_1/T_2=\\sqrt{(3m/2k)/(m/3k)}=3/\\sqrt2$."
+    },
+    "40": {
+      "answer": "A",
+      "solution": "The voltage is $V=Q/C$. For constant capacitance it rises linearly from zero, reaching $5/(2\\times10^{-6})=2.5\\times10^6$ V."
+    },
+    "41": {
+      "answer": "B",
+      "solution": "At equal kinetic energy $r=\\sqrt{2mK}/(|q|B)$. Hence $q_1/q_2=\\sqrt{9/4}/(6/5)=5/4$."
+    },
+    "42": {
+      "answer": "C",
+      "solution": "The resonant frequency is $1/(2\\pi\\sqrt{LC})$. A series capacitor reduces the equivalent capacitance and increases the frequency."
+    }
+  }
+}

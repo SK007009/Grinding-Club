@@ -1,0 +1,24 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "79": {
+      "answer": "B",
+      "solution": "Hydrolysis of sucrose gives glucose and fructose. Glucose oxidizes to saccharic acid, while fructose is levorotatory."
+    },
+    "80": {
+      "answer": "C",
+      "solution": "Tegamet is cimetidine, identified by its methylimidazole ring and cyanoguanidine group in structure C."
+    },
+    "81": {
+      "answer": "4",
+      "solution": "The ideal gas law gives $M=mRT/(PV)=100(0.083)(300)/(1.5\\cdot416)\\approx4$ g/mol."
+    },
+    "82": {
+      "answer": "600",
+      "solution": "For $\\mathrm{Mg(s)+\\frac12O_2(g)\\to MgO(s)}$, $\\Delta n_g=-1/2$. Hence $\\Delta U=\\Delta H-\\Delta n_gRT=-601.70+1.245=-600.455$ kJ, whose magnitude rounds to 600."
+    },
+    "84": {
+      "answer": "16",
+      "solution": "Use $\\Delta G^\\circ=-nFE^\\circ$. The two-electron reduction potential is $(4(0.010)-2(-0.140))/2=0.160$ V, or $16\\times10^{-2}$ V."
+    }
+  }
+}

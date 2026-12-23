@@ -1,0 +1,32 @@
+{
+  "jee-main-2022-07-29-shift-2": {
+    "3": {
+      "answer": "C",
+      "solution": "The second coefficient row must equal −1 times the first plus 3 times the third. Thus α=8, β=36, and α+β=44."
+    },
+    "6": {
+      "answer": "B",
+      "solution": "The expression factors as (a₂₅−2a₂₄)(a₂₃−2a₂₂). The recurrence gives aₙ−2aₙ₋₁=n−1, so the product is 24×22=528."
+    },
+    "7": {
+      "answer": "B",
+      "solution": "Write (r²+1)r! as r(r+1)!−(r−1)r!. The sum telescopes to 20·21!=22!−2·21!."
+    },
+    "8": {
+      "answer": "A",
+      "solution": "An antiderivative is tan x csc²⁰²²x. The condition at π/4 fixes the integration constant to zero. Hence I(π/6)=3¹⁰¹⁰ I(π/3)."
+    },
+    "20": {
+      "answer": "B",
+      "solution": "The given statement simplifies to ¬p∨q∨r. Options A, C and D simplify to the same expression. B simplifies to q∨¬r∨p."
+    },
+    "23": {
+      "answer": "10",
+      "solution": "Successive multiplication gives XᵀAᵏX=33 at k=10. For even k=2m the expression is 6m+3, yielding m=5."
+    },
+    "24": {
+      "answer": "6",
+      "solution": "Enumerate four- and five-digit permutations of 2,3,4,5,6 within the bounds. Divisibility by 55 requires a final 5 and an alternating digit sum divisible by 11. Six permutations qualify."
+    }
+  }
+}

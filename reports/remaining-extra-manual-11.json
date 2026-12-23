@@ -1,0 +1,72 @@
+{
+  "jee-main-2022-06-24-shift-2": {
+    "4": {
+      "answer": "D",
+      "solution": "Weighted AM–GM gives 3x + 2y ≥ 5(x³y²)^(1/5) = 40, with equality at x = y = 8."
+    },
+    "7": {
+      "answer": "A",
+      "solution": "The sum is a Riemann sum for ∫₀¹ dx/[(1+x²)(1+x)]. Partial fractions give π/8 + (ln 2)/4."
+    },
+    "8": {
+      "answer": "A",
+      "solution": "The x-intercept of the tangent is −x because the y-axis bisects PQ. Thus dy/dx = y/(2x), giving y² = Cx. Through (3,3), C = 3, so the latus rectum has length 3."
+    },
+    "9": {
+      "answer": "A",
+      "solution": "For a vertical chord at x = az, area = 2a(1−z)√(1−z²). Its maximum occurs at z = −1/2 and is 3√3 a/2. Setting this to 6√3 gives a = 4, hence e = √(1−4/16) = √3/2."
+    },
+    "16": {
+      "answer": "C",
+      "solution": "Write c = a·b. Squaring the given magnitude gives 2+2c+4(1−c²)=4, so c=−1/2 after excluding c=1. Then 2|a×b|=|a−b|=√3 and the scalar projection of a on a+b is 1/2. Both statements hold."
+    },
+    "23": {
+      "answer": "576",
+      "solution": "The alternating sum of the seven digits must be a multiple of 11. Enumerating the four odd-position digits and three even-position digits, then permuting each group, gives 576 arrangements."
+    },
+    "24": {
+      "answer": "1633",
+      "solution": "Coprimality with 24 means divisibility by neither 2 nor 3. Sum the arithmetic progressions 1,7,…,97 and 5,11,…,95 to obtain 833+800=1633."
+    },
+    "25": {
+      "answer": "4",
+      "solution": "The geometric sum is (3²⁰²²−1)/2. Since 3²⁰²² ≡ 9 (mod 100), the sum is 4 modulo 50."
+    },
+    "29": {
+      "answer": "42",
+      "solution": "The ellipse has semiaxes squared 4 and 3, so its latus rectum is 3 and e_E²=1/4. The hyperbola has b²=1, so 2/a=3 and e_H²=1+1/a²=13/4. Thus 12(13/4+1/4)=42."
+    },
+    "30": {
+      "answer": "10",
+      "solution": "The parabola axis is parallel to (1,2). Its vertex has x+2y=7, and its focus has x+2y=12, so its directrix is x+2y=2. Reflection across x+2y=6 maps this to x+2y=10."
+    },
+    "34": {
+      "answer": "A",
+      "solution": "At limiting equilibrium kq²/L²=μmg. Hence L=√[(9×10⁹)(2×10⁻⁷)²/(0.25×0.01×10)]=0.12 m, or 12 cm."
+    },
+    "35": {
+      "answer": "C",
+      "solution": "Carnot efficiency is 1−400/1000=0.6. The work is 0.6×5000×4200=12.6×10⁶ J."
+    },
+    "48": {
+      "answer": "B",
+      "solution": "The maximum kinetic energies are 3.8−0.6=3.2 eV and 1.4−0.6=0.8 eV. Speed is proportional to the square root of kinetic energy, giving 2:1."
+    },
+    "51": {
+      "answer": "20",
+      "solution": "Let u/√2 = a. After 2 s the speed squared is a²+(a−20)²=400. The nonzero solution is a=20, so H=a²/(2g)=20 m."
+    },
+    "83": {
+      "answer": "1107",
+      "solution": "At 600 K, RT/V=0.246 atm/mol. The equilibrium total is 2.46/0.246=10 mol, so 3 mol dissociate. Then Kp=(3×0.246)²/(2×0.246)=1.107, or 1107×10⁻³."
+    },
+    "85": {
+      "answer": "2",
+      "solution": "The adsorbed amount is (0.2−0.1)×0.200=0.020 mol, or 1.2 g of acetic acid. Dividing by 0.6 g charcoal gives 2 g/g."
+    },
+    "87": {
+      "answer": "3",
+      "solution": "Manganate(VI) disproportionates in acid to permanganate(VII) and manganese dioxide(IV). The oxidation-state difference is 7−4=3."
+    }
+  }
+}

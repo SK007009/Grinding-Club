@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "7": {
+      "answer": "A",
+      "solution": "The conditions give $c=3$, $a=-1/2$ and $b=-3/4$. Then $y'=-3(x+2)(x-1)/2$. The local maximum is at $x=1$, where $y=27/4$."
+    },
+    "8": {
+      "answer": "B",
+      "solution": "The region spans $-1\\le x\\le1$. The upper boundary switches at $x=1/2$. Integrating $(x+2-x^2)$ from −1 to 1/2 and $(4-3x-x^2)$ from 1/2 to 1 gives $17/6$."
+    },
+    "9": {
+      "answer": "A",
+      "solution": "On every unit interval the integral of $f(x)\\cos\\pi x$ is $2/\\pi^2$. There are 20 intervals, so multiplying by $\\pi^2/10$ gives 4."
+    },
+    "10": {
+      "answer": "B",
+      "solution": "Integrating the slope gives $y=e^{2x}/2-\\sqrt2\\arctan(\\sqrt2e^x/3)+C$. The two point conditions yield $\\arctan(\\sqrt2e^\\alpha/3)=\\pi/4+\\arctan(\\sqrt2/3)$. Therefore $e^\\alpha=(3/\\sqrt2)(3+\\sqrt2)/(3-\\sqrt2)$."
+    },
+    "11": {
+      "answer": "A",
+      "solution": "Set $u=y^2$, so the equation becomes $2(x-u)dx+(5x+u)du=0$. Substituting $x=vu$ and integrating gives $(x+u)^4=C(2x+u)^3$."
+    },
+    "12": {
+      "answer": "C",
+      "solution": "On the intersection line, $B=(x,x-2)$. The distance condition gives $(x-4)^2+(x-5)^2=29/9$. The root with slope greater than 1 is $x=10/3$, hence $B=(10/3,4/3)$ and $x+2y=6$."
+    }
+  }
+}

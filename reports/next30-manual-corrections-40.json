@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "85": {
+      "answer": "75",
+      "solution": "The remaining activity is $100(1/2)^{83/200}\\approx75\\%$ of the original."
+    },
+    "86": {
+      "answer": "2",
+      "solution": "Low-spin Fe(II), square-planar Ni(II) and low-spin Co(III) are diamagnetic. Fe(III) and Ti(III) each have one unpaired electron, giving two paramagnetic complexes."
+    },
+    "87": {
+      "answer": "1",
+      "solution": "The complex $[\\mathrm{Co(NH_3)_4Cl_2}]\\mathrm{Cl}$ can have cis and trans arrangements of its two coordinated chlorides. The other listed complexes do not have the required pair of identical non-ammonia ligands."
+    },
+    "88": {
+      "answer": "46",
+      "solution": "Carbon mass is $0.793(12/44)=0.2163$ g and hydrogen mass is $0.442(2/18)=0.0491$ g. Oxygen is $0.492-0.2163-0.0491=0.2266$ g, or $46\\%$."
+    },
+    "89": {
+      "answer": "1",
+      "solution": "Under radical bromination conditions the allylic hydrogen can be replaced by bromine. The monobrominated product contains one bromine atom."
+    },
+    "90": {
+      "answer": "30",
+      "solution": "The Fe(II) amount is $0.020(0.05)=0.001$ mol. One mole of permanganate oxidizes five moles of Fe(II), so 20 mL of 0.01 M permanganate is used. The remaining volume is 30 mL."
+    }
+  }
+}

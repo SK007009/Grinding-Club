@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "1": {
+      "answer": "A",
+      "solution": "The equation implies $\\alpha^6=1$. Since $1011\\equiv3$, $2022\\equiv0$ and $3033\\equiv3\\pmod6$, the expression equals 1."
+    },
+    "2": {
+      "answer": "C",
+      "solution": "On $|z|=3$, the argument difference is the argument of $(z-1)/(z+1)$, whose numerator after rationalization is $8+2iy$. Its tangent is $y/4$, which cannot equal 1 since $|y|\\le3$."
+    },
+    "3": {
+      "answer": "C",
+      "solution": "The binomial expansion is $B=(I-\\operatorname{adj}A)^5$. Here $I-\\operatorname{adj}A=\\begin{pmatrix}-1&-1\\\\0&-1\\end{pmatrix}$, so $B=\\begin{pmatrix}-1&-5\\\\0&-1\\end{pmatrix}$. Its entries sum to −7."
+    },
+    "4": {
+      "answer": "C",
+      "solution": "The coefficient of $x^n$ is $(3n^2+5n+2)/2$. Using the geometric sums for $1,n,n^2$ at $x=1/6$ gives $288/125$."
+    },
+    "5": {
+      "answer": "D",
+      "solution": "Factor the denominator as $(x-1)^3(x+1)$. Cancelling leaves $\\sin^2(\\pi x)/(x-1)^2$, whose limit is $\\pi^2$."
+    },
+    "6": {
+      "answer": "C",
+      "solution": "Between 3 and 5 the magnitude of $f$ has a unique interior maximum at $(5n_1+3n_2)/(n_1+n_2)$. The sign is $(-1)^{n_2}$, so for odd $n_2=5$ this is a local minimum, contradicting C."
+    }
+  }
+}

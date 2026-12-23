@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "49": {
+      "answer": "B",
+      "solution": "The electron has charge $-e$, so its orbital magnetic moment is $\\boldsymbol\\mu_L=-e\\mathbf L/(2m)$."
+    },
+    "50": {
+      "answer": "A",
+      "solution": "The pull-up resistor drives Y high only when both input diodes are off. Either low input pulls Y low, so the circuit implements AND."
+    },
+    "51": {
+      "answer": "3",
+      "solution": "With the same braking deceleration, stopping distance is proportional to speed squared. At one third the speed, the distance is $27/9=3$ m."
+    },
+    "52": {
+      "answer": "3",
+      "solution": "Horizontal equilibrium gives $F_1=(2-1)/\\sqrt2$ N. Vertical equilibrium gives $F_2=(2+1)/\\sqrt2$ N. Thus $F_1:F_2=1:3$."
+    },
+    "53": {
+      "answer": "5",
+      "solution": "Extension is $FL/(\\pi r^2Y)$. The second wire has factor $4\\cdot4/4^2=1$, so its extension is also 5 cm."
+    },
+    "54": {
+      "answer": "60",
+      "solution": "A constant difference in lengths requires $\\alpha_bL_b=\\alpha_iL_i$. Thus $L_i=(1.8/1.2)(40)=60$ cm."
+    }
+  }
+}

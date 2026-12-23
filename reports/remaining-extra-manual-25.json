@@ -1,0 +1,88 @@
+{
+  "jee-main-2021-02-26-shift-2": {
+    "38": {
+      "answer": "B",
+      "solution": "TlI₃ is Tl⁺I₃⁻. Tl has a filled 4f subshell, but the inert-pair effect explains stability of Tl(I)."
+    },
+    "40": {
+      "answer": "A",
+      "solution": "Ceric ammonium nitrate tests for alcohols. Chloroform and alcoholic KOH give the carbylamine test for primary amines."
+    },
+    "42": {
+      "answer": "A",
+      "solution": "Clemmensen reduction removes the carbonyl oxygen. Catalytic aromatization of the resulting alkane gives ethylbenzene."
+    },
+    "45": {
+      "answer": "B",
+      "solution": "Crossed Cannizzaro reaction produces anisyl alcohol. Alkylation gives a benzyl ether; hot HI cleaves ether bonds to yield the phenol and benzyl iodide."
+    },
+    "48": {
+      "answer": "A",
+      "solution": "Sucrose contains glucose and fructose, lactose contains galactose and glucose, and maltose contains two glucose units. Thus a→ii, b→i, c→iii."
+    },
+    "50": {
+      "answer": "A",
+      "solution": "Benzylamine is most basic because its nitrogen lone pair is not conjugated with the ring. The listed anilines follow dimethyl, methyl, then unsubstituted."
+    },
+    "53": {
+      "answer": "1",
+      "solution": "The minimum uncertainty is h/(4πmΔv). With m=0.01 kg and Δv=4.5 m/s, this is 1.17×10⁻³³ m, rounding to 1."
+    },
+    "54": {
+      "answer": "309",
+      "solution": "Atomization enthalpy is 275+6×80−(−1100)=1855 kJ/mol. Dividing by six gives 309 kJ/mol."
+    },
+    "62": {
+      "answer": "D",
+      "solution": "The image of f consists of the five even numbers. For g∘f=f, g fixes each even number, while the five odd inputs are unrestricted. There are 10⁵ choices."
+    },
+    "64": {
+      "answer": "C",
+      "solution": "The series sums to ln(1+a)+ln(1+b). The arctangent condition implies a+b=1−ab, so (1+a)(1+b)=2 and the sum is ln 2."
+    },
+    "65": {
+      "answer": "B",
+      "solution": "The equation is y′=y²+y/x. Put v=1/y to get v′+v/x=−1, hence xv=−x²/2+C. At (−2,3), C=4/3. Thus y(3)=−18/19."
+    },
+    "67": {
+      "answer": "A",
+      "solution": "Differentiation gives f′=eˣ(f+1), and f(0)=1. Integrating yields f=2 exp(eˣ−1)−1."
+    },
+    "70": {
+      "answer": "D",
+      "solution": "The sum of squared distances is twice the squared distance to the midpoint of AB plus a constant. The farthest point on the circle is (1,2), collinear with A and B."
+    },
+    "72": {
+      "answer": "C",
+      "solution": "F₂=(A∨B)∨(¬B∨¬A) is always true. F₁ is false for A=B=C=true, so it is not a tautology."
+    },
+    "75": {
+      "answer": "D",
+      "solution": "The maximum-area inscribed triangle is equilateral. Its circumradius is r and its side length is √3r."
+    },
+    "76": {
+      "answer": "B",
+      "solution": "A direction of the intersection line is (3,−2,1), and a point on it is (−2,4,0). Projecting (3,2,1) onto the line gives P=(16,8,10)/7. Thus 21 times its coordinate sum is 102."
+    },
+    "77": {
+      "answer": "B",
+      "solution": "Continuity at x=1 gives |a+1+b|=0, so a+b=−1. At x=−1 the absolute value is then 2, agreeing with the left limit."
+    },
+    "80": {
+      "answer": "C",
+      "solution": "Substitute t→1/t in f(1/e). Adding gives ∫₁ᵉ (ln t)/t dt=1/2."
+    },
+    "81": {
+      "answer": "1",
+      "solution": "Set u=x/(1+x) in the first term and use symmetry in the second. The resulting integrals combine to the beta integral Iₘ,ₙ, so α=1."
+    },
+    "82": {
+      "answer": "48",
+      "solution": "Writing z=x+iy gives a disk centered at (−5,0) of radius 4 and x−y≥−5. The farthest feasible point from (−1,0) gives squared distance 32+16√2. Thus α+β=48."
+    },
+    "83": {
+      "answer": "9",
+      "solution": "All normals through a fixed point imply a circle centered at (a,b). Equating distances to (3,−3) and (4,−2√2) gives a+(3−2√2)b=3. Together with a−2√2b=3, this gives a=3,b=0."
+    }
+  }
+}

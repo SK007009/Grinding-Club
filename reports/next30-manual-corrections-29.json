@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "25": {
+      "answer": "41651",
+      "solution": "The geometric sum is $S_n=n(n+1)^2/(n+2)=n^2+1-2/(n+2)$. The summand becomes $n^2-n+2/(n+1)-2/(n+2)$. Summing gives 41650 plus $25/26$, and adding $1/26$ yields 41651."
+    },
+    "26": {
+      "answer": "58",
+      "solution": "For infinitely many solutions the second equation is $-5/3$ times the first. Hence $\\alpha=-10/3$ and $\\beta+1=-5(\\gamma+5)/3$. Substitution gives $|9\\alpha+3\\beta+5\\gamma|=58$."
+    },
+    "27": {
+      "answer": "25",
+      "solution": "The eigenvalues of $A$ are 1 and $i$, which are distinct. Thus $A^n=A$ iff $i^n=i$, or $n\\equiv1\\pmod4$. There are 25 such integers from 1 to 100."
+    },
+    "28": {
+      "answer": "2",
+      "solution": "Writing $z=x+iy$, the equation reduces to $2x=(1+i)z^2$. Its imaginary part gives $x^2-y^2+2xy=0$, and the real part gives $x^2-y^2-2xy=2x$. Thus $x=0$ or $y=-1/2$. Besides zero, the roots have $x=(1\\pm\\sqrt2)/2$, $y=-1/2$. Their squared moduli sum to 2."
+    },
+    "29": {
+      "answer": "37",
+      "solution": "Symmetry makes the value on each unordered pair at least its larger entry. The value 1 must occur at $(1,1)$. Two unordered pairs have maximum 2, three have maximum 3, and four have maximum 4. There are $3^2 2^3=72$ assignments. Inclusion–exclusion requiring both 2 and 3 gives $72-2^2-2^3\\cdot4+1=37$."
+    },
+    "30": {
+      "answer": "9",
+      "solution": "The list contains nine clauses. Taking $p$ true and $q,r,s$ false makes all nine true, so the maximum is 9."
+    }
+  }
+}

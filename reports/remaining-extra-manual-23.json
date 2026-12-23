@@ -1,0 +1,45 @@
+{
+  "jee-main-2022-07-30-shift-2": {
+    "10": {
+      "answer": "A",
+      "solution": "The semicircle has radius R=L/π and line charge density q/L. Integrating transverse field gives E=2kq/(LR)=q/(2ε₀L²)."
+    },
+    "12": {
+      "answer": "B",
+      "solution": "Average power is V₀I₀ cos φ/2 = 250×10×cos(π/3)/2=625 W."
+    },
+    "37": {
+      "answer": "B",
+      "solution": "CaCO₃ has convenient molar mass 100 and is moisture insensitive. Statements A and D are the intended reasons.",
+      "discrepancy": "Molar mass 100 and moisture insensitivity support A and D. The stored key selects A, B and C. Verify the intended reasons."
+    },
+    "44": {
+      "answer": "B",
+      "solution": "Iodolactonization closes a five-membered lactone ring by intramolecular attack on the activated alkene. Iodine remains on the terminal carbon, giving B."
+    },
+    "46": {
+      "answer": "D",
+      "solution": "Hofmann bromamide rearrangement converts benzamide to aniline with loss of the carbonyl carbon."
+    },
+    "61": {
+      "answer": "D",
+      "solution": "Writing y=(2x²+3x−2)/(x−5) gives a quadratic in x with discriminant (3+y)²+8(5y−2). Some y have no real preimage and others have two, so f is neither injective nor surjective."
+    },
+    "63": {
+      "answer": "C",
+      "solution": "The determinant vanishes at λ=−1. The third row is half the first minus half the second, giving μ=−3/2. Using (λ+2μ,2λ+μ) and (1,λμ) gives the line 2x−2y=−1."
+    },
+    "72": {
+      "answer": "C",
+      "solution": "The sum is a Riemann sum for ∫₀¹(1+x²)/(1+x²+x⁴)dx. An antiderivative is (1/√3) arctan((x²−1)/(√3x)), yielding π/(2√3)."
+    },
+    "77": {
+      "answer": "B",
+      "solution": "The plane normals have lengths 3 and 7 and negative dot product. The acute bisector uses (2x−y−2z+3)/3 − (3x−2y+6z+8)/7=0. Scale to constant 3 to get coefficients (−5,1,32), whose sum is 28."
+    },
+    "78": {
+      "answer": "A",
+      "solution": "The median is 25 because the median class is 20–30. With x+y=9 and mean 25, 35x+45y=345, so x=6, y=3 and xy²=54."
+    }
+  }
+}

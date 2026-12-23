@@ -1,0 +1,12 @@
+{
+  "jee-main-2025-04-07-shift-1": {
+    "6": "Write the GP as $a,ar,ar^2,ar^3$. The AP conditions give $a(r-1)^2=-3$ and $ar(r-1)^2=-6$. Hence $r=2$, $a=-3$. The product is $(-3)(-6)(-12)(-24)=5184$, so the required value is $216$, option A.",
+    "13": "Relative to $P=(1,1,1)$, the first line has points $(2s,-2+3s,4s)$, so the intersecting line lies in the plane $z-1=2(x-1)$. On the second line $(3+t,4+2t,t)$ this gives $t=-5$, hence the point $(-2,-6,-5)$. The direction through $P$ is $(3,7,6)$. The point $(7,15,13)$ lies on this line, option B.",
+    "14": "The direction vectors are $(2,3,4)$ and $(1,\\alpha,1)$, with cross product $(3-4\\alpha,2,2\\alpha-3)$. Using points $(1,2,3)$ and $(0,0,5)$, the distance is $|8\\alpha-13|/\\sqrt{20\\alpha^2-36\\alpha+22}$. Equating its square to $25/6$ gives $\\alpha^2+3\\alpha-4=0$. The roots sum to $-3$, option B.",
+    "15": "Since the angle is acute, $\\cos\\theta=\\sqrt{1-65/81}=4/9$. Thus $\\vec c\\cdot\\hat a=3+6(4/9)=17/3$ and $\\vec c\\cdot\\hat b=3(4/9)+6=22/3$. The cross product is perpendicular to both. The required value is $9(17/3)-3(22/3)=29$, option C.",
+    "16": "As $x\\to0^+$, the numerator is asymptotic to $15x^{7/3}$. The denominator is asymptotic to $(9x)(5x^{4/3})=45x^{7/3}$. The limit is $1/3$, option B.",
+    "17": "The critical-point conditions give $2a+b=3$ and $8a+b=-24$, hence $a=-9/2$, $b=12$. The derivative is $3(x+1)(x-2)^2/x$. At $-2,-1,-1/2$, the function values are $-16.6,-4.5,-8.65$ respectively using $\\ln2=0.7$. Thus $|M+m|=21.1$, option C.",
+    "18": "Let $w(x)=\\sin x/(1+3\\cos^2x)$, which satisfies $w(\\pi-x)=w(x)$. Then $\\int_0^\\pi xw(x)\\,dx=(\\pi/2)\\int_0^\\pi w(x)\\,dx$. Substituting $u=\\cos x$ gives $\\int_0^\\pi w(x)\\,dx=2\\pi/(3\\sqrt3)$. The integral is $(\\pi/2+3)2\\pi/(3\\sqrt3)=\\pi(\\pi+6)/(3\\sqrt3)$, option D.",
+    "19": "The curves meet at $x=-6$ and $x=4$. Their vertical difference is $(4-x)(x+6)/4$. Thus $\\alpha=\\int_{-6}^{4}(4-x)(x+6)/4\\,dx=125/3$. Hence $6\\alpha=250$, option D."
+  }
+}

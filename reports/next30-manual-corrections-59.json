@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "19": {
+      "answer": "A",
+      "solution": "The horizontal distance is $15/\\tan60^\\circ=5\\sqrt3$. The top is seen at 75°, so its height is $5\\sqrt3\\tan75^\\circ=5(2\\sqrt3+3)$ m."
+    },
+    "20": {
+      "answer": "D",
+      "solution": "If $q$ is true, then $\\neg p\\lor q$ is true regardless of $p$. If $q$ is false, the implication is true automatically. Thus $q\\Rightarrow(\\neg p\\lor q)$ is a tautology."
+    },
+    "21": {
+      "answer": "17",
+      "solution": "Here $B=A-I$ satisfies $B^2=-B$ and $A^2=A$. Hence $A^n=A$ and $(\\omega B)^n=\\omega^n(-1)^{n-1}B$. Equality requires $(-\\omega)^n=-1$, or $n\\equiv3\\pmod6$. There are 17 such integers."
+    },
+    "22": {
+      "answer": "1492",
+      "solution": "Count lexicographically earlier permutations at each position of MANKIND. The counts are $4(6!/2!)=1440$, then $3(4!/2!)=36$, $2(3!)=12$, $2! =2$, and 1. Adding 1 for the word itself gives 1492."
+    },
+    "23": {
+      "answer": "6006",
+      "solution": "The term with $j$ factors of the second summand has $t$ exponent $30-3j$. At $j=10$ the constant term is $\\binom{15}{10}x(1-x)=3003x(1-x)$. Its real maximum on $[0,1]$ is $3003/4$, so $8K=6006$."
+    },
+    "24": {
+      "answer": "38",
+      "solution": "The reciprocal roots of the first quadratic sum to 4 and those of the second sum to −2. Write the progression as $u,u+d,u+2d,u+3d$. Then $u+d=2$, $u+2d=-1$, giving $u=5,d=-3$. Products give $1/(2a)=-5$ and $1/(6b)=-8$. Thus $a^{-1}-b^{-1}=38$."
+    }
+  }
+}

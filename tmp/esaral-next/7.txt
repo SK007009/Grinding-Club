@@ -1,0 +1,364 @@
+
+---PAGE 1---
+1 CHEMISTRY 
+SECTION - A
+Multiple Choice Questions:   This section contains 20
+multiple choice questions. Each question has 4 choices
+(1), (2), (3) and (4), out of which   ONLY ONE   is correct. 
+Choose the correct answer : 
+1.   Statement 1 :   S 8   disproportionate into H 2 S 2 O 3   and
+S 2 –   in alkaline medium 
+Statement 2 : 
+4 ClO −   undergoes disproportionation
+in acidic medium.
+(1) Statement   1   is   correct   but   statement   2   is
+incorrect
+(2) Statement 1 is incorrect but statement 2 is
+correct
+(3) Both statement 1 and statement 2 are correct
+(4) Both statement 1 and statement 2 are incorrect 
+Answer (1)
+Sol.   (1)
+(2) Cl is in its highest oxidation state (+7). It cannot
+be further oxidised
+Therefore, statement 1 is correct but statement 2 is
+incorrect.
+2.   Which of the following is correct?
+(1) [NiCl 4 ] 2 –   –   diamagnetic
+[Ni(CO) 4 ]   –   diamagnetic
+(2) [Ni(CO) 4 ]   –   diamagnetic
+[NiCl 4 ] 2 –   –   paramagnetic
+(3) [NiCl 4 ] 2 –   –   paramagnetic
+[Ni(CO) 4 ]   –   paramagnetic
+(4) [NiCl 4 ] 2 –   –   paramagnetic
+[Ni(CO) 4 ]   –   diamagnetic 
+Answer (2)
+Sol.   Ni 2+   : 4 s 0 3 d 8   (No pairing with Cl – )
+[Ni(CO) 4 ] : 4 s 0 3 d 10   (diamagnetic)
+3.   Statement-I :   Among 15 th   group hydrides reducing
+character decreases from NH 3   to BiH 3 . 
+Statement-II :   E 2 O 3   and E 2 O 5   are always basic.
+[Where E is group 15 element] 
+(1) Both statement-I and Statement-II are correct
+(2) Statement-I is correct and Statement-II is false
+(3) Statement-I is false and Statement-II is correct
+(4) Both Statement-I and Statement-II are false 
+Answer (4)
+Sol.   Reducing character increases from NH 3   to BiH 3 . 
+Group 15 oxides of type E 2 O 3   and E 2 O 5   are not
+always basic.
+4.   Which   of   the   following   has   maximum   ionic
+character?
+(1) KCl   (2) AgCl
+(3) CoCl 2   (4) BaCl 2 
+Answer (1)
+Sol.   Charge
+Polarisation power   Size 
+ 
+for K + , polarising power is least and ionic character
+is maximum.
+5.   Match the following :
+(a) [Cr(H 2 O) 6 ] +3   (i) 
+2
+2g t   eg  
+(b) [Fe(H 2 O) 6 ] +3   (ii) 
+3
+2g t   eg  
+(c)   [Ni(H 2 O) 6 ] +2   (iii) 
+3   2
+2g t   eg 
+(d) [V(H 2 O) 6 ] +3   (iv) 
+6   2
+2g t   eg 
+(1) (a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)
+(2) (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)
+(3) (a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)
+(4) (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) 
+Answer (1)
+Sol.   (a) [Cr(H 2 O) 6 ] +3   →   Cr +3   →   3
+2g t   eg  
+(b) [Fe(H 2 O) 6 ] +3   →   Fe 3+   →   3   2
+2g t   eg 
+(c) [Ni(H 2 O) 6 ] +2   →   Ni 2+   →   6   2
+2g t   eg 
+(d) [V(H 2 O) 6 ] +3   →   V 3+   →   2
+2g t   eg° JEE Mains Shift-2 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 6.   Quantum number for outermost electron of K-atom
+are given by
+(1) n = 4, l = 0, m = 0,   1
+s   2 
+= 
+(2) n = 4, l = 1, m = 0,   1
+s   2 
+= 
+(3) n = 3, l = 0, m = 0,   1
+s   2 
+= 
+(4) n = 4, l = 0, m = 1,   1
+s   2 
+= 
+Answer (1)
+Sol.   K 19   = 1 s 2 2 s 2 2 p 6 3 s 2 3 p 6 4 s 1 
+For 4 s   electron
+n = 4
+l = 0
+m = 0 
+1
+s   2 
+= 
+7.   What is the product formed in the below given
+reaction?
+(1)   (2)
+(3)   (4) 
+Answer (1)
+Sol. 
+8.   What is the major product formed in the following
+reaction?
+(1)   (2)
+(3)   (4) 
+Answer (1)
+Sol. 
+9.   Identify the given rection
+(1) Rosenmund reaction
+(2) Stephen reaction
+(3) Gattemann Koch reaction
+(4) Etard reaction 
+Answer (3)
+Sol.   The given reaction is Gattemann Koch reaction.
+10.   Choose the correct answers.
+(A) Mn 2 O 7   is a oil at room temperature.
+(B) V 2 O 4   react with acid to give VO 2+ 
+(C) CrO is a basic oxide
+(D) V 2 O 5   does not react with acids.
+(1) A, B and C only   (2) B, C and D only
+(3) A only   (4) B and C only 
+Answer (1) JEE Mains Shift-2 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3 Sol.   A, B and C are correct. 
+•   Mn 2 O 7   is a green oil at room temperature. 
+•   V 2 O 4   react with acids to give VO 2+ . 
+•   CrO is Basic and CrO 3   is acidic. 
+•   V 2 O 5   react with acids as well as alkali.
+(Ref. NCERT Pg 224)
+11.   Consider the following reaction :
+A and B respectively are
+(1)
+(2)
+(3)
+(4) 
+Answer (2)
+Sol. 
+12.   What   will   be   the   reactivity   order   of   following
+compounds   towards   electrophilic   substitution
+reaction?
+(1) 1 > 3 > 2 > 4   (2) 4 > 1 > 2 > 3
+(3) 3 > 2 > 1 > 4   (4) 4 > 3 > 1 > 2 
+Answer (2)
+Sol. 
+13.   Correct   IUPAC   structure   for   the   given   organic
+compound is
+2,2-Dibromo-1-phenylpentane
+(1)
+(2)
+(3)
+(4) 
+Answer (2)
+Sol. 
+14.   Statement-I :   Aniline on reaction with concentrated
+H 2 SO 4   at 475 K gives p-amino benzene sulphonic 
+acid. This gives blood red colour with Lassaigne’s 
+test. 
+Statement-II :   Aniline forms a salt with anhydrus
+AlCl 3   in   Friedel Craft’s re action. JEE Mains Shift-2 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4 (1) Both Statement-I and Statement-II are correct
+(2) Both Statement-I and Statement-II are incorrect
+(3) Statement-I   is   correct   and   Statement-II
+incorrect
+(4) Statement-I   is   incorrect   and   Statement-II
+correct 
+Answer (1)
+Sol. 
+p-amino benzene sulphonic acid contains both N 
+and S, so it gives blood red colour with Lassaigne’s 
+test.
+15.   Consider the following reaction.
+Select P
+(Where Me is CH 3 )
+(1)
+(2)
+(3)
+(4) 
+Answer (1)
+Sol. 
+is an example of azo coupling reaction and final
+product is methyl orange.
+16. 
+(   )   (   )   (   ) 
+1
+A g   B g   C g
+2 
++ 
+In the about reaction, the correct relation between
+K p ,      and equilibrium pressure (p) is
+(1) 
+(   ) 
+½   ½
+p   ½ 
+2p
+K
+2 
+
+=
++  
+(2) 
+(   ) 
+½   3 2
+p   3 2 
+p
+K
+2 
+
+=
++  
+(3) 
+(   ) 
+½   ½
+p   3 2 
+2p
+K
+2 
+
+=
++  
+(4) 
+(   )   (   ) 
+½ 
+3 2   ½
+p 
+p
+K 
+2   1– 
+
+=
++     
+Answer (4) JEE Mains Shift-2 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 Sol. 
+(   )
+(   ) 
+1
+2
+p 
+p   p
+K   2
+1   2
+1   p
+1   2 
+       
+=       
+   +                +    
+   
+− 
+
++ 
+(   )   (   ) 
+½ 
+3 2   ½
+p 
+p
+K 
+2   1– 
+
+=
++     
+17.
+18.
+19.
+20. 
+SECTION - B 
+Numerical Value Type Questions:   This section contains 10
+Numerical based   questions. The answer to each question
+should be rounded-off to the nearest integer. 
+21.   Half life of a first order reaction is 36 hr. Find out
+time (in hr) required for concentration of reactant to
+get reduced by 90%. 
+Answer (120)
+Sol.   90 
+2.303   100
+t   log
+k   100   90 
+   
+=      
+−     
+2.303   36   log10
+2.303   log2 
+
+=   
+ 
+36   120
+0.3 
+=   = 
+22.   A 1 mol ideal gas expands from 10 L to 100 L at
+300 k, if above expansion takes place reversibly
+and isothermally then magnitude of work done is
+_____ (in KJ) 
+Answer (06)
+Sol.   2
+1 
+V 
+w   –nRT ln   V 
+= 
+2
+1 
+V
+w   2.303 nRT log  V 
+= 
+100
+w   1   2.303   8.314   300 log  10 
+=          
+|w| = 5744 J
+|w| = 5.744 kJ      6 kJ
+23.   How many of the following vitamins are stored in
+Human Body?
+A, B, C, D, E, K? 
+Answer (4)
+Sol.   A, D, E, K vitamins are fat soluble vitamins, are
+stored in liver and adipose tissue.
+While vitamin B and vitamin C are water soluble and
+must   be   supplied   regularly   in   diet   (not   stored)
+(except vitamin B 12 )   (NCERT, Pg : 426)
+24.   Number of moles of H +   required by 1 mole 
+– 
+4 MnO 
+to oxidize oxalate ion to CO 2   is____. 
+Answer (8)
+Sol.   The balanced reaction is as follows 
+–   2–   2 
+4   2   4   2   2 2MnO   5C O   16H   2Mn   10CO   8H O +   + 
++   +   →   +   + 
+2 mole 
+– 
+4 MnO   react with 16 mole H + 
+1 mole 
+– 
+4 MnO   will react with 8 mole H + 
+25.   The potassium chloride is heated with potassium
+dichromate   and   conc.   sulphuric   acid   to   give
+products.   The   oxidation   state   of   chromium   in
+product is (+)_______. 
+Answer (06.00)
+Sol.   This is an example of chromyl chloride test 
+K 2 Cr 2 O 7   + 4KCl + 6H 2 SO 4   →   6KHSO 4 
++ 2CrO 2 Cl 2   + 3H 2 O
+Oxidation state of Cr is +6.
+26.   Number of structural isomeric products formed by
+monochlorination of 2-methylbutane in presence of
+sunlight is______. 
+Answer (4)
+Sol 
+27.
+28.
+29.
+30. JEE Mains Shift-2 Answer Key www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

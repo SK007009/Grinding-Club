@@ -1,0 +1,25 @@
+{
+  "jee-main-2022-07-26-shift-1": {
+    "24": {"answer":"3","solution":"The polynomial factors as (x−1)²(x+1)(x⁵+3x−1). The last factor is strictly increasing since its derivative is 5x⁴+3>0 and has one real root between 0 and 1. Together with ±1 this gives three distinct real roots."},
+    "10": {
+      "answer": "C",
+      "solution": "The limit is ∫₀¹ 2/(1+t²)dt=π/2. Since f(x)=tan(x/2), f′(x)/f(x)=1/sin x. At x=π/4 this equals √2."
+    },
+    "16": {
+      "answer": "C",
+      "solution": "For a binomial distribution variance/mean=q=1/3, hence p=2/3. From npq^(n−1)=4/243 we obtain n=6. Then P(4)+P(5)=[15·16+6·32]/729=16/27."
+    },
+    "17": {
+      "answer": "B",
+      "solution": "The probabilities require p≤1 and p≥−2/3. Mutual exclusivity gives their sum (26−3p)/24≤1, hence p≥2/3. The extrema sum to 5/3."
+    },
+    "20": {
+      "answer": "D",
+      "solution": "The negation of p⇔¬q is p⇔q. Conjoining q gives p∧q, equivalent to (p⇒q)∧p."
+    },
+    "27": {
+      "answer": "6",
+      "solution": "Let u=y/x. Differentiating the area u³ gives 3u²u′=y=xu, so u²=x²/3+C. At (3,3), C=−2. Thus y²=x⁴/3−2x². Setting y=6√10 gives x²=36 and x=6 in the first quadrant."
+    }
+  }
+}

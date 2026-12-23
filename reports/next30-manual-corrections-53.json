@@ -1,0 +1,44 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "73": {
+      "answer": "D",
+      "solution": "Option D has the positive charge delocalized along the conjugated chain and onto the methoxy oxygen. The extended resonance stabilization makes it the most stable."
+    },
+    "74": {
+      "answer": "C",
+      "solution": "The initially formed propyl electrophile rearranges by a hydride shift to the more stable isopropyl cation, which attacks benzene."
+    },
+    "75": {
+      "answer": "C",
+      "solution": "The optically active isomer is 1-bromoethylbenzene, which gives benzoic acid on oxidation and releases bromide with alcoholic silver nitrate. The para ring-brominated ethylbenzene oxidizes to p-bromobenzoic acid."
+    },
+    "76": {
+      "answer": "D",
+      "solution": "Aniline coordinates to the Lewis acid $\\mathrm{AlCl_3}$ through nitrogen. The resulting positively charged nitrogen complex deactivates the ring toward Friedel–Crafts alkylation."
+    },
+    "77": {
+      "answer": "A",
+      "solution": "Dacron is polyethylene terephthalate, a polyester formed by condensation of ethylene glycol and terephthalic acid."
+    },
+    "78": {
+      "answer": "C",
+      "solution": "Heating can disrupt secondary, tertiary and quaternary structure. Ordinary denaturation leaves the peptide-bond sequence, or primary structure, intact."
+    },
+    "79": {
+      "answer": "A",
+      "solution": "Chloroxylenol and terpineol are used together in antiseptic formulations."
+    },
+    "80": {
+      "answer": "B",
+      "solution": "Barium sulfite is a white precipitate. Dilute acid releases pungent sulfur dioxide: $\\mathrm{BaSO_3+2HCl\\to BaCl_2+SO_2+H_2O}$."
+    },
+    "81": {
+      "answer": "29",
+      "solution": "The water amount is $0.90/18=0.05$ mol. At 300 K and 32 Torr, $V=nRT/P=0.05(0.082)(300)/(32/760)\\approx29$ L."
+    },
+    "82": {
+      "answer": "195",
+      "solution": "Using the given molar heat capacity, $Q=0.05(100)(-40)=-200$ J. The compression work on the gas is $P(V_i-V_f)\\approx5$ J, so $\\Delta U\\approx-195$ J."
+    }
+  }
+}

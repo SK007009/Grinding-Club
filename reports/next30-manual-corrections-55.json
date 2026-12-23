@@ -1,0 +1,9 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "65": {
+      "answer": "UNKNOWN",
+      "discrepancy": "The stored key is D, but the question lacks the electrolyte and sol volumes needed to determine the concentration at coagulation. The reference also identifies insufficient data.",
+      "solution": "Coagulating value is the minimum electrolyte concentration in the final sol that causes coagulation under specified conditions. A stock NaCl concentration alone does not determine this value without the mixing volumes."
+    }
+  }
+}

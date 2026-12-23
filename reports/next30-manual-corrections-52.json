@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-29-shift-2": {
+    "67": {
+      "answer": "A",
+      "solution": "Siderite is $\\mathrm{FeCO_3}$, malachite is $\\mathrm{CuCO_3\\cdot Cu(OH)_2}$, sphalerite is $\\mathrm{ZnS}$ and calamine is $\\mathrm{ZnCO_3}$. The matching is I, II, III, IV."
+    },
+    "68": {
+      "answer": "C",
+      "solution": "Copper in the hydrate forms Cu–O bonds to oxygen donors. Sulfate may coordinate through oxygen, and water coordinates through oxygen; sulfur is not the donor atom. Statement I is true and II false."
+    },
+    "69": {
+      "answer": "A",
+      "solution": "Washing soda contains $\\mathrm{CO_3^{2-}}$. Baking soda contains bicarbonate, $\\mathrm{HCO_3^-}$, and caustic soda contains hydroxide."
+    },
+    "70": {
+      "answer": "C",
+      "solution": "Bromine has seven valence electrons. Three Br–F bonds leave two lone pairs, giving five electron domains and a T-shaped molecular geometry."
+    },
+    "71": {
+      "answer": "D",
+      "solution": "Borax hydrolyses in water to yield an alkaline solution. The borate ion accepts protons from water, producing hydroxide."
+    },
+    "72": {
+      "answer": "D",
+      "solution": "Oxidation of sulfur dioxide followed by hydration gives sulfuric acid. The overall equation is $2\\mathrm{SO_2}+\\mathrm{O_2}+2\\mathrm{H_2O}\\to2\\mathrm{H_2SO_4}$."
+    }
+  }
+}

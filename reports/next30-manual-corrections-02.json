@@ -1,0 +1,12 @@
+{
+  "jee-main-2023-04-06-shift-1": {
+    "9": {
+      "answer": "D",
+      "solution": "Implicit differentiation of $2x^y+3y^x=20$ gives $2x^y(y/x+\\ln x\\,y')+3y^x(\\ln y+x y'/y)=0$. At $(2,2)$, $(8+12\\ln2)+(12+8\\ln2)y'=0$. Thus $y'=-(2+\\ln8)/(3+\\ln4)$, option D."
+    },
+    "11": {
+      "answer": "A",
+      "solution": "Integration by parts gives $I(x)=-x^2/(x\\tan x+1)+\\int 2x/(x\\tan x+1)\\,dx$. Since $\\frac{d}{dx}\\ln(x\\sin x+\\cos x)=x/(x\\tan x+1)$, the condition $I(0)=0$ yields $I(x)=2\\ln(x\\sin x+\\cos x)-x^2/(x\\tan x+1)$. Therefore $I(\\pi/4)=\\ln((\\pi+4)^2/32)-\\pi^2/[4(\\pi+4)]$, option A."
+    }
+  }
+}

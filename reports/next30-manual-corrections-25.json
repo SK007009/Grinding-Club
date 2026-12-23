@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "1": {
+      "answer": "B",
+      "solution": "$R_1$ fails transitivity, for example 1, 14, 27. $R_2$ also fails transitivity: 1, 2 and 15 have successive differences 1 and 13, so instead use 1, 2 and 14, with differences 1 and 12 but 13 between the endpoints."
+    },
+    "2": {
+      "answer": "A",
+      "solution": "Write $f(x)=a(x+1)(x-r)$. The condition gives $a(2+r)+4a(3-r)=0$, so $r=14/3$. The sum of roots is $r-1=11/3$."
+    },
+    "3": {
+      "answer": "D",
+      "solution": "Choose $c_2=4,\\ldots,7$ and $c_3=2,\\ldots,6$. For each pair there are $31-c_2-c_3$ nonnegative choices for $c_1,c_4$. Summing over the 20 pairs gives $20(31-5.5-4)=430$."
+    },
+    "4": {
+      "answer": "B",
+      "solution": "The binomial term with $j$ factors of $-1/(5x^2)$ has exponent $33-5j$. Only the $-x^2$ prefactor gives exponent zero, at $j=7$. Its coefficient is $-\\binom{11}{7}(5/2)^4(-1/5)^7=33/200$."
+    },
+    "5": {
+      "answer": "C",
+      "solution": "With common difference $d=(100-a)/(n+1)$, the ratio gives $7(a+d)=a+nd$, or $6a=(n-7)d$. Substituting $a=33-n$ yields $7n^2-132n-667=0$, whose positive root is 23."
+    },
+    "6": {
+      "answer": "B",
+      "solution": "For $x<0$, $g(x)>1$, where $f$ is continuous. On $0<x<2$, $-1\\le g(x)<0$ and $f(g(x))=-1$. At $x=0$ and $x=2$ the one-sided values differ. Elsewhere the composition is continuous, giving two points."
+    }
+  }
+}

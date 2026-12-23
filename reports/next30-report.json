@@ -1,0 +1,202 @@
+{
+  "definition": "AI-assisted drafts and manual corrections. Key agreement is not independently measured accuracy. Discrepancies require official-key verification.",
+  "papers": {
+    "jee-main-2026-04-08-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2026-04-06-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2026-04-06-shift-1": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2026-04-05-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2026-04-05-shift-1": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2026-04-04-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2026-04-04-shift-1": {
+      "questions": 75,
+      "worked": 74,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2026-04-02-shift-2": {
+      "questions": 75,
+      "worked": 75,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2023-04-06-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2023-04-06-shift-2": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2023-04-08-shift-1": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2023-04-08-shift-2": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2023-04-10-shift-1": {
+      "questions": 90,
+      "worked": 88,
+      "bonus": 2,
+      "pending": []
+    },
+    "jee-main-2023-04-10-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2023-04-11-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2023-04-11-shift-2": {
+      "questions": 90,
+      "worked": 88,
+      "bonus": 2,
+      "pending": []
+    },
+    "jee-main-2023-04-12-shift-1": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2023-04-13-shift-1": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2023-04-13-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2023-04-15-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-25-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-25-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-26-shift-1": {
+      "questions": 90,
+      "worked": 89,
+      "bonus": 1,
+      "pending": []
+    },
+    "jee-main-2022-06-26-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-27-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-27-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-28-shift-1": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-28-shift-2": {
+      "questions": 90,
+      "worked": 90,
+      "bonus": 0,
+      "pending": []
+    },
+    "jee-main-2022-06-29-shift-2": {
+      "questions": 90,
+      "worked": 88,
+      "bonus": 2,
+      "pending": []
+    },
+    "jee-main-2022-07-25-shift-1": {
+      "questions": 90,
+      "worked": 88,
+      "bonus": 2,
+      "pending": []
+    }
+  },
+  "keyDiscrepancies": [
+    {
+      "paper": "jee-main-2026-04-08-shift-2",
+      "question": 64,
+      "issue": "Stored key C gives 3. The diagram has four aromatic species and eSaral lists B (4). Verify the official key."
+    },
+    {
+      "paper": "jee-main-2026-04-05-shift-1",
+      "question": 72,
+      "issue": "The calculation gives 41.56%, which rounds to 42. The stored key is 41 and eSaral lists 42. Verify the official rounding rule and key."
+    },
+    {
+      "paper": "jee-main-2026-04-02-shift-2",
+      "question": 50,
+      "issue": "The parallel-axis calculation gives 15 and eSaral lists 15. The stored key is 60. Verify the official key."
+    }
+  ]
+}

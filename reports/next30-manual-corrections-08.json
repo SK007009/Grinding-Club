@@ -1,0 +1,8 @@
+{
+  "jee-main-2023-04-11-shift-1": {
+    "9": {
+      "answer": "B",
+      "solution": "The circle has lower boundary $y=2-\\sqrt{4-x^2}$. The parabola is $y=x^2/2$, and the relevant interval is $[-2,2]$. Thus the area is $\\int_{-2}^2(x^2/2-2+\\sqrt{4-x^2})\\,dx=8/3-8+2\\pi=2\\pi-16/3$."
+    }
+  }
+}

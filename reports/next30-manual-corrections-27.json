@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "13": {
+      "answer": "D",
+      "solution": "Use $e^2=(a^2+b^2)/a^2$, $l=2b^2/a$ and the conjugate formulas with $a,b$ exchanged. The two conditions yield $a^2+b^2=(11/7)ab^2=(11/4)ba^2$. Hence $b=7a/4$, $a=65/77$, $b=65/44$ and $77a+44b=130$."
+    },
+    "14": {
+      "answer": "D",
+      "solution": "The dot product is $-1$ and both squared norms equal $\\alpha^2+5$. The area condition gives $(\\alpha^2+5)^2-1=15(\\alpha^2+4)$, so $\\alpha^2=9$ for real $\\alpha$. The requested expression is then $14$."
+    },
+    "15": {
+      "answer": "B",
+      "solution": "The distance from $(2,-1)$ to $4x-3y=21$ is $|8+3-21|/5=2$. This is the focal length $p$, so the latus rectum has length $4p=8$."
+    },
+    "16": {
+      "answer": "D",
+      "solution": "A normal perpendicular to both given normals is their cross product $(18,-1,7)$. Choose $(-18,1,-7)$ so the plane through $(2,3,-5)$ has $d=2$. Thus $a+7b+c+20d=-18+7-7+40=22$."
+    },
+    "17": {
+      "answer": "D",
+      "solution": "There are ${}^5P_4=120$ equally likely injections. Enumerating distinct values $u,v,w,z$ from 1 to 5 with $u+2v-w=z$ gives 6 tuples. The probability is $6/120=1/20$."
+    },
+    "18": {
+      "answer": "C",
+      "solution": "Use $\\tan^{-1}(1/(r^2+3r+3))=\\tan^{-1}(r+2)-\\tan^{-1}(r+1)$. The sum telescopes to $\\tan^{-1}(n+2)-\\tan^{-1}2$, whose tangent tends to $1/2$. Multiplying by 6 gives 3."
+    }
+  }
+}

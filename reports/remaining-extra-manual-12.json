@@ -1,0 +1,52 @@
+{
+  "jee-main-2021-02-24-shift-1": {
+    "1": {
+      "answer": "C",
+      "solution": "The exponent requires [α]=[x²/(kT)]=M⁻¹T². Since W=αβ² times a dimensionless exponential, [β]=MLT⁻², the dimension of force."
+    },
+    "2": {
+      "answer": "B",
+      "solution": "The relative circular orbit has angular frequency squared G(m+2m)/d³. Hence T=2π√(d³/(3Gm))."
+    },
+    "3": {
+      "answer": "A",
+      "solution": "The particles occupy a square. The two adjacent attractions contribute G/√2 radially and the opposite particle contributes G/4. Thus v²=G(1+2√2)/4."
+    },
+    "4": {
+      "answer": "D",
+      "solution": "The ring about a diameter, disc about its central normal, and cylinder about its axis each have I=MR²/2. The solid sphere has I=2MR²/5."
+    },
+    "5": {
+      "answer": "A",
+      "solution": "Angular speed is 2π/T. The ratio is T₂/T₁=8/1."
+    },
+    "7": {
+      "answer": "C",
+      "solution": "For isotropic elasticity, Y=9Kη/(3K+η). Rearranging gives K=Yη/(9η−3Y)."
+    },
+    "10": {
+      "answer": "D",
+      "solution": "Isothermal means constant temperature, isochoric means constant volume, and isobaric means constant pressure. Adiabatic means no heat transfer, corresponding to the intended fourth match. The phrase 'heat content is constant' is imprecise."
+    },
+    "33": {
+      "answer": "A",
+      "solution": "Al loses a 3p electron more easily than Mg loses a 3s electron. The half-filled 3p³ shell makes P harder to ionize than S. Thus Al < Mg < Si < S < P."
+    },
+    "40": {
+      "answer": "B",
+      "solution": "The phthalein test requires a phenolic group with an available para position. In B the propyl group is ortho to OH, leaving the para position free for condensation with phthalic anhydride."
+    },
+    "41": {
+      "answer": "B",
+      "solution": "Protonation gives a secondary carbocation adjacent to the quaternary carbon. A methyl shift produces a more stable tertiary carbocation, which is attacked by iodide."
+    },
+    "44": {
+      "answer": "D",
+      "solution": "Loss of water forms a secondary carbocation. A hydride shift from the adjacent ring carbon produces a tertiary carbocation, followed by chloride attack."
+    },
+    "50": {
+      "answer": "B",
+      "solution": "Cupric metaborate is coloured and is reduced to colourless cuprous metaborate in a reducing flame. The oxidizing flame gives the cupric compound, so both statements are false."
+    }
+  }
+}

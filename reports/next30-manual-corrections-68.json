@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-07-25-shift-1": {
+    "73": {
+      "answer": "D",
+      "solution": "Reductive ozonolysis cleaves the terminal alkene to the ketone and formaldehyde, which oxidises to formic acid. Hot acidic permanganate oxidatively cleaves the terminal carbon to CO2 while giving the same ketone."
+    },
+    "74": {
+      "answer": "B",
+      "solution": "Tosylation occurs at oxygen without changing the stereocentre. Cyanide displaces the tosylate by SN2 in DMF, inverting the alcohol-bearing carbon while retaining the neighbouring stereocentre. Option B depicts this arrangement."
+    },
+    "75": {
+      "answer": "D",
+      "solution": "Acidified dichromate oxidises a primary alcohol beyond the aldehyde under these aqueous conditions. The other transformations use selective reductions to give aldehydes."
+    },
+    "76": {
+      "answer": "C",
+      "solution": "Phthalic acid reacts with ammonia and heat to give phthalimide, C8H5NO2. Its potassium salt undergoes N-alkylation and hydrolysis in the Gabriel synthesis to yield a primary amine."
+    },
+    "77": {
+      "answer": "A",
+      "solution": "Melamine is 2,4,6-triamino-1,3,5-triazine. Condensation with formaldehyde produces the melamine-formaldehyde resin."
+    },
+    "78": {
+      "answer": "A",
+      "solution": "Denaturation disrupts higher-order folding while generally leaving the peptide bonds and primary amino-acid sequence intact."
+    }
+  }
+}

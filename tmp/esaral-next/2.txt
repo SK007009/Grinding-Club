@@ -1,0 +1,510 @@
+
+---PAGE 1---
+Mathematics 
+Question:   Bag A 3 write, 7 Red Ball Bag B → 3 white, 2 red if white ball is found find P of
+its being from Bag A. 
+Answer:   1
+3 
+Solution: 
+3   , 
+3   , 2 
+A   W   TR
+B   W   R 
+→
+→ 
+(   )   1   3   1   3 
+2   10   2   5 
+3
+1 20 
+3   6   3 
+20   20 
+P W
+A
+P   W 
+=   ×   +   ×
+     =   =    
+      + 
+Question:   5x + 7y = 50 
+A(A, B), B(O, B) lie in this P divides AB in ratio 7 : 3.   3 x   −   25 = 0   is directrix   of 
+2   2
+2   2   1 
+x   y
+a   b 
++   =   with S as its   focus on side of directrix if P lies on perpendicular form S to X axis,
+then find LR of ellipse 
+Answer: 6.4 
+Solution: 
+5   7   50 x   y +   = 
+(   )   50
+10, 0 ,   0,   7 
+A   B      
+   
+    
+(   ) : 3,5 P 
+JEE-Main-30-01-2024 (Memory Based)
+[EVENING SHIFT] JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   1 
+---PAGE 2---
+2
+25 
+3 
+3;   245 
+3 
+5 
+a
+x   e
+ae   a
+e 
+=   =
+=   =
+= 
+LR =   (   ) 
+2
+2 2   2   1 
+b   a   e
+a   =   − 
+16   32
+10   6.4
+25   5 
+   
+=   =   =    
+    
+Question: 
+2   2
+:   1
+4   9 
+x   x
+A   −   =   . If P is point on and area of   PSS ′ ∆   ; is   2 13   (S,S’ is focus) find
+square of distance of P from origin. 
+Answer:   52
+9 
+Solution: 
+2,   3
+9   13 
+1   4   2 
+a   b
+e 
+=   =
+=   +   = 
+2
+2 13 
+SS   ae ′ =
+= 
+Area   1   2 13   2   3
+2 
+β =   ×   ×   = 
+2 
+β ⇒   = 
+2   4   13 
+1 
+4   9   9 
+α   =   +   = 
+2   2   52   88
+4
+9   9 
+α   β +   =   +   = 
+2   52
+9 
+α   = 
+Question:   (   )
+(   )   (   )   (   ) (   ) (   ) (   ) 1 
+4   4 
+;
+1 
+x
+f   x   g   x   f   f   f   f   x
+x 
+=   =
++ 
+. Find   (   ) 
+2   5
+2
+0 
+x g   x dx ∫ 
+Answer:   13
+6 
+Solution: 
+(   ) (   )   (   ) 1 
+4   4 
+1 
+4   4
+4 
+1
+1   1 
+x
+x
+f   f   x
+x
+x 
++
+=
+   
++    
++     JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   2 
+---PAGE 3---
+(   ) 1 
+4   4 1   2 
+x
+x 
+=
++ 
+(   ) (   ) (   ) (   )   (   ) 1 
+4   4 1   4 
+x
+f   f   f   f   x
+x 
+=
++ 
+(   ) 
+3 
+4   4 2   5   3 3
+1   3   3 
+4 0   1 4
+1   4 4
+4
+1   4 
+t   dt   x   t x   dx   t   x dx   t dt
+x 
+    +   =
+=      
+=     +
+∫   ∫ 
+3 3
+1
+13 
+2   6 
+t 
+=   = 
+Question:   (   )   2   x   x
+f   x   ae   be   cx =   +   + 
+(   )
+(   ) 
+0   1
+log 2   21 
+f
+f 
+= −
+′   = 
+(   ) 
+log 4
+0
+39
+2 
+e
+f   x   cx dx −   < ∫   find   a   b   c +   + 
+Answer: 8.00 
+Solution: 
+(   )   ( ) 0   1   .... 1 f   a   b =   +   = − 
+(   )   (   )   (   ) ln 2   2   4   2   21   ... 2 f   a   b   c ′   =   ×   +   +   = 
+(   ) (   )   ln 4 ln 4   2
+0   0
+8   4
+2   2 
+x
+ae   a
+f   x   cx dx   be   a   b   b 
+   
+−   =   +   =   +   −   −    
+   
+∫ 
+( ) 
+15   39
+3   ... 3
+2   2 
+a   b =   +   = 
+9   45   5,   6,   7
+2   2 
+a   a   b   c =   ⇒   =   = −   = − 
+8   8 a   b   c +   +   = −   = 
+Question:   Two GP, series (1),   a 1   = a, a 3   = b,   series (2) b 1   = a, b   5   = b. 11th from of series (1)
+will be which term of series (2) 
+Answer: 21.00 
+Solution: JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   3 
+---PAGE 4---
+5   5
+10 
+11   1   4
+5
+4 
+1   4
+20 
+n
+n
+b   b
+a   a r   a   a   a
+b   b
+b   a   a   a
+n 
++
+   
+=   =   =    
+   
+   
+=   ⋅   =    
+   
+⇒   = 
+So 21th term. 
+Question:   Given   2,   2. b   b   a =   ×   = 
+         Then   2 
+b   a   b ×   − 
+       is 
+Options: 
+(a)   0 
+(b) 8 
+(c)   1 
+(d)   10 
+Answer: (a) 
+Solution: 
+2,   2 b   b   a =   ×   = 
+       
+2   2
+4   4   8 
+b   a   b   b   a b ×   −   =   ×
++   = 
+              
+Question:   If   (   )   1 
+2
+2   2   1
+ln   cos
+4   3   2 
+x   x
+f   x   x   x   x 
+−   +          
+=   +          
+−   −   +             if domain of   (   ) f   x   is   [   ) , 
+α β   then 
+5   4 
+α   β −   is: 
+Options: 
+(a) - 2 
+(b)   3 
+(c)   - 4 
+(d) 1 
+Answer: () 
+Solution: 
+(   )(   ) 2
+2   2
+0   0
+2   3   2   3   1 
+x   x
+x   x   x   x 
+>   ⇒   >
+−   −   −   +   and   2   1 
+1   1 
+2 
+x
+x 
++
+−   ≤   ≤
++ 
+2   1   1   0
+2 
+x
+x 
++
+⇒   −   ≤
++   and   2   1   1   0
+2 
+x
+x 
++   +   ≥
++ 
+1   0
+2 
+x
+x 
+−   ≤
++   and   3   3   0
+2 
+x
+x 
++   ≥
++ 
+(   ] 2,1 x   ∈ −   and   (   )   [   ) ,   2   1, x   ∈ −∞ −   ∪ −   ∞ 
+∴   Domain   (   ) 1, 0 =   − 
+5   4   5 
+α   β −   = − JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   4 
+---PAGE 5---
+Question:   If   (   )   (   ) (   ) 
+2   3
+2   3 f   x   x   x =   −   −   and   [   ] 1, 4 x   ∈   of M and m denotes maximum and
+minimum values respectively, then   M   m −   is 
+Answer: 12.00 
+Solution: 
+(   )   (   )(   )   (   )   (   )
+(   )(   )   [   ] 
+2
+2
+2   3   2   3   3   2
+2   3   5   12 
+f   x   x   x   x   x
+x   x   x 
+′   =   −   −   −   +   −        
+=   −   −   − 
+(   )   (   )   2
+2   0   or   4   2 1   4
+4 
+M   f   f
+M 
+⇒   =   =   =
+⇒   = 
+( ) 
+12   0   or   1   8
+5
+108  ;   8
+325 
+m   f   f
+m 
+   
+⇒   =   = −    
+   
+−   = − 
+12 M   m −   = 
+Question:   Find   2 
+ˆ ˆ   ˆ   ,   6 a   i   j   k   b 
+α   β =   +   +   = 
+    and angle between   a 
+   and   b 
+   is   4 
+π   .   3 a b ⋅   = 
+    then 
+(   )   2
+2   2   a   b 
+α   β +   ×       is ____. 
+Answer: 18.00 
+Solution:   1   1 
+2   2   2   2 2   2 1   6 cos   3 1   3
+4 
+a b 
+π
+α   β
+α   β ⋅   =   +   +   ⋅   =   +   +   = 
+  
+2   2
+2   2
+2   2 2   2 
+1   3 
+2
+sin   4 
+1 
+3   6   9
+2
+2   9   18 
+a   b   a   b 
+α   β
+α   β   π
++   +   =
+⇒   +   =
+×   =
+=   ×   ×   =
+=   ×   = 
+        
+Question:   If   (   ) 2   3   5   1   6   2   0, x x   x   x   x +   +   −   +   −   =   then the number of solutions of the given
+equation is ___. 
+Answer: 1.00 
+Solution: 
+2   3   5   1   6   21   0 x   x   x   x   x     +   +   −   +   −   =     
+0 x   =   or other expression = 0 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   5 
+---PAGE 6---
+But   2   ,   ,   1 ,   2 x   x   x   x −   − 
+So only (1) solution 
+Question:   (   )   (   ) 3sin   4sin A   B   A   B +   =   −   . If   tan   tan A   k   B =   , then the value of   k   is ____. 
+Answer: 7.00 
+Solution: 
+(   )
+(   ) 
+sin   4   2sin   cos
+sin   3   2 cos   sin 
+A   B   A   B
+A   B   A   B 
++   =   →
+− 
+tan   7 tan 
+7 
+A   B
+k 
+=
+= 
+Question:   If   (   )   (   ) 
+2
+2   1 y   x −   =   −   and   2   4   0, x   y −   +   =   then find the area bounded by the curves
+between the coordinate axis in first quadrant (in sq. units). 
+Answer: 5.00 
+Solution: 
+(   ) 2
+4
+2   2   5 
+z   zy
+y   y 
+=   −
+⇒   −   =   − 
+2   6   9   0 y   y −   +   = 
+3 y   = 
+Area   (   )   (   )   (   ) 
+2   3
+2   2
+0   2
+2   1   2   1   2   4 y   dy   y   y   dy =   −   +   +   −   +   −   − ∫   ∫ 
+(   )   (   ) 
+2   3 3   3
+3 2
+2
+0   2
+2   2   5 
+3   3 
+8   1
+2   5   5 
+3   3 
+5 
+y   y
+y   y   y 
+−   −
+=   +   +   +   −
+=   +   +   +   −
+= 
+Question:   Find the number of common roots of the equation   1901   100   1   0 z   z +   +   =   and 
+3   2
+2   2   1   0 z   z   z +   +   +   = 
+Answer: 2.00 
+Solution: 
+3   2
+2   2   1   0 z   z   z +   +   +   = 
+(   )   (   )
+(   )   (   ) 
+2
+2
+2
+1   1   2   0
+1   1   0 
+1, 
+z   z   z   z
+z   z   z
+z   w   w 
+    +   −   +   +   =    
++   +   +   =
+⇒   = −   + 
+1901   100   1   0 z   z +   +   =   has   w   and   2 
+w   as roots 
+So 2 common roots JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   6 
+---PAGE 7---
+Question:   {   } 1 , 2 , 3 , 4 A   =   . Find numbers of relations which are symmetric but not reflexive. 
+Answer: 960.00 
+Solution: 
+(   )   (   )   (   )   (   ) 
+(   )   (   )   (   )   (   ) 
+(   )   (   )   (   )   (   ) 
+(   )   (   )   (   )   (   ) 
+1, 1   1,   2   1, 3   1,   4 
+2, 1   2,   2   2, 3   2,   4 
+3, 1   3,   2   3, 3   3,   4 
+4, 1   4,   2   4, 3   4,   4 
+Symmetric = 2   10 
+Reflexive + Symmetric = 2 6 
+Required total =   10   6
+2   2   1024   64   960 −   =   −   = JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE (Main)-2024 : Shift-2 (20-01-2024)   www.esaral.com   7 

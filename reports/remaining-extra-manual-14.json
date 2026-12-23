@@ -1,0 +1,80 @@
+{
+  "jee-main-2021-02-25-shift-2": {
+    "1": {
+      "answer": "C",
+      "solution": "The Coulomb energy e²/(4πε₀r) divided by ℏc/r is dimensionless."
+    },
+    "2": {
+      "answer": "A",
+      "solution": "Let total fall time be t and g=10. The second stone starts after 1 s, so H=5t² and H−25=5(t−1)². Solving gives t=3 s and H=45 m."
+    },
+    "4": {
+      "answer": "B",
+      "solution": "Angular frequency is (π/6)/0.1=5π/3 rad/s. At the extreme, acceleration magnitude is ω²A=(25π²/9)×0.36=π²≈9.87 m/s². The question asks force per unit mass."
+    },
+    "5": {
+      "answer": "B",
+      "solution": "Since PV^(1/2) is constant and T∝PV, T∝√V. Doubling volume multiplies temperature by √2."
+    },
+    "6": {
+      "answer": "C",
+      "solution": "Rotational energies follow the thermal distribution. Equipartition gives average rotational energy kT for a linear molecule and average translational energy 3kT/2."
+    },
+    "7": {
+      "answer": "C",
+      "solution": "Both springs exert restoring forces of magnitude 2kx, so effective stiffness is 4k and T=2π√(m/4k)=π√(m/k)."
+    },
+    "15": {
+      "answer": "B",
+      "solution": "The de Broglie wavelength is h/(mv). At equal speeds the ratio λe/λp=mp/me=1836."
+    },
+    "17": {
+      "answer": "C",
+      "solution": "The carrier wavelength in air is λ=c/fc. Modulation also produces sidebands."
+    },
+    "22": {
+      "answer": "10",
+      "solution": "Energy conservation gives vi²=2GM(1/R−1/11R)=(10/11)ve², hence x=10."
+    },
+    "32": {
+      "answer": "A",
+      "solution": "For molar solubility s, Ksp=s(2s)²=4s³. Thus s=(5.5×10⁻⁶/4)^(1/3)=1.11×10⁻² M."
+    },
+    "46": {
+      "answer": "C",
+      "solution": "Heating ethylene glycol with oxalic acid forms an oxalate intermediate that decomposes to ethene, releasing carbon dioxide."
+    },
+    "49": {
+      "answer": "C",
+      "solution": "Maltose has an α(1→4) linkage between two D-glucose units. The reducing-end α anomer has its anomeric OH below the ring, as shown in C."
+    },
+    "63": {
+      "answer": "B",
+      "solution": "Subtracting the first two equations gives x=y. The third then gives z=2, and the first gives x=y=1. The system has a unique solution."
+    },
+    "64": {
+      "answer": "A",
+      "solution": "Iₙ+Iₙ₊₂=∫cotⁿx csc²x dx from π/4 to π/2 =1/(n+1). The three reciprocals are 3,4,5, in arithmetic progression."
+    },
+    "68": {
+      "answer": "B",
+      "solution": "Replacing exponentials yields (8x³+20x²)/(x⁴+5x³−7x²)=4(2x+5)/(x²+5x−7). Integration gives 4 ln|x²+5x−7|+C."
+    },
+    "70": {
+      "answer": "A",
+      "solution": "Substitute y=1−x to obtain x=0 or 4/3. The vectors to the points have dot product −1/3 and cross-product magnitude 4/3. The angle is π/2+tan⁻¹(1/4)."
+    },
+    "72": {
+      "answer": "A",
+      "solution": "The ellipse has eccentricity 3/5 and foci (±3,0). Hence the hyperbola has a=3 and e=5/3, giving b²=a²(e²−1)=16."
+    },
+    "77": {
+      "answer": "D",
+      "solution": "Writing u=(x+y)/2 and v=(x−y)/2 gives 2 cos u cos v−cos 2u=3/2. The maximum is 3/2 at u=π/3 and v=0, so x=y=π/3. Thus sin x+cos y=(1+√3)/2."
+    },
+    "78": {
+      "answer": "A",
+      "solution": "The counts are x=5·4·3=60 and y=15·14·13=2730. Therefore 2y=91x."
+    }
+  }
+}

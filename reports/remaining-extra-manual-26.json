@@ -1,0 +1,42 @@
+{
+  "jee-main-2022-07-29-shift-2": {
+    "5": {
+      "answer": "A",
+      "solution": "Split at x=2/3,1 and at the points where 2x−|3x²−5x+2|+1 is integral. Summing the lengths weighted by the floor gives (√37+√13−4)/6."
+    },
+    "10": {
+      "answer": "B",
+      "solution": "The integrating factor is (x+1)²(x+2)/(x+3). Multiplying the equation gives derivative of IF·y equal to (x+1)(x+2). Applying y(0)=1 yields y(1)=3/2."
+    }
+  },
+  "jee-main-2022-07-30-shift-2": {
+    "65": {
+      "answer": "B",
+      "solution": "For integer n≥5, factor the inequality by (n−2)(n−3). The qualifying integers are 5,6,7,8,9,10, whose sum is 45."
+    },
+    "68": {
+      "answer": "C",
+      "solution": "Expanding n(2n²+3) with m=n+1 and summing the factorial series gives 4e+5 for the displayed expression.",
+      "discrepancy": "The displayed series evaluates to 4e+5, which does not match the stored option C (2e+9). Verify the question transcription and key."
+    },
+    "69": {
+      "answer": "D",
+      "solution": "Continuity at zero gives a+4=2 and 2b/3=2, so a=−2, b=3. Substitution gives f(7/18)=6/7, hence (1−k)6/7=−6 and k=8."
+    },
+    "70": {
+      "answer": "A",
+      "solution": "Integrating gives y=tan x−x²−1−(x²−1)cos 2x+x sin 2x. Differentiation gives 2y'''−y'' at π/3 approximately 127.615.",
+      "discrepancy": "Differentiating the displayed expression gives approximately 127.615, which does not match the stored option A (158). Verify the transcription and key."
+    },
+    "71": {
+      "answer": "B",
+      "solution": "The absolute integral on each interval is (1+e⁻π)e⁻ᵏπ/2. Summing k=0 to 20 as a geometric series gives ½[(eπ+1)/(eπ−1)](1−e⁻²¹π)."
+    }
+  },
+  "jee-main-2021-02-26-shift-2": {
+    "63": {
+      "answer": "B",
+      "solution": "The curves cross at π/4. A₁=√2−1 and A₂=2−√2, so A₁:A₂=1:√2 and their sum is 1."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "55": {
+      "answer": "8",
+      "solution": "Successive symmetric branches give $R_{eq}=1+1/2+1/4+1/8=15/8$ ohm. Thus $I=3/(15/8)=8/5$ A, so $a=8$."
+    },
+    "56": {
+      "answer": "100",
+      "solution": "The initial charge is $5\\times30=150$ µC. Charge conservation gives a common voltage of $150/(5+10)=10$ V. Hence $Q_2=10(10)=100$ µC."
+    },
+    "57": {
+      "answer": "50",
+      "solution": "The wavelength is $340/340=1$ m. Successive closed-pipe resonances differ by $\\lambda/2=50$ cm. Raising the water by 50 cm takes the 125 cm column to the next resonance at 75 cm."
+    },
+    "58": {
+      "answer": "24",
+      "solution": "Continuity gives $v_2=2v_1$. Bernoulli gives $4500=750(4v_1^2-v_1^2)/2$, so $v_1=2$ m/s. The flow is $0.012(2)=0.024$ m³/s."
+    },
+    "59": {
+      "answer": "10",
+      "solution": "For the disc $I=MR^2/2$. The torque equation gives $T=Ia/R^2=2a$. The block obeys $20-T=2a$, yielding $a=5$ m/s² and $T=10$ N."
+    },
+    "60": {
+      "answer": "18",
+      "solution": "For equal distances, average speed is $3/(1/11+1/22+1/33)=18$ m/s."
+    }
+  }
+}

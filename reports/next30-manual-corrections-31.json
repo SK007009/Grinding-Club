@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "37": {
+      "answer": "D",
+      "solution": "At terminal speed Stokes drag balances weight, $6\\pi\\eta rv=4\\pi r^3\\rho g/3$. With $\\rho=10^3$ kg/m³, $v=2r^2\\rho g/(9\\eta)\\approx123.4\\times10^{-6}$ m/s."
+    },
+    "38": {
+      "answer": "B",
+      "solution": "Along AB the volume is constant, so $\\Delta U_{AB}=40$ J. Along BC, $\\Delta U_{BC}=50$ J. Therefore $\\Delta U_{CA}=-90$ J and $W_{CA}=Q_{CA}-\\Delta U_{CA}=-60+90=30$ J."
+    },
+    "39": {
+      "answer": "B",
+      "solution": "The rms speed is $\\sqrt{3kT/m}$. Doubling temperature and halving particle mass multiplies the speed by $\\sqrt{2\\cdot2}=2$."
+    },
+    "40": {
+      "answer": "B",
+      "solution": "At the midpoint both fields point from positive to negative charge. Thus $E=8kq/d^2$. Substitution gives $d=\\sqrt{8(9\\times10^9)(8\\times10^{-6})/(6.4\\times10^4)}=3$ m."
+    },
+    "41": {
+      "answer": "A",
+      "solution": "From $R_t=R_0(1+\\alpha t)$, the slope is $(3-2)/20=0.05$ ohm/°C and $R_0=1.5$ ohm. Hence $\\alpha=0.05/1.5\\approx0.033$ °C⁻¹."
+    },
+    "42": {
+      "answer": "A",
+      "solution": "For a long solenoid $B=\\mu_0(1+\\chi_m)nI$. Relative to air, the fractional increase is $\\chi_m=1.2\\times10^{-5}$."
+    }
+  }
+}

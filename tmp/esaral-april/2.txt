@@ -1,0 +1,246 @@
+
+---PAGE 1---
+MATHEMATICS 
+1.   Find sum of solutions of the equation   2
+8   16.8   48   0 α   α 
+−   +   = 
+2.   Find sum of diagonal elements of matrices A   13   here   2   1
+A   1   1 
+    − 
+=       
+        
+3.   Given   4
+sin x   5 
+=   −   where   θ   ∈   III rd   quadrant then find the value of 3tan 2
+x – cosx is 
+4.   Solve 
+(   ) 2   2 
+6 d x 
+s i n   x   1   c ot   x 
+∫   − 
+5.   Let f(x) = cosx – x + 1   ∀   x   ∈   [0,   π ]. let M and m be the maximum and minimum values of f(x)
+then find (M - m) 
+6.   Find   shortest   distance   between   lines   (   )   (   )   (   ) 1
+ˆ ˆ   ˆ r   5   i   1   3   j   1   2   k =   +   μ   +   −   μ   +   +   μ 
+   and 
+(   )   (   )   (   ) 2
+ˆ ˆ   ˆ r   2   i   3   3   j   3   4   k =   +   λ   +   −   λ   +   +   λ 
+ 
+7.   Let A be 3 × 3 matrix where 
+2   a   0
+A   1   3   1
+0   1   b 
+    
+    
+=       
+    
+    
+and A 3   = 3A 2   + 2 Ι , then find the value of 3a + b? 
+8.   Find area where   {   } A   min sin x,cos x =   in   x   ,     ∈   −π   π     
+9.   If   (   ) 
+1   n
+k
+n   0
+1   x   dx Ι   =   − ∫   . If   21   20 
+1 47   1 48 Ι   =   Ι   then find the value of k. 
+10.   Find the value of the 
+3   10
+2 x   0
+1   cos x   cos 2x   cos 3x.....   cos 10x
+lim 2   x → 
+    −   ⋅ 
+    
+        
+11.   A Differential Equation is given as   (   )   (   ) 2   tan x   2 tan x   2
+1   y   .e   dx   1   e   cos x dy   0 +   +   +   =   and y(0) = 1, then
+find the value of   y   4 
+    π 
+    
+    
+. 
+12.   Find the number of three digit numbers than can be formed using the digits {2, 3, 4, 5, 7}
+which are not divisible by 3 where repetition is not allowed. 
+13.   Given   z   1   1 
+m g   a n d   z   2   1 
+z   2   5 
+    + 
+Ι   =   +   =     
++     
+then find the value of   (   ) Re   z   2 + 
+JEE(Main)-2024 | 08 April 2024 (Shift-1 Morning) | Question Paper | Memory Based JEE | NEET | Class 8 - 10 Download eSaral App 
+1 www.esaral.com JEE-Main-08-04-2024 Morning Shift 
+---PAGE 2---
+14.   There are two natural numbers ‘A’, ‘B’ such that their sum is 24 then find the probability
+that product of A and B is not less than the   3
+4   of maximum product of A and B. 
+15.   Range of 
+4   2
+4   2
+sin   3cos
+sin   cos 
+θ +   θ
+θ +   θ   is [ α ,   β ]. If first term of G.P. is 64 and common ratio is   α
+β   . Find the
+sum of infinite terms of G.P. 
+16.   Given that A + 5B = 42 where A, B   ∈   N and number of pairs of (A, B) is m. If   (   ) 
+m   n!
+n   1
+1   i   x   iy 
+=
+−   =   + ∑ 
+then find the value of x + y + m. 
+17.   Given a hyperbola 
+2   2
+2   2
+x   y   1
+a   b 
+−   +   =   and the eccentricity is   3   , length of latus rectum of
+the given hyperbola is   4   3   and a point p( α ,   β ) lies on hyperbola, where product of
+distance from foci is   β . Find the value of   α 2   +   β . 
+18.   There are two circles: C   1   :(x –   α ) 2   + (y –   β ) 2   = r   1 2   and C   2 :   (   )   2
+2   2
+2
+15
+x   8   y   r
+2 
+   
+−   +   −   =    
+    
+both of them
+touch each other at (6, 6) and the common point divide the distance between the centre of the two
+circles in ratio 2 : 1. Find the value of   (   )   (   ) 2   2   2   2
+1   2
+4 r   r α   + β   +   + 
+19.   If   (   )   3   2
+f x   4cos x   3   3 cos x   1 =   +   −   then find the number of local maxima   ∀   x   ∈   (0, 2 π ). 
+20.   Given a triangle ABC such that equation of AB is 4x + 3y = 14 and AC is 3x – 2y = 5 and a
+point   4
+P   2,   3 
+   
+−    
+    
+divides BC in the ratio 2 : 1 internally then find the equation of BC. JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   2 
+---PAGE 3---
+PHYSICS 
+1.   If the resultant is A x   then find x. 45° 
+|A| 
+|A| 
+|A| 
+2 .   Initially a mass of 5 kg is at rest, after some time it breaks into two parts of mass   m 1   and 
+m 2 , t he mass   m 1   is moving with velocity V 1   and   mass m 2   is moving with velocity V 2   and both 
+velocities are in opposite directions. Find the ratio of   their kinetic energies. 
+3 .   If the   proton and electron have same   de - Broglie wavelength ,   then what will be the ratio of 
+their kinetic energy. 
+4.   If a light ray is passing from denser medium (refractive index    1 ) to rarer medium having 
+(refractive index    2 ) and having critical angle 45°, then find the value of    1 /  2 . 
+5.   A   ball of mass 400 gram moving with initial velocity   of 20 m/s is brought to rest   in 
+0.1 seconds by the person catching the ball, then calculate the force experienced by him. 
+6 .   What will be the ratio of molar specific heat at constant volume for monoatomic & diatomic 
+gas? 
+7.   The ratio of frequency of 7 th   overtone for a closed and open organ pipe is 1  −
+   . Then find 
+the value of     
+8 .   Resistance of a wire at 0°C is   10    whereas at 100°C is 10.2  . Find the temperature (in kelvin) 
+of wire when its resistance is 10.95  . 
+9 .   Find the value of terminal voltage in the given circuit: 4  4  
+2  
+3 V 
+10.   The length of second’s hand and minute hand of the clock are 75 cm and 60 cm respectively. 
+Then find the distance (in cm) between the tips of second and minute hand after half hour. 
+11.   Which equation best describes Bernoulli’s theorem? JEE | NEET | Class 8 - 10 Download eSaral App 
+3 www.esaral.com JEE-Main-08-04-2024 Morning Shift 
+---PAGE 4---
+1 2 .   If the kinetic energy of masses m 1   = 0.4 kg, m 2   = 1.2 kg, m 3   = 1.6 kg are same. Find the ratio 
+of their linear momentum. 
+13   From a uniform rectangular plate PQVW of mass 10 Kg, section RSUT (as shown in the figure) 
+is removed. If the coordinates of COM of the remaining plate is (X,Y ), then the value of X
+Y   is: Q   R(1,2)   U ( 2 ,2)   V ( 3 ,2) (0,2) 
+(0,0)   P   W(3,0) 
+S(1,1)   T(2,1) 
+14.   If the two planets of masses of m 1   and m 2   revolving around the sun in orbits of radius r 1   and 
+r 2   have their angular momentum in the ratio 1 : 3, then the ratio of their time period will be: 
+15.   Two spheres of radius a and b having charges Q 1   and Q 2   respectively are connected by a 
+conducting wire. Find the correct relation if no charge flows through the wire. 
+16 .   In a series LCR circuit, the value of resistance is halved,   if the circuit is in resonance   then 
+the new current amplitude (I 2 ) will satisfy: (I 1   is old current amplitude) 
+17.   A loop having 30 turns of area 3.6 × 10 – 3 m 2   and   net resistance = 100    is placed in the uniform 
+magnetic field of magnitude 5  T. The work done by the external agent if the loop is pulled 
+out of the magnetic field region in 1 sec. (If given resistance 100  ) 
+18.   An electron is moving in a region of uniform magnetic field and electric field. The kinetic 
+energy of electron is 5eV and magnitude of magnetic field is 3  T. If the direction of magnetic 
+field is perpendicular to the plane of motion of electron. Then the value of electric field if 
+the electron moves undeviated. 
+19 .   Radiation of intensity 360 W/cm 2   is incident normally on the perfectly absorbing surface and 
+the force experienced by the surface is 1.2 × 10 – 4 N. Find the area of the surface. 
+20 .   Find output : A 
+B 
+A 
+Y 
+B 
+21.   If a numerical value is given by n = a × 10 b , then choose the correct option. 
+(1) If a      5 then magnitude of it is in order of b 
+(2) If 10      a > 5 then magnitude of it is in order of b 
+(3)   If a      5 then magnitude of it is in order of b 
+(4) If b      5 then magnitude of it is in order of a JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   4 
+---PAGE 5---
+22 .   In a nuclear reaction Q - value is 18 × 10 8 J. Find mass defect? 
+23 .   Diameter of sphere is   measured using vernier ca l ipers. The l ea st count of vernier caliper is 
+0.1 mm, main scale reading is 2 cm and vernier scale is 2 cm. If the mass of sphere is 8 kg, 
+then find the density of material of sphere. 
+24 .   Find out the magnitude of the work done on the gas when 1 mole of an ideal gas undergoes 
+compression from 9 litre to 1 litre through a reversible isothermal process. (in Joule) (Nearest 
+integer). 
+25.   In the given adjustment, find the distance of center of mass of the system from the origin. y 
+m   (0,a) 
+(0,0)   m   m   x 
+( a , 0 ) 
+26 .   Find the re lation between A   B
+D   C 
+V   V
+and
+V   V   . In the process shown below: P 
+V 
+A   B 
+C 
+D 
+isothermal 
+isothermal 
+Adiabatic 
+Adiabatic JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   5 
+---PAGE 6---
+→ 
+→ 
+→ 
+→ + 
+ 
+⎯⎯⎯⎯⎯ →   ⎯⎯⎯⎯ → 
+ 
+⎯ ⎯ → ⎯⎯⎯⎯⎯→ JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   6 
+---PAGE 7---
+→ 
+→   →   →   →   →   →   →   → 
+→   →   →   →   →   →   →   → JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   7 
+---PAGE 8---
+→   →   →   →   →   →   →   → 
+→   →   →   →   →   →   →   → ⎯⎯⎯⎯⎯ ⎯ → ⎯⎯⎯⎯⎯ → ⎯⎯⎯⎯⎯⎯ →  
+⎯⎯⎯ → 
+→   →   →   →   →   →   →   → 
+→   →   →   →   →   →   →   → JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   8 
+---PAGE 9---
+= − 
+   
+=        
+       
+=        
+    = −   − JEE | NEET | Class 8 - 10 Download eSaral App JEE-Main-08-04-2024 Morning Shift   www.esaral.com   9 
+---PAGE 10---
+⎯⎯⎯⎯ ⎯  
+⎯⎯⎯⎯ → →   →   →   →   →   →   →   → 
+→   →   →   →   →   →   →   → JEE | NEET | Class 8 - 10 Download eSaral App 
+JEE-Main-08-04-2024 Morning Shift   www.esaral.com   10 

@@ -1,0 +1,12 @@
+{
+  "jee-main-2025-04-03-shift-1": {
+    "1": "For each $x=-3,-2,-1,0,1,2,3$, the number of allowed $y$ values is respectively $1,3,2,3,2,3,1$. Thus $l=15$. The diagonal pairs exist for $x=-3,-2,0,1$, leaving three missing pairs. Hence $l+m=15+3=18$, option C."
+  },
+  "jee-main-2025-04-04-shift-2": {
+    "29": "The distance from Earth's centre is $R+3R=4R$. The minimum escape speed satisfies $v^2/2=GM/(4R)$, giving $v=\\sqrt{GM/(2R)}$, option D.",
+    "30": "Velocity is the slope of the displacement graph. From 0 to 3 s the average is $5/3$ m/s, so A is false. From 3 to 5 s it is zero, and the slope at 2 s is 5 m/s. From 5 to 7 s the average is $-2.5$ m/s, while the slope at 6.5 s is $-10$ m/s. The net displacement over 0 to 9 s is zero. B, C and E are true, option D.",
+    "45": "Let the smaller volume be $V$. Conservation of moles gives $P(3V)/(R\\cdot600)=8(2V)/(R\\cdot1000)+7V/(R\\cdot500)$. Therefore $P=6$ kPa, option A.",
+    "49": "The cyclotron period is $T=2\\pi m/(qB)$. With $m=16\\times10^{-9}$ kg, $q=1.6\\times10^{-6}$ C and $B=6.28$ T, $T=0.01$ s.",
+    "73": "One litre of seawater has mass 2000 g. At 5.8 ppm, oxygen has mass $0.0116$ g and amount $0.0116/32$ mol. The salt mass is $6(58.5)=351$ g, leaving approximately 1.649 kg of water. The oxygen molality is $(0.0116/32)/1.649\\simeq2.20\\times10^{-4}$ mol/kg. The nearest integer $x$ is 2."
+  }
+}

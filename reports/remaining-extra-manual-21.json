@@ -1,0 +1,57 @@
+{
+  "jee-main-2022-07-29-shift-1": {
+    "1": {
+      "answer": "B",
+      "solution": "There are 11 distinct products of primes ≥3 up to 60: 9,15,21,25,33,35,39,49,51,55,57. Each allows 60 values of a, giving 660."
+    },
+    "2": {
+      "answer": "A",
+      "solution": "(2+3i)⁵=122−597i. Adding its conjugate gives 244."
+    },
+    "4": {
+      "answer": "C",
+      "solution": "The sum telescopes to 1/20[1/(20−a)−1/(200−a)]=9/[(20−a)(200−a)]. Equating to 1/256 gives a=110±102, with maximum 212."
+    },
+    "5": {
+      "answer": "C",
+      "solution": "Taylor expansion forces α+β=0, α−β+γ=0, and (α−β−γ)/6=2/3. Thus (α,β,γ)=(1,−1,−2). The expression in C is −2, so C is not correct."
+    },
+    "10": {
+      "answer": "A",
+      "solution": "The vector triple product is a×(b×c)=b(a·c)−c(a·b). Independence of b,c gives λ=−a·b=−5."
+    },
+    "14": {
+      "answer": "A",
+      "solution": "With c=a·b=1/√2, the dot product is 3(1+c). The squared magnitudes are 2+2c and 7+4c−4c². Substitution gives 164 cos²θ=90+27√2."
+    },
+    "16": {
+      "answer": "D",
+      "solution": "The boundaries intersect at x=−1 and 2. Integrate √(5−x²)−|x−1| over [−1,2], splitting at x=1, to obtain 5π/4−1/2."
+    },
+    "22": {
+      "answer": "4",
+      "solution": "The mean square is 9+15²=234. Thus α²+30α+234=178, giving α=−2 or −28. The square of the maximum is 4."
+    },
+    "23": {
+      "answer": "10",
+      "solution": "Perpendicularity gives 7a−14b=0 and ab−4a²+14=0, so a=2b and b²=1. The line is (x,y,z)=(−1,2,0)+t(5,3,1). The plane gives t=1, hence the coordinate sum is 10."
+    },
+    "44": {
+      "answer": "C",
+      "solution": "The half-current time is (L/R)ln2=6.93 ms. At 15 ms, I=(6/100)(1−e⁻¹·⁵)=0.045 A. The energy ½LI²≈1 mJ."
+    },
+    "46": {
+      "answer": "B",
+      "solution": "Einstein's equation gives E=hc/λ−φ. For twice the kinetic energy, hc/λ′=E+hc/λ, so λ′=hcλ/(Eλ+hc)."
+    },
+    "47": {
+      "answer": "A",
+      "solution": "For hydrogen, the n=2 to n=1 transition releases 3/4 of the ground-state binding energy. The ionization-limit transition releases the full binding energy, giving 3:4."
+    },
+    "82": {
+      "answer": "566",
+      "solution": "In the rock-salt arrangement nearest unlike ions touch along half the cube edge. Thus a/2=102+181=283 pm, so a=566 pm.",
+      "discrepancy": "Ionic radii imply 566 pm; stored key is 512 pm."
+    }
+  }
+}

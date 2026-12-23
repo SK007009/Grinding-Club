@@ -1,0 +1,721 @@
+
+---PAGE 1---
+1 JEE-Main-31-01-2024 (Memory Based)
+[MORNING SHIFT]
+Mathematics 
+Question:   Solve differential equation: 
+    ln   ln   1 
+dx   x   x   y
+dy          
+Answer:
+Solution: 
+ln   1 
+dx   x   x
+dy   y   y 
+   
+       
+    
+Put   x   vy  
+    ln   1
+ln 
+dv
+v   y   v   v
+dy
+dv   dy
+v   v   y 
+         
+        
+ln ln   ln   ln
+ln 
+v   y   c
+x   c y
+y 
+      
+    
+Question: 
+2 sin
+2 0
+2 sin   1
+lim   ? 
+x
+x
+e   x
+x 
+       
+Options: 
+(a) Does not exist
+(b) 2
+(c) 1
+(d) -1 
+Answer: (b)
+Solution: 
+2 sin
+2 0
+2 sin   1
+lim 
+x
+x
+e   x
+x 
+    
+2 sin   2
+2   2 0
+2 sin   1   sin 
+lim   sin 
+x
+x
+e   x   x
+x x 
+   
+    
+2
+2 0
+2   1
+lim   sin 
+t
+t
+e   t   t   x
+t 
+   
+    
+    2
+0   0
+2   1 2.   2
+lim   lim   2
+2   2 
+t t
+t   t
+e e
+t   t    
+ 
+       JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 2---
+2 2
+192sin   a   . 
+Answer: 48.00
+Solution: 
+1
+1,   4,   .   2   cos   2   3 
+a   b   a b 
+
+                       
+2   3 c   a   b   b          2   2 2
+4   9 c   a   b   b        
+2   2 2
+4   9 c   a   b   b        
+2   2 2   2
+4   sin   9
+3
+4   1   16   9   16
+4
+48   122   192 
+a   b   b 
+    
+             
+         2
+2
+0   3
+4   8   3 cos   3   16
+3
+cos   2
+192sin   48 
+b   c   b 
+
+
+
+      
+     
+
+
+ 
+Question:   Let ‘S’ be the set of positive integral values of a for which 
+    2
+2
+2   1   9   4   0,   .
+8   32 
+ax   a   x   a   x   R
+x   x 
+                
+      Then, the number of elements in ‘S’ is 
+Answer:
+Solution: 
+    2
+2
+2   1   4   0
+8   32
+0
+can be -ve for all x only if
+a is -ve so no +ve integral vaue of a. 
+r
+r
+a   a   x   a   x
+x   x
+D   x
+N 
+            
+   
+    
+Question:   There was on area         
+       
+2   1   2
+4 ,   4,   0
+3   4 
+xy x   x
+y   x x   x   x 
+           
+          
+            
+. 
+Answer:   32
+3 
+Solution: JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 3---
+3             
+             
+0
+1   2   3   4   0
+0
+1   2   3   4   0
+2   32
+Area   16
+3   3 
+y
+x x   x   x   x
+y
+x x   x   x   x 
+
+            
+
+            
+       
+Question:   If       
+3   2
+2   3
+3   2
+2   1   1   3
+3   2   2   6
+4   2 
+x   x   x
+f   x   x   x   x
+x   x   x 
+   
+      
+      for all x   ∈   R, then 2f(0) + f’(0) is equal to 
+Answer: 42.00
+Solution: 
+    
+    
+   
+          
+0   1   1
+0   2   0   6   8   4   12
+0   4   2
+0   0   3   0   1   1   0   1   1
+0   2   0   6   0   2   0   2   0   6
+0   4   2   0   4   2   1   0   0
+24   0   6   18
+2   0   0   42 
+f
+f
+f   f 
+         
+
+         
+      
+            
+     
+Question:   If         4   3   2
+,
+6   4   3 
+x
+f   x   x
+x 
+
+   
+   . Find                fof   x   g   x    , where   2   2
+:   3   3 
+g   r   R 
+       
+              
+        
+then                   4 g   g   g   is equal to 
+Answer: 4.00
+Solution: 
+      4   3
+6   4 
+x
+f   x   x 
+
+    JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 4---
+4               
+4   3
+4   3 
+6   4
+4   3
+6   4 
+6   4 
+x
+x
+g   x   f   f   x   x
+x 
+           
+                      
+     
+16   12   18   12   34
+24   18   24   16   34 
+x   x   x   x
+x   x 
+      
+      
+       
+            4   4 g   g   g    
+Question: 
+10
+2   4
+1   1   3 r
+r   S
+r   r 
+
+   
+   . Find S. 
+Answer:   55
+109 
+ 
+Solution: 
+    
+10   10
+2 2   4   2   2
+1   1 1   3   1 r   r
+r   r
+r   r   r   r    
+
+         
+    
+       
+10
+2   2
+1   1   1 r
+r
+r   r   r   r 
+            
+ 
+2   2
+1   1   1
+2   1   1
+1   1   1   1   1   1
+...
+2   1   1   1   5   109
+1   1   110   55
+1
+2   109   2   109   109 
+r   r   r   r 
+   
+                     
+                   
+                                                        
+       
+                     
+ 
+Question:   If the system of linear equation x - 2y + z = -4; 2x + αy + 3z = 5 and 3x - y + βz =
+3 has infinitely many solutions then 12α + 13β is equal 
+Answer: 58.00
+Solution: 
+2   4
+2   3   5
+3   3 
+x   y   z
+x   y   z
+x   y   z 
+
+
+      
+      
+       
+1   2   1
+2   3   18   2   3   3   4   0
+3   1 
+   
+   
+
+
+                  
+ 
+       
+3   4   17   0
+4   3   5 
+      
+   
+         
+       JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 5---
+5 Also,   2
+1   4   1
+2   5   3   0
+3   3 
+D 
+
+
+    
+36   6   15   9   8   0
+13   54   0 
+s 
+
+
+
+                  
+    
+3
+1   2   4
+2   5   0
+3   1   3 
+D 
+
+   
+   
+ 
+3   30   8   12   5   12   0
+1
+15   5   0   3 
+
+
+
+
+                  
+          
+12   13   4   54   58
+1   54
+4   3
+3   13
+13   15   5
+3   13 
+             
+       
+               
+       
+       
+Also, 
+1
+4   2   1
+5   3
+3   1 
+D 
+
+
+   
+
+ 
+4   18   5   3   12   10
+4   3   10   35
+4   1   10   35
+3
+26   36   0
+3 
+
+
+
+      
+   
+
+                
+          
+          
+       
+Question:      
+      1
+,   0
+1   ,   0
+2 
+x
+g   x   x
+f   x   x   x
+x 
+   
+
+               
+      
+, where       g   x   is linear function and       f   x   is
+continuous at   0 x      . Also                       1   1 ,   0   0 f   g   g   f             then find the value of     3 ? g 
+If ans is 
+1
+3
+ln 
+a   e
+b 
+
+
+   
+   
+    
+find   a   b 
+           
+Answer: 15.00
+Solution: JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 6---
+6    
+      1
+,   0
+1   ,   0
+2 
+x
+g   x   x
+f   x   x   x
+x 
+   
+
+               
+      
+                0   0;   0   0   0 f   f   g       
+       
+    g   x   mx     
+              
+1  ln   1   ln   2
+1
+2   1   1   2
+1   1 ln
+3   2   3   3 
+x   x
+x
+d
+f   e
+dx 
+              
+   
+             
+                          
+              
+    
+2   1   2   1   2   2
+ln   ln
+3   6   3   9   3   3
+1 g   m 
+   
+                 
+        
+    2   1
+3   3   2 ln  3   3 
+g   m        
+1
+3
+1
+3
+1
+3
+2
+2 ln   ln
+3
+2
+2 ln
+2
+4
+ln
+9 
+e
+e
+e 
+   
+       
+   
+   
+          
+   
+ 
+1,   4,   9
+15 
+a   b
+a   b 
+   
+   
+         
+          
+Question:   3 rotten apples are mixed with 15 normal apples. Let the random variable be
+defined as number of rotten apples on picking 3 apples with replacement. Find variance of x 
+Answer:   5
+12 
+Solution: 
+3 rotten apples, 15 good apples 
+1   5
+,
+6   6 
+p   q     
+Variance   1   5   5
+3   6   6   12 
+npq              JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 7---
+7 drawn with replacement. Find the probability such that the first drawn ball is red and second
+drawn ball is white? 
+Answer:   4
+75 
+Solution: 
+10 R, 30 W, 15 O, 10 or 20 B
+P(1 st   Red 2   nd   W)   10   30   12
+65   65   169 
+       
+or   10   30   12   4
+75   75   225   75 
+          
+Question:   Using the word “DISTRIBUTION “ . Find the no of ways of selection of 4 letters 
+Answer: 191.00
+Solution: 
+D, 3I, 2T, R, B, U, O, N, S
+4 different:   9
+4   126 C    
+2 alike, 2 different:   2   8
+1   2   2   28   56 C   C           
+3 alike, 1 different =   8
+1 1   8 C     
+2 alike, 2 alike = 1
+Total = 191 
+Question: 
+1
+0   0
+.
+,
+1   1 
+n   n   n   n n   n
+r   r   r   r
+r   r
+C   C   C   C
+r   r 
+
+
+
+   
+      
+   
+      . If   4   7 
+       , then find   n   . 
+Options: 
+(a) 2
+(b) 4
+(c) 6
+(d) 5 
+Answer: (c)
+Solution: 
+0   1 
+n   n n
+r   r
+r
+C   C
+r 
+
+
+
+
+ 
+1
+0   1 
+n   n n
+r   r
+r
+C   C
+r 
+
+
+
+
+
+ 
+2   1
+1
+1
+1
+1   1 
+n
+n   n   n
+r   r
+C
+C   C
+n   n 
+
+
+
+    
+   
+    
+2   2
+1   1
+1
+1
+1   1 
+n
+n   n   n
+r   r
+C
+C   C
+n   n 
+
+
+   
+    
+   
+    
+          2   2
+2   2   4 7
+1   1 
+n
+n n
+n
+C
+C
+n   n 
+
+   
+   
+
+ JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 
+---PAGE 8---
+8     2   1   2   2
+1
+2   1
+2   1
+1
+4   3   2
+7
+7   1
+8   1 
+n   n
+n   n
+n
+n
+n
+n
+n
+C   C
+n
+C n
+n   C 
+   
+
+
+
+
+   
+
+   
+
+ 
+          
+1
+2   1   1   8   1   1
+7 
+n
+r
+n
+r
+n   n   n   C   n   r
+n   n   C   r 
+                   
+       
+    
+    8   1 2
+7
+7   14   8   8
+6 
+n n
+r   r
+n   n
+n 
+    
+      
+ JEE (Main)-2024 : Shift-1 (31-01-2024) www.esaral.com JEE | NEET | Class 8 - 10 Download eSaral App 

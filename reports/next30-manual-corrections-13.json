@@ -1,0 +1,16 @@
+{
+  "jee-main-2023-04-15-shift-1": {
+    "2": {
+      "answer": "B",
+      "solution": "Split at $x=-2,0$. For $x\\ge0$ the equation is $x^2-5x-4=0$, with one admissible root. For $-2\\le x<0$ it is $x^2+5x+4=0$, giving $-1$. For $x<-2$ it is $x^2-5x-16=0$, with one admissible root. There are three roots."
+    },
+    "5": {
+      "answer": "A",
+      "solution": "Subtracting the first equation from the second gives $y+16z=2$. Substitution into the first and third gives $z=0$, $y=2$, $x=-3$. Hence $\\lambda=-3x+y+13z=11$. The distance to $2x-2y+z=11$ is $|-6-4-11|/3=7$."
+    },
+    "14": {
+      "answer": "D",
+      "solution": "The plane has normal $(2,3,-5)$ from the cross product of two direction vectors and equation $2x+3y-5z=7$. The normal has squared length 38 and its dot product with $P$ is 45. Thus $Q=P-(2,3,-5)=(1,-5,-4)$, of length $\\sqrt{42}$."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "jee-main-2023-04-06-shift-2": {
+    "75": {
+      "answer": "D",
+      "solution": "Protonation of the alcohol followed by water loss gives a carbocation. A methyl shift from the adjacent tert-butyl carbon gives a more stable carbocation. Intramolecular attack by the alkene closes the six-membered ring, and loss of a proton gives the fused alkene D."
+    },
+    "90": {
+      "answer": "6",
+      "discrepancy": "There are five constitutional primary aralkyl amines. Counting the two enantiomers of 1-phenylethanamine separately gives six, consistent with the key. The question does not specify stereoisomer counting.",
+      "solution": "Gabriel synthesis can form the three methylbenzylamines, 2-phenylethanamine and 1-phenylethanamine from corresponding alkyl halides. The last has two enantiomers. Counting them separately gives $3+1+2=6$."
+    }
+  },
+  "jee-main-2023-04-10-shift-2": {
+    "11": {
+      "answer": "D",
+      "solution": "Differentiate the integral with respect to $t$: $2t[f(t^2)+t^4]=4t^2$. Hence $f(x)=2\\sqrt{x}-x^2$. At $x=\\pi^2/4$, this is $\\pi(1-\\pi^3/16)$."
+    }
+  },
+  "jee-main-2023-04-12-shift-1": {
+    "76": {
+      "answer": "B",
+      "solution": "Magnesium forms the organomagnesium derivative at the carbon bearing Br. Intermolecular addition to the carbonyl of another molecule avoids forming a strained three-membered ring. Hydrolysis of the resulting alkoxide gives the brominated hydroxy ketone shown as B."
+    }
+  }
+}

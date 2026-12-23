@@ -1,0 +1,12 @@
+{
+  "jee-main-2025-04-07-shift-1": {
+    "37": "The magnetic force gives $r=mv/(|q|B)$. Since $E=mv^2/2$, $r=\\sqrt{2mE}/(|q|B)$. The graph increases as $\\sqrt E$, with decreasing slope, option A.",
+    "38": "The distance from $q_1$ stays 40 cm, so its potential contribution cancels. The distance from $q_2$ changes from 50 cm to 10 cm. Thus $\\Delta U=q_3q_2(1/0.10-1/0.50)/(4\\pi\\epsilon_0)=8q_2q_3/(4\\pi\\epsilon_0)$, option D.",
+    "39": "For a fixed solenoid current, $B=\\mu_0(1+\\chi)H$. The percentage increase is $100\\chi=1.2\\times10^{-3}\\%= (6/5)\\times10^{-3}\\%$, option B.",
+    "40": "In each region the particle follows a semicircle of radius $r_i=mv/(|q|B_i)$. The displacements along the interface oppose each other. The net magnitude is $2(r_1-r_2)=\\frac{2mv}{|q|B_1}(1-B_1/B_2)$, option C.",
+    "45": "The Zener holds the parallel branches at 4 V. The ammeter is in the 400 ohm load branch, so $I=4/400=0.01$ A, or 10 mA, option C.",
+    "46": "The disc contributes $MR^2/4$ about its diameter. Each sphere's centre is $R$ from PQ. By the parallel-axis theorem the solid sphere contributes $(2/5+1)MR^2$ and the shell $(2/3+1)MR^2$. The total is $(199/60)MR^2=(199/15)I$, so $x=199$.",
+    "47": "The wire temperature is 2000 K and its lateral area is $\\pi dL=3.14(0.0005)(0.10)$ square metres. From $P=\\epsilon\\sigma AT^4$, $\\epsilon=94.2/150.72=5/8$. Therefore $x=5$.",
+    "48": "The magnitude of the work is the area enclosed on the $P$–$V$ plot. The semiaxes are 100 kPa and 100 cubic centimetres, so $|W|=\\pi(10^5)(10^{-4})=31.4$ J. In units of $10^{-1}$ J this is 314. The sign depends on the direction of traversal, which is not shown."
+  }
+}

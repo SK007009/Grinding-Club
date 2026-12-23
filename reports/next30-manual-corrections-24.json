@@ -1,0 +1,56 @@
+{
+  "jee-main-2022-06-28-shift-1": {
+    "76": {
+      "answer": "C",
+      "solution": "Bromine water substitutes at the two ortho and para positions of aniline. Diazotization followed by hypophosphorous acid replaces the amino group by hydrogen, giving 1,3,5-tribromobenzene."
+    },
+    "79": {
+      "answer": "B",
+      "solution": "The alpha helix is stabilized primarily by hydrogen bonds between backbone carbonyl and N–H groups."
+    },
+    "80": {
+      "answer": "D",
+      "solution": "Sulfide reacts with sodium nitroprusside to form the violet thionitroprusside complex $\\mathrm{Na_4[Fe(CN)_5NOS]}$."
+    },
+    "81": {
+      "answer": "13",
+      "solution": "The thiosulfate amount is $0.060(0.1)=0.006$ mol. Two moles of thiosulfate react per mole of iodine, corresponding to 0.003 mol of $\\mathrm{MnO_2}$. Its mass is $0.003(87)=0.261$ g, giving $13.05\\%\\approx13\\%$."
+    },
+    "82": {
+      "answer": "300",
+      "solution": "At threshold, $\\lambda_{\\max}=hc/\\phi=(6.63\\times10^{-34})(3\\times10^8)/(6.63\\times10^{-19})=3\\times10^{-7}$ m, or 300 nm."
+    },
+    "83": {
+      "answer": "1",
+      "solution": "Five electron domains in $\\mathrm{PF_5}$ correspond to $sp^3d$ hybridization in the conventional model. The exponent of $d$ is 1."
+    },
+    "84": {
+      "answer": "0",
+      "solution": "Free expansion into vacuum does no work. An ideal gas has unchanged internal energy in an isothermal process, so $Q=\\Delta U+W=0$."
+    },
+    "85": {
+      "answer": "14",
+      "solution": "The partial pressures are $p_A=0.3(50)=15$ and $p_B=0.7(100)=70$ Torr. Thus $y_B=70/85=14/17$."
+    },
+    "86": {
+      "answer": "3",
+      "solution": "For $\\mathrm{A_2X_3}$, $K_{sp}=108s^5$, giving $s\\approx10^{-5}$ mol/L or $0.01$ mol/m³. The molar conductivity is $\\Lambda=\\kappa/s=3\\times10^{-3}$ S m²/mol."
+    },
+    "87": {
+      "answer": "6",
+      "solution": "The reduction is $\\mathrm{Cr_2O_7^{2-}+14H^++6e^-\\to2Cr^{3+}+7H_2O}$. One mole therefore requires 6 faradays."
+    },
+    "88": {
+      "answer": "16",
+      "solution": "For first order kinetics, $t/t_{1/2}=\\log(1/0.33)/\\log2\\approx1.60$. In the stated form $x\\times10^{-1}$, $x\\approx16$."
+    },
+    "89": {
+      "answer": "3",
+      "solution": "All three carbonyl complexes exhibit carbon monoxide donation and metal-to-CO back-donation. The count is 3."
+    },
+    "90": {
+      "answer": "34",
+      "solution": "The bromine mass is $0.40(80/188)$ g. Dividing by the 0.5 g sample and multiplying by 100 gives approximately $34\\%$."
+    }
+  }
+}

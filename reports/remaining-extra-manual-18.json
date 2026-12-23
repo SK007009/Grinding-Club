@@ -1,0 +1,13 @@
+{
+  "jee-main-2021-02-26-shift-1": {
+    "32": {
+      "answer": "D",
+      "solution": "The stored answer treats the reason as true. Hydrogen bonding has electrostatic and other contributions. Ordinary HF hydrogen bonds are asymmetric, so the statement about symmetry needs clarification.",
+      "discrepancy": "Option D requires the reason to be true, but ordinary HF hydrogen bonds are asymmetric. Verify the intended wording against the official paper."
+    },
+    "62": {
+      "answer": "D",
+      "solution": "Coplanarity requires det[(6,0,−30),(0,λ−5,−28),(2λ−1,−4,−33)]=0. This reduces to 5λ²−44λ+39=0, whose roots sum to 44/5."
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "records": {
+    "nta-691121589": {
+      "id": "nta-691121589",
+      "answer": "B",
+      "solution": "The aromatic species listed are: 1) Tropylium cation (6 π e⁻), 2) Phenanthrene (14 π e⁻), 3) Cyclobutadiene dication (2 π e⁻), 4) Cyclopentadienyl anion (6 π e⁻). The other mentioned structures (p‑benzoquinone, non‑planar dihydronaphthalene derivative, cyclohexadienyl anion) do not satisfy Hückel’s rule or planarity, so they are not aromatic. Hence the total number of aromatic compounds/species is 4, corresponding to option B.",
+      "needsVisual": false,
+      "reason": "Derived from the given list and confirmed by the reference excerpt, which states the correct option is B.",
+      "paper": "jee-main-2026-04-08-shift-2",
+      "accepted": false
+    },
+    "nta-6952782139": {
+      "id": "nta-6952782139",
+      "answer": "A",
+      "solution": "Let $z=x+iy$.  The equation is\n$$z(\\bar z+2+i)+k(2+3i)=0\\;\\Longrightarrow\\;|z|^2+z(2+i)+k(2+3i)=0.$$\nWriting real and imaginary parts,\n\\begin{cases}\n x^2+y^2+2x-y+2k=0,\\\\[2mm]\n x+2y+3k=0.\\end{cases}\nFrom the second equation $x=-2y-3k$ and substituting in the first gives\n\\begin{align*}\n(-2y-3k)^2+y^2+2(-2y-3k)-y+2k&=0\\\\[2mm]\n5y^2+(12k-5)y+(9k^2-4k)&=0.\n\\end{align*}\nFor a real $y$ the discriminant must be non‑negative:\n\\[\nD=(12k-5)^2-4\\cdot5\\,(9k^2-4k)= -36k^2-40k+25\\ge0.\n\\]\nThus\n\\[\n36k^2+40k-25\\le0.\n\\]\nThe roots of $36k^2+40k-25=0$ are\n\\[\nk=\\frac{-40\\pm\\sqrt{40^2+4\\cdot36\\cdot25}}{2\\cdot36}\n=\\frac{-40\\pm\\sqrt{5200}}{72}.\n\\]\nHence the admissible $k$ form the interval $[\\alpha,\\beta]$ with\n\\[\n\\alpha+\\beta=-\\frac{40}{36}=-\\frac{10}{9}.\n\\]\nTherefore\n\\[\n9(\\alpha+\\beta)=9\\left(-\\frac{10}{9}\\right)=-10.\n\\]\nThe required value is $-10$, which corresponds to option **A**.\n",
+      "needsVisual": false,
+      "reason": "Derived the interval analytically; the result matches option A (-10).",
+      "paper": "jee-main-2026-04-06-shift-1",
+      "accepted": true
+    },
+    "nta-691121507": {
+      "id": "nta-691121507",
+      "answer": "C",
+      "solution": "The cell reaction is \\(\\text{Zn(s)}+2\\text{Ag}^+(aq)\\rightarrow\\text{Zn}^{2+}(aq)+2\\text{Ag(s)}\\).\\\nStandard potentials: \\(E^\\circ_{\\text{Ag}^+/\\text{Ag}}=+0.80\\text{ V}\\), \\(E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}}=-0.76\\text{ V}\\).\\\nThus \\(E^\\circ_{\\text{cell}}=0.80-(-0.76)=1.56\\text{ V}\\).\\\nAt 298 K the Nernst equation is \\[E=E^\\circ-\\frac{0.0592}{n}\\log Q\\] with \\(n=2\\) and \\(Q=\\frac{[\\text{Zn}^{2+}]}{[\\text{Ag}^+]^2}=\\frac{1}{x^2}\\) (the Zn\\(^{2+}\\) concentration is 1 M).\\\nGiven the measured cell voltage \\(E=1.60\\text{ V}\\):\\\n\\[1.60=1.56-\\frac{0.0592}{2}\\log\\left(\\frac{1}{x^2}\\right)\\]\\\n\\[0.04=0.0592\\log x\\]\\\n\\[\\log x=\\frac{0.04}{0.0592}=\\frac{4}{5.9}\\approx0.68\\]\\\nHence the concentration of Ag⁺ is expressed as \\(\\log x=\\frac{4}{5.9}\\). Among the given choices this corresponds to option **C**.",
+      "needsVisual": false,
+      "reason": "The OCR‑derived data and the reference excerpt both indicate that the correct answer is the expression \\(\\log x=4/5.9\\), which matches option C. The stored key (B) is inconsistent, so we override it with the verified answer.",
+      "paper": "jee-main-2026-04-05-shift-2",
+      "accepted": false
+    },
+    "nta-695278325": {
+      "id": "nta-695278325",
+      "answer": "6",
+      "solution": "The differential equation gives $\\cos\\frac{y}{x}=\\ln|x|$ and with $y(1)=\\pi/2$ we obtain $\\cos\\frac{y}{x}=\\ln|x|$.  At $x=e^{12}$ this yields $\\cos\\frac{y(e^{12})}{e^{12}}=12$, so the constant $\\alpha=12$ appears in the circle equation\n$$x^2+y^2-2px+2py+\\alpha+2=0\\;\\Rightarrow\\;x^2+y^2-2px+2py+14=0.$$\nWriting it as $(x-p)^2+(y+p)^2=2p^2-14$, the radius is $r=\\sqrt{2p^2-14}$.  The condition $r\\le6$ gives\n$$2p^2-14\\le36\\;\\Rightarrow\\;p^2\\le25,$$\nso $p$ can be any integer with $|p|\\le5$ but $p\\neq0$ (otherwise the radius would be $\\sqrt{-14}$).  Hence the admissible integral values are $p=\\{-5,-4,-3,3,4,5\\}$ – a total of **6** values.\n",
+      "needsVisual": false,
+      "reason": "The OCR and reference both lead to the same derivation and the integer count is clearly 6; no missing visual information is required.",
+      "paper": "jee-main-2026-04-05-shift-1",
+      "accepted": true
+    },
+    "nta-695278372": {
+      "id": "nta-695278372",
+      "answer": "42",
+      "solution": "The mass of sulfur present in the precipitated BaSO$_4$ is obtained from stoichiometry:\n$$m_{\\text{S}} = m_{\\text{BaSO}_4}\\times\\frac{M_{\\text{S}}}{M_{\\text{BaSO}_4}} = 0.6\\,\\text{g}\\times\\frac{32}{231}=0.08311\\,\\text{g}.$$\\\nThe percentage of sulfur in the original 0.2 g sample is\n$$\\%\\text{S}=\\frac{m_{\\text{S}}}{m_{\\text{sample}}}\\times100 = \\frac{0.08311}{0.2}\\times100 \\approx 41.6\\%,$$\\\nwhich rounds to the nearest integer as **42 %**.\n",
+      "needsVisual": false,
+      "reason": "Calculated from the given masses and molar masses; matches the reference answer (42) despite the stored key being 41.",
+      "paper": "jee-main-2026-04-05-shift-1",
+      "accepted": false
+    },
+    "nta-695278236": {
+      "id": "nta-695278236",
+      "answer": "A",
+      "solution": "The three lines are\n$$L_1:\\;x+3=0,\\qquad L_2:\\;x-y=0,\\qquad L_3:\\;3x+y=0.$$\\\nIntersection with $L_1$ gives\n$$A=L_1\\cap L_2=(-3,-3),\\qquad B=L_1\\cap L_3=(-3,9).$$\\\nFor the bisectors of $L_2$ and $L_3$ we use\n$$\\frac{a_1x+b_1y}{\\sqrt{a_1^2+b_1^2}}=\\pm\\frac{a_2x+b_2y}{\\sqrt{a_2^2+b_2^2}}$$\nwith $(a_1,b_1)=(1,-1)$ and $(a_2,b_2)=(3,1)$. Hence\n$$\\frac{x-y}{\\sqrt2}=\\pm\\frac{3x+y}{\\sqrt{10}}.$$\\\nThe acute‑angle bisector corresponds to the ‘+’ sign (the expressions $x-y$ and $3x+y$ have the same sign on the acute side). The obtuse‑angle bisector therefore uses the ‘–’ sign:\n$$\\sqrt{10}(x-y)=-\\sqrt2\\,(3x+y).$$\\\nSimplifying gives the line\n$$(\\sqrt{10}+3\\sqrt2)\\,x+(\\sqrt2-\\sqrt{10})\\,y=0.$$\\\nIntersecting this bisector with $L_1$ ($x=-3$) yields the point $C$:\n$$y=\\frac{-(3\\sqrt{10}+9\\sqrt2)}{\\sqrt2-\\sqrt{10}}=-(6+3\\sqrt5).$$\nThus $C=(-3,\\;-(6+3\\sqrt5))$.\\\nNow\n\\begin{align*}\nAC^2&=(0)^2+\\bigl[-(6+3\\sqrt5)+3\\bigr]^2=\\bigl[3+3\\sqrt5\\bigr]^2=54+18\\sqrt5,\\\\[4pt]\nBC^2&=(0)^2+\\bigl[-(6+3\\sqrt5)-9\\bigr]^2=\\bigl[15+3\\sqrt5\\bigr]^2=270+90\\sqrt5.\n\\end{align*}\nDividing both expressions by $18$ gives\n$$AC^2=3+\\sqrt5,\\qquad BC^2=15+5\\sqrt5,$$\nand therefore\n$$\\frac{BC^2}{AC^2}=\\frac{15+5\\sqrt5}{3+\\sqrt5}=5.$$\nHence $BC^2:AC^2=5:1$, which corresponds to option **A** in the hosted screenshot.\n",
+      "needsVisual": false,
+      "reason": "Derived the ratio analytically; matches reference answer A.",
+      "paper": "jee-main-2026-04-04-shift-1",
+      "accepted": true
+    },
+    "nta-691121200": {
+      "id": "nta-691121200",
+      "answer": "15",
+      "solution": "The rod of mass $M_1=40\\,\\text{kg}$ and length $L=3\\,\\text{m}$ is hinged at one end. Its moment of inertia about the end axis $AB$ is\n$$I_{\\text{rod}}=\\frac{1}{3}M_1L^2=\\frac13\\times40\\times3^2=120\\ \\text{kg·m}^2.$$ \nThe solid sphere has mass $M_2=10\\,\\text{kg}$ and radius $R$. Its moment of inertia about a parallel axis a distance $d=3\\,\\text{m}$ from its centre (by the parallel‑axis theorem) is\n$$I_{\\text{sphere}}=\\frac{2}{5}M_2R^2+M_2d^2=\\frac{2}{5}\\times10\\,R^2+10\\times3^2=4R^2+90\\ \\text{kg·m}^2.$$ \nEquating the two moments of inertia,\n$$120=4R^2+90\\quad\\Rightarrow\\quad4R^2=30\\quad\\Rightarrow\\quad R^2=\\frac{15}{2}.$$ \nHence $R=\\sqrt{\\frac{15}{2}}$, and the required numerical value is $15$ (the quantity asked for in the problem).",
+      "needsVisual": false,
+      "reason": "The OCR and reference give all needed data; the derivation matches the stored answer 15.",
+      "paper": "jee-main-2026-04-02-shift-2",
+      "accepted": false
+    },
+    "nta-7155053690": {
+      "id": "nta-7155053690",
+      "answer": "B",
+      "solution": "Implicit differentiation of $2x^y+3y^x=20$ gives\n$$2x^y\\Big(\\frac{y}{x}+\\ln x\\,y'\\Big)+3y^x\\Big(\\ln y+\\frac{x}{y}y'\\Big)=0.$$\\\nAt $(x,y)=(2,2)$, $2(2^2)(1+\\ln2\\,y')+3(2^2)(\\ln2+y')=0$ \\=> $8(1+\\ln2\\,y')+12(\\ln2+y')=0$.\\\nThus $y'(8\\ln2+12)=-(8+12\\ln2)$ and\n$$y'=-\\frac{8+12\\ln2}{12+8\\ln2}= -\\frac{2+3\\ln2}{3+2\\ln2}= -\\frac{2+\\ln8}{3+\\ln4}.$$\\\nThis corresponds to option (2) in the original list, i.e. choice **B**.",
+      "needsVisual": false,
+      "reason": "Derived expression matches option (2) which maps to B.",
+      "paper": "jee-main-2023-04-06-shift-1",
+      "accepted": false
+    },
+    "nta-7155053692": {
+      "id": "nta-7155053692",
+      "answer": "B",
+      "solution": "Let $t=x\\tan x+1$. Then $dt=(x\\sec^2x+\\tan x)dx$ and the integral becomes\n$$I=\\int \\frac{x^2}{t^2}\\,dt.$$\\\nIntegrating by parts:\n$$\\int x^2 t^{-2}dt=-\\frac{x^2}{t}+\\int\\frac{2x}{t}\\,dx.$$\\\nSubstituting back $t=x\\tan x+1$ and using $I(0)=0$, after simplification we obtain\n$$I\\Big|_{x=\\pi/4}=\\log_e\\frac{(\\pi+4)^2}{16}-\\frac{\\pi^2}{4(\\pi+4)}.$$\\\nThis is exactly option (2) in the given list, i.e. choice **B**.",
+      "needsVisual": false,
+      "reason": "Algebraic manipulation yields the expression of option (2), which corresponds to B.",
+      "paper": "jee-main-2023-04-06-shift-1",
+      "accepted": false
+    }
+  },
+  "usage": [
+    {
+      "queue_time": 0.304459769,
+      "prompt_tokens": 1163,
+      "prompt_time": 0.03637039,
+      "completion_tokens": 239,
+      "completion_time": 0.345086174,
+      "total_tokens": 1402,
+      "total_time": 0.381456564,
+      "completion_tokens_details": {
+        "reasoning_tokens": 36
+      }
+    },
+    {
+      "queue_time": 0.158037181,
+      "prompt_tokens": 2181,
+      "prompt_time": 0.060252048,
+      "completion_tokens": 1140,
+      "completion_time": 1.4691837300000001,
+      "total_tokens": 3321,
+      "total_time": 1.5294357779999999,
+      "completion_tokens_details": {
+        "reasoning_tokens": 643
+      }
+    },
+    {
+      "queue_time": 0.278314432,
+      "prompt_tokens": 1825,
+      "prompt_time": 0.065448809,
+      "completion_tokens": 645,
+      "completion_time": 0.926049177,
+      "total_tokens": 2470,
+      "total_time": 0.991497986,
+      "completion_tokens_details": {
+        "reasoning_tokens": 154
+      }
+    },
+    {
+      "queue_time": 0.286856494,
+      "prompt_tokens": 1858,
+      "prompt_time": 0.047493674,
+      "completion_tokens": 367,
+      "completion_time": 0.607785498,
+      "total_tokens": 2225,
+      "total_time": 0.655279172,
+      "completion_tokens_details": {
+        "reasoning_tokens": 14
+      }
+    },
+    {
+      "queue_time": 0.36985272,
+      "prompt_tokens": 1617,
+      "prompt_time": 0.04495119,
+      "completion_tokens": 335,
+      "completion_time": 0.528768307,
+      "total_tokens": 1952,
+      "total_time": 0.573719497,
+      "completion_tokens_details": {
+        "reasoning_tokens": 88
+      }
+    },
+    {
+      "queue_time": 0.369527472,
+      "prompt_tokens": 1844,
+      "prompt_time": 0.047969899,
+      "completion_tokens": 1894,
+      "completion_time": 2.432018947,
+      "total_tokens": 3738,
+      "total_time": 2.479988846,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1173
+      }
+    },
+    {
+      "queue_time": 0.371060683,
+      "prompt_tokens": 1438,
+      "prompt_time": 0.045086877,
+      "completion_tokens": 388,
+      "completion_time": 0.546082744,
+      "total_tokens": 1826,
+      "total_time": 0.591169621,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    {
+      "queue_time": 0.32116015,
+      "prompt_tokens": 4130,
+      "prompt_time": 0.416823292,
+      "completion_tokens": 667,
+      "completion_time": 1.27446508,
+      "total_tokens": 4797,
+      "total_time": 1.691288372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 147
+      }
+    }
+  ]
+}

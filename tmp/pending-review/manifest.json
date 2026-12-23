@@ -1,0 +1,516 @@
+{
+  "jee-main-2024-01-30-shift-1": [
+    {
+      "number": 8,
+      "id": "nta-533543834",
+      "key": "B",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 13,
+      "id": "nta-533543839",
+      "key": "A",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 17,
+      "id": "nta-533543843",
+      "key": "A",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 29,
+      "id": "nta-533543855",
+      "key": "10",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 55,
+      "id": "nta-533543881",
+      "key": "2",
+      "subject": "Physics"
+    }
+  ],
+  "jee-main-2024-01-30-shift-2": [
+    {
+      "number": 1,
+      "id": "nta-4058591015",
+      "key": "D",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 4,
+      "id": "nta-4058591018",
+      "key": "C",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 8,
+      "id": "nta-4058591022",
+      "key": "C",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 14,
+      "id": "nta-4058591028",
+      "key": "C",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 15,
+      "id": "nta-4058591029",
+      "key": "C",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 16,
+      "id": "nta-4058591030",
+      "key": "C",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 17,
+      "id": "nta-4058591031",
+      "key": "B",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 23,
+      "id": "nta-4058591037",
+      "key": "11376",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 24,
+      "id": "nta-4058591038",
+      "key": "10",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 25,
+      "id": "nta-4058591039",
+      "key": "9",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 27,
+      "id": "nta-4058591041",
+      "key": "20",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 29,
+      "id": "nta-4058591043",
+      "key": "196",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 30,
+      "id": "nta-4058591044",
+      "key": "29",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 31,
+      "id": "nta-4058591045",
+      "key": "D",
+      "subject": "Physics"
+    },
+    {
+      "number": 34,
+      "id": "nta-4058591048",
+      "key": "A",
+      "subject": "Physics"
+    },
+    {
+      "number": 37,
+      "id": "nta-4058591051",
+      "key": "A",
+      "subject": "Physics"
+    },
+    {
+      "number": 44,
+      "id": "nta-4058591058",
+      "key": "A",
+      "subject": "Physics"
+    },
+    {
+      "number": 47,
+      "id": "nta-4058591061",
+      "key": "B",
+      "subject": "Physics"
+    },
+    {
+      "number": 55,
+      "id": "nta-4058591069",
+      "key": "2",
+      "subject": "Physics"
+    },
+    {
+      "number": 58,
+      "id": "nta-4058591072",
+      "key": "45",
+      "subject": "Physics"
+    },
+    {
+      "number": 59,
+      "id": "nta-4058591073",
+      "key": "20",
+      "subject": "Physics"
+    },
+    {
+      "number": 64,
+      "id": "nta-4058591078",
+      "key": "A",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 66,
+      "id": "nta-4058591080",
+      "key": "D",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 70,
+      "id": "nta-4058591084",
+      "key": "D",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 76,
+      "id": "nta-4058591090",
+      "key": "C",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 77,
+      "id": "nta-4058591091",
+      "key": "A",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 82,
+      "id": "nta-4058591096",
+      "key": "492",
+      "subject": "Chemistry"
+    }
+  ],
+  "jee-main-2024-01-31-shift-1": [
+    {
+      "number": 1,
+      "id": "nta-4058591105",
+      "key": "B",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 11,
+      "id": "nta-4058591115",
+      "key": "C",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 13,
+      "id": "nta-4058591117",
+      "key": "B",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 14,
+      "id": "nta-4058591118",
+      "key": "B",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 20,
+      "id": "nta-4058591124",
+      "key": "A",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 21,
+      "id": "nta-4058591125",
+      "key": "16",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 22,
+      "id": "nta-4058591126",
+      "key": "3",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 23,
+      "id": "nta-4058591127",
+      "key": "3734",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 24,
+      "id": "nta-4058591128",
+      "key": "118",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 25,
+      "id": "nta-4058591129",
+      "key": "27",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 26,
+      "id": "nta-4058591130",
+      "key": "5",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 27,
+      "id": "nta-4058591131",
+      "key": "176",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 28,
+      "id": "nta-4058591132",
+      "key": "51",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 31,
+      "id": "nta-4058591135",
+      "key": "D",
+      "subject": "Physics"
+    },
+    {
+      "number": 36,
+      "id": "nta-4058591140",
+      "key": "B",
+      "subject": "Physics"
+    },
+    {
+      "number": 37,
+      "id": "nta-4058591141",
+      "key": "C",
+      "subject": "Physics"
+    },
+    {
+      "number": 41,
+      "id": "nta-4058591145",
+      "key": "A",
+      "subject": "Physics"
+    },
+    {
+      "number": 43,
+      "id": "nta-4058591147",
+      "key": "D",
+      "subject": "Physics"
+    },
+    {
+      "number": 58,
+      "id": "nta-4058591162",
+      "key": "128",
+      "subject": "Physics"
+    },
+    {
+      "number": 66,
+      "id": "nta-4058591170",
+      "key": "D",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 73,
+      "id": "nta-4058591177",
+      "key": "B",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 76,
+      "id": "nta-4058591180",
+      "key": "D",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 79,
+      "id": "nta-4058591183",
+      "key": "D",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 85,
+      "id": "nta-4058591189",
+      "key": "5",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 86,
+      "id": "nta-4058591190",
+      "key": "28",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 88,
+      "id": "nta-4058591192",
+      "key": "10",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 89,
+      "id": "nta-4058591193",
+      "key": "0",
+      "subject": "Chemistry"
+    }
+  ],
+  "jee-main-2024-01-31-shift-2": [
+    {
+      "number": 12,
+      "id": "nta-4058591206",
+      "key": "A",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 15,
+      "id": "nta-4058591209",
+      "key": "B",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 21,
+      "id": "nta-4058591215",
+      "key": "66",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 23,
+      "id": "nta-4058591217",
+      "key": "25",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 24,
+      "id": "nta-4058591218",
+      "key": "36",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 28,
+      "id": "nta-4058591222",
+      "key": "32",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 29,
+      "id": "nta-4058591223",
+      "key": "22",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 30,
+      "id": "nta-4058591224",
+      "key": "38",
+      "subject": "Mathematics"
+    },
+    {
+      "number": 31,
+      "id": "nta-4058591225",
+      "key": "B",
+      "subject": "Physics"
+    },
+    {
+      "number": 37,
+      "id": "nta-4058591231",
+      "key": "A",
+      "subject": "Physics"
+    },
+    {
+      "number": 38,
+      "id": "nta-4058591232",
+      "key": "D",
+      "subject": "Physics"
+    },
+    {
+      "number": 40,
+      "id": "nta-4058591234",
+      "key": "B",
+      "subject": "Physics"
+    },
+    {
+      "number": 42,
+      "id": "nta-4058591236",
+      "key": "B",
+      "subject": "Physics"
+    },
+    {
+      "number": 43,
+      "id": "nta-4058591237",
+      "key": "C",
+      "subject": "Physics"
+    },
+    {
+      "number": 66,
+      "id": "nta-4058591260",
+      "key": "A",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 67,
+      "id": "nta-4058591261",
+      "key": "A",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 69,
+      "id": "nta-4058591263",
+      "key": "D",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 75,
+      "id": "nta-4058591269",
+      "key": "A",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 76,
+      "id": "nta-4058591270",
+      "key": "C",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 80,
+      "id": "nta-4058591274",
+      "key": "A",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 81,
+      "id": "nta-4058591275",
+      "key": "0",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 86,
+      "id": "nta-4058591280",
+      "key": "4",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 87,
+      "id": "nta-4058591281",
+      "key": "6",
+      "subject": "Chemistry"
+    },
+    {
+      "number": 88,
+      "id": "nta-4058591282",
+      "key": "2",
+      "subject": "Chemistry"
+    }
+  ],
+  "jee-main-2024-04-06-shift-1": [
+    {
+      "number": 3,
+      "id": "nta-68019114066",
+      "key": "A",
+      "subject": "Mathematics"
+    }
+  ]
+}

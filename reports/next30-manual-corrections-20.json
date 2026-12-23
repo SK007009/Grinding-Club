@@ -1,0 +1,20 @@
+{
+  "jee-main-2022-06-28-shift-1": {
+    "1": {
+      "answer": "A",
+      "solution": "Vandermonde's identity gives $\\sum_k\\binom{31}{k}\\binom{31}{k-1}=\\binom{62}{30}$ and similarly $\\binom{60}{29}$. Dividing their difference by $60!/(30!31!)$ gives $\\alpha=30[62\\cdot61/(30\\cdot32)-1]=1411/16$."
+    },
+    "2": {
+      "answer": "D",
+      "solution": "The even inputs map bijectively to multiples of 4. Inputs congruent to 3 modulo 4 map to numbers congruent to 2 modulo 4, and inputs congruent to 1 modulo 4 map to odd numbers. The images partition the natural numbers, so the function is one-to-one and onto."
+    },
+    "3": {
+      "answer": "B",
+      "solution": "The coefficient determinant is $7-|\\lambda|$, so inconsistency requires $\\lambda=\\pm7$. At $|\\lambda|=7$ the third row equals $-2R_1+5R_2$, requiring right side 24. Since $4\\lambda-4=24$ only at $7$, the system has no solution for $\\lambda=-7$."
+    },
+    "4": {
+      "answer": "A",
+      "solution": "For a $3\\times3$ matrix, $\\det(\\operatorname{adj}B)=(\\det B)^2$. Here $\\det(5\\operatorname{adj}(A^3))=5^3(2^3)^2=8000$. Multiplying the adjugate by 2 gives determinant $2^3(8000)^2=512\\times10^6$."
+    }
+  }
+}

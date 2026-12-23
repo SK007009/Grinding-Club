@@ -1,0 +1,28 @@
+{
+  "jee-main-2022-06-28-shift-2": {
+    "7": {
+      "answer": "B",
+      "solution": "The integrand is $(f(t)\\sec t)'$. The integral is $2-f(x)\\sec x$. By the endpoint derivative, $\\lim_{x\\to\\pi/2}f(x)/\\cos x=-1$, so the limit is 3."
+    },
+    "8": {
+      "answer": "C",
+      "solution": "The relation implies period $2k$ and integral $nk$ over a period. Thus $I_1=2n^2k$ and $I_2=2nk$, giving $I_1+nI_2=4n^2k$."
+    },
+    "9": {
+      "answer": "C",
+      "solution": "The graph is a trapezoid of height $3/2$, flat between $-1$ and $1/2$. Its two sloping sides meet the axis at $-7/4$ and $5/4$. The area is $(3/2)^2+2(1/2)(3/4)(3/2)=27/8$."
+    },
+    "10": {
+      "answer": "D",
+      "solution": "Set $u=x/y^2$. Substitution reduces the equation to $2e^u\\,du+dy/y=0$. Thus $2e^u+\\ln y=2$ from $x(1)=0$. At $y=e$, $u=-\\ln2$ and $x(e)=-e^2\\ln2$."
+    },
+    "11": {
+      "answer": "B",
+      "solution": "The equation is $y'+2\\tan x\\,y=2\\sin x$. Multiplying by $\\sec^2x$ and integrating gives $y=2\\cos x+C\\cos^2x$. The condition gives $C=-2\\sqrt2$. Integrating from 0 to $\\pi/2$ yields $2-\\pi/\\sqrt2$."
+    },
+    "12": {
+      "answer": "B",
+      "solution": "Let $A$ lie on $L_2$ and $B$ on $L_1$. Since $P=(3A+B)/4$, solving the line equations gives $A=(3,56)/13$, $B=(95,-12)/13$. The intersection of $L_1,L_2$ is $(-15,32)/13$. The determinant area is $132/13$."
+    }
+  }
+}
