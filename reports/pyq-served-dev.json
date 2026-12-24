@@ -1,0 +1,672 @@
+[
+  {
+    "paper": "jee-main-2024-01-27-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-01-29-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-01-30-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-01-30-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 93
+  },
+  {
+    "paper": "jee-main-2024-01-31-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 93
+  },
+  {
+    "paper": "jee-main-2024-01-31-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 91
+  },
+  {
+    "paper": "jee-main-2024-02-01-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-04-06-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 102
+  },
+  {
+    "paper": "jee-main-2024-04-06-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-04-08-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-04-08-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2024-04-09-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2025-04-02-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2025-04-03-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2025-04-04-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2025-04-07-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2025-04-07-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2025-04-08-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2026-04-02-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 21
+  },
+  {
+    "paper": "jee-main-2026-04-04-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2026-04-04-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2026-04-05-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2026-04-06-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2026-04-06-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2026-04-08-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2023-04-06-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-06-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-08-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-08-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-10-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-10-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-11-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-11-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-12-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-13-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-13-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2023-04-15-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2026-04-05-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  },
+  {
+    "paper": "jee-main-2022-06-24-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-24-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-25-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-25-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-26-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-26-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-27-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-27-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-28-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-28-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-29-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-06-30-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-25-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-25-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-26-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-26-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-27-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-27-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-28-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-28-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-29-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-29-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2022-07-30-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2021-02-24-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2021-02-25-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2021-02-25-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2021-02-26-shift-1",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2021-02-26-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 90,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 90
+  },
+  {
+    "paper": "jee-main-2026-04-02-shift-2",
+    "errors": [],
+    "missingWork": [],
+    "missingLocalImages": [],
+    "questionPathMatchesDisk": true,
+    "questions": 75,
+    "solutionPathMatchesDisk": true,
+    "referencedImages": 75
+  }
+]

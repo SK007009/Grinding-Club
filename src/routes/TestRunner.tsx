@@ -11,9 +11,14 @@ import type { Paper } from "../types";
 
 export default function TestRunnerRoute() {
   const { testId } = useParams<{ testId: string }>();
+  return <PaperRoute key={testId} testId={testId} />;
+}
+
+function PaperRoute({ testId }: { testId?: string }) {
   const { user, profile } = useAuth();
   const [paper, setPaper] = useState<Paper | null>(() => getPaperById(testId));
-  const [state, setState] = useState<"loading" | "ready" | "missing">(() =>
+  const [retry, setRetry] = useState(0);
+  const [state, setState] = useState<"loading" | "ready" | "missing" | "error">(() =>
     getPaperById(testId) ? "ready" : "loading",
   );
 
@@ -35,13 +40,13 @@ export default function TestRunnerRoute() {
         setState(loaded ? "ready" : "missing");
       })
       .catch(() => {
-        if (!cancelled) setState("missing");
+        if (!cancelled) setState("error");
       });
 
     return () => {
       cancelled = true;
     };
-  }, [testId, paper]);
+  }, [testId, paper, retry]);
 
   // A stale paper must never render while its replacement is loading.
   if (state === "loading" || (paper && !paperMatchesTestId(paper, testId))) {
@@ -52,6 +57,13 @@ export default function TestRunnerRoute() {
     );
   }
 
+  if (state === "error") return (
+    <main className="p-8">
+      <h1>The paper could not be loaded</h1>
+      <button className="cbt-btn-primary mt-4" onClick={() => setRetry(value => value + 1)}>Retry loading paper</button>
+      <Link className="ml-4 underline" to="/pyqs">Browse PYQ papers</Link>
+    </main>
+  );
   if (!paper) return <TestNotFound testId={testId} />;
 
   const candidateName =

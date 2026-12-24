@@ -7,6 +7,8 @@ import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { formatDuration } from "../lib/format";
 import { getPaperById, loadPaperById } from "../lib/papers";
+import { HOSTED_BANK, hostedBankEntry } from "../lib/hostedBank";
+import { QuestionImage } from "../components/QuestionImage";
 import { getPaper as getStoredPaper } from "../lib/indexedDb";
 import {
   getAttemptRecord,
@@ -1217,12 +1219,14 @@ function SolutionsTab({
     QuestionSolution
   > | null>(null);
   const [solutionsLoading, setSolutionsLoading] = useState(true);
+  const [retry, setRetry] = useState(0);
   const pageSize = 8;
 
   // Lazy: the sidecar is only requested once this tab is actually open.
   useEffect(() => {
     let cancelled = false;
     setSolutionsLoading(true);
+    setSolutions(null);
 
     void loadPaperSolutions(paperId)
       .then((map) => {
@@ -1240,7 +1244,7 @@ function SolutionsTab({
     return () => {
       cancelled = true;
     };
-  }, [paperId]);
+  }, [paperId, retry]);
 
   const filtered = useMemo(() => {
     let rows = analysis.questions;
@@ -1299,6 +1303,11 @@ function SolutionsTab({
           Loading worked solutions…
         </p>
       )}
+      {!solutionsLoading && !solutions && hostedBankEntry(paperId)?.solutionPath && (
+        <p role="status">Worked solutions could not be loaded.{" "}
+          <button className="underline" onClick={() => setRetry(value => value + 1)}>Retry solutions</button>
+        </p>
+      )}
 
       <div className="space-y-2.5">
         {pageRows.map((row) => (
@@ -1348,8 +1357,8 @@ function SolutionCard({
   attempt,
   solutions,
 }: {
-  row: AnalysisQuestion;
-  attempt: AttemptRecord;
+  row: Pick<AnalysisQuestion, "question" | "number" | "chapter"> & Partial<AnalysisQuestion>;
+  attempt?: AttemptRecord;
   solutions: Record<string, QuestionSolution> | null;
 }) {
   const question = row.question;
@@ -1372,17 +1381,17 @@ function SolutionCard({
         <h3 className="text-[11.5px] font-bold text-twilight-gold">
           Question {row.number}
         </h3>
-        <VerdictBadge status={row.status} />
-        <span className="rounded border border-twilight-line px-1.5 py-0.5 font-mono text-[10px] text-twilight-muted">
+        {row.status && <VerdictBadge status={row.status} />}
+        {row.marks !== undefined && <span className="rounded border border-twilight-line px-1.5 py-0.5 font-mono text-[10px] text-twilight-muted">
           {row.marks > 0 ? `+${row.marks}` : row.marks}
-        </span>
+        </span>}
         <span className="text-[10px] text-twilight-faint">
           {question.subject} · {row.chapter} ·{" "}
           {question.type === "single" ? "Single Correct" : "Numerical"}
         </span>
-        <span className="ml-auto font-mono text-[10px] text-twilight-faint">
+        {row.timeSec !== undefined && <span className="ml-auto font-mono text-[10px] text-twilight-faint">
           ⏱ {formatDuration(row.timeSec)}
-        </span>
+        </span>}
       </div>
 
       <div className="px-4 py-3">
@@ -1393,7 +1402,7 @@ function SolutionCard({
 
         {question.diagram?.src && (
           <figure className="mt-2 inline-block rounded border border-twilight-line bg-twilight-surface p-2">
-            <img
+            <QuestionImage
               src={question.diagram.src}
               alt={question.diagram.alt}
               loading="lazy"
@@ -1403,6 +1412,8 @@ function SolutionCard({
         )}
 
         {question.type === "single" ? (
+          <>
+          <p className="mt-2 text-[12px] font-semibold">Correct answer: {question.bonus ? "Dropped — full credit" : [...new Set([question.correctAnswer, ...(question.acceptedAnswers ?? [])])].join(" or ")}</p>
           <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
             {(question.options ?? []).map((option) => {
               const isCorrect = Boolean(question.bonus) || option.id === question.correctAnswer ||
@@ -1454,6 +1465,7 @@ function SolutionCard({
               );
             })}
           </ul>
+          </>
         ) : (
           <p className="mt-2 flex flex-wrap gap-2 text-[12px]">
             <span className="rounded border border-twilight-line bg-twilight-surface px-2.5 py-1">
@@ -1469,7 +1481,7 @@ function SolutionCard({
           </p>
         )}
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        {attempt && <div className="mt-3 flex flex-wrap items-center gap-2">
           <ErrorTagSelector
             question={question}
             attempt={attempt}
@@ -1482,7 +1494,7 @@ function SolutionCard({
           >
             Mistakes Hub →
           </Link>
-        </div>
+        </div>}
 
         {(resolved.solution || resolved.solutionDiagrams.length > 0) && (
           <details className="mt-2 rounded border border-twilight-line bg-twilight-surface">
@@ -1724,6 +1736,10 @@ function AnalysisMessage({ title, message }: { title: string; message: string })
 }
 
 function CloudAttemptPanel({ attempt }: { attempt: TestAttempt }) {
+  const payload = attempt.responses_json;
+  const id = payload && !Array.isArray(payload) ? payload.testId : undefined;
+  const entry = typeof id === "string" ? hostedBankEntry(id)
+    : attempt.test_source === "pyq" ? HOSTED_BANK.find(item => item.title === attempt.test_title) : undefined;
   return (
     <PageShell>
       <p className="text-[9.5px] uppercase tracking-[0.3em] text-twilight-gold/70">
@@ -1749,13 +1765,43 @@ function CloudAttemptPanel({ attempt }: { attempt: TestAttempt }) {
           </p>
         </div>
       </div>
-      <div className="mt-4 rounded-lg border border-twilight-line bg-twilight-surface px-4 py-3 text-[12px] leading-6 text-twilight-body">
+      {entry ? <CloudPaperSolutions key={entry.paperId} paperId={entry.paperId} /> : <div className="mt-4 rounded-lg border border-twilight-line bg-twilight-surface px-4 py-3 text-[12px] leading-6 text-twilight-body">
         This attempt was loaded from the cloud. Full question-wise solutions and
         Clean Re-Attempt Mode need the paper on this device.
-      </div>
+      </div>}
       <Link to="/dashboard" className="cbt-btn-primary mt-4 inline-flex px-3 py-1.5 text-[12px]">
         Back to dashboard
       </Link>
     </PageShell>
   );
+}
+
+function CloudPaperSolutions({ paperId }: { paperId: string }) {
+  const [paper, setPaper] = useState<Paper | null>(null);
+  const [solutions, setSolutions] = useState<Record<string, QuestionSolution> | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [retry, setRetry] = useState(0);
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    Promise.all([loadPaperById(paperId), loadPaperSolutions(paperId)])
+      .then(([loaded, worked]) => {
+        if (active) { setPaper(loaded); setSolutions(worked); }
+      })
+      .catch(() => { if (active) setSolutions(null); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [paperId, retry]);
+  const question = paper?.questions[index];
+  return <section aria-label="Paper solutions" className="mt-4 space-y-3">
+    {loading ? <p>Loading paper solutions…</p> : (!paper || !solutions) &&
+      <button className="cbt-btn-secondary" onClick={() => setRetry(value => value + 1)}>Retry loading worked solutions</button>}
+    {paper && question && <>
+      <label>Review question{" "}<select value={index} onChange={event => setIndex(Number(event.target.value))}>
+        {paper.questions.map((q, i) => <option key={q.id} value={i}>Q{q.questionNumber ?? i + 1} · {q.subject}</option>)}
+      </select></label>
+      <SolutionCard row={{ question, number: question.questionNumber ?? index + 1, chapter: question.chapter }} solutions={solutions} />
+    </>}
+  </section>;
 }

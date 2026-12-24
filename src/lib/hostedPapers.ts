@@ -209,13 +209,14 @@ export async function loadPaperSolutions(
   if (cached) return cached;
 
   try {
-    const response = await fetch(entry.solutionsPath, { cache: "force-cache" });
+    const response = await fetch(entry.solutionsPath, { cache: "no-cache" });
     if (!response.ok) return null;
 
     const normalized = normalizePaperSolutions(
       (await response.json()) as unknown,
       entry.diagramBasePath,
     );
+    if (!Object.keys(normalized).length) return null;
     solutionsCache.set(paperId, normalized);
     return normalized;
   } catch {

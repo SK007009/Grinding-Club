@@ -183,7 +183,7 @@ describe("loadPaperSolutions", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
       "/solutions/2026-apr-02-s1-solutions.json",
-      { cache: "force-cache" },
+      { cache: "no-cache" },
     );
     expect(first?.jm_q1).toEqual({
       solution: "Loaded",

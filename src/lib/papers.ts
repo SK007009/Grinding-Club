@@ -87,18 +87,17 @@ export async function loadPaperById(
   const local = getPaperById(testId);
   if (local) return local;
 
-  const record = await getPaper(testId).catch(() => undefined);
-  if (record) return paperFromLocalRecord(record);
-
   const entry = hostedBankEntry(testId);
-  if (!entry) return null;
+  if (!entry) {
+    const record = await getPaper(testId).catch(() => undefined);
+    return record ? paperFromLocalRecord(record) : null;
+  }
 
   const cached = hostedCache.get(testId);
   if (cached) return cached;
 
   const response = await fetch(entry.questionPath, {
-    // Static JSON: long-lived browser cache, cheap revisits.
-    cache: "force-cache",
+    cache: "no-cache",
   });
   if (!response.ok) {
     throw new Error(`Paper failed to load: ${response.status}`);

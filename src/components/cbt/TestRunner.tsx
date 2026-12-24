@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { QuestionImage } from "../QuestionImage";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Paper, Question, QuestionStatus } from "../../types";
 import { formatCountdown } from "../../lib/format";
@@ -1062,10 +1063,10 @@ export function CbtTestRunner({
                 {currentQuestion.diagram && (
                   <figure className="mt-3 rounded-sm border border-[#D0D7DE] bg-white p-3">
                     <div className="flex min-h-[120px] items-center justify-center overflow-hidden rounded-sm bg-white p-1">
-                      <img
+                      <QuestionImage
                         src={currentQuestion.diagram.src}
                         alt={currentQuestion.diagram.alt}
-                        loading="lazy"
+                        loading="eager"
                         draggable={false}
                         className={currentQuestion.imageStatementOnly
                           ? "h-auto w-full bg-white object-contain"

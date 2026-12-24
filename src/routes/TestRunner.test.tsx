@@ -100,4 +100,12 @@ describe("TestRunnerRoute — paper identity follows the testId", () => {
     const link = await screen.findByRole("link");
     expect(link.getAttribute("href")).toBe("/pyqs");
   });
+
+  it("offers a retry after a network failure", async () => {
+    mocks.getPaperById.mockReturnValue(null);
+    mocks.loadPaperById.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(PAPER_A);
+    renderAt("/test/paper-a");
+    fireEvent.click(await screen.findByRole("button", { name: "Retry loading paper" }));
+    expect(await screen.findByText("Paper A title")).toBeTruthy();
+  });
 });

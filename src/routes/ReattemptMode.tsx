@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { QuestionImage } from "../components/QuestionImage";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { InlineMathText, MathText } from "../lib/tex";
@@ -542,7 +543,7 @@ export default function ReattemptMode() {
 
               {current.question?.diagram && (
                 <figure className="inline-block rounded border border-twilight-line bg-twilight-surface p-2">
-                  <img
+                  <QuestionImage
                     src={current.question.diagram.src}
                     alt={current.question.diagram.alt}
                     loading="lazy"
