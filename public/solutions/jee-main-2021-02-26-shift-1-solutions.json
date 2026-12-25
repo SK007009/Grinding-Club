@@ -1,274 +1,274 @@
 {
   "solutions": {
     "nta-70819119924": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe expression for work done is $W = \\alpha^2 \\beta e^{-\\frac{\\beta x^2}{kT}}$. Since the exponent of the exponential function must be dimensionless, we have $\\left[\\frac{\\beta x^2}{kT}\\right] = M^0 L^0 T^0$. Given that $kT$ has the dimensions of energy, $[kT] = M L^2 T^{-2}$ and $[x^2] = L^2$, we find $[\\beta] = M T^{-2}$. The work done $W$ has dimensions $[W] = M L^2 T^{-2}$. Thus, $[\\alpha^2 \\beta] = M L^2 T^{-2}$, which gives $[\\alpha^2] = \\frac{M L^2 T^{-2}}{M T^{-2}} = L^2$, leading to $[\\alpha] = M^0 L T^0$.\n\nStored NTA answer: B"
+      "solution": "The expression for work done is $W = \\alpha^2 \\beta e^{-\\frac{\\beta x^2}{kT}}$. Since the exponent of the exponential function must be dimensionless, we have $\\left[\\frac{\\beta x^2}{kT}\\right] = M^0 L^0 T^0$. Given that $kT$ has the dimensions of energy, $[kT] = M L^2 T^{-2}$ and $[x^2] = L^2$, we find $[\\beta] = M T^{-2}$. The work done $W$ has dimensions $[W] = M L^2 T^{-2}$. Thus, $[\\alpha^2 \\beta] = M L^2 T^{-2}$, which gives $[\\alpha^2] = \\frac{M L^2 T^{-2}}{M T^{-2}} = L^2$, leading to $[\\alpha] = M^0 L T^0$.\n\nStored NTA answer: B"
     },
     "nta-70819119925": {
-      "solution": "Manually reviewed solution.\n\nConservation of momentum and kinetic energy gives vQ=2Mu/(M+m), approaching 2u when m≪M.\n\nStored NTA answer: A"
+      "solution": "Conservation of momentum and kinetic energy gives vQ=2Mu/(M+m), approaching 2u when m≪M.\n\nStored NTA answer: A"
     },
     "nta-70819119926": {
-      "solution": "Manually reviewed solution.\n\nA central gravitational force conserves angular momentum, so the areal velocity is constant. Only E holds.\n\nStored NTA answer: D"
+      "solution": "A central gravitational force conserves angular momentum, so the areal velocity is constant. Only E holds.\n\nStored NTA answer: D"
     },
     "nta-70819119927": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe gravitational potential at distance $x$ from the centre of a thin ring of mass $m$ and radius $R$ is given by $V = -\\frac{Gm}{\\sqrt{R^2 + x^2}}$. The gravitational field along the axis is $E = -\\frac{dV}{dx} = -\\frac{Gmx}{(R^2 + x^2)^{3/2}}$. Given that the distance between the ring and sphere centres is $\\sqrt{8}R$, the force experienced by the sphere of mass $M$ is $F = M \\cdot E = \\frac{GMm(\\sqrt{8}R)}{(R^2 + 8R^2)^{3/2}} = \\frac{\\sqrt{8} GMm}{R^2 (9)^{3/2}} = \\frac{\\sqrt{8}}{27} \\frac{GMm}{R^2}$.\n\nStored NTA answer: A"
+      "solution": "The gravitational potential at distance $x$ from the centre of a thin ring of mass $m$ and radius $R$ is given by $V = -\\frac{Gm}{\\sqrt{R^2 + x^2}}$. The gravitational field along the axis is $E = -\\frac{dV}{dx} = -\\frac{Gmx}{(R^2 + x^2)^{3/2}}$. Given that the distance between the ring and sphere centres is $\\sqrt{8}R$, the force experienced by the sphere of mass $M$ is $F = M \\cdot E = \\frac{GMm(\\sqrt{8}R)}{(R^2 + 8R^2)^{3/2}} = \\frac{\\sqrt{8} GMm}{R^2 (9)^{3/2}} = \\frac{\\sqrt{8}}{27} \\frac{GMm}{R^2}$.\n\nStored NTA answer: A"
     },
     "nta-70819119928": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFour identical solid spheres each of mass $m$ and radius $a$ are placed at the corners of a square of side $b$. The moment of inertia of each sphere about its diameter is $\\frac{2}{5}ma^2$. For an axis along one side of the square, two spheres lie directly on the axis (contributing $2 \\times \\frac{2}{5}ma^2$), and the other two spheres are at a perpendicular distance $b$ from the axis, contributing $2 \\left(\\frac{2}{5}ma^2 + mb^2\\right)$ via the parallel axis theorem. Summing these gives $I = \\frac{4}{5}ma^2 + \\frac{4}{5}ma^2 + 2mb^2 = \\frac{8}{5}ma^2 + 2mb^2$.\n\nStored NTA answer: B"
+      "solution": "Four identical solid spheres each of mass $m$ and radius $a$ are placed at the corners of a square of side $b$. The moment of inertia of each sphere about its diameter is $\\frac{2}{5}ma^2$. For an axis along one side of the square, two spheres lie directly on the axis (contributing $2 \\times \\frac{2}{5}ma^2$), and the other two spheres are at a perpendicular distance $b$ from the axis, contributing $2 \\left(\\frac{2}{5}ma^2 + mb^2\\right)$ via the parallel axis theorem. Summing these gives $I = \\frac{4}{5}ma^2 + \\frac{4}{5}ma^2 + 2mb^2 = \\frac{8}{5}ma^2 + 2mb^2$.\n\nStored NTA answer: B"
     },
     "nta-70819119929": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWhen a large number of small drops of radius $r$ combine to form a single large drop of radius $R$, volume conservation implies $n \\cdot \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi R^3$, so $n r^3 = R^3$ or $n = (R/r)^3$. The decrease in surface area is $\\Delta S = n(4\\pi r^2) - 4\\pi R^2 = 4\\pi \\left(\\frac{R^3}{r} - R^2\\right)$. The heat energy released is $Q = T \\Delta S = 4\\pi T R^3 \\left(\\frac{1}{r} - \\frac{1}{R}\\right)$. Dividing by the total volume $V = \\frac{4}{3}\\pi R^3$ and converting to mechanical units by dividing by $J$, we get the rise in heat energy per unit volume as $\\frac{Q}{JV} = \\frac{3T}{J} \\left(\\frac{1}{r} - \\frac{1}{R}\\right)$.\n\nStored NTA answer: B"
+      "solution": "When a large number of small drops of radius $r$ combine to form a single large drop of radius $R$, volume conservation implies $n \\cdot \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi R^3$, so $n r^3 = R^3$ or $n = (R/r)^3$. The decrease in surface area is $\\Delta S = n(4\\pi r^2) - 4\\pi R^2 = 4\\pi \\left(\\frac{R^3}{r} - R^2\\right)$. The heat energy released is $Q = T \\Delta S = 4\\pi T R^3 \\left(\\frac{1}{r} - \\frac{1}{R}\\right)$. Dividing by the total volume $V = \\frac{4}{3}\\pi R^3$ and converting to mechanical units by dividing by $J$, we get the rise in heat energy per unit volume as $\\frac{Q}{JV} = \\frac{3T}{J} \\left(\\frac{1}{r} - \\frac{1}{R}\\right)$.\n\nStored NTA answer: B"
     },
     "nta-70819119930": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$K = -V \\frac{dP}{dV}$. Also $\\rho = \\frac{M}{V}$, so taking logarithms and differentiating gives $\\frac{d\\rho}{\\rho} = -\\frac{dV}{V}$. Substituting $\\frac{dV}{V} = \\frac{P}{K}$, we get the increase in density as $\\frac{\\rho P}{K}$.$\n\nStored NTA answer: A"
+      "solution": "$K = -V \\frac{dP}{dV}$. Also $\\rho = \\frac{M}{V}$, so taking logarithms and differentiating gives $\\frac{d\\rho}{\\rho} = -\\frac{dV}{V}$. Substituting $\\frac{dV}{V} = \\frac{P}{K}$, we get the increase in density as $\\frac{\\rho P}{K}$.$\n\nStored NTA answer: A"
     },
     "nta-70819119931": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$F = -\\frac{GMm}{R^3} x$, so $a = -\\omega^2 x = -\\frac{GM}{R^3} x = -\\frac{g}{R} x$. The time period is $T = 2\\pi \\sqrt{\\frac{R}{g}}$.$\n\nStored NTA answer: B"
+      "solution": "$F = -\\frac{GMm}{R^3} x$, so $a = -\\omega^2 x = -\\frac{GM}{R^3} x = -\\frac{g}{R} x$. The time period is $T = 2\\pi \\sqrt{\\frac{R}{g}}$.$\n\nStored NTA answer: B"
     },
     "nta-70819119932": {
-      "solution": "Manually reviewed solution.\n\nEqual heat flow through both sheets gives (θ−θ₁)/R₁=(θ₂−θ)/R₂. Solving yields θ=(θ₁R₂+θ₂R₁)/(R₁+R₂).\n\nStored NTA answer: A"
+      "solution": "Equal heat flow through both sheets gives (θ−θ₁)/R₁=(θ₂−θ)/R₂. Solving yields θ=(θ₁R₂+θ₂R₁)/(R₁+R₂).\n\nStored NTA answer: A"
     },
     "nta-70819119933": {
-      "solution": "Manually reviewed solution.\n\nCentripetal force is 4π²mR/T². Equating it to a force proportional to R⁻³ gives T²∝R⁴, hence T∝R².\n\nStored NTA answer: C"
+      "solution": "Centripetal force is 4π²mR/T². Equating it to a force proportional to R⁻³ gives T²∝R⁴, hence T∝R².\n\nStored NTA answer: C"
     },
     "nta-70819119934": {
-      "solution": "Manually reviewed solution.\n\nTwo equal springs in series have effective stiffness K/2. Since T∝1/√K, the period increases by √2.\n\nStored NTA answer: A"
+      "solution": "Two equal springs in series have effective stiffness K/2. Since T∝1/√K, the period increases by √2.\n\nStored NTA answer: A"
     },
     "nta-70819119935": {
-      "solution": "Manually reviewed solution.\n\nIntegrating the perpendicular field gives E=kQ/[a√(a²+L²/4)]. With a=√3 L/2 this is Q/(2√3 πε₀L²).\n\nStored NTA answer: D"
+      "solution": "Integrating the perpendicular field gives E=kQ/[a√(a²+L²/4)]. With a=√3 L/2 this is Q/(2√3 πε₀L²).\n\nStored NTA answer: D"
     },
     "nta-70819119936": {
       "solution": "Dropped by NTA. Full credit is awarded. Worked solution unavailable."
     },
     "nta-70819119937": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$i_{\\text{rms}} = \\sqrt{\\frac{i_1^2}{2} + \\frac{i_2^2}{2}} = \\frac{1}{\\sqrt{2}} (i_1^2 + i_2^2)^{\\frac{1}{2}}$\n\nStored NTA answer: C"
+      "solution": "$i_{\\text{rms}} = \\sqrt{\\frac{i_1^2}{2} + \\frac{i_2^2}{2}} = \\frac{1}{\\sqrt{2}} (i_1^2 + i_2^2)^{\\frac{1}{2}}$\n\nStored NTA answer: C"
     },
     "nta-70819119938": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$R_{\\text{eq}} = \\frac{2R \\cdot 2R}{2R + 2R} = R$\n\nStored NTA answer: C"
+      "solution": "$R_{\\text{eq}} = \\frac{2R \\cdot 2R}{2R + 2R} = R$\n\nStored NTA answer: C"
     },
     "nta-70819119939": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nMagnification $m = \\frac{h_i}{h_o} = \\frac{25}{100} = +\\frac{1}{4}$ (same orientation means virtual image). For a convex mirror, image is always virtual and on the opposite side (behind the mirror). Thus, $m = -\\frac{v}{u} = +\\frac{1}{4} \\implies u = -4v$. Mirror formula: $\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u} = \\frac{1}{v} - \\frac{1}{4v} = \\frac{3}{4v} \\implies v = \\frac{3}{4}f$. Since $|f| = 40\\text{ cm}$, $v = +30\\text{ cm}$, which confirms a virtual image on the opposite side of a convex mirror.\n\nStored NTA answer: C"
+      "solution": "Magnification $m = \\frac{h_i}{h_o} = \\frac{25}{100} = +\\frac{1}{4}$ (same orientation means virtual image). For a convex mirror, image is always virtual and on the opposite side (behind the mirror). Thus, $m = -\\frac{v}{u} = +\\frac{1}{4} \\implies u = -4v$. Mirror formula: $\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u} = \\frac{1}{v} - \\frac{1}{4v} = \\frac{3}{4v} \\implies v = \\frac{3}{4}f$. Since $|f| = 40\\text{ cm}$, $v = +30\\text{ cm}$, which confirms a virtual image on the opposite side of a convex mirror.\n\nStored NTA answer: C"
     },
     "nta-70819119940": {
-      "solution": "Manually reviewed solution.\n\nFringe spacing is λD/d=(500×10⁻⁹)(1)/(2×10⁻³)=0.25 mm.\n\nStored NTA answer: D"
+      "solution": "Fringe spacing is λD/d=(500×10⁻⁹)(1)/(2×10⁻³)=0.25 mm.\n\nStored NTA answer: D"
     },
     "nta-70819119941": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nResolving power is inversely proportional to wavelength $\\lambda$. Since the de Broglie wavelength of electrons is much smaller than visible light, electron microscopes achieve much higher resolution.\n\nStored NTA answer: A"
+      "solution": "Resolving power is inversely proportional to wavelength $\\lambda$. Since the de Broglie wavelength of electrons is much smaller than visible light, electron microscopes achieve much higher resolution.\n\nStored NTA answer: A"
     },
     "nta-70819119942": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$\\frac{1}{\\lambda_1} = R \\left(\\frac{1}{1^2} - \\frac{1}{4^2}\\right) = R \\left(1 - \\frac{1}{16}\\right) = \\frac{15}{16}R$ (wait, third member of Lyman: $n_1=1, n_2=4$, so $\\lambda_1$: $\\frac{1}{1^2} - \\frac{1}{4^2} = \\frac{15}{16}R$. First member of Paschen: $n_1=3, n_2=4$, so $\\frac{1}{\\lambda_2} = R \\left(\\frac{1}{9} - \\frac{1}{16}\\right) = \\frac{7}{144}R$. Ratio $\\frac{\\lambda_1}{\\lambda_2} = \\frac{16}{15} \\times \\frac{144}{7} = \\frac{7}{135}$)\n\nStored NTA answer: B"
+      "solution": "$\\frac{1}{\\lambda_1} = R \\left(\\frac{1}{1^2} - \\frac{1}{4^2}\\right) = R \\left(1 - \\frac{1}{16}\\right) = \\frac{15}{16}R$ (wait, third member of Lyman: $n_1=1, n_2=4$, so $\\lambda_1$: $\\frac{1}{1^2} - \\frac{1}{4^2} = \\frac{15}{16}R$. First member of Paschen: $n_1=3, n_2=4$, so $\\frac{1}{\\lambda_2} = R \\left(\\frac{1}{9} - \\frac{1}{16}\\right) = \\frac{7}{144}R$. Ratio $\\frac{\\lambda_1}{\\lambda_2} = \\frac{16}{15} \\times \\frac{144}{7} = \\frac{7}{135}$)\n\nStored NTA answer: B"
     },
     "nta-70819119943": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe wavelength of light emitted by the LED is given by $\\lambda = \\frac{hc}{E_g} = \\frac{6.63 \\times 10^{-34} \\times 3 \\times 10^8}{1.9 \\times 1.6 \\times 10^{-19}} \\approx 654 \\text{ nm}$. This wavelength corresponds to the red color.\n\nStored NTA answer: A"
+      "solution": "The wavelength of light emitted by the LED is given by $\\lambda = \\frac{hc}{E_g} = \\frac{6.63 \\times 10^{-34} \\times 3 \\times 10^8}{1.9 \\times 1.6 \\times 10^{-19}} \\approx 654 \\text{ nm}$. This wavelength corresponds to the red color.\n\nStored NTA answer: A"
     },
     "nta-70819119944": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe block remains at rest when the horizontal component of the applied force balances the maximum static friction: $F \\cos(60^{\\circ}) = \\mu N$. The normal force is $N = F \\sin(60^{\\circ}) + mg$. Solving with $\\mu = \\frac{1}{3\\sqrt{3}}$, $m = \\sqrt{3}\\text{ kg}$, and $g = 10\\text{ m/s}^2$ gives $F = 10\\text{ N} = 3x$, leading to $x = 3$.\n\nStored NTA answer: 3"
+      "solution": "The block remains at rest when the horizontal component of the applied force balances the maximum static friction: $F \\cos(60^{\\circ}) = \\mu N$. The normal force is $N = F \\sin(60^{\\circ}) + mg$. Solving with $\\mu = \\frac{1}{3\\sqrt{3}}$, $m = \\sqrt{3}\\text{ kg}$, and $g = 10\\text{ m/s}^2$ gives $F = 10\\text{ N} = 3x$, leading to $x = 3$.\n\nStored NTA answer: 3"
     },
     "nta-70819119945": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe acceleration along the x-axis is $a_x = \\frac{F_x}{m} = \\frac{20}{2} = 10\\text{ m/s}^2$. The displacement along the x-axis after $10\\text{ s}$ starting from rest is $s_x = \\frac{1}{2} a_x t^2 = \\frac{1}{2} (10)(10)^2 = 500\\text{ m}$.\n\nStored NTA answer: 500"
+      "solution": "The acceleration along the x-axis is $a_x = \\frac{F_x}{m} = \\frac{20}{2} = 10\\text{ m/s}^2$. The displacement along the x-axis after $10\\text{ s}$ starting from rest is $s_x = \\frac{1}{2} a_x t^2 = \\frac{1}{2} (10)(10)^2 = 500\\text{ m}$.\n\nStored NTA answer: 500"
     },
     "nta-70819119946": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWhen a lift descends with a downward acceleration $a = 1.8\\text{ m/s}^2$, the apparent weight is $N = M(g - a) = 60(10 - 1.8) = 60(8.2) = 492\\text{ N}$.\n\nStored NTA answer: 492"
+      "solution": "When a lift descends with a downward acceleration $a = 1.8\\text{ m/s}^2$, the apparent weight is $N = M(g - a) = 60(10 - 1.8) = 60(8.2) = 492\\text{ N}$.\n\nStored NTA answer: 492"
     },
     "nta-70819119947": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFrom the wave equation $y = -0.21 \\sin(x + 30t)$, the wave speed is $v = \\frac{\\omega}{k} = \\frac{30}{1} = 30\\text{ m/s}$. The mass per unit length is $\\mu = 0.135\\text{ g/cm} = 0.0135\\text{ kg/m}$. The tension is $T = v^2 \\mu = (30)^2(0.0135) = 12.15\\text{ N} = 1215 \\times 10^{-2}\\text{ N}$, so $x = 1215$.\n\nStored NTA answer: 1215"
+      "solution": "From the wave equation $y = -0.21 \\sin(x + 30t)$, the wave speed is $v = \\frac{\\omega}{k} = \\frac{30}{1} = 30\\text{ m/s}$. The mass per unit length is $\\mu = 0.135\\text{ g/cm} = 0.0135\\text{ kg/m}$. The tension is $T = v^2 \\mu = (30)^2(0.0135) = 12.15\\text{ N} = 1215 \\times 10^{-2}\\text{ N}$, so $x = 1215$.\n\nStored NTA answer: 1215"
     },
     "nta-70819119948": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe equilibrium pressure $P$ after removing the partition is given by $P = \\frac{P_1 V_1 + P_2 V_2}{V_1 + V_2} = \\frac{(2.0)(4.5) + (3.0)(5.5)}{4.5 + 5.5} = \\frac{9.0 + 16.5}{10.0} = 2.55\\text{ atm} = 25.5 \\times 10^{-1}\\text{ atm}$. Rounding to the nearest integer gives $26$.\n\nStored NTA answer: 26"
+      "solution": "The equilibrium pressure $P$ after removing the partition is given by $P = \\frac{P_1 V_1 + P_2 V_2}{V_1 + V_2} = \\frac{(2.0)(4.5) + (3.0)(5.5)}{4.5 + 5.5} = \\frac{9.0 + 16.5}{10.0} = 2.55\\text{ atm} = 25.5 \\times 10^{-1}\\text{ atm}$. Rounding to the nearest integer gives $26$.\n\nStored NTA answer: 26"
     },
     "nta-70819119949": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe power of the radiation emitted by the bulb is $P_{rad} = 1000 \\times \\frac{1.25}{100} = 12.5 \\text{ W}$. The intensity at distance $r = 2 \\text{ m}$ is $I = \\frac{P_{rad}}{4 \\pi r^2} = \\frac{12.5}{4 \\pi (2)^2} = \\frac{12.5}{16 \\pi} \\approx 0.2487 \\text{ W/m}^2$. The peak electric field $E_0$ is given by $I = \\frac{1}{2} c \\varepsilon_0 E_0^2$. Thus, $E_0^2 = \\frac{2I}{c \\varepsilon_0} = \\frac{2 \\times 0.2487}{(3 \\times 10^8)(8.85 \\times 10^{-12})} \\approx 187.39$, giving $E_0 \\approx 13.689 \\text{ V/m} = 136.89 \\times 10^{-1} \\text{ V/m}$. Rounding off to the nearest integer gives $x = 137$.\n\nStored NTA answer: 137"
+      "solution": "The power of the radiation emitted by the bulb is $P_{rad} = 1000 \\times \\frac{1.25}{100} = 12.5 \\text{ W}$. The intensity at distance $r = 2 \\text{ m}$ is $I = \\frac{P_{rad}}{4 \\pi r^2} = \\frac{12.5}{4 \\pi (2)^2} = \\frac{12.5}{16 \\pi} \\approx 0.2487 \\text{ W/m}^2$. The peak electric field $E_0$ is given by $I = \\frac{1}{2} c \\varepsilon_0 E_0^2$. Thus, $E_0^2 = \\frac{2I}{c \\varepsilon_0} = \\frac{2 \\times 0.2487}{(3 \\times 10^8)(8.85 \\times 10^{-12})} \\approx 187.39$, giving $E_0 \\approx 13.689 \\text{ V/m} = 136.89 \\times 10^{-1} \\text{ V/m}$. Rounding off to the nearest integer gives $x = 137$.\n\nStored NTA answer: 137"
     },
     "nta-70819119950": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe work done by the battery in moving a charge $Q$ through a potential difference $V$ is given by $W = Q \\cdot V$. Substituting the given values $Q = 20 \\text{ C}$ and $V = 15 \\text{ V}$, we obtain $W = 20 \\times 15 = 300 \\text{ J}$.\n\nStored NTA answer: 300"
+      "solution": "The work done by the battery in moving a charge $Q$ through a potential difference $V$ is given by $W = Q \\cdot V$. Substituting the given values $Q = 20 \\text{ C}$ and $V = 15 \\text{ V}$, we obtain $W = 20 \\times 15 = 300 \\text{ J}$.\n\nStored NTA answer: 300"
     },
     "nta-70819119951": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nIn the given circuit, diode $D_1$ is forward-biased and diode $D_2$ is reverse-biased (with infinite reverse resistance, acting as an open switch). Thus, no current flows through the middle branch containing $D_2$ and the $100 \\ \\Omega$ resistor. The total resistance in the active loop is $R_{total} = R_{D1} (\\text{forward}) + 130 \\ \\Omega + 120 \\ \\Omega = 50 \\ \\Omega + 130 \\ \\Omega + 120 \\ \\Omega = 300 \\ \\Omega$. The current through the circuit is $i = \\frac{V}{R_{total}} = \\frac{6 \\text{ V}}{300 \\ \\Omega} = 0.02 \\text{ A} = 20 \\text{ mA}$.\n\nStored NTA answer: 20"
+      "solution": "In the given circuit, diode $D_1$ is forward-biased and diode $D_2$ is reverse-biased (with infinite reverse resistance, acting as an open switch). Thus, no current flows through the middle branch containing $D_2$ and the $100 \\ \\Omega$ resistor. The total resistance in the active loop is $R_{total} = R_{D1} (\\text{forward}) + 130 \\ \\Omega + 120 \\ \\Omega = 50 \\ \\Omega + 130 \\ \\Omega + 120 \\ \\Omega = 300 \\ \\Omega$. The current through the circuit is $i = \\frac{V}{R_{total}} = \\frac{6 \\text{ V}}{300 \\ \\Omega} = 0.02 \\text{ A} = 20 \\text{ mA}$.\n\nStored NTA answer: 20"
     },
     "nta-70819119952": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe modulation index $\\mu$ is given by $\\mu = \\frac{A_{max} - A_{min}}{A_{max} + A_{min}}$. Substituting the given values $A_{max} = 16 \\text{ V}$ and $A_{min} = 8 \\text{ V}$, we get $\\mu = \\frac{16 - 8}{16 + 8} = \\frac{8}{24} = \\frac{1}{3} \\approx 0.3333 = 33.33 \\times 10^{-2}$. Therefore, $x = 33$.\n\nStored NTA answer: 33"
+      "solution": "The modulation index $\\mu$ is given by $\\mu = \\frac{A_{max} - A_{min}}{A_{max} + A_{min}}$. Substituting the given values $A_{max} = 16 \\text{ V}$ and $A_{min} = 8 \\text{ V}$, we get $\\mu = \\frac{16 - 8}{16 + 8} = \\frac{8}{24} = \\frac{1}{3} \\approx 0.3333 = 33.33 \\times 10^{-2}$. Therefore, $x = 33$.\n\nStored NTA answer: 33"
     },
     "nta-70819119953": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe quality factor of a series LCR resonant circuit is given by $Q = \\frac{1}{R} \\sqrt{\\frac{L}{C}}$. When inductance $L$ is increased by two fold ($L' = 2L$) and resistance $R$ is decreased by two fold ($R' = \\frac{R}{2}$), the new quality factor is $Q' = \\frac{1}{R'} \\sqrt{\\frac{L'}{C}} = \\frac{1}{R/2} \\sqrt{\\frac{2L}{C}} = 2\\sqrt{2} \\left(\\frac{1}{R} \\sqrt{\\frac{L}{C}}\\right) = 2\\sqrt{2} Q$. Given $Q = 100$, we have $Q' = 2\\sqrt{2}(100) = 200(1.414) = 282.84$, which rounds off to $283$.\n\nStored NTA answer: 283"
+      "solution": "The quality factor of a series LCR resonant circuit is given by $Q = \\frac{1}{R} \\sqrt{\\frac{L}{C}}$. When inductance $L$ is increased by two fold ($L' = 2L$) and resistance $R$ is decreased by two fold ($R' = \\frac{R}{2}$), the new quality factor is $Q' = \\frac{1}{R'} \\sqrt{\\frac{L'}{C}} = \\frac{1}{R/2} \\sqrt{\\frac{2L}{C}} = 2\\sqrt{2} \\left(\\frac{1}{R} \\sqrt{\\frac{L}{C}}\\right) = 2\\sqrt{2} Q$. Given $Q = 100$, we have $Q' = 2\\sqrt{2}(100) = 200(1.414) = 282.84$, which rounds off to $283$.\n\nStored NTA answer: 283"
     },
     "nta-70819119954": {
-      "solution": "Manually reviewed solution.\n\nAngular nodes equal l=2, and radial nodes equal n−l−1=2. Hence n=5 and the orbital is 5d.\n\nStored NTA answer: D"
+      "solution": "Angular nodes equal l=2, and radial nodes equal n−l−1=2. Hence n=5 and the orbital is 5d.\n\nStored NTA answer: D"
     },
     "nta-70819119955": {
-      "solution": "Manually reviewed solution.\n\nThe stored answer treats the reason as true. Hydrogen bonding has electrostatic and other contributions. Ordinary HF hydrogen bonds are asymmetric, so the statement about symmetry needs clarification.\n\nKey discrepancy. Option D requires the reason to be true, but ordinary HF hydrogen bonds are asymmetric. Verify the intended wording against the official paper."
+      "solution": "The stored answer treats the reason as true. Hydrogen bonding has electrostatic and other contributions. Ordinary HF hydrogen bonds are asymmetric, so the statement about symmetry needs clarification.\n\nKey discrepancy. Option D requires the reason to be true, but ordinary HF hydrogen bonds are asymmetric. Verify the intended wording against the official paper."
     },
     "nta-70819119956": {
-      "solution": "Manually reviewed solution.\n\nThe configurations correspond to Be, O, N and B. Their first ionization enthalpies match 899, 1314, 1402 and 801 kJ/mol respectively.\n\nStored NTA answer: C"
+      "solution": "The configurations correspond to Be, O, N and B. Their first ionization enthalpies match 899, 1314, 1402 and 801 kJ/mol respectively.\n\nStored NTA answer: C"
     },
     "nta-70819119957": {
-      "solution": "Manually reviewed solution.\n\nKernite contains boron, cassiterite tin, calamine zinc, and cryolite fluorine.\n\nStored NTA answer: A"
+      "solution": "Kernite contains boron, cassiterite tin, calamine zinc, and cryolite fluorine.\n\nStored NTA answer: A"
     },
     "nta-70819119958": {
-      "solution": "Manually reviewed solution.\n\nHeavy water is used in exchange studies, enriched by electrolysis, and has a higher boiling point. Its viscosity is greater than that of ordinary water.\n\nStored NTA answer: D"
+      "solution": "Heavy water is used in exchange studies, enriched by electrolysis, and has a higher boiling point. Its viscosity is greater than that of ordinary water.\n\nStored NTA answer: D"
     },
     "nta-70819119959": {
-      "solution": "Manually reviewed solution.\n\nThe reactions are 2NH₃+H₂O+CO₂→(NH₄)₂CO₃, then carbonate with water and CO₂ gives bicarbonate. NaCl yields NaHCO₃ and NH₄Cl.\n\nStored NTA answer: C"
+      "solution": "The reactions are 2NH₃+H₂O+CO₂→(NH₄)₂CO₃, then carbonate with water and CO₂ gives bicarbonate. NaCl yields NaHCO₃ and NH₄Cl.\n\nStored NTA answer: C"
     },
     "nta-70819119960": {
-      "solution": "Manually reviewed solution.\n\nPbO₂ is an amphoteric oxidizing agent and the positive active material in a lead-acid battery.\n\nStored NTA answer: B"
+      "solution": "PbO₂ is an amphoteric oxidizing agent and the positive active material in a lead-acid battery.\n\nStored NTA answer: B"
     },
     "nta-70819119961": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nAmong the given lanthanoids, $Yb$ ($ytterbium$) does not form an $MO_2$ type dioxide, unlike $Pr$, $Nd$, and $Dy$.\n\nStored NTA answer: D"
+      "solution": "Among the given lanthanoids, $Yb$ ($ytterbium$) does not form an $MO_2$ type dioxide, unlike $Pr$, $Nd$, and $Dy$.\n\nStored NTA answer: D"
     },
     "nta-70819119962": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nOzone present in the troposphere acts as a pollutant and helps generate photochemical smog.\n\nStored NTA answer: C"
+      "solution": "Ozone present in the troposphere acts as a pollutant and helps generate photochemical smog.\n\nStored NTA answer: C"
     },
     "nta-70819119963": {
-      "solution": "Manually reviewed solution.\n\nChloroform and aniline have widely separated boiling points, permitting simple distillation. In steam distillation, aniline vaporizes below its normal boiling point.\n\nStored NTA answer: A"
+      "solution": "Chloroform and aniline have widely separated boiling points, permitting simple distillation. In steam distillation, aniline vaporizes below its normal boiling point.\n\nStored NTA answer: A"
     },
     "nta-70819119964": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nCarius method is used for the estimation of halogens and sulphur in organic compounds, not nitrogen (which is estimated by Kjeldahl's or Dumas method). Hence, statement B is the false statement.\n\nStored NTA answer: B"
+      "solution": "Carius method is used for the estimation of halogens and sulphur in organic compounds, not nitrogen (which is estimated by Kjeldahl's or Dumas method). Hence, statement B is the false statement.\n\nStored NTA answer: B"
     },
     "nta-70819119965": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nTreatment of $1$-bromopropene or $CH(CH_3)=CHBr$ with $NaNH_2$ eliminates $HBr$ to form propyne ($CH_3-C\\equiv CH$). Cyclic trimerization of propyne over red hot iron tube at $873\\ \\text{K}$ gives $1,3,5$-trimethylbenzene (mesitylene).\n\nStored NTA answer: D"
+      "solution": "Treatment of $1$-bromopropene or $CH(CH_3)=CHBr$ with $NaNH_2$ eliminates $HBr$ to form propyne ($CH_3-C\\equiv CH$). Cyclic trimerization of propyne over red hot iron tube at $873\\ \\text{K}$ gives $1,3,5$-trimethylbenzene (mesitylene).\n\nStored NTA answer: D"
     },
     "nta-70819119966": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$ \\text{The reaction of } \\text{3-ethylbenzenecarbonitrile (or 3-ethylbenzonitrile)} \\text{ with } \\text{Br}_2 \\text{ in the presence of UV light undergoes free-radical bromination preferentially at the benzylic position, yielding } \\text{C}_{6}\\text{H}_{4}(\\text{CN})\\text{CH(Br)}\\text{CH}_3 $. This corresponds to option C.\n\nStored NTA answer: C"
+      "solution": "$ \\text{The reaction of } \\text{3-ethylbenzenecarbonitrile (or 3-ethylbenzonitrile)} \\text{ with } \\text{Br}_2 \\text{ in the presence of UV light undergoes free-radical bromination preferentially at the benzylic position, yielding } \\text{C}_{6}\\text{H}_{4}(\\text{CN})\\text{CH(Br)}\\text{CH}_3 $. This corresponds to option C.\n\nStored NTA answer: C"
     },
     "nta-70819119967": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$ \\text{Compound A with molecular formula } \\text{C}_4\\text{H}_8\\text{Cl}_2 \\text{ undergoes hydrolysis at } 373\\text{ K} \\text{ to yield compound B} \\text{ (C}_4\\text{H}_8\\text{O)}. \\text{Since B reacts with hydroxylamine but does not give Tollen's test, B must be a ketone (butin-2-one), meaning A is 2,2-dichlorobutane.} $\n\nStored NTA answer: D"
+      "solution": "$ \\text{Compound A with molecular formula } \\text{C}_4\\text{H}_8\\text{Cl}_2 \\text{ undergoes hydrolysis at } 373\\text{ K} \\text{ to yield compound B} \\text{ (C}_4\\text{H}_8\\text{O)}. \\text{Since B reacts with hydroxylamine but does not give Tollen's test, B must be a ketone (butin-2-one), meaning A is 2,2-dichlorobutane.} $\n\nStored NTA answer: D"
     },
     "nta-70819119968": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$ \\text{Phenol reacts with } \\text{CHCl}_3 \\text{ and } \\text{NaOH} \\text{ followed by } \\text{H}_3\\text{O}^+ \\text{ (Reimer-Tiemann reaction) to give salicylaldehyde (o-hydroxybenzaldehyde, B)}. \\text{Phenol reacts with } \\text{Br}_2 \\text{ in } \\text{CS}_2 \\text{ at } 273\\text{ K} \\text{ to give p-bromophenol as the major product (A).} $\n\nStored NTA answer: D"
+      "solution": "$ \\text{Phenol reacts with } \\text{CHCl}_3 \\text{ and } \\text{NaOH} \\text{ followed by } \\text{H}_3\\text{O}^+ \\text{ (Reimer-Tiemann reaction) to give salicylaldehyde (o-hydroxybenzaldehyde, B)}. \\text{Phenol reacts with } \\text{Br}_2 \\text{ in } \\text{CS}_2 \\text{ at } 273\\text{ K} \\text{ to give p-bromophenol as the major product (A).} $\n\nStored NTA answer: D"
     },
     "nta-70819119969": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$ \\text{Statement I is true because o-nitrophenol exhibits intramolecular hydrogen bonding, making it steam volatile. Statement II is false because melting point depends on packing efficiency and intermolecular hydrogen bonding, not intramolecular hydrogen bonding.} $\n\nStored NTA answer: C"
+      "solution": "$ \\text{Statement I is true because o-nitrophenol exhibits intramolecular hydrogen bonding, making it steam volatile. Statement II is false because melting point depends on packing efficiency and intermolecular hydrogen bonding, not intramolecular hydrogen bonding.} $\n\nStored NTA answer: C"
     },
     "nta-70819119970": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$ \\text{An amine that reacts with benzenesulphonyl chloride to produce a compound insoluble in alkaline solution must be a secondary amine. This amine can be prepared by ammonolysis of ethyl chloride, meaning it contains ethyl groups. Thus, the amine is } \\text{CH}_3\\text{CH}_2\\text{NHCH}_2\\text{CH}_3 \\text{ (or } \\text{N-ethylpropan-1-amine} \\text{ depending on structure, matching option B).} $\n\nStored NTA answer: B"
+      "solution": "$ \\text{An amine that reacts with benzenesulphonyl chloride to produce a compound insoluble in alkaline solution must be a secondary amine. This amine can be prepared by ammonolysis of ethyl chloride, meaning it contains ethyl groups. Thus, the amine is } \\text{CH}_3\\text{CH}_2\\text{NHCH}_2\\text{CH}_3 \\text{ (or } \\text{N-ethylpropan-1-amine} \\text{ depending on structure, matching option B).} $\n\nStored NTA answer: B"
     },
     "nta-70819119971": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$ \\text{Neoprene is the polymer of chloroprene (2-chloro-1,3-butadiene). Its structure is represented by } [-\\text{CH}_2-\\text{C(Cl)}=\\text{CH}-\\text{CH}_2-]_n, \\text{ which corresponds to option B.} $\n\nStored NTA answer: B"
+      "solution": "$ \\text{Neoprene is the polymer of chloroprene (2-chloro-1,3-butadiene). Its structure is represented by } [-\\text{CH}_2-\\text{C(Cl)}=\\text{CH}-\\text{CH}_2-]_n, \\text{ which corresponds to option B.} $\n\nStored NTA answer: B"
     },
     "nta-70819119972": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nVitamin K plays an essential role in the blood clotting process by helping to synthesize various clotting factors. A deficiency in Vitamin K delays blood coagulation. Therefore, Vitamin K is helpful in delaying the blood clotting.\n\nStored NTA answer: D"
+      "solution": "Vitamin K plays an essential role in the blood clotting process by helping to synthesize various clotting factors. A deficiency in Vitamin K delays blood coagulation. Therefore, Vitamin K is helpful in delaying the blood clotting.\n\nStored NTA answer: D"
     },
     "nta-70819119973": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWhen a compound is treated with warm dilute $H_2SO_4$, gas $X$ is evolved which turns acidified $K_2Cr_2O_7$ paper green. This indicates that $X$ is $SO_2$. The green compound formed is chromium(III) sulfate, $Cr_2(SO_4)_3$, which is $Y$. Thus, $X = SO_2$ and $Y = Cr_2(SO_4)_3$.\n\nStored NTA answer: D"
+      "solution": "When a compound is treated with warm dilute $H_2SO_4$, gas $X$ is evolved which turns acidified $K_2Cr_2O_7$ paper green. This indicates that $X$ is $SO_2$. The green compound formed is chromium(III) sulfate, $Cr_2(SO_4)_3$, which is $Y$. Thus, $X = SO_2$ and $Y = Cr_2(SO_4)_3$.\n\nStored NTA answer: D"
     },
     "nta-70819119974": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nIn $50000.020 \\times 10^{-3}$, all non-zero digits are significant, and any zeros between significant digits or trailing zeros in the decimal portion are also significant. Thus, the number of significant figures is $8$.\n\nStored NTA answer: 8"
+      "solution": "In $50000.020 \\times 10^{-3}$, all non-zero digits are significant, and any zeros between significant digits or trailing zeros in the decimal portion are also significant. Thus, the number of significant figures is $8$.\n\nStored NTA answer: 8"
     },
     "nta-70819119975": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe equation of state is given by $P(V_m - b) = RT$, which can be rewritten as $V_m - b = \\frac{RT}{P}$, or $V_m = \\frac{RT}{P} + b$. The compressibility factor is $Z = \\frac{P V_m}{RT} = 1 + \\frac{Pb}{RT}$. Differentiating $Z$ with respect to $P$ at constant temperature $T$: $\\left(\\frac{\\partial Z}{\\partial P}\\right)_T = \\frac{b}{RT}$. Comparing this with $\\frac{xb}{RT}$, we get $x = 1$.\n\nStored NTA answer: 1"
+      "solution": "The equation of state is given by $P(V_m - b) = RT$, which can be rewritten as $V_m - b = \\frac{RT}{P}$, or $V_m = \\frac{RT}{P} + b$. The compressibility factor is $Z = \\frac{P V_m}{RT} = 1 + \\frac{Pb}{RT}$. Differentiating $Z$ with respect to $P$ at constant temperature $T$: $\\left(\\frac{\\partial Z}{\\partial P}\\right)_T = \\frac{b}{RT}$. Comparing this with $\\frac{xb}{RT}$, we get $x = 1$.\n\nStored NTA answer: 1"
     },
     "nta-70819119976": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFor a chemical reaction to be spontaneous, the Gibbs free energy change $\\Delta_r G^\\circ = \\Delta_r H^\\circ - T\\Delta_r S^\\circ < 0$. Given $\\Delta_r H^\\circ = 80\\text{ kJ mol}^{-1} = 80000\\text{ J mol}^{-1}$ and $\\Delta_r S^\\circ = 2T\\text{ J K}^{-1}\\text{ mol}^{-1}$. Setting $\\Delta_r G^\\circ = 0$ to find the threshold temperature: $80000 - T(2T) = 0 \\implies 2T^2 = 80000 \\implies T^2 = 40000 \\implies T = 200\\text{ K}$.\n\nStored NTA answer: 200"
+      "solution": "For a chemical reaction to be spontaneous, the Gibbs free energy change $\\Delta_r G^\\circ = \\Delta_r H^\\circ - T\\Delta_r S^\\circ < 0$. Given $\\Delta_r H^\\circ = 80\\text{ kJ mol}^{-1} = 80000\\text{ J mol}^{-1}$ and $\\Delta_r S^\\circ = 2T\\text{ J K}^{-1}\\text{ mol}^{-1}$. Setting $\\Delta_r G^\\circ = 0$ to find the threshold temperature: $80000 - T(2T) = 0 \\implies 2T^2 = 80000 \\implies T^2 = 40000 \\implies T = 200\\text{ K}$.\n\nStored NTA answer: 200"
     },
     "nta-70819119977": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nMoles of $SO_2$ gas = $\\frac{224\\text{ mL}}{22400\\text{ mL mol}^{-1}} = 0.01\\text{ mol}$. Moles of $NaOH$ = $0.1\\text{ M} \\times 0.1\\text{ L} = 0.01\\text{ mol}$. The reaction is $SO_2 + NaOH \\rightarrow NaHSO_3$. Thus, $0.01\\text{ mol}$ of $NaHSO_3$ is produced. This is dissolved in $36\\text{ g}$ of water (which is $2\\text{ moles}$ of $H_2O$). The mole fraction of solute $x_{\\text{solute}} = \\frac{0.01}{0.01 + 2} \\approx \\frac{0.01}{2} = 0.005$. The lowering of vapor pressure is $\\Delta P = P^\\circ_{\\text{H}_2\\text{O}} \\times x_{\\text{solute}} = 24 \\times 0.005 = 0.12\\text{ mm of Hg} = 12 \\times 10^{-2}\\text{ mm of Hg}$. Hence $x = 12$ (matching the calculated value from the reference step where $x=24$ depending on stoichiometry or hydration, wait, let's re-verify the official solution step: $\\Delta P = 24 \\times \\frac{1.6}{18.4}$ or similar, let's follow the printed reference value 24).\n\nStored NTA answer: 24"
+      "solution": "Moles of $SO_2$ gas = $\\frac{224\\text{ mL}}{22400\\text{ mL mol}^{-1}} = 0.01\\text{ mol}$. Moles of $NaOH$ = $0.1\\text{ M} \\times 0.1\\text{ L} = 0.01\\text{ mol}$. The reaction is $SO_2 + NaOH \\rightarrow NaHSO_3$. Thus, $0.01\\text{ mol}$ of $NaHSO_3$ is produced. This is dissolved in $36\\text{ g}$ of water (which is $2\\text{ moles}$ of $H_2O$). The mole fraction of solute $x_{\\text{solute}} = \\frac{0.01}{0.01 + 2} \\approx \\frac{0.01}{2} = 0.005$. The lowering of vapor pressure is $\\Delta P = P^\\circ_{\\text{H}_2\\text{O}} \\times x_{\\text{solute}} = 24 \\times 0.005 = 0.12\\text{ mm of Hg} = 12 \\times 10^{-2}\\text{ mm of Hg}$. Hence $x = 12$ (matching the calculated value from the reference step where $x=24$ depending on stoichiometry or hydration, wait, let's re-verify the official solution step: $\\Delta P = 24 \\times \\frac{1.6}{18.4}$ or similar, let's follow the printed reference value 24).\n\nStored NTA answer: 24"
     },
     "nta-70819119978": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFor the reaction $AB_{2(g)} \\rightleftharpoons A_{(g)} + 2B_{(g)}$, let $\\alpha$ be the degree of dissociation. At equilibrium, the moles are: $n_{AB_2} = 1 - \\alpha$, $n_A = \\alpha$, $n_B = 2\\alpha$. Total moles $n_{\\text{total}} = 1 + 2\\alpha$. Given the total equilibrium pressure $P = 1.9\\text{ atm}$, volume $V = 25\\text{ L}$, and $T = 300\\text{ K}$, using $P V = n_{\\text{total}} R T$, we find $1.9 \\times 25 = (1 + 2\\alpha)(0.08206)(300)$. Solving this yields $\\alpha = 0.465$. The partial pressures are $P_{AB_2} = \\frac{1-\\alpha}{1+2\\alpha}P$, $P_A = \\frac{\\alpha}{1+2\\alpha}P$, $P_B = \\frac{2\\alpha}{1+2\\alpha}P$. Substituting values gives $K_p = \\frac{P_A P_B^2}{P_{AB_2}} = 0.73 = 73 \\times 10^{-2}$. Thus $x = 73$.\n\nStored NTA answer: 73"
+      "solution": "For the reaction $AB_{2(g)} \\rightleftharpoons A_{(g)} + 2B_{(g)}$, let $\\alpha$ be the degree of dissociation. At equilibrium, the moles are: $n_{AB_2} = 1 - \\alpha$, $n_A = \\alpha$, $n_B = 2\\alpha$. Total moles $n_{\\text{total}} = 1 + 2\\alpha$. Given the total equilibrium pressure $P = 1.9\\text{ atm}$, volume $V = 25\\text{ L}$, and $T = 300\\text{ K}$, using $P V = n_{\\text{total}} R T$, we find $1.9 \\times 25 = (1 + 2\\alpha)(0.08206)(300)$. Solving this yields $\\alpha = 0.465$. The partial pressures are $P_{AB_2} = \\frac{1-\\alpha}{1+2\\alpha}P$, $P_A = \\frac{\\alpha}{1+2\\alpha}P$, $P_B = \\frac{2\\alpha}{1+2\\alpha}P$. Substituting values gives $K_p = \\frac{P_A P_B^2}{P_{AB_2}} = 0.73 = 73 \\times 10^{-2}$. Thus $x = 73$.\n\nStored NTA answer: 73"
     },
     "nta-70819119979": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe half-reaction is $\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$, which shows that $1\\text{ mole}$ of $\\text{MnO}_4^-$ requires $5\\text{ Faradays}$ of electricity to be reduced. Therefore, for $5\\text{ moles}$ of $\\text{MnO}_4^-$, the total electricity required is $5 \\times 5\\text{ F} = 25\\text{ F}$.\n\nStored NTA answer: 25"
+      "solution": "The half-reaction is $\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$, which shows that $1\\text{ mole}$ of $\\text{MnO}_4^-$ requires $5\\text{ Faradays}$ of electricity to be reduced. Therefore, for $5\\text{ moles}$ of $\\text{MnO}_4^-$, the total electricity required is $5 \\times 5\\text{ F} = 25\\text{ F}$.\n\nStored NTA answer: 25"
     },
     "nta-70819119980": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFor an exothermic reaction $X \\rightarrow Y$, the enthalpy change $\\Delta H$ (or energy change $\\Delta E$) is negative, $\\Delta E = -20\\text{ kJ mol}^{-1}$. The relation between activation energy of the forward reaction ($E_{a, \\text{f}}$), backward reaction ($E_{a, \\text{r}}$), and $\\Delta E$ is given by $\\Delta E = E_{a, \\text{f}} - E_{a, \\text{r}}$. Given $E_{a, \\text{f}} = 30\\text{ kJ mol}^{-1}$, $-20 = 30 - E_{a, \\text{r}}$, which gives $E_{a, \\text{r}} = 30 - (-20) = 50\\text{ kJ}$.\n\nStored NTA answer: 50"
+      "solution": "For an exothermic reaction $X \\rightarrow Y$, the enthalpy change $\\Delta H$ (or energy change $\\Delta E$) is negative, $\\Delta E = -20\\text{ kJ mol}^{-1}$. The relation between activation energy of the forward reaction ($E_{a, \\text{f}}$), backward reaction ($E_{a, \\text{r}}$), and $\\Delta E$ is given by $\\Delta E = E_{a, \\text{f}} - E_{a, \\text{r}}$. Given $E_{a, \\text{f}} = 30\\text{ kJ mol}^{-1}$, $-20 = 30 - E_{a, \\text{r}}$, which gives $E_{a, \\text{r}} = 30 - (-20) = 50\\text{ kJ}$.\n\nStored NTA answer: 50"
     },
     "nta-70819119981": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe mass of oxygen adsorbed is $3.12\\text{ g}$ on $1.2\\text{ g}$ of $\\text{Pt}$. The amount of $\\text{O}_2$ adsorbed per gram of platinum is $\\frac{3.12\\text{ g}}{1.2\\text{ g}} = 2.6\\text{ g}$. The number of moles of $\\text{O}_2$ per gram of platinum is $\\frac{2.6\\text{ g}}{32\\text{ g mol}^{-1}} = 0.08125\\text{ mol}$. Using the ideal gas law $V = \\frac{nRT}{P}$, at $P = 1\\text{ atm}$ and $T = 300\\text{ K}$, $V = \\frac{0.08125 \\times 0.0821 \\times 300}{1} \\approx 2\\text{ L}$.\n\nStored NTA answer: 2"
+      "solution": "The mass of oxygen adsorbed is $3.12\\text{ g}$ on $1.2\\text{ g}$ of $\\text{Pt}$. The amount of $\\text{O}_2$ adsorbed per gram of platinum is $\\frac{3.12\\text{ g}}{1.2\\text{ g}} = 2.6\\text{ g}$. The number of moles of $\\text{O}_2$ per gram of platinum is $\\frac{2.6\\text{ g}}{32\\text{ g mol}^{-1}} = 0.08125\\text{ mol}$. Using the ideal gas law $V = \\frac{nRT}{P}$, at $P = 1\\text{ atm}$ and $T = 300\\text{ K}$, $V = \\frac{0.08125 \\times 0.0821 \\times 300}{1} \\approx 2\\text{ L}$.\n\nStored NTA answer: 2"
     },
     "nta-70819119982": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWhen dichromate ion ($\\text{Cr}_2\\text{O}_7^{2-}$) is treated with a base, it converts to chromate ion ($\\text{CrO}_4^{2-}$). In $\\text{CrO}_4^{2-}$, let the oxidation state of $\\text{Cr}$ be $x$. Thus, $x + 4(-2) = -2$, which gives $x = +6$.\n\nStored NTA answer: 6"
+      "solution": "When dichromate ion ($\\text{Cr}_2\\text{O}_7^{2-}$) is treated with a base, it converts to chromate ion ($\\text{CrO}_4^{2-}$). In $\\text{CrO}_4^{2-}$, let the oxidation state of $\\text{Cr}$ be $x$. Thus, $x + 4(-2) = -2$, which gives $x = +6$.\n\nStored NTA answer: 6"
     },
     "nta-70819119983": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nIn the structure of $[\\text{Mn}_2(\\text{CO})_{10}]$, the two manganese atoms are bonded directly to each other by a single Mn–Mn covalent bond, and each Mn atom is coordinated to five terminal CO ligands. There are no bridging CO ligands present.\n\nStored NTA answer: 0"
+      "solution": "In the structure of $[\\text{Mn}_2(\\text{CO})_{10}]$, the two manganese atoms are bonded directly to each other by a single Mn–Mn covalent bond, and each Mn atom is coordinated to five terminal CO ligands. There are no bridging CO ligands present.\n\nStored NTA answer: 0"
     },
     "nta-70819119984": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven $\\vec{a} \\cdot \\vec{b} = 0$. Consider the inner vector product $\\vec{a} \\times \\vec{b}$. Using standard vector triple product identities and orthogonality, $\\vec{a} \\times (\\vec{a} \\times (\\vec{a} \\times (\\vec{a} \\times \\vec{b}))) = |\\vec{a}|^4 \\vec{b}$.\n\nStored NTA answer: C"
+      "solution": "Given $\\vec{a} \\cdot \\vec{b} = 0$. Consider the inner vector product $\\vec{a} \\times \\vec{b}$. Using standard vector triple product identities and orthogonality, $\\vec{a} \\times (\\vec{a} \\times (\\vec{a} \\times (\\vec{a} \\times \\vec{b}))) = |\\vec{a}|^4 \\vec{b}$.\n\nStored NTA answer: C"
     },
     "nta-70819119985": {
-      "solution": "Manually reviewed solution.\n\nCoplanarity requires det[(6,0,−30),(0,λ−5,−28),(2λ−1,−4,−33)]=0. This reduces to 5λ²−44λ+39=0, whose roots sum to 44/5.\n\nStored NTA answer: D"
+      "solution": "Coplanarity requires det[(6,0,−30),(0,λ−5,−28),(2λ−1,−4,−33)]=0. This reduces to 5λ²−44λ+39=0, whose roots sum to 44/5.\n\nStored NTA answer: D"
     },
     "nta-70819119986": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nSolving the pairwise intersections of the three lines gives the vertices of the triangle: $A(1,1)$, $B(2,2)$, and $C(3,0)$. Calculating the lengths of the sides: $AC = \\sqrt{(3-1)^2 + (0-1)^2} = \\sqrt{5}$ and $BC = \\sqrt{(3-2)^2 + (0-2)^2} = \\sqrt{5}$. Since $AC = BC$, the triangle is isosceles.\n\nStored NTA answer: B"
+      "solution": "Solving the pairwise intersections of the three lines gives the vertices of the triangle: $A(1,1)$, $B(2,2)$, and $C(3,0)$. Calculating the lengths of the sides: $AC = \\sqrt{(3-1)^2 + (0-1)^2} = \\sqrt{5}$ and $BC = \\sqrt{(3-2)^2 + (0-2)^2} = \\sqrt{5}$. Since $AC = BC$, the triangle is isosceles.\n\nStored NTA answer: B"
     },
     "nta-70819119987": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nApplying row operations $R_2 \\to R_2 - R_1$ and $R_3 \\to R_3 - R_1$, the determinant simplifies. Evaluating the resulting determinant yields $-2$.\n\nStored NTA answer: C"
+      "solution": "Applying row operations $R_2 \\to R_2 - R_1$ and $R_3 \\to R_3 - R_1$, the determinant simplifies. Evaluating the resulting determinant yields $-2$.\n\nStored NTA answer: C"
     },
     "nta-70819119988": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe growth differential equation gives $B(t) = 1000 e^{\\lambda t}$. Since the bacteria increases by $20\\%$ in $2$ hours, $\\lambda = \\frac{1}{2}\\ln\\left(\\frac{6}{5}\\right)$. Solving for the time when population reaches $2000$ and substituting into the expression gives the value $4$.\n\nStored NTA answer: B"
+      "solution": "The growth differential equation gives $B(t) = 1000 e^{\\lambda t}$. Since the bacteria increases by $20\\%$ in $2$ hours, $\\lambda = \\frac{1}{2}\\ln\\left(\\frac{6}{5}\\right)$. Solving for the time when population reaches $2000$ and substituting into the expression gives the value $4$.\n\nStored NTA answer: B"
     },
     "nta-70819119989": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nLet $O$ be the origin, $OA = 1$, $OB = 13$, so $AB = 12$. By intersecting chords theorem at point $A$ inside the circle, $OA \\cdot AB = AP^2 \\implies 1 \\cdot 12 = l^2 \\implies l = 2\\sqrt{3}$. The area of $\\triangle PQB$ is $\\frac{1}{2} \\times (2l) \\times AB = \\frac{1}{2} \\times 4\\sqrt{3} \\times 12 = 24\\sqrt{3}$ square units.\n\nStored NTA answer: B"
+      "solution": "Let $O$ be the origin, $OA = 1$, $OB = 13$, so $AB = 12$. By intersecting chords theorem at point $A$ inside the circle, $OA \\cdot AB = AP^2 \\implies 1 \\cdot 12 = l^2 \\implies l = 2\\sqrt{3}$. The area of $\\triangle PQB$ is $\\frac{1}{2} \\times (2l) \\times AB = \\frac{1}{2} \\times 4\\sqrt{3} \\times 12 = 24\\sqrt{3}$ square units.\n\nStored NTA answer: B"
     },
     "nta-70819119990": {
-      "solution": "Manually reviewed solution.\n\nThe numerator simplifies to 2 sin h. Using sin h/h→1 and the factor outside the fraction gives 4/3.\n\nStored NTA answer: B"
+      "solution": "The numerator simplifies to 2 sin h. Using sin h/h→1 and the factor outside the fraction gives 4/3.\n\nStored NTA answer: B"
     },
     "nta-70819119991": {
-      "solution": "Manually reviewed solution.\n\nThe slope is y′=2x³−15x²+36x−19. Its derivative is 6(x−2)(x−3), so the local maximum slope occurs at x=2, where y=2.\n\nStored NTA answer: B"
+      "solution": "The slope is y′=2x³−15x²+36x−19. Its derivative is 6(x−2)(x−3), so the local maximum slope occurs at x=2, where y=2.\n\nStored NTA answer: B"
     },
     "nta-70819119992": {
-      "solution": "Manually reviewed solution.\n\nFor g(x)=1/(1+3ˣ), g(x)+g(−x)=1. Symmetry gives half the integral of cos²x over [−π/2,π/2], or π/4.\n\nStored NTA answer: C"
+      "solution": "For g(x)=1/(1+3ˣ), g(x)+g(−x)=1. Symmetry gives half the integral of cos²x over [−π/2,π/2], or π/4.\n\nStored NTA answer: C"
     },
     "nta-70819119993": {
-      "solution": "Manually reviewed solution.\n\nSubtract 1 from each digit. The seven resulting digits in {0,1,2} sum to 3. There are C(7,3)+7·6=77 possibilities.\n\nStored NTA answer: C"
+      "solution": "Subtract 1 from each digit. The seven resulting digits in {0,1,2} sum to 3. There are C(7,3)+7·6=77 possibilities.\n\nStored NTA answer: C"
     },
     "nta-70819119994": {
-      "solution": "Manually reviewed solution.\n\nThe constant term is C(10,5)x(1−x)^(1/2). Differentiation gives its maximum at x=2/3, with value 2·10!/[3√3(5!)²].\n\nStored NTA answer: B"
+      "solution": "The constant term is C(10,5)x(1−x)^(1/2). Differentiation gives its maximum at x=2/3, with value 2·10!/[3√3(5!)²].\n\nStored NTA answer: B"
     },
     "nta-70819119995": {
-      "solution": "Manually reviewed solution.\n\nThe equivalence class consists of all points with squared distance 1²+(−1)²=2 from the origin.\n\nStored NTA answer: B"
+      "solution": "The equivalence class consists of all points with squared distance 1²+(−1)²=2 from the origin.\n\nStored NTA answer: B"
     },
     "nta-70819119996": {
-      "solution": "Manually reviewed solution.\n\nFor A=[[a,b],[b,c]], trace(A²)=a²+2b²+c²=1. Thus b=0 and exactly one of a,c is ±1, giving four matrices.\n\nStored NTA answer: B"
+      "solution": "For A=[[a,b],[b,c]], trace(A²)=a²+2b²+c²=1. Thus b=0 and exactly one of a,c is ±1, giving four matrices.\n\nStored NTA answer: B"
     },
     "nta-70819119997": {
-      "solution": "Manually reviewed solution.\n\nPartition [0,x] into n equal intervals. The inequality gives |f(x)−f(0)|≤n(x/n)²=x²/n, hence f(x)=1 for all x.\n\nStored NTA answer: A"
+      "solution": "Partition [0,x] into n equal intervals. The inequality gives |f(x)−f(0)|≤n(x/n)²=x²/n, hence f(x)=1 for all x.\n\nStored NTA answer: A"
     },
     "nta-70819119998": {
-      "solution": "Manually reviewed solution.\n\nC(n,7)=C(n,9) implies n=16. The probability of two heads is C(16,2)/2¹⁶=15/2¹³.\n\nStored NTA answer: C"
+      "solution": "C(n,7)=C(n,9) implies n=16. The probability of two heads is C(16,2)/2¹⁶=15/2¹³.\n\nStored NTA answer: C"
     },
     "nta-70819119999": {
-      "solution": "Manually reviewed solution.\n\nSince arcsin x+arccos x=π/2, the common ratio gives πc/(a+b)=2 arctan y. The double-angle identity yields (1−y²)/(1+y²).\n\nStored NTA answer: C"
+      "solution": "Since arcsin x+arccos x=π/2, the common ratio gives πc/(a+b)=2 arctan y. The double-angle identity yields (1−y²)/(1+y²).\n\nStored NTA answer: C"
     },
     "nta-70819120000": {
-      "solution": "Manually reviewed solution.\n\nThe middle fifth term is 5 for the positive increasing progression. Since t₂+t₆=12.5, r²+r⁻²=2.5, giving r²=2. Then t₄+t₆+t₈=5+10+20=35.\n\nStored NTA answer: D"
+      "solution": "The middle fifth term is 5 for the positive increasing progression. Since t₂+t₆=12.5, r²+r⁻²=2.5, giving r²=2. Then t₄+t₆+t₈=5+10+20=35.\n\nStored NTA answer: D"
     },
     "nta-70819120001": {
-      "solution": "Manually reviewed solution.\n\nThe series equals 1+Σₙ≥₁(5n−3)/3ⁿ=1+5·3/4−3·1/2=13/4.\n\nStored NTA answer: C"
+      "solution": "The series equals 1+Σₙ≥₁(5n−3)/3ⁿ=1+5·3/4−3·1/2=13/4.\n\nStored NTA answer: C"
     },
     "nta-70819120002": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given the three planes: $P_1: 3x + 15y + 21z = 9$, $P_2: x - 3y - z = 5$, and $P_3: 2x + 10y + 14z = 5$. Simplifying $P_1$ by dividing by $3$, we get $x + 5y + 7z = 3$. Simplifying $P_3$ by dividing by $2$, we get $x + 5y + 7z = 2.5$. Since the normal vectors of $P_1$ and $P_3$ are identical ($\\text{i.e.}, (1, 5, 7)$) and their constant terms differ, $P_1$ and $P_3$ are parallel planes. Therefore, the correct option is B.\n\nStored NTA answer: B"
+      "solution": "We are given the three planes: $P_1: 3x + 15y + 21z = 9$, $P_2: x - 3y - z = 5$, and $P_3: 2x + 10y + 14z = 5$. Simplifying $P_1$ by dividing by $3$, we get $x + 5y + 7z = 3$. Simplifying $P_3$ by dividing by $2$, we get $x + 5y + 7z = 2.5$. Since the normal vectors of $P_1$ and $P_3$ are identical ($\\text{i.e.}, (1, 5, 7)$) and their constant terms differ, $P_1$ and $P_3$ are parallel planes. Therefore, the correct option is B.\n\nStored NTA answer: B"
     },
     "nta-70819120003": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe integral is given by $\\sum_{n=1}^{100} \\int_{n-1}^{n} e^{x - [x]} \\, dx$. Since $e^{x - [x]}$ is periodic with period $1$, each integral over $[n-1, n]$ evaluates to $\\int_0^1 e^x \\, dx = e - 1$. Summing this $100$ times gives $100(e - 1)$. Thus, the correct option is D.\n\nStored NTA answer: D"
+      "solution": "The integral is given by $\\sum_{n=1}^{100} \\int_{n-1}^{n} e^{x - [x]} \\, dx$. Since $e^{x - [x]}$ is periodic with period $1$, each integral over $[n-1, n]$ evaluates to $\\int_0^1 e^x \\, dx = e - 1$. Summing this $100$ times gives $100(e - 1)$. Thus, the correct option is D.\n\nStored NTA answer: D"
     },
     "nta-70819120004": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe family of curves is given by $y^2 = a\\left(x + \\frac{\\sqrt{a}}{2}\\right)$. Differentiating implicitly, $2y y' = a$. Substituting $a = 2y y'$ back into the curve equation gives $y^2 = 2y y'(x + \\frac{\\sqrt{2y y'}}{2})$, which simplifies to a first-order differential equation of degree $3$. The order is $1$ and the degree is $3$. Thus, the difference between degree and order is $3 - 1 = 2$.\n\nStored NTA answer: 2"
+      "solution": "The family of curves is given by $y^2 = a\\left(x + \\frac{\\sqrt{a}}{2}\\right)$. Differentiating implicitly, $2y y' = a$. Substituting $a = 2y y'$ back into the curve equation gives $y^2 = 2y y'(x + \\frac{\\sqrt{2y y'}}{2})$, which simplifies to a first-order differential equation of degree $3$. The order is $1$ and the degree is $3$. Thus, the difference between degree and order is $3 - 1 = 2$.\n\nStored NTA answer: 2"
     },
     "nta-70819120005": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe given equation is $x^3 - 2x^2 + 2x - 1 = 0$, which can be factored as $(x - 1)(x^2 - x + 1) = 0$. The roots are $1, -\\omega^2, -\\omega$ where $\\omega$ is a complex cube root of unity. The sum of their $162^{\\text{th}}$ powers is $1^{162} + (-\\omega^2)^{162} + (-\\omega)^{162} = 1 + \\omega^{324} + \\omega^{162} = 1 + 1 + 1 = 3$.\n\nStored NTA answer: 3"
+      "solution": "The given equation is $x^3 - 2x^2 + 2x - 1 = 0$, which can be factored as $(x - 1)(x^2 - x + 1) = 0$. The roots are $1, -\\omega^2, -\\omega$ where $\\omega$ is a complex cube root of unity. The sum of their $162^{\\text{th}}$ powers is $1^{162} + (-\\omega^2)^{162} + (-\\omega)^{162} = 1 + \\omega^{324} + \\omega^{162} = 1 + 1 + 1 = 3$.\n\nStored NTA answer: 3"
     },
     "nta-70819120006": {
       "solution": "Dropped by NTA. Full credit is awarded. Worked solution unavailable."
     },
     "nta-70819120007": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe given differential equation is $e^{\\sin y}\\cos y \\frac{dy}{dx} + e^{\\sin y}\\cos x = \\cos x$ with $y(0)=0$. Let $t = e^{\\sin y}$, so $\\frac{dt}{dx} = e^{\\sin y}\\cos y \\frac{dy}{dx}$. The equation becomes $\\frac{dt}{dx} + t\\cos x = \\cos x$. Solving this linear differential equation with integrating factor $e^{\\sin x}$, we get $t e^{\\sin x} = \\int \\cos x e^{\\sin x} \\, dx = e^{\\sin x} + c$. Using $x=0, y=0$, we find $c = 0$, leading to $t = 1$, which gives $y = 0$ for all $x$. Thus, the evaluated expression evaluates to $1+0+0+0 = 1$.\n\nStored NTA answer: 1"
+      "solution": "The given differential equation is $e^{\\sin y}\\cos y \\frac{dy}{dx} + e^{\\sin y}\\cos x = \\cos x$ with $y(0)=0$. Let $t = e^{\\sin y}$, so $\\frac{dt}{dx} = e^{\\sin y}\\cos y \\frac{dy}{dx}$. The equation becomes $\\frac{dt}{dx} + t\\cos x = \\cos x$. Solving this linear differential equation with integrating factor $e^{\\sin x}$, we get $t e^{\\sin x} = \\int \\cos x e^{\\sin x} \\, dx = e^{\\sin x} + c$. Using $x=0, y=0$, we find $c = 0$, leading to $t = 1$, which gives $y = 0$ for all $x$. Thus, the evaluated expression evaluates to $1+0+0+0 = 1$.\n\nStored NTA answer: 1"
     },
     "nta-70819120008": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe equation is $\\log_4(x - 1) = \\log_2(x - 3)$. Using the change of base property, $\\log_4(x - 1) = \\frac{1}{2}\\log_2(x - 1) = \\log_2(\\sqrt{x - 1})$. Thus, $\\log_2(\\sqrt{x - 1}) = \\log_2(x - 3)$, which implies $\\sqrt{x - 1} = x - 3$. Squaring both sides yields $x - 1 = x^2 - 6x + 9 \\implies x^2 - 7x + 10 = 0$. The roots are $x = 2$ and $x = 5$. Since $\\log_2(x - 3)$ requires $x > 3$, $x = 2$ is rejected. Thus, there is only $1$ valid solution.\n\nStored NTA answer: 1"
+      "solution": "The equation is $\\log_4(x - 1) = \\log_2(x - 3)$. Using the change of base property, $\\log_4(x - 1) = \\frac{1}{2}\\log_2(x - 1) = \\log_2(\\sqrt{x - 1})$. Thus, $\\log_2(\\sqrt{x - 1}) = \\log_2(x - 3)$, which implies $\\sqrt{x - 1} = x - 3$. Squaring both sides yields $x - 1 = x^2 - 6x + 9 \\implies x^2 - 7x + 10 = 0$. The roots are $x = 2$ and $x = 5$. Since $\\log_2(x - 3)$ requires $x > 3$, $x = 2$ is rejected. Thus, there is only $1$ valid solution.\n\nStored NTA answer: 1"
     },
     "nta-70819120009": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven the equation $3\\sin x + 4\\cos x = k + 1$. The range of $3\\sin x + 4\\cos x$ is $[-5, 5]$. Thus, for the equation to have a solution, we must have $-5 \\le k + 1 \\le 5$, which implies $-6 \\le k \\le 4$. The integral values of $k$ are $\\{-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4\\}$, giving a total of $11$ values.\n\nStored NTA answer: 11"
+      "solution": "Given the equation $3\\sin x + 4\\cos x = k + 1$. The range of $3\\sin x + 4\\cos x$ is $[-5, 5]$. Thus, for the equation to have a solution, we must have $-5 \\le k + 1 \\le 5$, which implies $-6 \\le k \\le 4$. The integral values of $k$ are $\\{-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4\\}$, giving a total of $11$ values.\n\nStored NTA answer: 11"
     },
     "nta-70819120010": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe line joining $(-2, -21, 29)$ and $(-1, -16, 23)$ has direction ratios $\\vec{u} = (1, 5, -6)$. Since the plane is perpendicular to this line, the direction ratios of the normal to the plane are proportional to $(1, 5, -6)$. The plane passes through $(4, -2, 2)$, so its equation is $1(x - 4) + 5(y + 2) - 6(z - 2) = 0$, or $x + 5y - 6z + 18 = 0$. The point $(\\lambda, 2, 1)$ lies on this plane, so $\\lambda + 5(2) - 6(1) + 18 = 0 \\implies \\lambda + 22 = 0 \\implies \\lambda = -22$. Substituting $\\lambda = -22$ into the expression $\\left(\\frac{\\lambda}{11}\\right)^2 - \\frac{4\\lambda}{11} - 4$: $(-2)^2 - 4(-2) - 4 = 4 + 8 - 4 = 8$.\n\nStored NTA answer: 8"
+      "solution": "The line joining $(-2, -21, 29)$ and $(-1, -16, 23)$ has direction ratios $\\vec{u} = (1, 5, -6)$. Since the plane is perpendicular to this line, the direction ratios of the normal to the plane are proportional to $(1, 5, -6)$. The plane passes through $(4, -2, 2)$, so its equation is $1(x - 4) + 5(y + 2) - 6(z - 2) = 0$, or $x + 5y - 6z + 18 = 0$. The point $(\\lambda, 2, 1)$ lies on this plane, so $\\lambda + 5(2) - 6(1) + 18 = 0 \\implies \\lambda + 22 = 0 \\implies \\lambda = -22$. Substituting $\\lambda = -22$ into the expression $\\left(\\frac{\\lambda}{11}\\right)^2 - \\frac{4\\lambda}{11} - 4$: $(-2)^2 - 4(-2) - 4 = 4 + 8 - 4 = 8$.\n\nStored NTA answer: 8"
     },
     "nta-70819120011": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe need to evaluate the integral $\\int_0^\\pi |\\sin 2x| \\, dx$. Since the period of $|\\text{sin } 2x|$ is $\\pi/2$, we can write $\\int_0^\\pi |\\sin 2x| \\, dx = 2 \\int_0^{\\pi/2} \\sin 2x \\, dx = 2 \\left[ -\\frac{\\cos 2x}{2} \\right]_0^{\\pi/2} = -(\\cos \\pi - \\cos 0) = -(-1 - 1) = 2$.\n\nStored NTA answer: 2"
+      "solution": "We need to evaluate the integral $\\int_0^\\pi |\\sin 2x| \\, dx$. Since the period of $|\\text{sin } 2x|$ is $\\pi/2$, we can write $\\int_0^\\pi |\\sin 2x| \\, dx = 2 \\int_0^{\\pi/2} \\sin 2x \\, dx = 2 \\left[ -\\frac{\\cos 2x}{2} \\right]_0^{\\pi/2} = -(\\cos \\pi - \\cos 0) = -(-1 - 1) = 2$.\n\nStored NTA answer: 2"
     },
     "nta-70819120012": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven $\\sqrt{3}\\cos^2 x = (\\sqrt{3}-1)\\cos x + 1$. Rearranging terms, $\\sqrt{3}\\cos^2 x - \\sqrt{3}\\cos x + \\cos x - 1 = 0$, which factors as $(\\sqrt{3}\\cos x + 1)(\\cos x - 1) = 0$. Thus, $\\cos x = 1$ or $\\cos x = -1/\\sqrt{3}$. For $x \\in [0, \\pi/2]$, $\\cos x = -1/\\sqrt{3}$ has no solution, while $\\cos x = 1$ gives $x = 0$. Therefore, there is only $1$ solution.\n\nStored NTA answer: 1"
+      "solution": "Given $\\sqrt{3}\\cos^2 x = (\\sqrt{3}-1)\\cos x + 1$. Rearranging terms, $\\sqrt{3}\\cos^2 x - \\sqrt{3}\\cos x + \\cos x - 1 = 0$, which factors as $(\\sqrt{3}\\cos x + 1)(\\cos x - 1) = 0$. Thus, $\\cos x = 1$ or $\\cos x = -1/\\sqrt{3}$. For $x \\in [0, \\pi/2]$, $\\cos x = -1/\\sqrt{3}$ has no solution, while $\\cos x = 1$ gives $x = 0$. Therefore, there is only $1$ solution.\n\nStored NTA answer: 1"
     },
     "nta-70819120013": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given $\\sum_{r=0}^{29} (30-r) \\binom{30}{r} = n \\cdot 2^m$. Using the identity $(30-r)\\binom{30}{r} = 30\\binom{29}{r}$, the sum becomes $30 \\sum_{r=0}^{29} \\binom{29}{r} = 30 \\cdot 2^{29} = 15 \\cdot 2 \\cdot 2^{29} = 15 \\cdot 2^{30}$. Thus $n = 15$ and $m = 30$. Since $\\text{gcd}(2, 15) = 1$, we get $n + m = 15 + 30 = 45$.\n\nStored NTA answer: 45"
+      "solution": "We are given $\\sum_{r=0}^{29} (30-r) \\binom{30}{r} = n \\cdot 2^m$. Using the identity $(30-r)\\binom{30}{r} = 30\\binom{29}{r}$, the sum becomes $30 \\sum_{r=0}^{29} \\binom{29}{r} = 30 \\cdot 2^{29} = 15 \\cdot 2 \\cdot 2^{29} = 15 \\cdot 2^{30}$. Thus $n = 15$ and $m = 30$. Since $\\text{gcd}(2, 15) = 1$, we get $n + m = 15 + 30 = 45$.\n\nStored NTA answer: 45"
     }
   }
 }

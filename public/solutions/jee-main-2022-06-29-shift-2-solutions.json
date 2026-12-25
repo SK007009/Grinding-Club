@@ -1,274 +1,274 @@
 {
   "solutions": {
     "nta-50111": {
-      "solution": "Manually reviewed solution.\n\nThe equation implies $\\alpha^6=1$. Since $1011\\equiv3$, $2022\\equiv0$ and $3033\\equiv3\\pmod6$, the expression equals 1.\n\nStored NTA answer: A"
+      "solution": "The equation implies $\\alpha^6=1$. Since $1011\\equiv3$, $2022\\equiv0$ and $3033\\equiv3\\pmod6$, the expression equals 1.\n\nStored NTA answer: A"
     },
     "nta-50112": {
-      "solution": "Manually reviewed solution.\n\nOn $|z|=3$, the argument difference is the argument of $(z-1)/(z+1)$, whose numerator after rationalization is $8+2iy$. Its tangent is $y/4$, which cannot equal 1 since $|y|\\le3$.\n\nStored NTA answer: C"
+      "solution": "On $|z|=3$, the argument difference is the argument of $(z-1)/(z+1)$, whose numerator after rationalization is $8+2iy$. Its tangent is $y/4$, which cannot equal 1 since $|y|\\le3$.\n\nStored NTA answer: C"
     },
     "nta-50113": {
-      "solution": "Manually reviewed solution.\n\nThe binomial expansion is $B=(I-\\operatorname{adj}A)^5$. Here $I-\\operatorname{adj}A=\\begin{pmatrix}-1&-1\\\\0&-1\\end{pmatrix}$, so $B=\\begin{pmatrix}-1&-5\\\\0&-1\\end{pmatrix}$. Its entries sum to −7.\n\nStored NTA answer: C"
+      "solution": "The binomial expansion is $B=(I-\\operatorname{adj}A)^5$. Here $I-\\operatorname{adj}A=\\begin{pmatrix}-1&-1\\\\0&-1\\end{pmatrix}$, so $B=\\begin{pmatrix}-1&-5\\\\0&-1\\end{pmatrix}$. Its entries sum to −7.\n\nStored NTA answer: C"
     },
     "nta-50114": {
-      "solution": "Manually reviewed solution.\n\nThe coefficient of $x^n$ is $(3n^2+5n+2)/2$. Using the geometric sums for $1,n,n^2$ at $x=1/6$ gives $288/125$.\n\nStored NTA answer: C"
+      "solution": "The coefficient of $x^n$ is $(3n^2+5n+2)/2$. Using the geometric sums for $1,n,n^2$ at $x=1/6$ gives $288/125$.\n\nStored NTA answer: C"
     },
     "nta-50115": {
-      "solution": "Manually reviewed solution.\n\nFactor the denominator as $(x-1)^3(x+1)$. Cancelling leaves $\\sin^2(\\pi x)/(x-1)^2$, whose limit is $\\pi^2$.\n\nStored NTA answer: D"
+      "solution": "Factor the denominator as $(x-1)^3(x+1)$. Cancelling leaves $\\sin^2(\\pi x)/(x-1)^2$, whose limit is $\\pi^2$.\n\nStored NTA answer: D"
     },
     "nta-50116": {
-      "solution": "Manually reviewed solution.\n\nBetween 3 and 5 the magnitude of $f$ has a unique interior maximum at $(5n_1+3n_2)/(n_1+n_2)$. The sign is $(-1)^{n_2}$, so for odd $n_2=5$ this is a local minimum, contradicting C.\n\nStored NTA answer: C"
+      "solution": "Between 3 and 5 the magnitude of $f$ has a unique interior maximum at $(5n_1+3n_2)/(n_1+n_2)$. The sign is $(-1)^{n_2}$, so for odd $n_2=5$ this is a local minimum, contradicting C.\n\nStored NTA answer: C"
     },
     "nta-50117": {
-      "solution": "Manually reviewed solution.\n\nThe integral equation makes $f(x)=ax+b$. Substitution gives $a=1+a/2+b$ and $b=-a/3-b/2$, hence $a=18/13$, $b=-4/13$. Thus $f(6)=8$.\n\nStored NTA answer: D"
+      "solution": "The integral equation makes $f(x)=ax+b$. Substitution gives $a=1+a/2+b$ and $b=-a/3-b/2$, hence $a=18/13$, $b=-4/13$. Thus $f(6)=8$.\n\nStored NTA answer: D"
     },
     "nta-50118": {
-      "solution": "Manually reviewed solution.\n\nThe left integral is $8/3-\\pi/2$. The two displayed right integrals are $5/6-\\pi/4$ and $5/6$. Subtracting gives $I=1-\\pi/4=\\int_0^1(1-\\sqrt{1-y^2})\\,dy$.\n\nStored NTA answer: C"
+      "solution": "The left integral is $8/3-\\pi/2$. The two displayed right integrals are $5/6-\\pi/4$ and $5/6$. Subtracting gives $I=1-\\pi/4=\\int_0^1(1-\\sqrt{1-y^2})\\,dy$.\n\nStored NTA answer: C"
     },
     "nta-50119": {
-      "solution": "Manually reviewed solution.\n\nSeparating variables gives $\\arctan y=\\pi/2-2\\arctan(e^x)$, hence $y=-\\sinh x$. Then $y'(0)=-1$ and $y(\\log\\sqrt3)^2=1/3$, giving $6(-1+1/3)=-4$.\n\nStored NTA answer: C"
+      "solution": "Separating variables gives $\\arctan y=\\pi/2-2\\arctan(e^x)$, hence $y=-\\sinh x$. Then $y'(0)=-1$ and $y(\\log\\sqrt3)^2=1/3$, giving $6(-1+1/3)=-4$.\n\nStored NTA answer: C"
     },
     "nta-501110": {
-      "solution": "Manually reviewed solution.\n\nThe tangent slopes making 45° with slope 3 are $-2$ and $1/2$. Their contact points are $(a/4,-a)$ and $(4a,4a)$. The line through them has slope $4/3$ and passes through $(a,0)$ for every $a>0$.\n\nStored NTA answer: D"
+      "solution": "The tangent slopes making 45° with slope 3 are $-2$ and $1/2$. Their contact points are $(a/4,-a)$ and $(4a,4a)$. The line through them has slope $4/3$ and passes through $(a,0)$ for every $a>0$.\n\nStored NTA answer: D"
     },
     "nta-501111": {
       "solution": "Dropped by NTA. Full credit is awarded. Worked solution unavailable."
     },
     "nta-501112": {
-      "solution": "Manually reviewed solution.\n\nThe line passes through $(2,-1,-3)$ with direction $(3,-2,-1)$. The plane conditions give $2p+q=8$ and $3p+2q=1$, hence $p=15$, $q=-22$. Its distance from the origin is $5/\\sqrt{710}=\\sqrt{5/142}$.\n\nStored NTA answer: B"
+      "solution": "The line passes through $(2,-1,-3)$ with direction $(3,-2,-1)$. The plane conditions give $2p+q=8$ and $3p+2q=1$, hence $p=15$, $q=-22$. Its distance from the origin is $5/\\sqrt{710}=\\sqrt{5/142}$.\n\nStored NTA answer: B"
     },
     "nta-501113": {
-      "solution": "Manually reviewed solution.\n\nThe side intersection is $(1,1)$. Using the orthocenter $(7/3,7/3)$ and perpendicular altitudes gives the other vertices $(2,3)$ and $(3,2)$. The centroid is $(2,2)$, at distance $2\\sqrt2$.\n\nStored NTA answer: C"
+      "solution": "The side intersection is $(1,1)$. Using the orthocenter $(7/3,7/3)$ and perpendicular altitudes gives the other vertices $(2,3)$ and $(3,2)$. The centroid is $(2,2)$, at distance $2\\sqrt2$.\n\nStored NTA answer: C"
     },
     "nta-501114": {
-      "solution": "Manually reviewed solution.\n\nReflecting $(1,2,1)$ across $x+2y+2z=16$ gives $(3,6,5)$. The plane through it and the line is $2x-z=1$. Point $(1,2,1)$ lies on it.\n\nStored NTA answer: B"
+      "solution": "Reflecting $(1,2,1)$ across $x+2y+2z=16$ gives $(3,6,5)$. The plane through it and the line is $2x-z=1$. Point $(1,2,1)$ lies on it.\n\nStored NTA answer: B"
     },
     "nta-501115": {
-      "solution": "Manually reviewed solution.\n\nThe vectors $\\overrightarrow{AB}=(1,\\alpha-4,1)$ and $\\overrightarrow{AC}=(2,-6,2)$ are collinear only for $\\alpha=1$. The smallest positive noncollinear value is 2. The median vector is $(3/2,-4,3/2)$, of length $\\sqrt{82}/2$.\n\nStored NTA answer: A"
+      "solution": "The vectors $\\overrightarrow{AB}=(1,\\alpha-4,1)$ and $\\overrightarrow{AC}=(2,-6,2)$ are collinear only for $\\alpha=1$. The smallest positive noncollinear value is 2. The median vector is $(3/2,-4,3/2)$, of length $\\sqrt{82}/2$.\n\nStored NTA answer: A"
     },
     "nta-501116": {
-      "solution": "Manually reviewed solution.\n\nA symmetric relation on two elements is determined by its two loops and the paired off-diagonal entries. Four loop-only choices and the full relation are transitive. The probability is $5/16$.\n\nStored NTA answer: A"
+      "solution": "A symmetric relation on two elements is determined by its two loops and the paired off-diagonal entries. Four loop-only choices and the full relation are transitive. The probability is $5/16$.\n\nStored NTA answer: A"
     },
     "nta-501117": {
-      "solution": "Manually reviewed solution.\n\nThe mean is 13 and the variance is $(1208+2a^2-86a)/5$. For an integer variance, $2a^2+4a+3\\equiv0\\pmod5$ is required. Its discriminant is a nonsquare modulo 5, so no natural $a$ works.\n\nStored NTA answer: A"
+      "solution": "The mean is 13 and the variance is $(1208+2a^2-86a)/5$. For an integer variance, $2a^2+4a+3\\equiv0\\pmod5$ is required. Its discriminant is a nonsquare modulo 5, so no natural $a$ works.\n\nStored NTA answer: A"
     },
     "nta-501118": {
-      "solution": "Manually reviewed solution.\n\nLet the tower height be $h$ and horizontal separation $d$. Then $h/d=\\tan60^\\circ=\\sqrt3$. The pole top is seen from the tower top at 30° depression, so $(h-20)/d=1/\\sqrt3$. Thus $h=30$ m.\n\nStored NTA answer: D"
+      "solution": "Let the tower height be $h$ and horizontal separation $d$. Then $h/d=\\tan60^\\circ=\\sqrt3$. The pole top is seen from the tower top at 30° depression, so $(h-20)/d=1/\\sqrt3$. Thus $h=30$ m.\n\nStored NTA answer: D"
     },
     "nta-501119": {
-      "solution": "Manually reviewed solution.\n\nNegating an implication gives $(p\\lor q)\\land\\neg(\\neg r\\lor p)$, which simplifies to $\\neg p\\land q\\land r$.\n\nStored NTA answer: C"
+      "solution": "Negating an implication gives $(p\\lor q)\\land\\neg(\\neg r\\lor p)$, which simplifies to $\\neg p\\land q\\land r$.\n\nStored NTA answer: C"
     },
     "nta-501120": {
-      "solution": "Manually reviewed solution.\n\nExpand $(1+8)^n$ and $(1+5)^n$. After dividing by 64 and 25 respectively, the terms for $k=2$ cancel. The difference is $\\sum_{k=3}^n\\binom nk(8^{k-2}-5^{k-2})$.\n\nStored NTA answer: C"
+      "solution": "Expand $(1+8)^n$ and $(1+5)^n$. After dividing by 64 and 25 respectively, the terms for $k=2$ cancel. The difference is $\\sum_{k=3}^n\\binom nk(8^{k-2}-5^{k-2})$.\n\nStored NTA answer: C"
     },
     "nta-501121": {
       "solution": "Dropped by NTA. Full credit is awarded. Worked solution unavailable."
     },
     "nta-501122": {
-      "solution": "Manually reviewed solution.\n\nThe integrating factor is $e^{2x}(x-1)^2$. Integration gives $y=(e^{2x}/2+C)/[e^{2x}(x-1)^2]$. The initial value gives $C=1/2$, and $y(3)=(e^6+1)/(8e^6)$, so $\\alpha+\\beta=14$.\n\nStored NTA answer: 14"
+      "solution": "The integrating factor is $e^{2x}(x-1)^2$. Integration gives $y=(e^{2x}/2+C)/[e^{2x}(x-1)^2]$. The initial value gives $C=1/2$, and $y(3)=(e^6+1)/(8e^6)$, so $\\alpha+\\beta=14$.\n\nStored NTA answer: 14"
     },
     "nta-501123": {
-      "solution": "Manually reviewed solution.\n\nThe common terms are $9,21,\\ldots,225$, an arithmetic progression of 19 terms. Their sum is $19(9+225)/2=2223$.\n\nStored NTA answer: 2223"
+      "solution": "The common terms are $9,21,\\ldots,225$, an arithmetic progression of 19 terms. Their sum is $19(9+225)/2=2223$.\n\nStored NTA answer: 2223"
     },
     "nta-501124": {
-      "solution": "Manually reviewed solution.\n\nPut $u=\\sin x$. Then $u^2+u-1=0$, with admissible root $(\\sqrt5-1)/2$. There are two solutions in each of the first two positive-sine half cycles below 10, giving four.\n\nStored NTA answer: 4"
+      "solution": "Put $u=\\sin x$. Then $u^2+u-1=0$, with admissible root $(\\sqrt5-1)/2$. There are two solutions in each of the first two positive-sine half cycles below 10, giving four.\n\nStored NTA answer: 4"
     },
     "nta-501125": {
-      "solution": "Manually reviewed solution.\n\nThe two areas give $a(a-b)=30$ and $b(a-b)=18$. Subtracting yields $(a-b)^2=12$.\n\nStored NTA answer: 12"
+      "solution": "The two areas give $a(a-b)=30$ and $b(a-b)=18$. Subtracting yields $(a-b)^2=12$.\n\nStored NTA answer: 12"
     },
     "nta-501126": {
-      "solution": "Manually reviewed solution.\n\nConsider $h(x)=f(x)g'(x)$. Since $f,g$ are even, $h$ is odd and vanishes at $0,\\pm1/4,\\pm1/2$. Rolle's theorem gives at least four zeros of $h'=f'g'+fg''$.\n\nStored NTA answer: 4"
+      "solution": "Consider $h(x)=f(x)g'(x)$. Since $f,g$ are even, $h$ is odd and vanishes at $0,\\pm1/4,\\pm1/2$. Rolle's theorem gives at least four zeros of $h'=f'g'+fg''$.\n\nStored NTA answer: 4"
     },
     "nta-501127": {
-      "solution": "Manually reviewed solution.\n\nThe term with index $k$ has exponent $(15-2k)/5$. For $x^{-1}$, $k=10$ and $m=\\binom{15}{10}2^5$. For $x^{-3}$, $k=15$ and $n=-1$. Thus $mn^2=\\binom{15}{5}2^5$, giving $r=5$.\n\nStored NTA answer: 5"
+      "solution": "The term with index $k$ has exponent $(15-2k)/5$. For $x^{-1}$, $k=10$ and $m=\\binom{15}{10}2^5$. For $x^{-3}$, $k=15$ and $n=-1$. Thus $mn^2=\\binom{15}{5}2^5$, giving $r=5$.\n\nStored NTA answer: 5"
     },
     "nta-501128": {
-      "solution": "Manually reviewed solution.\n\nFor last digit $d=1,\\ldots,9$, put $k=\\lfloor9/d\\rfloor$. The leading digit has $k$ choices and each middle digit $k+1$ choices. Summing $k(k+1)^2$ over $d$ gives 1086.\n\nStored NTA answer: 1086"
+      "solution": "For last digit $d=1,\\ldots,9$, put $k=\\lfloor9/d\\rfloor$. The leading digit has $k$ choices and each middle digit $k+1$ choices. Summing $k(k+1)^2$ over $d$ gives 1086.\n\nStored NTA answer: 1086"
     },
     "nta-501129": {
-      "solution": "Manually reviewed solution.\n\nSince $M^2=-\\alpha^2I$, the geometric sum gives $(I-M^2)N=-\\alpha^2(1+\\alpha^{98})I$. Thus $\\alpha^2(1+\\alpha^{98})=2$, whose positive solution is 1.\n\nStored NTA answer: 1"
+      "solution": "Since $M^2=-\\alpha^2I$, the geometric sum gives $(I-M^2)N=-\\alpha^2(1+\\alpha^{98})I$. Thus $\\alpha^2(1+\\alpha^{98})=2$, whose positive solution is 1.\n\nStored NTA answer: 1"
     },
     "nta-501130": {
-      "solution": "Manually reviewed solution.\n\nWrite $f(x)=Ax^2+Bx+C$ and $g(x)=ux+v$. Comparing coefficients gives $u=2$, $A=2$, $B=3$, $v=-1$ and $C=1$. Therefore $f(2)+g(2)=15+3=18$.\n\nStored NTA answer: 18"
+      "solution": "Write $f(x)=Ax^2+Bx+C$ and $g(x)=ux+v$. Comparing coefficients gives $u=2$, $A=2$, $B=3$, $v=-1$ and $C=1$. Therefore $f(2)+g(2)=15+3=18$.\n\nStored NTA answer: 18"
     },
     "nta-501131": {
-      "solution": "Manually reviewed solution.\n\nFor constant acceleration from rest, $s(t)=at^2/2$. The distance in the next interval is $s(2t)-s(t)=3s(t)=30$ m.\n\nStored NTA answer: C"
+      "solution": "For constant acceleration from rest, $s(t)=at^2/2$. The distance in the next interval is $s(2t)-s(t)=3s(t)=30$ m.\n\nStored NTA answer: C"
     },
     "nta-501132": {
-      "solution": "Manually reviewed solution.\n\nUse $\\Delta D=\\alpha D\\Delta T$. The required rise is $0.011/(6.230\\cdot1.4\\times10^{-5})\\approx126$ K, so the final temperature is about 153°C.\n\nStored NTA answer: D"
+      "solution": "Use $\\Delta D=\\alpha D\\Delta T$. The required rise is $0.011/(6.230\\cdot1.4\\times10^{-5})\\approx126$ K, so the final temperature is about 153°C.\n\nStored NTA answer: D"
     },
     "nta-501133": {
-      "solution": "Manually reviewed solution.\n\nThe net force is proportional to $x/(x^2+d^2/4)^{3/2}$. Differentiation gives $d^2/4-2x^2=0$, hence $x=d/(2\\sqrt2)$.\n\nStored NTA answer: D"
+      "solution": "The net force is proportional to $x/(x^2+d^2/4)^{3/2}$. Differentiation gives $d^2/4-2x^2=0$, hence $x=d/(2\\sqrt2)$.\n\nStored NTA answer: D"
     },
     "nta-501134": {
-      "solution": "Manually reviewed solution.\n\nFor light going from B to A, $\\sin\\theta_c=n_A/n_B=v_B/v_A=3/4$. Total internal reflection requires $\\theta>\\sin^{-1}(3/4)$.\n\nStored NTA answer: D"
+      "solution": "For light going from B to A, $\\sin\\theta_c=n_A/n_B=v_B/v_A=3/4$. Total internal reflection requires $\\theta>\\sin^{-1}(3/4)$.\n\nStored NTA answer: D"
     },
     "nta-501135": {
-      "solution": "Manually reviewed solution.\n\nTwo alpha decays reduce mass number by 8 and atomic number by 4. Beta-minus decay increases atomic number by 1; gamma decay changes neither. The result is $174,71$.\n\nStored NTA answer: A"
+      "solution": "Two alpha decays reduce mass number by 8 and atomic number by 4. Beta-minus decay increases atomic number by 1; gamma decay changes neither. The result is $174,71$.\n\nStored NTA answer: A"
     },
     "nta-501136": {
-      "solution": "Manually reviewed solution.\n\nThe higher angular frequency produces the highest photon energy. Using $E=h\\omega/(2\\pi)$, the maximum kinetic energy is $4.14\\times10^{-15}(9\\times10^{15})/(2\\pi)-2.50\\approx3.42$ eV.\n\nStored NTA answer: D"
+      "solution": "The higher angular frequency produces the highest photon energy. Using $E=h\\omega/(2\\pi)$, the maximum kinetic energy is $4.14\\times10^{-15}(9\\times10^{15})/(2\\pi)-2.50\\approx3.42$ eV.\n\nStored NTA answer: D"
     },
     "nta-501137": {
-      "solution": "Manually reviewed solution.\n\nEnergy decays as $e^{-2t/RC}$ and charge as $e^{-t/RC}$. Thus $t_1=RC\\ln2/2$ and $t_2=RC\\ln8$, giving $t_1/t_2=1/6$.\n\nStored NTA answer: D"
+      "solution": "Energy decays as $e^{-2t/RC}$ and charge as $e^{-t/RC}$. Thus $t_1=RC\\ln2/2$ and $t_2=RC\\ln8$, giving $t_1/t_2=1/6$.\n\nStored NTA answer: D"
     },
     "nta-501138": {
-      "solution": "Manually reviewed solution.\n\nFor the same expansion, adiabatic pressure falls fastest, isothermal pressure falls less rapidly and isobaric pressure stays fixed. The areas give $W_2<W_1<W_3$.\n\nStored NTA answer: D"
+      "solution": "For the same expansion, adiabatic pressure falls fastest, isothermal pressure falls less rapidly and isobaric pressure stays fixed. The areas give $W_2<W_1<W_3$.\n\nStored NTA answer: D"
     },
     "nta-501139": {
-      "solution": "Manually reviewed solution.\n\nEqual opposite currents produce reinforcing fields at the midpoint. With $r=0.04$ m, $B=\\mu_0 I/(\\pi r)=300$ µT gives $I=30$ A.\n\nStored NTA answer: B"
+      "solution": "Equal opposite currents produce reinforcing fields at the midpoint. With $r=0.04$ m, $B=\\mu_0 I/(\\pi r)=300$ µT gives $I=30$ A.\n\nStored NTA answer: B"
     },
     "nta-501140": {
-      "solution": "Manually reviewed solution.\n\nKepler's law gives $T'=T(3)^{3/2}=7\\sqrt{27}\\approx36$ hours.\n\nStored NTA answer: B"
+      "solution": "Kepler's law gives $T'=T(3)^{3/2}=7\\sqrt{27}\\approx36$ hours.\n\nStored NTA answer: B"
     },
     "nta-501141": {
-      "solution": "Manually reviewed solution.\n\nThe horizon range is proportional to $\\sqrt h$. Doubling it requires four times the height, an increase of $3(125)=375$ m.\n\nStored NTA answer: C"
+      "solution": "The horizon range is proportional to $\\sqrt h$. Doubling it requires four times the height, an increase of $3(125)=375$ m.\n\nStored NTA answer: C"
     },
     "nta-501142": {
-      "solution": "Manually reviewed solution.\n\nThe angular frequency is $\\pi$ rad/s. For a simple pendulum $\\omega^2=g/l$, so $l=g/\\pi^2$, approximately 99 cm for $g=9.8$ m/s².\n\nStored NTA answer: C"
+      "solution": "The angular frequency is $\\pi$ rad/s. For a simple pendulum $\\omega^2=g/l$, so $l=g/\\pi^2$, approximately 99 cm for $g=9.8$ m/s².\n\nStored NTA answer: C"
     },
     "nta-501143": {
-      "solution": "Manually reviewed solution.\n\nThere are $16/2=8$ mol of hydrogen and $128/32=4$ mol of oxygen. At STP, 12 mol occupies $12(22400)\\approx27\\times10^4$ cm³.\n\nStored NTA answer: C"
+      "solution": "There are $16/2=8$ mol of hydrogen and $128/32=4$ mol of oxygen. At STP, 12 mol occupies $12(22400)\\approx27\\times10^4$ cm³.\n\nStored NTA answer: C"
     },
     "nta-501144": {
-      "solution": "Manually reviewed solution.\n\nThe electric force can do work and change kinetic energy. Magnetic force is perpendicular to velocity and does no work. The directions stated in II are incorrect.\n\nStored NTA answer: C"
+      "solution": "The electric force can do work and change kinetic energy. Magnetic force is perpendicular to velocity and does no work. The directions stated in II are incorrect.\n\nStored NTA answer: C"
     },
     "nta-501145": {
-      "solution": "Manually reviewed solution.\n\nThe friction is $0.02(40)(10)=8$ N. The net driving force is $40-8=32$ N, so $a=32/(40+4)=8/11$ m/s².\n\nStored NTA answer: D"
+      "solution": "The friction is $0.02(40)(10)=8$ N. The net driving force is $40-8=32$ N, so $a=32/(40+4)=8/11$ m/s².\n\nStored NTA answer: D"
     },
     "nta-501146": {
-      "solution": "Manually reviewed solution.\n\nThe block falls through distance $y_0$, so the lost potential energy $mgy_0$ becomes kinetic energy.\n\nStored NTA answer: D"
+      "solution": "The block falls through distance $y_0$, so the lost potential energy $mgy_0$ becomes kinetic energy.\n\nStored NTA answer: D"
     },
     "nta-501147": {
-      "solution": "Manually reviewed solution.\n\nThe normal force is $M(g-a)=Mg/4$. Solving gives $a=3g/4$ downward.\n\nStored NTA answer: C"
+      "solution": "The normal force is $M(g-a)=Mg/4$. Solving gives $a=3g/4$ downward.\n\nStored NTA answer: C"
     },
     "nta-501148": {
-      "solution": "Manually reviewed solution.\n\nThe field is $\\mathbf E=-\\nabla V=-6x\\hat i$. At $x=1$ it is 6 V/m along the negative x-axis.\n\nStored NTA answer: D"
+      "solution": "The field is $\\mathbf E=-\\nabla V=-6x\\hat i$. At $x=1$ it is 6 V/m along the negative x-axis.\n\nStored NTA answer: D"
     },
     "nta-501149": {
-      "solution": "Manually reviewed solution.\n\nThe series current is $2E/(2+2r)$ and the parallel current is $E/(2+r/2)$. Equating them gives $r=2\\,\\Omega$.\n\nStored NTA answer: A"
+      "solution": "The series current is $2E/(2+2r)$ and the parallel current is $E/(2+r/2)$. Equating them gives $r=2\\,\\Omega$.\n\nStored NTA answer: A"
     },
     "nta-501150": {
-      "solution": "Manually reviewed solution.\n\nThe maximum range is $u^2/g=100$ m. A vertical throw reaches $u^2/(2g)=50$ m.\n\nStored NTA answer: B"
+      "solution": "The maximum range is $u^2/g=100$ m. A vertical throw reaches $u^2/(2g)=50$ m.\n\nStored NTA answer: B"
     },
     "nta-501151": {
-      "solution": "Manually reviewed solution.\n\nThe least count is 0.01 cm. The observed reading is $1.7+5(0.01)=1.75$ cm. Correcting the −0.05 cm zero error gives 1.80 cm, or $180\\times10^{-2}$ cm.\n\nStored NTA answer: 180"
+      "solution": "The least count is 0.01 cm. The observed reading is $1.7+5(0.01)=1.75$ cm. Correcting the −0.05 cm zero error gives 1.80 cm, or $180\\times10^{-2}$ cm.\n\nStored NTA answer: 180"
     },
     "nta-501152": {
-      "solution": "Manually reviewed solution.\n\nThe terminal speed is $2r^2(\\rho_s-\\rho_w)g/(9\\eta)=20$ m/s. Free fall to this speed requires $h=v^2/(2g)=20$ m.\n\nStored NTA answer: 20"
+      "solution": "The terminal speed is $2r^2(\\rho_s-\\rho_w)g/(9\\eta)=20$ m/s. Free fall to this speed requires $h=v^2/(2g)=20$ m.\n\nStored NTA answer: 20"
     },
     "nta-501153": {
-      "solution": "Manually reviewed solution.\n\nThe wavelength is $336/400=0.84$ m. The third resonance is one wavelength longer than the first, so its length is $20+84=104$ cm.\n\nStored NTA answer: 104"
+      "solution": "The wavelength is $336/400=0.84$ m. The third resonance is one wavelength longer than the first, so its length is $20+84=104$ cm.\n\nStored NTA answer: 104"
     },
     "nta-501154": {
-      "solution": "Manually reviewed solution.\n\nThe voltmeter puts $2000\\,\\Omega$ in parallel with $500\\,\\Omega$, giving $400\\,\\Omega$. The voltage across that branch is $20(400)/(600+400)=8$ V.\n\nStored NTA answer: 8"
+      "solution": "The voltmeter puts $2000\\,\\Omega$ in parallel with $500\\,\\Omega$, giving $400\\,\\Omega$. The voltage across that branch is $20(400)/(600+400)=8$ V.\n\nStored NTA answer: 8"
     },
     "nta-501155": {
-      "solution": "Manually reviewed solution.\n\nEnergy conservation gives $mv^2/2=mu^2/2-e(0.4\\,\\mathrm V)$. With the given values $v\\approx4.67\\times10^5$ m/s, so $x=14$.\n\nStored NTA answer: 14"
+      "solution": "Energy conservation gives $mv^2/2=mu^2/2-e(0.4\\,\\mathrm V)$. With the given values $v\\approx4.67\\times10^5$ m/s, so $x=14$.\n\nStored NTA answer: 14"
     },
     "nta-501156": {
-      "solution": "Manually reviewed solution.\n\nThe displacement current is $I_d=\\epsilon_0(A/d)dV/dt$. Thus $d=8.85\\times10^{-12}(0.004)(10^6)/(4.425\\times10^{-6})=0.008$ m, giving $x=8$.\n\nStored NTA answer: 8"
+      "solution": "The displacement current is $I_d=\\epsilon_0(A/d)dV/dt$. Thus $d=8.85\\times10^{-12}(0.004)(10^6)/(4.425\\times10^{-6})=0.008$ m, giving $x=8$.\n\nStored NTA answer: 8"
     },
     "nta-501157": {
-      "solution": "Manually reviewed solution.\n\nThe rod has $I_1=ML^2/3$. The ring has radius $L/(2\\pi)$ and diameter-axis moment $I_2=MR^2/2=ML^2/(8\\pi^2)$. Their ratio is $8\\pi^2/3$.\n\nStored NTA answer: 8"
+      "solution": "The rod has $I_1=ML^2/3$. The ring has radius $L/(2\\pi)$ and diameter-axis moment $I_2=MR^2/2=ML^2/(8\\pi^2)$. Their ratio is $8\\pi^2/3$.\n\nStored NTA answer: 8"
     },
     "nta-501158": {
-      "solution": "Manually reviewed solution.\n\nA remaining fraction $6.25\\%=1/16$ corresponds to four half-lives. The elapsed time is $4(5)=20$ years.\n\nStored NTA answer: 20"
+      "solution": "A remaining fraction $6.25\\%=1/16$ corresponds to four half-lives. The elapsed time is $4(5)=20$ years.\n\nStored NTA answer: 20"
     },
     "nta-501159": {
-      "solution": "Manually reviewed solution.\n\nThe change in fringe width is $\\Delta\\beta=\\lambda\\Delta D/d$. Hence $\\lambda=(3\\times10^{-5})(10^{-3})/(5\\times10^{-2})=6\\times10^{-7}$ m, or 600 nm.\n\nStored NTA answer: 600"
+      "solution": "The change in fringe width is $\\Delta\\beta=\\lambda\\Delta D/d$. Hence $\\lambda=(3\\times10^{-5})(10^{-3})/(5\\times10^{-2})=6\\times10^{-7}$ m, or 600 nm.\n\nStored NTA answer: 600"
     },
     "nta-501160": {
-      "solution": "Manually reviewed solution.\n\nIn-phase current implies series resonance. The frequency is $1/(2\\pi\\sqrt{LC})\\approx503$ Hz, or approximately $5\\times10^2$ Hz.\n\nStored NTA answer: 5"
+      "solution": "In-phase current implies series resonance. The frequency is $1/(2\\pi\\sqrt{LC})\\approx503$ Hz, or approximately $5\\times10^2$ Hz.\n\nStored NTA answer: 5"
     },
     "nta-501161": {
-      "solution": "Manually reviewed solution.\n\nThe value is $(0.02858\\cdot0.112)/0.5702\\approx0.005613$ before rounding. The least precise factor has three significant figures, giving 0.00561.\n\nStored NTA answer: B"
+      "solution": "The value is $(0.02858\\cdot0.112)/0.5702\\approx0.005613$ before rounding. The least precise factor has three significant figures, giving 0.00561.\n\nStored NTA answer: B"
     },
     "nta-501162": {
-      "solution": "Manually reviewed solution.\n\nThe 2s wavefunction has one radial node. Squaring it yields nonnegative density with one zero and a second lobe, as in B.\n\nStored NTA answer: B"
+      "solution": "The 2s wavefunction has one radial node. Squaring it yields nonnegative density with one zero and a second lobe, as in B.\n\nStored NTA answer: B"
     },
     "nta-501163": {
-      "solution": "Manually reviewed solution.\n\nEach species has ten electrons. Each central atom has four bonding pairs and no lone pairs in the usual Lewis structure, giving tetrahedral geometry.\n\nStored NTA answer: B"
+      "solution": "Each species has ten electrons. Each central atom has four bonding pairs and no lone pairs in the usual Lewis structure, giving tetrahedral geometry.\n\nStored NTA answer: B"
     },
     "nta-501164": {
-      "solution": "Manually reviewed solution.\n\nAt 610 K, $RT/V\\approx0.5$ atm per mole. Total pressure 6 atm corresponds to 12 mol, so 3 mol of $\\mathrm{PCl_5}$ dissociate. The partial pressures of $\\mathrm{PCl_5,PCl_3,Cl_2}$ are 1, 1.5 and 1.5 atm, giving $K_p=2.25$.\n\nStored NTA answer: A"
+      "solution": "At 610 K, $RT/V\\approx0.5$ atm per mole. Total pressure 6 atm corresponds to 12 mol, so 3 mol of $\\mathrm{PCl_5}$ dissociate. The partial pressures of $\\mathrm{PCl_5,PCl_3,Cl_2}$ are 1, 1.5 and 1.5 atm, giving $K_p=2.25$.\n\nStored NTA answer: A"
     },
     "nta-501165": {
-      "solution": "Manually reviewed solution.\n\nCoagulating value is the minimum electrolyte concentration in the final sol that causes coagulation under specified conditions. A stock NaCl concentration alone does not determine this value without the mixing volumes.\n\nKey discrepancy. The stored key is D, but the question lacks the electrolyte and sol volumes needed to determine the concentration at coagulation. The reference also identifies insufficient data."
+      "solution": "Coagulating value is the minimum electrolyte concentration in the final sol that causes coagulation under specified conditions. A stock NaCl concentration alone does not determine this value without the mixing volumes.\n\nKey discrepancy. The stored key is D, but the question lacks the electrolyte and sol volumes needed to determine the concentration at coagulation. The reference also identifies insufficient data."
     },
     "nta-501166": {
-      "solution": "Manually reviewed solution.\n\nOxygen has a paired 2p orbital, increasing electron repulsion relative to nitrogen's half-filled 2p subshell. Removing a paired electron is easier, so both statements are true and the reason explains the assertion.\n\nStored NTA answer: A"
+      "solution": "Oxygen has a paired 2p orbital, increasing electron repulsion relative to nitrogen's half-filled 2p subshell. Removing a paired electron is easier, so both statements are true and the reason explains the assertion.\n\nStored NTA answer: A"
     },
     "nta-501167": {
-      "solution": "Manually reviewed solution.\n\nSiderite is $\\mathrm{FeCO_3}$, malachite is $\\mathrm{CuCO_3\\cdot Cu(OH)_2}$, sphalerite is $\\mathrm{ZnS}$ and calamine is $\\mathrm{ZnCO_3}$. The matching is I, II, III, IV.\n\nStored NTA answer: A"
+      "solution": "Siderite is $\\mathrm{FeCO_3}$, malachite is $\\mathrm{CuCO_3\\cdot Cu(OH)_2}$, sphalerite is $\\mathrm{ZnS}$ and calamine is $\\mathrm{ZnCO_3}$. The matching is I, II, III, IV.\n\nStored NTA answer: A"
     },
     "nta-501168": {
-      "solution": "Manually reviewed solution.\n\nCopper in the hydrate forms Cu–O bonds to oxygen donors. Sulfate may coordinate through oxygen, and water coordinates through oxygen; sulfur is not the donor atom. Statement I is true and II false.\n\nStored NTA answer: C"
+      "solution": "Copper in the hydrate forms Cu–O bonds to oxygen donors. Sulfate may coordinate through oxygen, and water coordinates through oxygen; sulfur is not the donor atom. Statement I is true and II false.\n\nStored NTA answer: C"
     },
     "nta-501169": {
-      "solution": "Manually reviewed solution.\n\nWashing soda contains $\\mathrm{CO_3^{2-}}$. Baking soda contains bicarbonate, $\\mathrm{HCO_3^-}$, and caustic soda contains hydroxide.\n\nStored NTA answer: A"
+      "solution": "Washing soda contains $\\mathrm{CO_3^{2-}}$. Baking soda contains bicarbonate, $\\mathrm{HCO_3^-}$, and caustic soda contains hydroxide.\n\nStored NTA answer: A"
     },
     "nta-501170": {
-      "solution": "Manually reviewed solution.\n\nBromine has seven valence electrons. Three Br–F bonds leave two lone pairs, giving five electron domains and a T-shaped molecular geometry.\n\nStored NTA answer: C"
+      "solution": "Bromine has seven valence electrons. Three Br–F bonds leave two lone pairs, giving five electron domains and a T-shaped molecular geometry.\n\nStored NTA answer: C"
     },
     "nta-501171": {
-      "solution": "Manually reviewed solution.\n\nBorax hydrolyses in water to yield an alkaline solution. The borate ion accepts protons from water, producing hydroxide.\n\nStored NTA answer: D"
+      "solution": "Borax hydrolyses in water to yield an alkaline solution. The borate ion accepts protons from water, producing hydroxide.\n\nStored NTA answer: D"
     },
     "nta-501172": {
-      "solution": "Manually reviewed solution.\n\nOxidation of sulfur dioxide followed by hydration gives sulfuric acid. The overall equation is $2\\mathrm{SO_2}+\\mathrm{O_2}+2\\mathrm{H_2O}\\to2\\mathrm{H_2SO_4}$.\n\nStored NTA answer: D"
+      "solution": "Oxidation of sulfur dioxide followed by hydration gives sulfuric acid. The overall equation is $2\\mathrm{SO_2}+\\mathrm{O_2}+2\\mathrm{H_2O}\\to2\\mathrm{H_2SO_4}$.\n\nStored NTA answer: D"
     },
     "nta-501173": {
-      "solution": "Manually reviewed solution.\n\nOption D has the positive charge delocalized along the conjugated chain and onto the methoxy oxygen. The extended resonance stabilization makes it the most stable.\n\nStored NTA answer: D"
+      "solution": "Option D has the positive charge delocalized along the conjugated chain and onto the methoxy oxygen. The extended resonance stabilization makes it the most stable.\n\nStored NTA answer: D"
     },
     "nta-501174": {
-      "solution": "Manually reviewed solution.\n\nThe initially formed propyl electrophile rearranges by a hydride shift to the more stable isopropyl cation, which attacks benzene.\n\nStored NTA answer: C"
+      "solution": "The initially formed propyl electrophile rearranges by a hydride shift to the more stable isopropyl cation, which attacks benzene.\n\nStored NTA answer: C"
     },
     "nta-501175": {
-      "solution": "Manually reviewed solution.\n\nThe optically active isomer is 1-bromoethylbenzene, which gives benzoic acid on oxidation and releases bromide with alcoholic silver nitrate. The para ring-brominated ethylbenzene oxidizes to p-bromobenzoic acid.\n\nStored NTA answer: C"
+      "solution": "The optically active isomer is 1-bromoethylbenzene, which gives benzoic acid on oxidation and releases bromide with alcoholic silver nitrate. The para ring-brominated ethylbenzene oxidizes to p-bromobenzoic acid.\n\nStored NTA answer: C"
     },
     "nta-501176": {
-      "solution": "Manually reviewed solution.\n\nAniline coordinates to the Lewis acid $\\mathrm{AlCl_3}$ through nitrogen. The resulting positively charged nitrogen complex deactivates the ring toward Friedel–Crafts alkylation.\n\nStored NTA answer: D"
+      "solution": "Aniline coordinates to the Lewis acid $\\mathrm{AlCl_3}$ through nitrogen. The resulting positively charged nitrogen complex deactivates the ring toward Friedel–Crafts alkylation.\n\nStored NTA answer: D"
     },
     "nta-501177": {
-      "solution": "Manually reviewed solution.\n\nDacron is polyethylene terephthalate, a polyester formed by condensation of ethylene glycol and terephthalic acid.\n\nStored NTA answer: A"
+      "solution": "Dacron is polyethylene terephthalate, a polyester formed by condensation of ethylene glycol and terephthalic acid.\n\nStored NTA answer: A"
     },
     "nta-501178": {
-      "solution": "Manually reviewed solution.\n\nHeating can disrupt secondary, tertiary and quaternary structure. Ordinary denaturation leaves the peptide-bond sequence, or primary structure, intact.\n\nStored NTA answer: C"
+      "solution": "Heating can disrupt secondary, tertiary and quaternary structure. Ordinary denaturation leaves the peptide-bond sequence, or primary structure, intact.\n\nStored NTA answer: C"
     },
     "nta-501179": {
-      "solution": "Manually reviewed solution.\n\nChloroxylenol and terpineol are used together in antiseptic formulations.\n\nStored NTA answer: A"
+      "solution": "Chloroxylenol and terpineol are used together in antiseptic formulations.\n\nStored NTA answer: A"
     },
     "nta-501180": {
-      "solution": "Manually reviewed solution.\n\nBarium sulfite is a white precipitate. Dilute acid releases pungent sulfur dioxide: $\\mathrm{BaSO_3+2HCl\\to BaCl_2+SO_2+H_2O}$.\n\nStored NTA answer: B"
+      "solution": "Barium sulfite is a white precipitate. Dilute acid releases pungent sulfur dioxide: $\\mathrm{BaSO_3+2HCl\\to BaCl_2+SO_2+H_2O}$.\n\nStored NTA answer: B"
     },
     "nta-501181": {
-      "solution": "Manually reviewed solution.\n\nThe water amount is $0.90/18=0.05$ mol. At 300 K and 32 Torr, $V=nRT/P=0.05(0.082)(300)/(32/760)\\approx29$ L.\n\nStored NTA answer: 29"
+      "solution": "The water amount is $0.90/18=0.05$ mol. At 300 K and 32 Torr, $V=nRT/P=0.05(0.082)(300)/(32/760)\\approx29$ L.\n\nStored NTA answer: 29"
     },
     "nta-501182": {
-      "solution": "Manually reviewed solution.\n\nUsing the given molar heat capacity, $Q=0.05(100)(-40)=-200$ J. The compression work on the gas is $P(V_i-V_f)\\approx5$ J, so $\\Delta U\\approx-195$ J.\n\nStored NTA answer: 195"
+      "solution": "Using the given molar heat capacity, $Q=0.05(100)(-40)=-200$ J. The compression work on the gas is $P(V_i-V_f)\\approx5$ J, so $\\Delta U\\approx-195$ J.\n\nStored NTA answer: 195"
     },
     "nta-501183": {
-      "solution": "Manually reviewed solution.\n\nFor glucose, $\\Delta T_b=K_bm$ and $\\Delta T_f=K_fm$. Thus $K_b/K_f=(4/1.5)/(4/4.5)=3$.\n\nStored NTA answer: 3"
+      "solution": "For glucose, $\\Delta T_b=K_bm$ and $\\Delta T_f=K_fm$. Thus $K_b/K_f=(4/1.5)/(4/4.5)=3$.\n\nStored NTA answer: 3"
     },
     "nta-501184": {
-      "solution": "Manually reviewed solution.\n\nThe hydrogen electrode at pH 3 has $E_H=-0.18$ V. For copper, $E_{Cu}=0.34+0.03\\log[\\mathrm{Cu^{2+}}]$. Thus $0.31=0.52-0.03x$ and $x=7$.\n\nStored NTA answer: 7"
+      "solution": "The hydrogen electrode at pH 3 has $E_H=-0.18$ V. For copper, $E_{Cu}=0.34+0.03\\log[\\mathrm{Cu^{2+}}]$. Thus $0.31=0.52-0.03x$ and $x=7$.\n\nStored NTA answer: 7"
     },
     "nta-501185": {
-      "solution": "Manually reviewed solution.\n\nThe Arrhenius exponent is $-E_a/(RT)=-26000/T$. Hence $E_a=26000(8.314)=216164$ J/mol, or 216 kJ/mol.\n\nStored NTA answer: 216"
+      "solution": "The Arrhenius exponent is $-E_a/(RT)=-26000/T$. Hence $E_a=26000(8.314)=216164$ J/mol, or 216 kJ/mol.\n\nStored NTA answer: 216"
     },
     "nta-501186": {
-      "solution": "Manually reviewed solution.\n\nManganese(II) is high-spin $d^5$ with five unpaired electrons. The spin-only moment is $\\sqrt{5(5+2)}=\\sqrt{35}\\approx6$ B.M.\n\nStored NTA answer: 6"
+      "solution": "Manganese(II) is high-spin $d^5$ with five unpaired electrons. The spin-only moment is $\\sqrt{5(5+2)}=\\sqrt{35}\\approx6$ B.M.\n\nStored NTA answer: 6"
     },
     "nta-501187": {
-      "solution": "Manually reviewed solution.\n\nTwo chloride ions precipitate outside the coordination sphere. The complex is $[\\mathrm{Co(NH_3)_5Cl}]\\mathrm{Cl_2}$, so $x=5$.\n\nStored NTA answer: 5"
+      "solution": "Two chloride ions precipitate outside the coordination sphere. The complex is $[\\mathrm{Co(NH_3)_5Cl}]\\mathrm{Cl_2}$, so $x=5$.\n\nStored NTA answer: 5"
     },
     "nta-501188": {
-      "solution": "Manually reviewed solution.\n\nAmong the alcohol constitutional isomers, butan-2-ol has a stereogenic carbon. The others have none, so there is one chiral alcohol structure.\n\nStored NTA answer: 1"
+      "solution": "Among the alcohol constitutional isomers, butan-2-ol has a stereogenic carbon. The others have none, so there is one chiral alcohol structure.\n\nStored NTA answer: 1"
     },
     "nta-501189": {
-      "solution": "Manually reviewed solution.\n\nOxidation gives cyclohexanone. Phenylmagnesium bromide addition followed by hydrolysis and dehydration gives 1-phenylcyclohexene. The six phenyl carbons and two alkene carbons are $sp^2$.\n\nStored NTA answer: 8"
+      "solution": "Oxidation gives cyclohexanone. Phenylmagnesium bromide addition followed by hydrolysis and dehydration gives 1-phenylcyclohexene. The six phenyl carbons and two alkene carbons are $sp^2$.\n\nStored NTA answer: 8"
     },
     "nta-501190": {
-      "solution": "Manually reviewed solution.\n\nSelf-aldol condensation of cyclohexanone gives an enone after dehydration. One carbonyl and one carbon–carbon double bond contribute four $\\pi$ electrons.\n\nStored NTA answer: 4"
+      "solution": "Self-aldol condensation of cyclohexanone gives an enone after dehydration. One carbonyl and one carbon–carbon double bond contribute four $\\pi$ electrons.\n\nStored NTA answer: 4"
     }
   }
 }

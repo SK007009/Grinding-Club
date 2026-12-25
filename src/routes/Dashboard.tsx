@@ -24,7 +24,7 @@ export default function Dashboard() {
       <main className="mx-auto w-full max-w-[1200px] space-y-4 px-5 py-10">
         <section className="glass-card p-6">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-[9.5px] font-medium uppercase tracking-[0.34em] text-twilight-gold/80">
+            <p className="text-sm font-medium text-twilight-gold">
               Welcome{loading ? "" : `, ${displayName}`}
             </p>
             {isPro && (
@@ -33,13 +33,16 @@ export default function Dashboard() {
               </span>
             )}
           </div>
-          <h1 className="mt-3 font-display text-[28px] font-light leading-tight tracking-[-0.03em] sm:text-[36px]">
-            Your control room.
+          <h1 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
+            Your practice
           </h1>
-          <p className="mt-2 max-w-2xl text-[12.5px] leading-6 text-twilight-muted">
-            Pick up a mock, convert a PDF or review the last analysis. Everything
-            runs in the same NTA CBT shell.
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-twilight-muted">
+            Choose a paper, create a test from a PDF, or review your recent attempts.
           </p>
+          <button type="button" onClick={() => navigate(latestAnyAttempt ? `/analysis/${latestAnyAttempt.attemptId}` : "/pyqs")}
+            className="cbt-btn-primary mt-5 min-h-11">
+            {latestAnyAttempt ? "Review latest attempt" : "Browse PYQ papers"}
+          </button>
 
           {!user && !loading && (
             <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-twilight-line bg-twilight-sunken px-4 py-3">
@@ -63,7 +66,7 @@ export default function Dashboard() {
         <div className="grid gap-4 md:grid-cols-2">
           <article className="glass-card flex flex-col p-6">
             <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-twilight-gold/70">
-              PYQ Mock · Full Length
+              Sample test
             </p>
             <h2 className="mt-2 text-[16px] font-medium leading-6 text-twilight-ink">
               {SAMPLE_PAPER.title}
@@ -147,7 +150,7 @@ export default function Dashboard() {
           >
             <div>
               <p className="text-[9px] uppercase tracking-[0.28em] text-twilight-gold/70">
-                Archive
+              Practice
               </p>
               <p className="mt-1 text-[13px] text-twilight-ink">PYQ Bank</p>
             </div>

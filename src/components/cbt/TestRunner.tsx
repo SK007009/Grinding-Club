@@ -724,18 +724,18 @@ export function CbtTestRunner({
       <header style={{ backgroundColor: HEADER_BG }} className="text-white">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-3 px-4 py-3">
           <h1
-            className="min-w-0 flex-1 truncate text-[13.5px] font-bold uppercase tracking-wide sm:text-[15px]"
+            className="w-full text-[13.5px] font-bold leading-snug sm:w-auto sm:min-w-0 sm:flex-1 sm:text-[15px]"
             style={{ color: "#FFD400" }}
             title={paper.title}
           >
             {paper.title}
           </h1>
-          {paper.sourceAttribution && <div className="text-[11px] text-white/85">
+          {paper.sourceAttribution && <div className="hidden text-[11px] text-white/85 sm:block">
             {paper.sourceAttribution} {paper.sourceUrl && <a href={paper.sourceUrl}
               target="_blank" rel="noopener noreferrer" className="underline">Original paper</a>}
           </div>}
 
-          <div className="ml-auto flex items-center gap-4 text-[11.5px] text-white/85">
+          <div className="flex w-full flex-wrap items-center gap-2 text-[11.5px] text-white/85 sm:ml-auto sm:w-auto sm:gap-4">
             <div className="flex items-center gap-1.5">
               <span className="hidden sm:inline">Accessibility</span>
               <button

@@ -61,11 +61,12 @@ export default function Analytics() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-[1000px] px-5 py-12">
         <p className="text-[10px] uppercase tracking-[0.3em] text-twilight-gold">Analytics</p>
-        <h1 className="mt-3 font-display text-4xl">Attempt history</h1>
+        <h1 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Attempt history</h1>
         {error && <p role="alert" className="mt-3 text-sm text-twilight-muted">Cloud history could not be loaded. Local attempts are still available.</p>}
         {!current ? (
           <div className="glass-card mt-8 p-8">
             <h2>No submitted tests yet</h2>
+            <p className="mt-2 text-sm text-twilight-muted">Complete a test to see your score, accuracy, time and estimated percentile here.</p>
             <button className="cbt-btn-secondary mt-4" onClick={() => navigate("/pyqs")}>Browse PYQ bank</button>
             {!user && <button className="cbt-btn-secondary ml-2" onClick={() => openAuthModal("signin")}>Sign in</button>}
           </div>

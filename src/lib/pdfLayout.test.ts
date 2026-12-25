@@ -1,7 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { mergeLayoutFragments, normalizeRegion, regionPixels } from "./pdfLayout";
+import { expandVisualCrop, mergeLayoutFragments, normalizeRegion, regionPixels } from "./pdfLayout";
 
 describe("PDF layout regions", () => {
+  it("adds padding without changing source or option regions", () => {
+    const result = expandVisualCrop({ x: 200, y: 200, width: 100, height: 100 }, 1000, 1000, () => false);
+    expect(result).toEqual({ rect: { x: 192, y: 192, width: 116, height: 116 }, needsReview: false });
+  });
+
+  it("extends a crop when a line crosses its lower edge", () => {
+    const original = { x: 200, y: 200, width: 100, height: 100 };
+    const result = expandVisualCrop(original, 1000, 1000, (rect) =>
+      rect.y <= 325 && rect.y + rect.height > 300 && rect.x <= 250 && rect.x + rect.width > 250,
+    );
+    expect(result.rect.y + result.rect.height).toBeGreaterThan(325);
+    expect(result.needsReview).toBe(true);
+  });
+
+  it("bounds expansion and flags ink reaching the page or expansion limit", () => {
+    const result = expandVisualCrop({ x: 0, y: 0, width: 100, height: 100 }, 1000, 1000, () => true);
+    expect(result.rect).toEqual({ x: 0, y: 0, width: 145, height: 145 });
+    expect(result.needsReview).toBe(true);
+  });
   it("rejects invalid boxes and maps normalized coordinates onto the source", () => {
     expect(normalizeRegion({ page: 2, box: [100, 200, 400, 800] })).toEqual({
       page: 2, box: [100, 200, 400, 800],

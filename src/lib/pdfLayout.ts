@@ -34,6 +34,53 @@ export function regionPixels(box: PdfBox, width: number, height: number) {
   };
 }
 
+export interface PixelRect { x: number; y: number; width: number; height: number }
+
+/**
+ * Expand a model-provided visual region with a small margin. If ink reaches
+ * the new border, extend that side in bounded steps and request human review.
+ * Pixel coordinates are relative to the full rendered source page.
+ */
+export function expandVisualCrop(
+  original: PixelRect,
+  pageWidth: number,
+  pageHeight: number,
+  hasInk: (rect: PixelRect) => boolean,
+): { rect: PixelRect; needsReview: boolean } {
+  const padding = Math.max(2, Math.round(Math.min(pageWidth, pageHeight) * 0.008));
+  const step = Math.max(2, Math.round(Math.min(pageWidth, pageHeight) * 0.006));
+  const limit = Math.max(padding, Math.round(Math.min(pageWidth, pageHeight) * 0.045));
+  const minX = Math.max(0, original.x - limit);
+  const minY = Math.max(0, original.y - limit);
+  const maxX = Math.min(pageWidth, original.x + original.width + limit);
+  const maxY = Math.min(pageHeight, original.y + original.height + limit);
+  let left = Math.max(0, original.x - padding);
+  let top = Math.max(0, original.y - padding);
+  let right = Math.min(pageWidth, original.x + original.width + padding);
+  let bottom = Math.min(pageHeight, original.y + original.height + padding);
+  let needsReview = false;
+  const band = 2;
+
+  for (let i = 0; i < Math.ceil(limit / step) + 1; i += 1) {
+    const edges = {
+      left: hasInk({ x: left, y: top, width: Math.min(band, right - left), height: bottom - top }),
+      right: hasInk({ x: Math.max(left, right - band), y: top, width: Math.min(band, right - left), height: bottom - top }),
+      top: hasInk({ x: left, y: top, width: right - left, height: Math.min(band, bottom - top) }),
+      bottom: hasInk({ x: left, y: Math.max(top, bottom - band), width: right - left, height: Math.min(band, bottom - top) }),
+    };
+    if (!Object.values(edges).some(Boolean)) break;
+    needsReview = true;
+    const nextLeft = edges.left ? Math.max(minX, left - step) : left;
+    const nextTop = edges.top ? Math.max(minY, top - step) : top;
+    const nextRight = edges.right ? Math.min(maxX, right + step) : right;
+    const nextBottom = edges.bottom ? Math.min(maxY, bottom + step) : bottom;
+    if (nextLeft === left && nextTop === top && nextRight === right && nextBottom === bottom) break;
+    [left, top, right, bottom] = [nextLeft, nextTop, nextRight, nextBottom];
+  }
+  if (left === 0 || top === 0 || right === pageWidth || bottom === pageHeight) needsReview = true;
+  return { rect: { x: left, y: top, width: right - left, height: bottom - top }, needsReview };
+}
+
 export function normalizeLayout(value: Record<string, unknown>): LayoutMetadata {
   const regions = (raw: unknown) => Array.isArray(raw)
     ? raw.map(normalizeRegion).filter((r): r is PdfRegion => r !== null) : [];

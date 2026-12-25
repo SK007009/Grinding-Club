@@ -1,274 +1,274 @@
 {
   "solutions": {
     "nta-70819121094": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe radioactive decay law is given by $A = A_0 e^{-\\lambda t}$. At time $t_1$, activity is $A$ and at time $t_2$, activity is $A/5$. Thus, $\\frac{A/5}{A} = e^{-\\lambda(t_2 - t_1)}$, which gives $\\ln 5 = \\lambda(t_2 - t_1)$, so the decay constant is $\\lambda = \\frac{\\ln 5}{t_2 - t_1}$. The average life time is $\\tau = \\frac{1}{\\lambda} = \\frac{t_2 - t_1}{\\ln 5}$.\n\nStored NTA answer: C"
+      "solution": "The radioactive decay law is given by $A = A_0 e^{-\\lambda t}$. At time $t_1$, activity is $A$ and at time $t_2$, activity is $A/5$. Thus, $\\frac{A/5}{A} = e^{-\\lambda(t_2 - t_1)}$, which gives $\\ln 5 = \\lambda(t_2 - t_1)$, so the decay constant is $\\lambda = \\frac{\\ln 5}{t_2 - t_1}$. The average life time is $\\tau = \\frac{1}{\\lambda} = \\frac{t_2 - t_1}{\\ln 5}$.\n\nStored NTA answer: C"
     },
     "nta-70819121095": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFor a simple microscope, the angular magnification is achieved by keeping the object close to the eye within the near point, such that the virtual image is formed at the least distance of distinct vision or infinity, while maintaining the angular size of the image equal to that seen by the eye at the corresponding position. Thus both A and R are true and R correctly explains A.\n\nStored NTA answer: A"
+      "solution": "For a simple microscope, the angular magnification is achieved by keeping the object close to the eye within the near point, such that the virtual image is formed at the least distance of distinct vision or infinity, while maintaining the angular size of the image equal to that seen by the eye at the corresponding position. Thus both A and R are true and R correctly explains A.\n\nStored NTA answer: A"
     },
     "nta-70819121096": {
-      "solution": "Manually reviewed solution.\n\nFiling increases the fork frequency. Since the beat frequency decreases from 5 to 2 Hz, the original frequency was 340−5=335 Hz.\n\nStored NTA answer: A"
+      "solution": "Filing increases the fork frequency. Since the beat frequency decreases from 5 to 2 Hz, the original frequency was 340−5=335 Hz.\n\nStored NTA answer: A"
     },
     "nta-70819121097": {
-      "solution": "Manually reviewed solution.\n\nThe tied NAND inputs give ¬A. The OR followed by NOT gives Y=A∧¬B, high from 0 to 1 s and 4 to 5 s.\n\nStored NTA answer: B"
+      "solution": "The tied NAND inputs give ¬A. The OR followed by NOT gives Y=A∧¬B, high from 0 to 1 s and 4 to 5 s.\n\nStored NTA answer: B"
     },
     "nta-70819121098": {
-      "solution": "Manually reviewed solution.\n\nA seconds pendulum has period 2 s. Travel between opposite extremes takes half a period, 1 s.\n\nStored NTA answer: D"
+      "solution": "A seconds pendulum has period 2 s. Travel between opposite extremes takes half a period, 1 s.\n\nStored NTA answer: D"
     },
     "nta-70819121099": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nCapacitance $C = \\frac{Q}{V} = \\frac{I T}{[M L^2 T^{-2} I^{-1}]} = [M^{-1} L^{-2} T^4 I^2]$. The potential $V = [M L^2 T^{-3} I^{-1}]$. Then $\\lambda = \\frac{C}{V} = \\frac{[M^{-1} L^{-2} T^4 I^2]}{[M L^2 T^{-3} I^{-1}]} = [M^{-2} L^{-4} I^3 T^7]$.\n\nStored NTA answer: C"
+      "solution": "Capacitance $C = \\frac{Q}{V} = \\frac{I T}{[M L^2 T^{-2} I^{-1}]} = [M^{-1} L^{-2} T^4 I^2]$. The potential $V = [M L^2 T^{-3} I^{-1}]$. Then $\\lambda = \\frac{C}{V} = \\frac{[M^{-1} L^{-2} T^4 I^2]}{[M L^2 T^{-3} I^{-1}]} = [M^{-2} L^{-4} I^3 T^7]$.\n\nStored NTA answer: C"
     },
     "nta-70819121100": {
-      "solution": "Manually reviewed solution.\n\nThe vertical field is B sin 60°. Motional emf is BvL sin 60°=(2.5×10⁻⁴)(50)(10)(√3/2)=108.25 mV.\n\nStored NTA answer: A"
+      "solution": "The vertical field is B sin 60°. Motional emf is BvL sin 60°=(2.5×10⁻⁴)(50)(10)(√3/2)=108.25 mV.\n\nStored NTA answer: A"
     },
     "nta-70819121101": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nUsing conservation of mechanical energy: $mgh = \\frac{1}{2}m v^2 + \\frac{1}{2}I \\omega^2$. Since $v = \\omega r$, $mgh = \\frac{1}{2}(m r^2 + I)\\omega^2$, giving $\\omega^2 = \\frac{2mgh}{I + mr^2}$.\n\nStored NTA answer: C"
+      "solution": "Using conservation of mechanical energy: $mgh = \\frac{1}{2}m v^2 + \\frac{1}{2}I \\omega^2$. Since $v = \\omega r$, $mgh = \\frac{1}{2}(m r^2 + I)\\omega^2$, giving $\\omega^2 = \\frac{2mgh}{I + mr^2}$.\n\nStored NTA answer: C"
     },
     "nta-70819121102": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nComparing $y = \\alpha x - \\beta x^2$ with the standard equation $y = x \\tan\\theta \\left(1 - \\frac{x}{R}\\right) = x \\tan\\theta - \\frac{g}{2u^2 \\cos^2\\theta}x^2$, we get $\\tan\\theta = \\alpha$, hence $\\theta = \\tan^{-1}\\alpha$. The maximum height is $H = \\frac{u^2 \\sin^2\\theta}{2g} = \\frac{\\alpha^2}{4\\beta}$.\n\nStored NTA answer: C"
+      "solution": "Comparing $y = \\alpha x - \\beta x^2$ with the standard equation $y = x \\tan\\theta \\left(1 - \\frac{x}{R}\\right) = x \\tan\\theta - \\frac{g}{2u^2 \\cos^2\\theta}x^2$, we get $\\tan\\theta = \\alpha$, hence $\\theta = \\tan^{-1}\\alpha$. The maximum height is $H = \\frac{u^2 \\sin^2\\theta}{2g} = \\frac{\\alpha^2}{4\\beta}$.\n\nStored NTA answer: C"
     },
     "nta-70819121103": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nLet $T$ be the tension in the spring. For mass A, $T = Ma$. For mass B under force $F$ and tension $T$, $F - T = M a_B$. Substituting $T = Ma$, we get $a_B = \\frac{F - Ma}{M}$.\n\nStored NTA answer: D"
+      "solution": "Let $T$ be the tension in the spring. For mass A, $T = Ma$. For mass B under force $F$ and tension $T$, $F - T = M a_B$. Substituting $T = Ma$, we get $a_B = \\frac{F - Ma}{M}$.\n\nStored NTA answer: D"
     },
     "nta-70819121104": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nStatement I is true because the net flux from a dipole enclosed in a sphere is zero, but the electric field is non-zero everywhere inside. Statement II is false because the electric field inside a solid conducting sphere is zero.\n\nStored NTA answer: C"
+      "solution": "Statement I is true because the net flux from a dipole enclosed in a sphere is zero, but the electric field is non-zero everywhere inside. Statement II is false because the electric field inside a solid conducting sphere is zero.\n\nStored NTA answer: C"
     },
     "nta-70819121105": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nMaximum velocity reached is $v = a_1 t_1 = a_2 t_2$. Therefore, $\\frac{t_1}{t_2} = \\frac{a_2}{a_1}$.\n\nStored NTA answer: B"
+      "solution": "Maximum velocity reached is $v = a_1 t_1 = a_2 t_2$. Therefore, $\\frac{t_1}{t_2} = \\frac{a_2}{a_1}$.\n\nStored NTA answer: B"
     },
     "nta-70819121106": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFor an ideal gas, internal energy is given by $U = \\frac{f}{2} PV$, where $f$ is the degrees of freedom. Given $U = 3PV + 4$, this linear relation is characteristic of real gases with intermolecular potential energy. However, equating $\\frac{f}{2}PV = 3PV$ yields $f = 6$, which corresponds to polyatomic gases having vibrational modes or generally $f > 6$. Thus, the closest standard ideal-gas representation matching the degrees of freedom from the given relation indicates polyatomic only.\n\nStored NTA answer: C"
+      "solution": "For an ideal gas, internal energy is given by $U = \\frac{f}{2} PV$, where $f$ is the degrees of freedom. Given $U = 3PV + 4$, this linear relation is characteristic of real gases with intermolecular potential energy. However, equating $\\frac{f}{2}PV = 3PV$ yields $f = 6$, which corresponds to polyatomic gases having vibrational modes or generally $f > 6$. Thus, the closest standard ideal-gas representation matching the degrees of freedom from the given relation indicates polyatomic only.\n\nStored NTA answer: C"
     },
     "nta-70819121107": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe energy of the emitted photon when going from $n=5$ to $n=1$ is $\\Delta E = 13.6 \\left(\\frac{1}{1^2} - \\frac{1}{5^2}\\right) \\text{ eV} = 13.6 \\times \\left(1 - 0.04\\right) \\text{ eV} = 13.6 \\times 0.96 \\text{ eV} = 13.056 \\text{ eV} = 13.056 \\times 1.6 \\times 10^{-19} \\text{ J} = 2.089 \\times 10^{-18} \\text{ J}$. The recoil momentum of the atom is $p = \\frac{\\Delta E}{c} = \\frac{2.089 \\times 10^{-18}}{3 \\times 10^8} = 6.963 \\times 10^{-27} \\text{ kg m/s}$. The mass of the hydrogen atom is $m \\approx 1.67 \\times 10^{-27} \\text{ kg}$. The recoil speed is $v = \\frac{p}{m} = \\frac{6.963 \\times 10^{-27}}{1.67 \\times 10^{-27}} \\approx 4.17 \\text{ m/s}$.\n\nStored NTA answer: B"
+      "solution": "The energy of the emitted photon when going from $n=5$ to $n=1$ is $\\Delta E = 13.6 \\left(\\frac{1}{1^2} - \\frac{1}{5^2}\\right) \\text{ eV} = 13.6 \\times \\left(1 - 0.04\\right) \\text{ eV} = 13.6 \\times 0.96 \\text{ eV} = 13.056 \\text{ eV} = 13.056 \\times 1.6 \\times 10^{-19} \\text{ J} = 2.089 \\times 10^{-18} \\text{ J}$. The recoil momentum of the atom is $p = \\frac{\\Delta E}{c} = \\frac{2.089 \\times 10^{-18}}{3 \\times 10^8} = 6.963 \\times 10^{-27} \\text{ kg m/s}$. The mass of the hydrogen atom is $m \\approx 1.67 \\times 10^{-27} \\text{ kg}$. The recoil speed is $v = \\frac{p}{m} = \\frac{6.963 \\times 10^{-27}}{1.67 \\times 10^{-27}} \\approx 4.17 \\text{ m/s}$.\n\nStored NTA answer: B"
     },
     "nta-70819121108": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nLet the original length be $L$ and Young's modulus be $Y$. The change in length is given by $\\Delta l = \\frac{TL}{AY}$. Thus, the length under tension $T_1$ is $l_1 = L + \\frac{T_1 L}{AY}$, and under tension $T_2$ is $l_2 = L + \\frac{T_2 L}{AY}$. Eliminating $\\frac{L}{AY}$ from the two equations gives $\\frac{l_1 - L}{T_1} = \\frac{l_2 - L}{T_2} \\implies T_2(l_1 - L) = T_1(l_2 - L) \\implies T_2 l_1 - T_2 L = T_1 l_2 - T_1 L \\implies L(T_2 - T_1) = T_2 l_1 - T_1 l_2 \\implies L = \\frac{T_2 l_1 - T_1 l_2}{T_2 - T_1}$.\n\nStored NTA answer: D"
+      "solution": "Let the original length be $L$ and Young's modulus be $Y$. The change in length is given by $\\Delta l = \\frac{TL}{AY}$. Thus, the length under tension $T_1$ is $l_1 = L + \\frac{T_1 L}{AY}$, and under tension $T_2$ is $l_2 = L + \\frac{T_2 L}{AY}$. Eliminating $\\frac{L}{AY}$ from the two equations gives $\\frac{l_1 - L}{T_1} = \\frac{l_2 - L}{T_2} \\implies T_2(l_1 - L) = T_1(l_2 - L) \\implies T_2 l_1 - T_2 L = T_1 l_2 - T_1 L \\implies L(T_2 - T_1) = T_2 l_1 - T_1 l_2 \\implies L = \\frac{T_2 l_1 - T_1 l_2}{T_2 - T_1}$.\n\nStored NTA answer: D"
     },
     "nta-70819121109": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe velocity of a particle executing S.H.M. as a function of displacement $x$ is given by $v = \\omega \\sqrt{A^2 - x^2}$. Squaring both sides yields $\\frac{v^2}{\\omega^2 A^2} + \\frac{x^2}{A^2} = 1$, which is the equation of an ellipse in the $v-x$ plane.\n\nStored NTA answer: C"
+      "solution": "The velocity of a particle executing S.H.M. as a function of displacement $x$ is given by $v = \\omega \\sqrt{A^2 - x^2}$. Squaring both sides yields $\\frac{v^2}{\\omega^2 A^2} + \\frac{x^2}{A^2} = 1$, which is the equation of an ellipse in the $v-x$ plane.\n\nStored NTA answer: C"
     },
     "nta-70819121110": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe relation between the unit vector of the incident ray $\\vec{a}$, reflected ray $\\vec{b}$, and outward normal $\\vec{c}$ is derived from the law of reflection: $\\vec{b} - \\vec{a} = -2(\\vec{a} \\cdot \\vec{c})\\vec{c}$, which rearranges to $\\vec{b} = \\vec{a} - 2(\\vec{a} \\cdot \\vec{c})\\vec{c}$.\n\nStored NTA answer: B"
+      "solution": "The relation between the unit vector of the incident ray $\\vec{a}$, reflected ray $\\vec{b}$, and outward normal $\\vec{c}$ is derived from the law of reflection: $\\vec{b} - \\vec{a} = -2(\\vec{a} \\cdot \\vec{c})\\vec{c}$, which rearranges to $\\vec{b} = \\vec{a} - 2(\\vec{a} \\cdot \\vec{c})\\vec{c}$.\n\nStored NTA answer: B"
     },
     "nta-70819121111": {
-      "solution": "Manually reviewed solution.\n\nAt ω=100, XL=10 Ω and XC=100 Ω. Z=√(120²+90²)=150 Ω, so peak current is 30/150=0.2 A. Resonance frequency is 1/(2π√LC)≈50 Hz.\n\nStored NTA answer: B"
+      "solution": "At ω=100, XL=10 Ω and XC=100 Ω. Z=√(120²+90²)=150 Ω, so peak current is 30/150=0.2 A. Resonance frequency is 1/(2π√LC)≈50 Hz.\n\nStored NTA answer: B"
     },
     "nta-70819121112": {
-      "solution": "Manually reviewed solution.\n\nThe electric force is 1 N. The downslope acceleration is 4.9−cos30°−0.2(9.8 cos30°+sin30°)≈2.24 m/s². Distance is 2 m, so t≈1.34 s.\n\nStored NTA answer: B"
+      "solution": "The electric force is 1 N. The downslope acceleration is 4.9−cos30°−0.2(9.8 cos30°+sin30°)≈2.24 m/s². Distance is 2 m, so t≈1.34 s.\n\nStored NTA answer: B"
     },
     "nta-70819121113": {
-      "solution": "Manually reviewed solution.\n\nAt constant volume, R is proportional to L². The increase is (1.25²−1)×100=56.25%, or 56%.\n\nStored NTA answer: B"
+      "solution": "At constant volume, R is proportional to L². The increase is (1.25²−1)×100=56.25%, or 56%.\n\nStored NTA answer: B"
     },
     "nta-70819121114": {
-      "solution": "Manually reviewed solution.\n\nThe series current is (90−30)/4 kΩ=15 mA. The load takes 30/5 kΩ=6 mA, leaving 9 mA through the Zener.\n\nStored NTA answer: 9"
+      "solution": "The series current is (90−30)/4 kΩ=15 mA. The load takes 30/5 kΩ=6 mA, leaving 9 mA through the Zener.\n\nStored NTA answer: 9"
     },
     "nta-70819121115": {
-      "solution": "Manually reviewed solution.\n\nFive eighths of an oscillation takes 5T/8, so α=5.\n\nKey discrepancy. Five eighths of a period is 5T/8. The stored key 7 conflicts with the displayed fraction."
+      "solution": "Five eighths of an oscillation takes 5T/8, so α=5.\n\nKey discrepancy. Five eighths of a period is 5T/8. The stored key 7 conflicts with the displayed fraction."
     },
     "nta-70819121116": {
-      "solution": "Manually reviewed solution.\n\nFor an ideal gas, P=nRT/V and V∝T^(2/3). Then W=∫P dV=(2/3)nRΔT=60R.\n\nStored NTA answer: 60"
+      "solution": "For an ideal gas, P=nRT/V and V∝T^(2/3). Then W=∫P dV=(2/3)nRΔT=60R.\n\nStored NTA answer: 60"
     },
     "nta-70819121117": {
-      "solution": "Manually reviewed solution.\n\nThe maximum kinetic energies are φ and 9φ. Speeds are proportional to √K, giving 1:3.\n\nStored NTA answer: 1"
+      "solution": "The maximum kinetic energies are φ and 9φ. Speeds are proportional to √K, giving 1:3.\n\nStored NTA answer: 1"
     },
     "nta-70819121118": {
-      "solution": "Manually reviewed solution.\n\nEach AM station requires bandwidth 2fm=10 kHz. A 90 kHz band accommodates 9 stations under the ideal spacing assumption.\n\nStored NTA answer: 9"
+      "solution": "Each AM station requires bandwidth 2fm=10 kHz. A 90 kHz band accommodates 9 stations under the ideal spacing assumption.\n\nStored NTA answer: 9"
     },
     "nta-70819121119": {
-      "solution": "Manually reviewed solution.\n\nAt C, gC/gB=(6400/9600)²=4/9. Inside a uniform Earth gA/gB=OA/R, so OA:AB=4:5.\n\nStored NTA answer: 4"
+      "solution": "At C, gC/gB=(6400/9600)²=4/9. Inside a uniform Earth gA/gB=OA/R, so OA:AB=4:5.\n\nStored NTA answer: 4"
     },
     "nta-70819121120": {
-      "solution": "Manually reviewed solution.\n\nFor a rigid diatomic gas CV=5R/2. Since ΔU=Q−Q/5=4Q/5, the process heat capacity is (5/2)(5/4)R=25R/8.\n\nStored NTA answer: 25"
+      "solution": "For a rigid diatomic gas CV=5R/2. Since ΔU=Q−Q/5=4Q/5, the process heat capacity is (5/2)(5/4)R=25R/8.\n\nStored NTA answer: 25"
     },
     "nta-70819121121": {
-      "solution": "Manually reviewed solution.\n\nThe virtual source is 60 cm behind the mirror. Similar triangles give a visible interval 50×(120+60)/60=150 cm.\n\nStored NTA answer: 150"
+      "solution": "The virtual source is 60 cm behind the mirror. Similar triangles give a visible interval 50×(120+60)/60=150 cm.\n\nStored NTA answer: 150"
     },
     "nta-70819121122": {
-      "solution": "Manually reviewed solution.\n\nFor SHM, v²=ω²(a²−x²). At v=ωa/2, the displacement magnitude is √3 a/2.\n\nStored NTA answer: 3"
+      "solution": "For SHM, v²=ω²(a²−x²). At v=ωa/2, the displacement magnitude is √3 a/2.\n\nStored NTA answer: 3"
     },
     "nta-70819121123": {
-      "solution": "Manually reviewed solution.\n\nThe combined radius is 3r and charge 27q. Electrostatic energy scales as q²/r, so the ratio is 27²/3=243.\n\nStored NTA answer: 243"
+      "solution": "The combined radius is 3r and charge 27q. Electrostatic energy scales as q²/r, so the ratio is 27²/3=243.\n\nStored NTA answer: 243"
     },
     "nta-70819121124": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe bond order for each molecule is calculated using molecular orbital theory: $Ne_2$ has $10$ bonding and $10$ antibonding electrons, giving a bond order of $0$ (iii). $N_2$ has $14$ electrons, giving a bond order of $3$ (iv). $F_2$ has $18$ electrons, giving a bond order of $1$ (i). $O_2$ has $16$ electrons, giving a bond order of $2$ (ii). Thus, the correct mapping is (a) -> (iii), (b) -> (iv), (c) -> (i), (d) -> (ii).\n\nStored NTA answer: D"
+      "solution": "The bond order for each molecule is calculated using molecular orbital theory: $Ne_2$ has $10$ bonding and $10$ antibonding electrons, giving a bond order of $0$ (iii). $N_2$ has $14$ electrons, giving a bond order of $3$ (iv). $F_2$ has $18$ electrons, giving a bond order of $1$ (i). $O_2$ has $16$ electrons, giving a bond order of $2$ (ii). Thus, the correct mapping is (a) -> (iii), (b) -> (iv), (c) -> (i), (d) -> (ii).\n\nStored NTA answer: D"
     },
     "nta-70819121125": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWhen $\\text{FeCl}_3$ is added to an excess of hot water, hydrolysis takes place resulting in the formation of hydrated ferric oxide sol, which preferentially adsorbs $\\mathrm{Fe}^{3+}$ ions, making the colloidal particles positively charged.\n\nStored NTA answer: A"
+      "solution": "When $\\text{FeCl}_3$ is added to an excess of hot water, hydrolysis takes place resulting in the formation of hydrated ferric oxide sol, which preferentially adsorbs $\\mathrm{Fe}^{3+}$ ions, making the colloidal particles positively charged.\n\nStored NTA answer: A"
     },
     "nta-70819121126": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe electron gain enthalpy becomes less negative down the group due to an increase in atomic size, except that sulfur has a more negative electron gain enthalpy than oxygen due to interelectronic repulsions in the small $2p$ orbitals of oxygen. Thus, the order of magnitude (or negative electron gain enthalpy) is $\\mathrm{S} > \\mathrm{Se} > \\mathrm{Te} > \\mathrm{O}$.\n\nStored NTA answer: D"
+      "solution": "The electron gain enthalpy becomes less negative down the group due to an increase in atomic size, except that sulfur has a more negative electron gain enthalpy than oxygen due to interelectronic repulsions in the small $2p$ orbitals of oxygen. Thus, the order of magnitude (or negative electron gain enthalpy) is $\\mathrm{S} > \\mathrm{Se} > \\mathrm{Te} > \\mathrm{O}$.\n\nStored NTA answer: D"
     },
     "nta-70819121127": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nMatching the ores in List-I with the corresponding metals in List-II: (a) Siderite is $\\mathrm{FeCO}_3$ (iii - $\\mathrm{Fe}$), (b) Calamine is $\\mathrm{ZnCO}_3$ (v - $\\mathrm{Zn}$), (c) Malachite is $\\mathrm{CuCO}_3\\cdot\\mathrm{Cu(OH)}_2$ (i - $\\mathrm{Cu}$), and (d) Cryolite is $\\mathrm{Na}_3\\mathrm{AlF}_6$ (iv - $\\mathrm{Al}$).\n\nStored NTA answer: B"
+      "solution": "Matching the ores in List-I with the corresponding metals in List-II: (a) Siderite is $\\mathrm{FeCO}_3$ (iii - $\\mathrm{Fe}$), (b) Calamine is $\\mathrm{ZnCO}_3$ (v - $\\mathrm{Zn}$), (c) Malachite is $\\mathrm{CuCO}_3\\cdot\\mathrm{Cu(OH)}_2$ (i - $\\mathrm{Cu}$), and (d) Cryolite is $\\mathrm{Na}_3\\mathrm{AlF}_6$ (iv - $\\mathrm{Al}$).\n\nStored NTA answer: B"
     },
     "nta-70819121128": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nTritium ($\\mathrm{^3_1H}$) is a radioactive isotope of hydrogen that undergoes beta decay, emitting low energy $\\beta^-$ particles: $\\mathrm{^3_1H \\rightarrow ^3_2He + \\beta^- + \\bar{\\nu}}$.\n\nStored NTA answer: D"
+      "solution": "Tritium ($\\mathrm{^3_1H}$) is a radioactive isotope of hydrogen that undergoes beta decay, emitting low energy $\\beta^-$ particles: $\\mathrm{^3_1H \\rightarrow ^3_2He + \\beta^- + \\bar{\\nu}}$.\n\nStored NTA answer: D"
     },
     "nta-70819121129": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nMatching the industrial processes in List-II for the substances in List-I: (a) Sodium Carbonate is manufactured by Solvay process (iv), (b) Titanium is refined by van-Arkel method (iii), (c) Chlorine is prepared by Deacon's process (i), and (d) Sodium hydroxide is produced by Castner-Kellner cell (ii).\n\nStored NTA answer: A"
+      "solution": "Matching the industrial processes in List-II for the substances in List-I: (a) Sodium Carbonate is manufactured by Solvay process (iv), (b) Titanium is refined by van-Arkel method (iii), (c) Chlorine is prepared by Deacon's process (i), and (d) Sodium hydroxide is produced by Castner-Kellner cell (ii).\n\nStored NTA answer: A"
     },
     "nta-70819121130": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$B_2O_3$ is a non-metal oxide of boron which dissolves in water to form boric acid, making it acidic. $SiO_2$ is an acidic oxide that reacts with bases to form silicates. Thus, the pair $B_2O_3, SiO_2$ contains acidic oxides.\n\nStored NTA answer: A"
+      "solution": "$B_2O_3$ is a non-metal oxide of boron which dissolves in water to form boric acid, making it acidic. $SiO_2$ is an acidic oxide that reacts with bases to form silicates. Thus, the pair $B_2O_3, SiO_2$ contains acidic oxides.\n\nStored NTA answer: A"
     },
     "nta-70819121131": {
-      "solution": "Manually reviewed solution.\n\nTlI₃ is Tl⁺I₃⁻. Tl has a filled 4f subshell, but the inert-pair effect explains stability of Tl(I).\n\nStored NTA answer: B"
+      "solution": "TlI₃ is Tl⁺I₃⁻. Tl has a filled 4f subshell, but the inert-pair effect explains stability of Tl(I).\n\nStored NTA answer: B"
     },
     "nta-70819121132": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nCalgon is sodium hexametaphosphate, $Na_2[Na_4(PO_3)_6]$ or $(NaPO_3)_6$. It contains sodium, phosphorus, and oxygen. The second most abundant element in the Earth's crust by weight is silicon, not present in calgon. Therefore, statement A is false and is not true about calgon.\n\nStored NTA answer: A"
+      "solution": "Calgon is sodium hexametaphosphate, $Na_2[Na_4(PO_3)_6]$ or $(NaPO_3)_6$. It contains sodium, phosphorus, and oxygen. The second most abundant element in the Earth's crust by weight is silicon, not present in calgon. Therefore, statement A is false and is not true about calgon.\n\nStored NTA answer: A"
     },
     "nta-70819121133": {
-      "solution": "Manually reviewed solution.\n\nCeric ammonium nitrate tests for alcohols. Chloroform and alcoholic KOH give the carbylamine test for primary amines.\n\nStored NTA answer: A"
+      "solution": "Ceric ammonium nitrate tests for alcohols. Chloroform and alcoholic KOH give the carbylamine test for primary amines.\n\nStored NTA answer: A"
     },
     "nta-70819121134": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nFor the molecule $\\overset{1}{CH}_2=\\overset{2}{C}=\\overset{3}{CH}-\\overset{4}{CH}_3$: Carbon 1 is bonded to two hydrogens and one double bond ($sp^2$ hybridized). Carbon 2 is involved in two double bonds on either side, making it linear ($sp$ hybridized). Carbon 3 is bonded to one hydrogen, one double bond, and one single bond ($sp^2$ hybridized). Carbon 4 is a methyl carbon with four single bonds ($sp^3$ hybridized). Thus, the hybridization is $sp^2, sp, sp^2, sp^3$.\n\nStored NTA answer: C"
+      "solution": "For the molecule $\\overset{1}{CH}_2=\\overset{2}{C}=\\overset{3}{CH}-\\overset{4}{CH}_3$: Carbon 1 is bonded to two hydrogens and one double bond ($sp^2$ hybridized). Carbon 2 is involved in two double bonds on either side, making it linear ($sp$ hybridized). Carbon 3 is bonded to one hydrogen, one double bond, and one single bond ($sp^2$ hybridized). Carbon 4 is a methyl carbon with four single bonds ($sp^3$ hybridized). Thus, the hybridization is $sp^2, sp, sp^2, sp^3$.\n\nStored NTA answer: C"
     },
     "nta-70819121135": {
-      "solution": "Manually reviewed solution.\n\nClemmensen reduction removes the carbonyl oxygen. Catalytic aromatization of the resulting alkane gives ethylbenzene.\n\nStored NTA answer: A"
+      "solution": "Clemmensen reduction removes the carbonyl oxygen. Catalytic aromatization of the resulting alkane gives ethylbenzene.\n\nStored NTA answer: A"
     },
     "nta-70819121136": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nReaction of the diol with $\\text{SOCl}_2$ converts the aliphatic hydroxyl groups ($\\text{-OH}$) into chloro groups ($\\text{-Cl}$) via substitution, while the phenolic hydroxyl group remains unaffected under these conditions, giving compound C.\n\nStored NTA answer: C"
+      "solution": "Reaction of the diol with $\\text{SOCl}_2$ converts the aliphatic hydroxyl groups ($\\text{-OH}$) into chloro groups ($\\text{-Cl}$) via substitution, while the phenolic hydroxyl group remains unaffected under these conditions, giving compound C.\n\nStored NTA answer: C"
     },
     "nta-70819121137": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nIntramolecular aldol condensation of 1,2-phenylenediethanal derivative with $\\text{NaOH}$ followed by dehydration yields a seven-membered cyclic enal system, matching option B.\n\nStored NTA answer: B"
+      "solution": "Intramolecular aldol condensation of 1,2-phenylenediethanal derivative with $\\text{NaOH}$ followed by dehydration yields a seven-membered cyclic enal system, matching option B.\n\nStored NTA answer: B"
     },
     "nta-70819121138": {
-      "solution": "Manually reviewed solution.\n\nCrossed Cannizzaro reaction produces anisyl alcohol. Alkylation gives a benzyl ether; hot HI cleaves ether bonds to yield the phenol and benzyl iodide.\n\nStored NTA answer: B"
+      "solution": "Crossed Cannizzaro reaction produces anisyl alcohol. Alkylation gives a benzyl ether; hot HI cleaves ether bonds to yield the phenol and benzyl iodide.\n\nStored NTA answer: B"
     },
     "nta-70819121139": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nMatching the given named reactions: (a) $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{Cu}_2\\text{Cl}_2} \\text{C}_6\\text{H}_5\\text{Cl}$ is Sandmeyer reaction (ii); (b) $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{Cu, HCl}} \\text{C}_6\\text{H}_5\\text{Cl}$ is Gatterman reaction (iv); (c) $2\\text{CH}_3\\text{CH}_2\\text{Cl} + 2\\text{Na} \\xrightarrow{\\text{Ether}} \\text{C}_4\\text{H}_{10}$ is Wurtz reaction (i); (d) $2\\text{C}_6\\text{H}_5\\text{Cl} + 2\\text{Na} \\xrightarrow{\\text{Ether}} \\text{C}_{12}\\text{H}_{10}$ is Fittig reaction (iii). Therefore, (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii).\n\nStored NTA answer: A"
+      "solution": "Matching the given named reactions: (a) $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{Cu}_2\\text{Cl}_2} \\text{C}_6\\text{H}_5\\text{Cl}$ is Sandmeyer reaction (ii); (b) $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^- \\xrightarrow{\\text{Cu, HCl}} \\text{C}_6\\text{H}_5\\text{Cl}$ is Gatterman reaction (iv); (c) $2\\text{CH}_3\\text{CH}_2\\text{Cl} + 2\\text{Na} \\xrightarrow{\\text{Ether}} \\text{C}_4\\text{H}_{10}$ is Wurtz reaction (i); (d) $2\\text{C}_6\\text{H}_5\\text{Cl} + 2\\text{Na} \\xrightarrow{\\text{Ether}} \\text{C}_{12}\\text{H}_{10}$ is Fittig reaction (iii). Therefore, (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii).\n\nStored NTA answer: A"
     },
     "nta-70819121140": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nSeliwanoff's test is specifically used for the detection of ketoses (which dehydrate faster to form colored complexes with resorcinol), and Xanthoproteic test is used for the identification of proteins (containing aromatic amino acids which yield yellow nitro derivatives upon treatment with concentrated $\\text{HNO}_3$).\n\nStored NTA answer: C"
+      "solution": "Seliwanoff's test is specifically used for the detection of ketoses (which dehydrate faster to form colored complexes with resorcinol), and Xanthoproteic test is used for the identification of proteins (containing aromatic amino acids which yield yellow nitro derivatives upon treatment with concentrated $\\text{HNO}_3$).\n\nStored NTA answer: C"
     },
     "nta-70819121141": {
-      "solution": "Manually reviewed solution.\n\nSucrose contains glucose and fructose, lactose contains galactose and glucose, and maltose contains two glucose units. Thus a→ii, b→i, c→iii.\n\nStored NTA answer: A"
+      "solution": "Sucrose contains glucose and fructose, lactose contains galactose and glucose, and maltose contains two glucose units. Thus a→ii, b→i, c→iii.\n\nStored NTA answer: A"
     },
     "nta-70819121142": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe 2,4-DNP (2,4-dinitrophenylhydrazine) test is specifically used for the identification of carbonyl compounds, namely aldehydes and ketones, through the formation of a colored hydrazone precipitate.\n\nStored NTA answer: B"
+      "solution": "The 2,4-DNP (2,4-dinitrophenylhydrazine) test is specifically used for the identification of carbonyl compounds, namely aldehydes and ketones, through the formation of a colored hydrazone precipitate.\n\nStored NTA answer: B"
     },
     "nta-70819121143": {
-      "solution": "Manually reviewed solution.\n\nBenzylamine is most basic because its nitrogen lone pair is not conjugated with the ring. The listed anilines follow dimethyl, methyl, then unsubstituted.\n\nStored NTA answer: A"
+      "solution": "Benzylamine is most basic because its nitrogen lone pair is not conjugated with the ring. The listed anilines follow dimethyl, methyl, then unsubstituted.\n\nStored NTA answer: A"
     },
     "nta-70819121144": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven that the solution contains $70.0\\text{ mg}$ of $\\text{Na}^+$ per $\\text{mL}$. For $50\\text{ mL}$ of solution, mass of $\\text{Na}^+ = 70.0\\text{ mg/mL} \\times 50\\text{ mL} = 3500\\text{ mg} = 3.5\\text{ g}$. Moles of $\\text{Na}^+ = \\frac{3.5\\text{ g}}{23\\text{ g/mol}} = 0.15217\\text{ mol}$. Since $\\text{NaNO}_3 \\rightarrow \\text{Na}^+ + \\text{NO}_3^-$, moles of $\\text{NaNO}_3$ required = moles of $\\text{Na}^+ = 0.15217\\text{ mol}$. Mass of $\\text{NaNO}_3 = 0.15217\\text{ mol} \\times (23 + 14 + 48)\\text{ g/mol} = 0.15217 \\times 85 = 12.93\\text{ g}$, which rounds off to $13\\text{ g}$.\n\nStored NTA answer: 13"
+      "solution": "Given that the solution contains $70.0\\text{ mg}$ of $\\text{Na}^+$ per $\\text{mL}$. For $50\\text{ mL}$ of solution, mass of $\\text{Na}^+ = 70.0\\text{ mg/mL} \\times 50\\text{ mL} = 3500\\text{ mg} = 3.5\\text{ g}$. Moles of $\\text{Na}^+ = \\frac{3.5\\text{ g}}{23\\text{ g/mol}} = 0.15217\\text{ mol}$. Since $\\text{NaNO}_3 \\rightarrow \\text{Na}^+ + \\text{NO}_3^-$, moles of $\\text{NaNO}_3$ required = moles of $\\text{Na}^+ = 0.15217\\text{ mol}$. Mass of $\\text{NaNO}_3 = 0.15217\\text{ mol} \\times (23 + 14 + 48)\\text{ g/mol} = 0.15217 \\times 85 = 12.93\\text{ g}$, which rounds off to $13\\text{ g}$.\n\nStored NTA answer: 13"
     },
     "nta-70819121145": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nIn any close-packed lattice (such as ccp or hcp), for every $N$ lattice points (atoms/ions), there is $1$ octahedral void and $2$ tetrahedral voids. Therefore, the number of octahedral voids per lattice site is $1$.\n\nStored NTA answer: 1"
+      "solution": "In any close-packed lattice (such as ccp or hcp), for every $N$ lattice points (atoms/ions), there is $1$ octahedral void and $2$ tetrahedral voids. Therefore, the number of octahedral voids per lattice site is $1$.\n\nStored NTA answer: 1"
     },
     "nta-70819121146": {
-      "solution": "Manually reviewed solution.\n\nThe minimum uncertainty is h/(4πmΔv). With m=0.01 kg and Δv=4.5 m/s, this is 1.17×10⁻³³ m, rounding to 1.\n\nStored NTA answer: 1"
+      "solution": "The minimum uncertainty is h/(4πmΔv). With m=0.01 kg and Δv=4.5 m/s, this is 1.17×10⁻³³ m, rounding to 1.\n\nStored NTA answer: 1"
     },
     "nta-70819121147": {
-      "solution": "Manually reviewed solution.\n\nAtomization enthalpy is 275+6×80−(−1100)=1855 kJ/mol. Dividing by six gives 309 kJ/mol.\n\nStored NTA answer: 309"
+      "solution": "Atomization enthalpy is 275+6×80−(−1100)=1855 kJ/mol. Dividing by six gives 309 kJ/mol.\n\nStored NTA answer: 309"
     },
     "nta-70819121148": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nBenzoic acid undergoes association in water to form a dimer ($n = 2$). The van't Hoff factor is $i = 1 - \\frac{\\alpha}{2} = 1 - \\frac{1}{2} = 0.5$ for $100\\%$ association. Thus, $n = 2$.\n\nStored NTA answer: 2"
+      "solution": "Benzoic acid undergoes association in water to form a dimer ($n = 2$). The van't Hoff factor is $i = 1 - \\frac{\\alpha}{2} = 1 - \\frac{1}{2} = 0.5$ for $100\\%$ association. Thus, $n = 2$.\n\nStored NTA answer: 2"
     },
     "nta-70819121149": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nAmmonium phosphate is a salt of a weak acid (phosphoric acid) and a weak base (ammonium hydroxide). The $\\text{pH}$ is given by $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b) = 7 + \\frac{1}{2}(5.23 - 4.75) = 7 + 0.24 = 7.24 \\approx 7$.\n\nStored NTA answer: 7"
+      "solution": "Ammonium phosphate is a salt of a weak acid (phosphoric acid) and a weak base (ammonium hydroxide). The $\\text{pH}$ is given by $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b) = 7 + \\frac{1}{2}(5.23 - 4.75) = 7 + 0.24 = 7.24 \\approx 7$.\n\nStored NTA answer: 7"
     },
     "nta-70819121150": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe cell reaction is $\\text{Zn}(s) + 2\\text{Ag}^+(aq) \\rightarrow \\text{Zn}^{2+}(aq) + 2\\text{Ag}(s)$. Standard cell potential $E^\\circ = 0.80 - (-0.76) = 1.56\\text{ V}$. Using the Nernst equation at $298\\text{ K}$, $E = E^\\circ - \\frac{0.059}{n} \\log \\frac{[\\text{Zn}^{2+}]}{[\\text{Ag}^+]^2} = 1.56 - \\frac{0.059}{2} \\log \\frac{0.1}{(0.01)^2} = 1.56 - 0.0295 \\log(1000) = 1.56 - 0.0885 = 1.4715\\text{ V} = 147 \\times 10^{-2}\\text{ V}$. Thus $x = 147$.\n\nStored NTA answer: 147"
+      "solution": "The cell reaction is $\\text{Zn}(s) + 2\\text{Ag}^+(aq) \\rightarrow \\text{Zn}^{2+}(aq) + 2\\text{Ag}(s)$. Standard cell potential $E^\\circ = 0.80 - (-0.76) = 1.56\\text{ V}$. Using the Nernst equation at $298\\text{ K}$, $E = E^\\circ - \\frac{0.059}{n} \\log \\frac{[\\text{Zn}^{2+}]}{[\\text{Ag}^+]^2} = 1.56 - \\frac{0.059}{2} \\log \\frac{0.1}{(0.01)^2} = 1.56 - 0.0295 \\log(1000) = 1.56 - 0.0885 = 1.4715\\text{ V} = 147 \\times 10^{-2}\\text{ V}$. Thus $x = 147$.\n\nStored NTA answer: 147"
     },
     "nta-70819121151": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe fraction of molecules having energy equal to or greater than activation energy is given by the Boltzmann factor $e^{-E_a/RT}$. Here $E_a = 80.9\\text{ kJ mol}^{-1} = 80900\\text{ J mol}^{-1}$, $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$, and $T = 700\\text{ K}$. Calculating the exponent: $\\frac{E_a}{RT} = \\frac{80900}{8.31 \\times 700} = \\frac{80900}{5817} \\approx 13.9 \\approx 14$. Thus $x = 14$.\n\nStored NTA answer: 14"
+      "solution": "The fraction of molecules having energy equal to or greater than activation energy is given by the Boltzmann factor $e^{-E_a/RT}$. Here $E_a = 80.9\\text{ kJ mol}^{-1} = 80900\\text{ J mol}^{-1}$, $R = 8.31\\text{ J K}^{-1}\\text{ mol}^{-1}$, and $T = 700\\text{ K}$. Calculating the exponent: $\\frac{E_a}{RT} = \\frac{80900}{8.31 \\times 700} = \\frac{80900}{5817} \\approx 13.9 \\approx 14$. Thus $x = 14$.\n\nStored NTA answer: 14"
     },
     "nta-70819121152": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nIn mildly alkaline medium, thiosulphate ion ($\\text{S}_2\\text{O}_3^{2-}$) is oxidized by $\\text{MnO}_4^-$ to sulphate ion ($\\text{SO}_4^{2-}$), where \"A\" is $\\text{SO}_4^{2-}$. The oxidation state of sulphur in $\\text{SO}_4^{2-}$ is $+6$.\n\nStored NTA answer: 6"
+      "solution": "In mildly alkaline medium, thiosulphate ion ($\\text{S}_2\\text{O}_3^{2-}$) is oxidized by $\\text{MnO}_4^-$ to sulphate ion ($\\text{SO}_4^{2-}$), where \"A\" is $\\text{SO}_4^{2-}$. The oxidation state of sulphur in $\\text{SO}_4^{2-}$ is $+6$.\n\nStored NTA answer: 6"
     },
     "nta-70819121153": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe complex is $\\left[\\text{Co}(\\text{ox})_2(\\text{Br})(\\text{NH}_3)\\right]^{2-}$, which is of type $\\text{M}(AA)_2ab$. It shows cis-trans isomerism. The cis-isomer is optically active and exists as two enantiomers ($d$ and $l$), while the trans-isomer is optically inactive. Therefore, the total number of stereoisomers is $2 + 1 = 3$.\n\nStored NTA answer: 3"
+      "solution": "The complex is $\\left[\\text{Co}(\\text{ox})_2(\\text{Br})(\\text{NH}_3)\\right]^{2-}$, which is of type $\\text{M}(AA)_2ab$. It shows cis-trans isomerism. The cis-isomer is optically active and exists as two enantiomers ($d$ and $l$), while the trans-isomer is optically inactive. Therefore, the total number of stereoisomers is $2 + 1 = 3$.\n\nStored NTA answer: 3"
     },
     "nta-70819121154": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nLet the mirror image of point $P(1, 3, 5)$ with respect to the plane $4x - 5y + 2z = 8$ be $Q(\\alpha, \\beta, \\gamma)$. The midpoint of $PQ$ lies on the plane, and the direction ratios of $PQ$ are proportional to the normal vector of the plane $\\langle 4, -5, 2 \\rangle$. Thus, $\\frac{\\alpha-1}{4} = \\frac{\\beta-3}{-5} = \\frac{\\gamma-5}{2} = \\frac{-2(4(1)-5(3)+2(5)-8)}{4^2 + (-5)^2 + 2^2} = \\frac{-2(4-15+10-8)}{45} = \\frac{18}{45} = \\frac{2}{5}$. Solving for $\\alpha, \\beta, \\gamma$: $\\alpha = 1 + \\frac{8}{5} = \\frac{13}{5}$, $\\beta = 3 - 2 = 1$, $\\gamma = 5 + \\frac{4}{5} = \\frac{29}{5}$. Therefore, $5(\\alpha + \\beta + \\gamma) = 5\\left(\\frac{13}{5} + 1 + \\frac{29}{5}\\right) = 13 + 5 + 29 = 47$.\n\nStored NTA answer: D"
+      "solution": "Let the mirror image of point $P(1, 3, 5)$ with respect to the plane $4x - 5y + 2z = 8$ be $Q(\\alpha, \\beta, \\gamma)$. The midpoint of $PQ$ lies on the plane, and the direction ratios of $PQ$ are proportional to the normal vector of the plane $\\langle 4, -5, 2 \\rangle$. Thus, $\\frac{\\alpha-1}{4} = \\frac{\\beta-3}{-5} = \\frac{\\gamma-5}{2} = \\frac{-2(4(1)-5(3)+2(5)-8)}{4^2 + (-5)^2 + 2^2} = \\frac{-2(4-15+10-8)}{45} = \\frac{18}{45} = \\frac{2}{5}$. Solving for $\\alpha, \\beta, \\gamma$: $\\alpha = 1 + \\frac{8}{5} = \\frac{13}{5}$, $\\beta = 3 - 2 = 1$, $\\gamma = 5 + \\frac{4}{5} = \\frac{29}{5}$. Therefore, $5(\\alpha + \\beta + \\gamma) = 5\\left(\\frac{13}{5} + 1 + \\frac{29}{5}\\right) = 13 + 5 + 29 = 47$.\n\nStored NTA answer: D"
     },
     "nta-70819121155": {
-      "solution": "Manually reviewed solution.\n\nThe image of f consists of the five even numbers. For g∘f=f, g fixes each even number, while the five odd inputs are unrestricted. There are 10⁵ choices.\n\nStored NTA answer: D"
+      "solution": "The image of f consists of the five even numbers. For g∘f=f, g fixes each even number, while the five odd inputs are unrestricted. There are 10⁵ choices.\n\nStored NTA answer: D"
     },
     "nta-70819121156": {
-      "solution": "Manually reviewed solution.\n\nThe curves cross at π/4. A₁=√2−1 and A₂=2−√2, so A₁:A₂=1:√2 and their sum is 1.\n\nStored NTA answer: B"
+      "solution": "The curves cross at π/4. A₁=√2−1 and A₂=2−√2, so A₁:A₂=1:√2 and their sum is 1.\n\nStored NTA answer: B"
     },
     "nta-70819121157": {
-      "solution": "Manually reviewed solution.\n\nThe series sums to ln(1+a)+ln(1+b). The arctangent condition implies a+b=1−ab, so (1+a)(1+b)=2 and the sum is ln 2.\n\nStored NTA answer: C"
+      "solution": "The series sums to ln(1+a)+ln(1+b). The arctangent condition implies a+b=1−ab, so (1+a)(1+b)=2 and the sum is ln 2.\n\nStored NTA answer: C"
     },
     "nta-70819121158": {
-      "solution": "Manually reviewed solution.\n\nThe equation is y′=y²+y/x. Put v=1/y to get v′+v/x=−1, hence xv=−x²/2+C. At (−2,3), C=4/3. Thus y(3)=−18/19.\n\nStored NTA answer: B"
+      "solution": "The equation is y′=y²+y/x. Put v=1/y to get v′+v/x=−1, hence xv=−x²/2+C. At (−2,3), C=4/3. Thus y(3)=−18/19.\n\nStored NTA answer: B"
     },
     "nta-70819121159": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nConsider the general term of the series: $T_n = \\frac{n^2 + 6n + 10}{(2n+1)!}$. Express the numerator in terms of factors of $(2n+1)$ or factorials: $n^2 + 6n + 10 = \\frac{1}{8}((2n+1)(2n+3) + \\dots)$ or manipulate using exponential series expansions for $e$ and $e^{-1}$. Evaluating the series sum yields $\\frac{41}{8}e - \\frac{19}{8}e^{-1} - 10$.\n\nStored NTA answer: D"
+      "solution": "Consider the general term of the series: $T_n = \\frac{n^2 + 6n + 10}{(2n+1)!}$. Express the numerator in terms of factors of $(2n+1)$ or factorials: $n^2 + 6n + 10 = \\frac{1}{8}((2n+1)(2n+3) + \\dots)$ or manipulate using exponential series expansions for $e$ and $e^{-1}$. Evaluating the series sum yields $\\frac{41}{8}e - \\frac{19}{8}e^{-1} - 10$.\n\nStored NTA answer: D"
     },
     "nta-70819121160": {
-      "solution": "Manually reviewed solution.\n\nDifferentiation gives f′=eˣ(f+1), and f(0)=1. Integrating yields f=2 exp(eˣ−1)−1.\n\nStored NTA answer: A"
+      "solution": "Differentiation gives f′=eˣ(f+1), and f(0)=1. Integrating yields f=2 exp(eˣ−1)−1.\n\nStored NTA answer: A"
     },
     "nta-70819121161": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given $\\lim_{x \\to a} \\frac{x f(a) - a f(x)}{x - a}$. Using L'Hospital's rule, differentiate numerator and denominator with respect to $x$: $\\lim_{x \\to a} \\frac{f(a) - a f'(x)}{1} = f(a) - a f'(a)$. Given $f(a) = 4$ and $f'(a) = 2$, this evaluates to $4 - a(2) = 4 - 2a$.\n\nStored NTA answer: B"
+      "solution": "We are given $\\lim_{x \\to a} \\frac{x f(a) - a f(x)}{x - a}$. Using L'Hospital's rule, differentiate numerator and denominator with respect to $x$: $\\lim_{x \\to a} \\frac{f(a) - a f'(x)}{1} = f(a) - a f'(a)$. Given $f(a) = 4$ and $f'(a) = 2$, this evaluates to $4 - a(2) = 4 - 2a$.\n\nStored NTA answer: B"
     },
     "nta-70819121162": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\n$f(x) = \\sin^{-1} x$ has domain $[-1, 1]$. $g(x) = \\frac{x^2 - x - 2}{2x^2 - x - 6} = \\frac{(x-2)(x+1)}{(x-2)(2x+3)} = \\frac{x+1}{2x+3}$ for $x \\neq 2$. Thus $g(2) = \\lim_{x \\to 2} g(x) = \\frac{3}{7}$. The function $(f \\circ g)(x) = f(g(x)) = \\sin^{-1}(g(x))$ requires $-1 \\le g(x) \\le 1$. Solving $\\frac{x+1}{2x+3} \\ge -1$ and $\\frac{x+1}{2x+3} \\le 1$ yields the domain $(-\\infty, -2] \\cup [-\\frac{4}{3}, \\infty)$.\n\nStored NTA answer: B"
+      "solution": "$f(x) = \\sin^{-1} x$ has domain $[-1, 1]$. $g(x) = \\frac{x^2 - x - 2}{2x^2 - x - 6} = \\frac{(x-2)(x+1)}{(x-2)(2x+3)} = \\frac{x+1}{2x+3}$ for $x \\neq 2$. Thus $g(2) = \\lim_{x \\to 2} g(x) = \\frac{3}{7}$. The function $(f \\circ g)(x) = f(g(x)) = \\sin^{-1}(g(x))$ requires $-1 \\le g(x) \\le 1$. Solving $\\frac{x+1}{2x+3} \\ge -1$ and $\\frac{x+1}{2x+3} \\le 1$ yields the domain $(-\\infty, -2] \\cup [-\\frac{4}{3}, \\infty)$.\n\nStored NTA answer: B"
     },
     "nta-70819121163": {
-      "solution": "Manually reviewed solution.\n\nThe sum of squared distances is twice the squared distance to the midpoint of AB plus a constant. The farthest point on the circle is (1,2), collinear with A and B.\n\nStored NTA answer: D"
+      "solution": "The sum of squared distances is twice the squared distance to the midpoint of AB plus a constant. The farthest point on the circle is (1,2), collinear with A and B.\n\nStored NTA answer: D"
     },
     "nta-70819121164": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven $\\vec{a}_1 = x\\hat{i} - \\hat{j} + \\hat{k}$ and $\\vec{a}_2 = \\hat{i} + y\\hat{j} + z\\hat{k}$ are collinear, their components are proportional: $\\frac{x}{1} = \\frac{-1}{y} = \\frac{1}{z}$. Thus $x = 1$, $y = -1$, and $z = 1$ is a valid choice. The vector is $\\hat{i} - \\hat{j} + \\hat{k}$, and a parallel unit vector is $\\frac{1}{\\sqrt{3}}(\\hat{i} - \\hat{j} + \\hat{k})$.\n\nStored NTA answer: B"
+      "solution": "Given $\\vec{a}_1 = x\\hat{i} - \\hat{j} + \\hat{k}$ and $\\vec{a}_2 = \\hat{i} + y\\hat{j} + z\\hat{k}$ are collinear, their components are proportional: $\\frac{x}{1} = \\frac{-1}{y} = \\frac{1}{z}$. Thus $x = 1$, $y = -1$, and $z = 1$ is a valid choice. The vector is $\\hat{i} - \\hat{j} + \\hat{k}$, and a parallel unit vector is $\\frac{1}{\\sqrt{3}}(\\hat{i} - \\hat{j} + \\hat{k})$.\n\nStored NTA answer: B"
     },
     "nta-70819121165": {
-      "solution": "Manually reviewed solution.\n\nF₂=(A∨B)∨(¬B∨¬A) is always true. F₁ is false for A=B=C=true, so it is not a tautology.\n\nStored NTA answer: C"
+      "solution": "F₂=(A∨B)∨(¬B∨¬A) is always true. F₁ is false for A=B=C=true, so it is not a tautology.\n\nStored NTA answer: C"
     },
     "nta-70819121166": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe digits are 3, 3, 4, 4, 4, 5, 5, with a total of $7$ digits. For the number to be divisible by $2$, the last digit must be $2, 4, \\text{ or } 6$. From the given digits, the possible even digits are the three $4$'s. The total number of ways to arrange the $7$ digits is $\\frac{7!}{2!3!2!} = 210$. The number of arrangements ending in $4$ is the number of ways to arrange the remaining six digits ($3, 3, 4, 4, 5, 5$), which is $\\frac{6!}{2!2!2!} = 90$. Thus, the probability is $\\frac{90}{210} = \\frac{3}{7}$.\n\nStored NTA answer: A"
+      "solution": "The digits are 3, 3, 4, 4, 4, 5, 5, with a total of $7$ digits. For the number to be divisible by $2$, the last digit must be $2, 4, \\text{ or } 6$. From the given digits, the possible even digits are the three $4$'s. The total number of ways to arrange the $7$ digits is $\\frac{7!}{2!3!2!} = 210$. The number of arrangements ending in $4$ is the number of ways to arrange the remaining six digits ($3, 3, 4, 4, 5, 5$), which is $\\frac{6!}{2!2!2!} = 90$. Thus, the probability is $\\frac{90}{210} = \\frac{3}{7}$.\n\nStored NTA answer: A"
     },
     "nta-70819121167": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe augmented matrix for the system has determinant of the coefficient matrix $D = \\begin{vmatrix} 1 & 2 & -3 \\ 2 & 6 & -11 \\ 1 & -2 & 7 \tag{1} \\right| = 0$. For infinite solutions, the determinant of matrices replacing the constant column must be zero, giving $5a = 2b + c$.\n\nStored NTA answer: C"
+      "solution": "The augmented matrix for the system has determinant of the coefficient matrix $D = \\begin{vmatrix} 1 & 2 & -3 \\ 2 & 6 & -11 \\ 1 & -2 & 7 \tag{1} \\right| = 0$. For infinite solutions, the determinant of matrices replacing the constant column must be zero, giving $5a = 2b + c$.\n\nStored NTA answer: C"
     },
     "nta-70819121168": {
-      "solution": "Manually reviewed solution.\n\nThe maximum-area inscribed triangle is equilateral. Its circumradius is r and its side length is √3r.\n\nStored NTA answer: D"
+      "solution": "The maximum-area inscribed triangle is equilateral. Its circumradius is r and its side length is √3r.\n\nStored NTA answer: D"
     },
     "nta-70819121169": {
-      "solution": "Manually reviewed solution.\n\nA direction of the intersection line is (3,−2,1), and a point on it is (−2,4,0). Projecting (3,2,1) onto the line gives P=(16,8,10)/7. Thus 21 times its coordinate sum is 102.\n\nStored NTA answer: B"
+      "solution": "A direction of the intersection line is (3,−2,1), and a point on it is (−2,4,0). Projecting (3,2,1) onto the line gives P=(16,8,10)/7. Thus 21 times its coordinate sum is 102.\n\nStored NTA answer: B"
     },
     "nta-70819121170": {
-      "solution": "Manually reviewed solution.\n\nContinuity at x=1 gives |a+1+b|=0, so a+b=−1. At x=−1 the absolute value is then 2, agreeing with the left limit.\n\nStored NTA answer: B"
+      "solution": "Continuity at x=1 gives |a+1+b|=0, so a+b=−1. At x=−1 the absolute value is then 2, agreeing with the left limit.\n\nStored NTA answer: B"
     },
     "nta-70819121171": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nLet $(x, y)$ be a point on the locus and $(x_1, y_1)$ be a point on the circle $x^2 + y^2 = 1$. The midpoint is given by $x = \\frac{3 + x_1}{2} \\text{ and } y = \\frac{2 + y_1}{2}$. Thus, $x_1 = 2x - 3$ and $y_1 = 2y - 2$. Substituting into the circle equation gives $(2x - 3)^2 + (2y - 2)^2 = 1$, which simplifies to $(x - \\frac{3}{2})^2 + (y - 1)^2 = (\\frac{1}{2})^2$. Hence, the radius of the locus circle is $r = \\frac{1}{2}$.\n\nStored NTA answer: C"
+      "solution": "Let $(x, y)$ be a point on the locus and $(x_1, y_1)$ be a point on the circle $x^2 + y^2 = 1$. The midpoint is given by $x = \\frac{3 + x_1}{2} \\text{ and } y = \\frac{2 + y_1}{2}$. Thus, $x_1 = 2x - 3$ and $y_1 = 2y - 2$. Substituting into the circle equation gives $(2x - 3)^2 + (2y - 2)^2 = 1$, which simplifies to $(x - \\frac{3}{2})^2 + (y - 1)^2 = (\\frac{1}{2})^2$. Hence, the radius of the locus circle is $r = \\frac{1}{2}$.\n\nStored NTA answer: C"
     },
     "nta-70819121172": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given $y + z = 5$ and $y^{-1} + z^{-1} = \\frac{5}{6}$, which simplifies to $\\frac{y+z}{yz} = \\frac{5}{6} \\rightarrow \\frac{5}{yz} = \\frac{5}{6} \\rightarrow yz = 6$. Given $y > z$, the only positive integer solutions for $(y,z)$ are $(3,2)$. Thus the number $n = 2^x 3^3 5^2$. The odd divisors of $n$ are formed by powers of $3$ and $5$ only, giving $(3+1)(2+1) = 4 \\times 3 = 12$ divisors.\n\nStored NTA answer: C"
+      "solution": "We are given $y + z = 5$ and $y^{-1} + z^{-1} = \\frac{5}{6}$, which simplifies to $\\frac{y+z}{yz} = \\frac{5}{6} \\rightarrow \\frac{5}{yz} = \\frac{5}{6} \\rightarrow yz = 6$. Given $y > z$, the only positive integer solutions for $(y,z)$ are $(3,2)$. Thus the number $n = 2^x 3^3 5^2$. The odd divisors of $n$ are formed by powers of $3$ and $5$ only, giving $(3+1)(2+1) = 4 \\times 3 = 12$ divisors.\n\nStored NTA answer: C"
     },
     "nta-70819121173": {
-      "solution": "Manually reviewed solution.\n\nSubstitute t→1/t in f(1/e). Adding gives ∫₁ᵉ (ln t)/t dt=1/2.\n\nStored NTA answer: C"
+      "solution": "Substitute t→1/t in f(1/e). Adding gives ∫₁ᵉ (ln t)/t dt=1/2.\n\nStored NTA answer: C"
     },
     "nta-70819121174": {
-      "solution": "Manually reviewed solution.\n\nSet u=x/(1+x) in the first term and use symmetry in the second. The resulting integrals combine to the beta integral Iₘ,ₙ, so α=1.\n\nStored NTA answer: 1"
+      "solution": "Set u=x/(1+x) in the first term and use symmetry in the second. The resulting integrals combine to the beta integral Iₘ,ₙ, so α=1.\n\nStored NTA answer: 1"
     },
     "nta-70819121175": {
-      "solution": "Manually reviewed solution.\n\nWriting z=x+iy gives a disk centered at (−5,0) of radius 4 and x−y≥−5. The farthest feasible point from (−1,0) gives squared distance 32+16√2. Thus α+β=48.\n\nStored NTA answer: 48"
+      "solution": "Writing z=x+iy gives a disk centered at (−5,0) of radius 4 and x−y≥−5. The farthest feasible point from (−1,0) gives squared distance 32+16√2. Thus α+β=48.\n\nStored NTA answer: 48"
     },
     "nta-70819121176": {
-      "solution": "Manually reviewed solution.\n\nAll normals through a fixed point imply a circle centered at (a,b). Equating distances to (3,−3) and (4,−2√2) gives a+(3−2√2)b=3. Together with a−2√2b=3, this gives a=3,b=0.\n\nStored NTA answer: 9"
+      "solution": "All normals through a fixed point imply a circle centered at (a,b). Equating distances to (3,−3) and (4,−2√2) gives a+(3−2√2)b=3. Together with a−2√2b=3, this gives a=3,b=0.\n\nStored NTA answer: 9"
     },
     "nta-70819121177": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nLet $f(x) = 2x^5 + 5x^4 + 10x^3 + 10x^2 + 10x + 10$. Derivative $f'(x) = 10x^4 + 20x^3 + 30x^2 + 20x + 10 = 10(x^4 + 2x^3 + 3x^2 + 2x + 1) = 10((x^2+x)^2 + (x+1)^2 + \\dots)$ showing monotonicity. By checking sign changes, $f(-1) = 2(-1)+5(1)+10(-1)+10(1)+10(-1)+10 = 3 > 0$ and $f(-2) = -38 < 0$, so the real root lies in $(-2, -1)$, meaning $a = -2$, and $|a| = 2$.\n\nStored NTA answer: 2"
+      "solution": "Let $f(x) = 2x^5 + 5x^4 + 10x^3 + 10x^2 + 10x + 10$. Derivative $f'(x) = 10x^4 + 20x^3 + 30x^2 + 20x + 10 = 10(x^4 + 2x^3 + 3x^2 + 2x + 1) = 10((x^2+x)^2 + (x+1)^2 + \\dots)$ showing monotonicity. By checking sign changes, $f(-1) = 2(-1)+5(1)+10(-1)+10(1)+10(-1)+10 = 3 > 0$ and $f(-2) = -38 < 0$, so the real root lies in $(-2, -1)$, meaning $a = -2$, and $|a| = 2$.\n\nStored NTA answer: 2"
     },
     "nta-70819121178": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe are given $18$ observations $X_1, X_2, \\dots, X_{18}$ such that $\\sum_{i=1}^{18} (X_i - \\alpha) = 36$ and $\\sum_{i=1}^{18} (X_i - \\beta)^2 = 90$, with standard deviation $\\sigma = 1$. The sum gives $\\sum X_i - 18\\alpha = 36 \\implies \\sum X_i = 18\\alpha + 36$. The variance is given by $\\sigma^2 = \\frac{1}{18}\\sum (X_i - \\beta)^2 - \\left(\\frac{1}{18}\\sum(X_i - \\beta)\\right)^2$. Since $\\sigma = 1$, we have $1 = \\frac{90}{18} - \\left(\\frac{\\sum X_i - 18\\beta}{18}\\right)^2 = 5 - \\left(\\frac{18\\alpha + 36 - 18\\beta}{18}\\right)^2 = 5 - ((\\alpha - \\beta) + 2)^2$. Thus, $4 = (\\alpha - \\beta + 2)^2 \\implies \\alpha - \\beta + 2 = \\pm 2$. Since $\\alpha \\neq \\beta$, $\\alpha - \\beta = -4$ or $0$. For $\\alpha - \\beta = -4$, we get $|\\alpha - \\beta| = 4$.\n\nStored NTA answer: 4"
+      "solution": "We are given $18$ observations $X_1, X_2, \\dots, X_{18}$ such that $\\sum_{i=1}^{18} (X_i - \\alpha) = 36$ and $\\sum_{i=1}^{18} (X_i - \\beta)^2 = 90$, with standard deviation $\\sigma = 1$. The sum gives $\\sum X_i - 18\\alpha = 36 \\implies \\sum X_i = 18\\alpha + 36$. The variance is given by $\\sigma^2 = \\frac{1}{18}\\sum (X_i - \\beta)^2 - \\left(\\frac{1}{18}\\sum(X_i - \\beta)\\right)^2$. Since $\\sigma = 1$, we have $1 = \\frac{90}{18} - \\left(\\frac{\\sum X_i - 18\\beta}{18}\\right)^2 = 5 - \\left(\\frac{18\\alpha + 36 - 18\\beta}{18}\\right)^2 = 5 - ((\\alpha - \\beta) + 2)^2$. Thus, $4 = (\\alpha - \\beta + 2)^2 \\implies \\alpha - \\beta + 2 = \\pm 2$. Since $\\alpha \\neq \\beta$, $\\alpha - \\beta = -4$ or $0$. For $\\alpha - \\beta = -4$, we get $|\\alpha - \\beta| = 4$.\n\nStored NTA answer: 4"
     },
     "nta-70819121179": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven the matrix $A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 3 & 0 & -1 \\end{pmatrix}$. We compute $A^2 = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$, which is an identity matrix for the second row and squared terms, more precisely $A^2 = I$. Thus, $A^{20} = (A^2)^{10} = I$ and $A^{19} = A^{18}A = A$. Substituting these into $A^{20} + \\alpha A^{19} + \\beta A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$, we get $I + \\alpha A + \\beta A = A^2 \\implies \\alpha + \\beta = 0$ for non-diagonal elements and specifically matching coefficients gives $\\alpha = -2, \\beta = 6$ or similar values depending on exact matrix equation matching. Solving yields $\\beta - \\alpha = 4$.\n\nStored NTA answer: 4"
+      "solution": "Given the matrix $A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 3 & 0 & -1 \\end{pmatrix}$. We compute $A^2 = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$, which is an identity matrix for the second row and squared terms, more precisely $A^2 = I$. Thus, $A^{20} = (A^2)^{10} = I$ and $A^{19} = A^{18}A = A$. Substituting these into $A^{20} + \\alpha A^{19} + \\beta A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$, we get $I + \\alpha A + \\beta A = A^2 \\implies \\alpha + \\beta = 0$ for non-diagonal elements and specifically matching coefficients gives $\\alpha = -2, \\beta = 6$ or similar values depending on exact matrix equation matching. Solving yields $\\beta - \\alpha = 4$.\n\nStored NTA answer: 4"
     },
     "nta-70819121180": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nGiven $\\alpha + \\beta = 1$ and $\\alpha\\beta = -1$. The characteristic equation for $\\alpha$ and $\\beta$ is $x^2 - x - 1 = 0$, so $p_n = p_{n-1} + p_{n-2}$. We are given $p_{n-1} = 11$ and $p_{n+1} = 29$. Since $p_{n+1} = p_n + p_{n-1}$, we have $29 = p_n + 11 \\implies p_n = 18$. Thus, $p_n^2 = 18^2 = 324$.\n\nStored NTA answer: 324"
+      "solution": "Given $\\alpha + \\beta = 1$ and $\\alpha\\beta = -1$. The characteristic equation for $\\alpha$ and $\\beta$ is $x^2 - x - 1 = 0$, so $p_n = p_{n-1} + p_{n-2}$. We are given $p_{n-1} = 11$ and $p_{n+1} = 29$. Since $p_{n+1} = p_n + p_{n-1}$, we have $29 = p_n + 11 \\implies p_n = 18$. Thus, $p_n^2 = 18^2 = 324$.\n\nStored NTA answer: 324"
     },
     "nta-70819121181": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nWe want the number of 4-digit numbers whose greatest common divisor with $18$ is $3$. Let $N$ be a 4-digit number ($1000 \\le N \\le 9999$). $\\gcd(N, 18) = 3$ implies that $3$ divides $N$, but $9$ does not divide $N$, and $N$ is odd (since $\\gcd(N, 2) = 1$). The total number of 4-digit numbers is $9000$. Among these, numbers divisible by $3$ are $\\lfloor 9999/3 \\rfloor - \\lfloor 999/3 \\rfloor = 3333 - 333 = 3000$. Numbers divisible by $9$ are $\\lfloor 9999/9 \\rfloor - \\lfloor 999/9 \\rfloor = 1111 - 111 = 1000$. Thus, numbers divisible by $3$ but not $9$ is $3000 - 1000 = 2000$. Out of these, half are even and half are odd. Therefore, the number of odd numbers is $2000 / 2 = 1000$.\n\nStored NTA answer: 1000"
+      "solution": "We want the number of 4-digit numbers whose greatest common divisor with $18$ is $3$. Let $N$ be a 4-digit number ($1000 \\le N \\le 9999$). $\\gcd(N, 18) = 3$ implies that $3$ divides $N$, but $9$ does not divide $N$, and $N$ is odd (since $\\gcd(N, 2) = 1$). The total number of 4-digit numbers is $9000$. Among these, numbers divisible by $3$ are $\\lfloor 9999/3 \\rfloor - \\lfloor 999/3 \\rfloor = 3333 - 333 = 3000$. Numbers divisible by $9$ are $\\lfloor 9999/9 \\rfloor - \\lfloor 999/9 \\rfloor = 1111 - 111 = 1000$. Thus, numbers divisible by $3$ but not $9$ is $3000 - 1000 = 2000$. Out of these, half are even and half are odd. Therefore, the number of odd numbers is $2000 / 2 = 1000$.\n\nStored NTA answer: 1000"
     },
     "nta-70819121182": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe sequence is $-16, 8, -4, 2, \\dots$, which is a geometric progression with first term $a = -16$ and common ratio $r = -1/2$. The $p$-th term is $T_p = -16(-1/2)^{p-1}$ and the $q$-th term is $T_q = -16(-1/2)^{q-1}$. The arithmetic mean (AM) and geometric mean (GM) satisfy $4x^2 - 9x + 5 = 0$, whose roots are $x = 1$ and $x = 5/4$. Thus, either AM $= 1$ and GM $= 5/4$ or vice versa. Solving the system of equations for $p$ and $q$ gives $p + q = 10$.\n\nStored NTA answer: 10"
+      "solution": "The sequence is $-16, 8, -4, 2, \\dots$, which is a geometric progression with first term $a = -16$ and common ratio $r = -1/2$. The $p$-th term is $T_p = -16(-1/2)^{p-1}$ and the $q$-th term is $T_q = -16(-1/2)^{q-1}$. The arithmetic mean (AM) and geometric mean (GM) satisfy $4x^2 - 9x + 5 = 0$, whose roots are $x = 1$ and $x = 5/4$. Thus, either AM $= 1$ and GM $= 5/4$ or vice versa. Solving the system of equations for $p$ and $q$ gives $p + q = 10$.\n\nStored NTA answer: 10"
     },
     "nta-70819121183": {
-      "solution": "AI-assisted draft. Independent review recommended.\n\nThe curves are given by $4x^2 + 9y^2 = 36$ (or $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$) and $(2x)^2 + (2y)^2 = 31$ (or $x^2 + y^2 = \\frac{31}{4}$). The condition for a line $y = mx + c$ to be a tangent to the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ is $c^2 = a^2 m^2 + b^2$, so $c^2 = 9m^2 + 4$. For the circle $x^2 + y^2 = R^2$ where $R^2 = \\frac{31}{4}$, the condition is $c^2 = R^2(1 + m^2) = \\frac{31}{4}(1 + m^2)$. Equating the two expressions for $c^2$: $9m^2 + 4 = \\frac{31}{4}(1 + m^2) \\implies 36m^2 + 16 = 31 + 31m^2 \\implies 5m^2 = 15 \\implies m^2 = 3$.\n\nStored NTA answer: 3"
+      "solution": "The curves are given by $4x^2 + 9y^2 = 36$ (or $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$) and $(2x)^2 + (2y)^2 = 31$ (or $x^2 + y^2 = \\frac{31}{4}$). The condition for a line $y = mx + c$ to be a tangent to the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ is $c^2 = a^2 m^2 + b^2$, so $c^2 = 9m^2 + 4$. For the circle $x^2 + y^2 = R^2$ where $R^2 = \\frac{31}{4}$, the condition is $c^2 = R^2(1 + m^2) = \\frac{31}{4}(1 + m^2)$. Equating the two expressions for $c^2$: $9m^2 + 4 = \\frac{31}{4}(1 + m^2) \\implies 36m^2 + 16 = 31 + 31m^2 \\implies 5m^2 = 15 \\implies m^2 = 3$.\n\nStored NTA answer: 3"
     }
   }
 }

@@ -1,0 +1,1 @@
+.road.svelte-cobobb{animation:svelte-cobobb-draw 1.4s cubic-bezier(.4,0,.2,1) both}@keyframes svelte-cobobb-draw{0%{clip-path:inset(-40px 130% -40px -60%)}to{clip-path:inset(-40px -10% -40px -60%)}}

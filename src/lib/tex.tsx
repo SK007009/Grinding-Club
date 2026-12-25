@@ -2,11 +2,18 @@ import { Fragment, useMemo } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 
+/** Escape OCR blank lines inside text commands before handing them to KaTeX. */
+function repairMathBlanks(math: string): string {
+  return math.replace(/\\(?:text|mathrm|textrm)\{[^{}]*\}/g, (match) =>
+    match.replace(/(?<!\\)_{2,}/g, (blank) => blank.replace(/_/g, "\\_")),
+  );
+}
+
 /** Never throw on malformed LaTeX; render KaTeX's inline error instead. */
 function MathSpan({ math, displayMode }: { math: string; displayMode: boolean }) {
   const html = useMemo(
     () =>
-      katex.renderToString(math, {
+      katex.renderToString(repairMathBlanks(math), {
         displayMode,
         throwOnError: false,
         strict: false,

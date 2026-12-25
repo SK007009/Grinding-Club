@@ -22,22 +22,21 @@ function HostedCard({ entry, cloud }: { entry: HostedBankEntry; cloud: TestAttem
   const remote = cloud.find((attempt) => cloudMatches(attempt, entry));
   const analysisId = local?.attemptId ?? remote?.id;
   return (
-    <article className="glass-card p-6">
-      <p className="text-[10px] uppercase tracking-widest text-twilight-gold">CBT available</p>
-      <h2 className="mt-2 text-[17px] font-medium">{entry.title}</h2>
-      {entry.sourceAttribution && <p className="mt-2 text-xs text-twilight-muted">
-        {entry.sourceAttribution} {entry.sourceUrl && <a className="underline" href={entry.sourceUrl}
-          target="_blank" rel="noopener noreferrer">Original paper</a>}
-      </p>}
-      <div className="mt-4 flex flex-wrap gap-3 text-[13px] text-twilight-muted">
+    <article className="glass-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="min-w-0">
+      <h2 className="text-base font-semibold">{entry.title}</h2>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-twilight-muted">
         <span>{entry.questionCount} questions</span>
         <span>{entry.durationMinutes} min</span>
         <span>{entry.maxMarks} marks</span>
+        {entry.sourceUrl && <a className="underline underline-offset-2" href={entry.sourceUrl}
+          target="_blank" rel="noopener noreferrer">Original paper</a>}
       </div>
-      <div className="mt-5 flex flex-wrap gap-3">
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-3">
         {analysisId ? (
           <>
-            <button type="button" disabled className="cbt-btn-secondary opacity-60">Attempted</button>
+            <span className="text-sm text-twilight-muted">Attempted</span>
             <button type="button" className="cbt-btn-secondary"
               onClick={() => navigate(`/analysis/${analysisId}`)}>View Analysis</button>
           </>
@@ -82,16 +81,16 @@ export default function PyqBank() {
   return (
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1200px] px-5 py-12">
-        <p className="text-[10px] uppercase tracking-[0.4em] text-twilight-gold">PYQ Bank</p>
-        <h1 className="mt-4 font-display text-[34px] font-light sm:text-[44px]">JEE Main previous year papers</h1>
-        <p className="mt-3 text-[13px] text-twilight-muted">
+      <main className="mx-auto w-full max-w-[1200px] px-5 py-8">
+        <p className="text-sm font-semibold text-twilight-gold">PYQ bank</p>
+        <h1 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">JEE Main previous year papers</h1>
+        <p className="mt-2 text-sm text-twilight-muted">
           Practice available NTA-pattern computer-based tests.
         </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <input aria-label="Search papers" placeholder="Search date, shift or subject"
+        <div className="mt-5 flex flex-wrap gap-3">
+          <input aria-label="Search papers" placeholder="Search by date or shift"
             value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-            className="rounded-lg border border-twilight-line bg-twilight-sunken px-3 py-2 text-sm" />
+            className="min-h-11 w-full rounded-lg border border-twilight-line bg-twilight-sunken px-3 py-2 text-sm sm:w-72" />
           <select aria-label="Filter by year" value={year}
             onChange={(e) => { setYear(e.target.value); setPage(0); }}
             className="rounded-lg border border-twilight-line bg-twilight-sunken px-3 py-2 text-sm">
@@ -102,7 +101,8 @@ export default function PyqBank() {
             PDF to CBT
           </button>
         </div>
-        {hosted.length > 0 && <section className="mt-8 space-y-3" aria-label="Runnable papers">
+        <p className="mt-5 text-sm text-twilight-muted" aria-live="polite">{hosted.length} {hosted.length === 1 ? "paper" : "papers"}</p>
+        {hosted.length > 0 && <section className="mt-4 space-y-2" aria-label="Runnable papers">
           {hosted.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
             .map((entry) => <HostedCard key={entry.paperId} entry={entry} cloud={cloud} />)}
         </section>}

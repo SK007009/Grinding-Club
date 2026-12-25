@@ -19,10 +19,10 @@ const TIER_CHIP: Record<PlanTier, string | null> = {
 };
 
 const NAV_LINKS = [
-  { label: "PYQ BANK", to: "/pyqs" },
-  { label: "PDF TO CBT", to: "/upload-pdf" },
-  { label: "ANALYTICS", to: "/analytics" },
-  { label: "MISTAKES", to: "/mistakes" },
+  { label: "PYQ bank", to: "/pyqs" },
+  { label: "PDF to CBT", to: "/upload-pdf" },
+  { label: "Analytics", to: "/analytics" },
+  { label: "Mistakes", to: "/mistakes" },
 ];
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
@@ -30,6 +30,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const { showPaywall } = usePaywall();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(!overlay);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // One-time post-auth restore. The key is cleared even for unsafe values so a
   // stale entry can never redirect later, and redundant navigation is skipped
@@ -75,7 +76,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           : "border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-[1400px] items-center gap-4 px-5 py-3.5">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center gap-2 px-4 py-3.5 sm:gap-4 sm:px-5">
         <Link to="/" className="flex shrink-0 items-center">
           <BrandWordmark className="text-[12px] uppercase tracking-[0.2em] sm:text-sm md:text-base" />
         </Link>
@@ -86,7 +87,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `text-sm font-bold uppercase tracking-[0.18em] transition-colors md:text-base ${
+                `text-sm font-semibold normal-case tracking-normal transition-colors ${
                   isActive
                     ? "text-twilight-gold"
                     : "text-twilight-muted hover:text-twilight-ink"
@@ -99,24 +100,24 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <button
             type="button"
             onClick={() => showPaywall("pricing")}
-            className="text-sm font-bold uppercase tracking-[0.18em] text-twilight-muted transition-colors hover:text-twilight-ink md:text-base"
+            className="text-sm font-semibold text-twilight-muted transition-colors hover:text-twilight-ink"
           >
             PRICING
           </button>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
 
           {user ? (
             <Link
               to="/dashboard"
-              className="flex items-center gap-2 rounded-full border border-twilight-line bg-twilight-surface/70 py-1 pl-1.5 pr-3 transition-colors hover:border-twilight-gold/40"
+              className="flex min-w-0 items-center gap-2 rounded-full border border-twilight-line bg-twilight-surface/70 py-1 pl-1.5 pr-3 transition-colors hover:border-twilight-gold/40"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-twilight-gold/15 text-[10px] font-semibold uppercase text-twilight-gold">
                 {name.slice(0, 1)}
               </span>
-              <span className="max-w-[130px] truncate text-sm font-bold text-twilight-ink md:text-base">
+              <span className="hidden max-w-[130px] truncate text-sm font-bold text-twilight-ink sm:inline md:text-base">
                 {name}
               </span>
               {tierChip && (
@@ -134,8 +135,29 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               SIGN IN
             </button>
           )}
+          <button
+            type="button"
+            className="cbt-btn-secondary min-h-11 px-3 lg:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-twilight-line bg-twilight-bg px-5 pb-4 lg:hidden">
+          {NAV_LINKS.map((item) => (
+            <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)}
+              className={({ isActive }) => `block rounded px-2 py-3 text-sm font-semibold ${isActive ? "text-twilight-gold" : "text-twilight-ink"}`}>
+              {item.label}
+            </NavLink>
+          ))}
+          <button type="button" className="w-full rounded px-2 py-3 text-left text-sm font-semibold"
+            onClick={() => { setMenuOpen(false); showPaywall("pricing"); }}>Pricing</button>
+        </nav>
+      )}
     </header>
   );
 }

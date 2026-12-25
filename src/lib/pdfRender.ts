@@ -6,7 +6,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import PdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?worker";
 
 import { MAX_PDF_BYTES } from "./pdfExtraction";
-import { regionPixels, type PdfRegion } from "./pdfLayout";
+import { expandVisualCrop, regionPixels, type PdfRegion } from "./pdfLayout";
 
 export { MAX_PDF_BYTES };
 /** 1.5× the PDF's native points — readable for the vision model, small enough to upload. */
@@ -35,7 +35,8 @@ export interface RenderedPdf {
  */
 export async function cropPdfRegions(
   file: File,
-  requests: ReadonlyArray<{ key: string; regions: PdfRegion[] }>,
+  requests: ReadonlyArray<{ key: string; regions: PdfRegion[]; visual?: boolean }>,
+  onCropReview?: (key: string) => void,
 ): Promise<Record<string, string>> {
   if (!requests.length) return {};
   const port = new PdfWorker();
@@ -65,8 +66,23 @@ export async function cropPdfRegions(
           page.cleanup();
           cachedPage = region.page;
         }
-        const rect = regionPixels(region.box, pageCanvas.width, pageCanvas.height);
+        let rect = regionPixels(region.box, pageCanvas.width, pageCanvas.height);
         if (!rect.width || !rect.height) continue;
+        if (request.visual) {
+          const pageContext = pageCanvas.getContext("2d", { willReadFrequently: true });
+          if (!pageContext) throw new Error("Canvas 2D is unavailable.");
+          const expanded = expandVisualCrop(rect, pageCanvas.width, pageCanvas.height, (edge) => {
+            const pixels = pageContext.getImageData(edge.x, edge.y, edge.width, edge.height).data;
+            let darkPixels = 0;
+            for (let i = 0; i < pixels.length; i += 4) {
+              if (pixels[i] < 220 && pixels[i + 1] < 220 && pixels[i + 2] < 220 &&
+                  ++darkPixels >= 2) return true;
+            }
+            return false;
+          });
+          rect = expanded.rect;
+          if (expanded.needsReview) onCropReview?.(request.key);
+        }
         const piece = document.createElement("canvas");
         piece.width = rect.width;
         piece.height = rect.height;

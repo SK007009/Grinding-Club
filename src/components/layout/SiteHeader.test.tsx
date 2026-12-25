@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AUTH_RETURN_PATH_KEY } from "../../lib/supabase";
 import { SiteHeader } from "./SiteHeader";
@@ -75,6 +75,16 @@ afterEach(() => {
 });
 
 describe("Task 7.6 — one-time return-path restore", () => {
+  it("opens the mobile navigation and closes it after selecting a destination", () => {
+    renderHeader("/dashboard");
+    const menu = screen.getByRole("button", { name: "Menu" });
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(menu);
+    const navigation = screen.getByRole("navigation", { name: "Mobile navigation" });
+    fireEvent.click(within(navigation).getByRole("link", { name: "PYQ bank" }));
+    expect(screen.getByTestId("location").textContent).toBe("/pyqs");
+    expect(screen.queryByRole("navigation", { name: "Mobile navigation" })).toBeNull();
+  });
   it("navigates once to a stored path and clears the key", async () => {
     sessionStorage.setItem(AUTH_RETURN_PATH_KEY, "/upload-pdf?tab=draft");
 

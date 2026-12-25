@@ -1,274 +1,274 @@
 {
   "solutions": {
     "nta-100001": {
-      "solution": "Manually reviewed solution.\n\nThere are $5+4+3+2+1=15$ ordered pairs of positive values with sum at most 6. The third value is fixed by the sum and $f(4)$ has 6 choices, giving 90.\n\nStored NTA answer: B"
+      "solution": "There are $5+4+3+2+1=15$ ordered pairs of positive values with sum at most 6. The third value is fixed by the sum and $f(4)$ has 6 choices, giving 90.\n\nStored NTA answer: B"
     },
     "nta-100002": {
-      "solution": "Manually reviewed solution.\n\nThe roots are the nontrivial fifth roots of unity. Since $2021\\equiv1\\pmod5$, their powers sum to $-1$.\n\nStored NTA answer: B"
+      "solution": "The roots are the nontrivial fifth roots of unity. Since $2021\\equiv1\\pmod5$, their powers sum to $-1$.\n\nStored NTA answer: B"
     },
     "nta-100003": {
       "solution": "Dropped by NTA. Full credit is awarded. Worked solution unavailable."
     },
     "nta-100004": {
-      "solution": "Manually reviewed solution.\n\nThe third coefficient row is the first plus twice the second when $\\sin3\\theta+2\\cos2\\theta=2$. The right sides then disagree. With $s=\\sin\\theta$, the condition reduces to $s(3-4s^2-4s)=0$. The admissible values $s=0,1/2$ give 3+4=7 angles.\n\nStored NTA answer: B"
+      "solution": "The third coefficient row is the first plus twice the second when $\\sin3\\theta+2\\cos2\\theta=2$. The right sides then disagree. With $s=\\sin\\theta$, the condition reduces to $s(3-4s^2-4s)=0$. The admissible values $s=0,1/2$ give 3+4=7 angles.\n\nStored NTA answer: B"
     },
     "nta-100005": {
-      "solution": "Manually reviewed solution.\n\nAs $n\\to\\infty$, $\\sqrt{n^2-n-1}=n-1/2+o(1)$. For the limit to vanish, $\\alpha=-1$ and $\\beta=1/2$. Thus $8(\\alpha+\\beta)=-4$.\n\nStored NTA answer: C"
+      "solution": "As $n\\to\\infty$, $\\sqrt{n^2-n-1}=n-1/2+o(1)$. For the limit to vanish, $\\alpha=-1$ and $\\beta=1/2$. Thus $8(\\alpha+\\beta)=-4$.\n\nStored NTA answer: C"
     },
     "nta-100006": {
-      "solution": "Manually reviewed solution.\n\nOn $[-3,0]$ the polynomial factor has negative derivative, and the exponent has derivative $12(x-5)(x+3)\\le0$. The positive product decreases, so its maximum occurs at $x=-3$.\n\nStored NTA answer: B"
+      "solution": "On $[-3,0]$ the polynomial factor has negative derivative, and the exponent has derivative $12(x-5)(x+3)\\le0$. The positive product decreases, so its maximum occurs at $x=-3$.\n\nStored NTA answer: B"
     },
     "nta-100007": {
-      "solution": "Manually reviewed solution.\n\nThe conditions give $c=3$, $a=-1/2$ and $b=-3/4$. Then $y'=-3(x+2)(x-1)/2$. The local maximum is at $x=1$, where $y=27/4$.\n\nStored NTA answer: A"
+      "solution": "The conditions give $c=3$, $a=-1/2$ and $b=-3/4$. Then $y'=-3(x+2)(x-1)/2$. The local maximum is at $x=1$, where $y=27/4$.\n\nStored NTA answer: A"
     },
     "nta-100008": {
-      "solution": "Manually reviewed solution.\n\nThe region spans $-1\\le x\\le1$. The upper boundary switches at $x=1/2$. Integrating $(x+2-x^2)$ from −1 to 1/2 and $(4-3x-x^2)$ from 1/2 to 1 gives $17/6$.\n\nStored NTA answer: B"
+      "solution": "The region spans $-1\\le x\\le1$. The upper boundary switches at $x=1/2$. Integrating $(x+2-x^2)$ from −1 to 1/2 and $(4-3x-x^2)$ from 1/2 to 1 gives $17/6$.\n\nStored NTA answer: B"
     },
     "nta-100009": {
-      "solution": "Manually reviewed solution.\n\nOn every unit interval the integral of $f(x)\\cos\\pi x$ is $2/\\pi^2$. There are 20 intervals, so multiplying by $\\pi^2/10$ gives 4.\n\nStored NTA answer: A"
+      "solution": "On every unit interval the integral of $f(x)\\cos\\pi x$ is $2/\\pi^2$. There are 20 intervals, so multiplying by $\\pi^2/10$ gives 4.\n\nStored NTA answer: A"
     },
     "nta-100010": {
-      "solution": "Manually reviewed solution.\n\nIntegrating the slope gives $y=e^{2x}/2-\\sqrt2\\arctan(\\sqrt2e^x/3)+C$. The two point conditions yield $\\arctan(\\sqrt2e^\\alpha/3)=\\pi/4+\\arctan(\\sqrt2/3)$. Therefore $e^\\alpha=(3/\\sqrt2)(3+\\sqrt2)/(3-\\sqrt2)$.\n\nStored NTA answer: B"
+      "solution": "Integrating the slope gives $y=e^{2x}/2-\\sqrt2\\arctan(\\sqrt2e^x/3)+C$. The two point conditions yield $\\arctan(\\sqrt2e^\\alpha/3)=\\pi/4+\\arctan(\\sqrt2/3)$. Therefore $e^\\alpha=(3/\\sqrt2)(3+\\sqrt2)/(3-\\sqrt2)$.\n\nStored NTA answer: B"
     },
     "nta-100011": {
-      "solution": "Manually reviewed solution.\n\nSet $u=y^2$, so the equation becomes $2(x-u)dx+(5x+u)du=0$. Substituting $x=vu$ and integrating gives $(x+u)^4=C(2x+u)^3$.\n\nStored NTA answer: A"
+      "solution": "Set $u=y^2$, so the equation becomes $2(x-u)dx+(5x+u)du=0$. Substituting $x=vu$ and integrating gives $(x+u)^4=C(2x+u)^3$.\n\nStored NTA answer: A"
     },
     "nta-100012": {
-      "solution": "Manually reviewed solution.\n\nOn the intersection line, $B=(x,x-2)$. The distance condition gives $(x-4)^2+(x-5)^2=29/9$. The root with slope greater than 1 is $x=10/3$, hence $B=(10/3,4/3)$ and $x+2y=6$.\n\nStored NTA answer: C"
+      "solution": "On the intersection line, $B=(x,x-2)$. The distance condition gives $(x-4)^2+(x-5)^2=29/9$. The root with slope greater than 1 is $x=10/3$, hence $B=(10/3,4/3)$ and $x+2y=6$.\n\nStored NTA answer: C"
     },
     "nta-100013": {
-      "solution": "Manually reviewed solution.\n\nThe moving radius is $\\beta$. External tangency gives $\\alpha^2+(\\beta-1)^2=(\\beta+1)^2$, so $\\beta=\\alpha^2/4$. The area below $y=4$ is $\\int_{-4}^4(4-x^2/4)dx=64/3$.\n\nStored NTA answer: C"
+      "solution": "The moving radius is $\\beta$. External tangency gives $\\alpha^2+(\\beta-1)^2=(\\beta+1)^2$, so $\\beta=\\alpha^2/4$. The area below $y=4$ is $\\int_{-4}^4(4-x^2/4)dx=64/3$.\n\nStored NTA answer: C"
     },
     "nta-100014": {
-      "solution": "Manually reviewed solution.\n\nThe reference plane has normal $(2,3,5)\\times(3,7,8)=(-11,-1,5)$. A normal to the requested plane is $(1,-1,2)$, perpendicular to that normal and to $(9,-1,-5)$. Its equation is $x-y+2z=21$. The squared distance is $8^2/6=32/3$.\n\nStored NTA answer: C"
+      "solution": "The reference plane has normal $(2,3,5)\\times(3,7,8)=(-11,-1,5)$. A normal to the requested plane is $(1,-1,2)$, perpendicular to that normal and to $(9,-1,-5)$. Its equation is $x-y+2z=21$. The squared distance is $8^2/6=32/3$.\n\nStored NTA answer: C"
     },
     "nta-100015": {
-      "solution": "Manually reviewed solution.\n\nThe side vectors satisfy $\\mathbf a+\\mathbf b+\\mathbf c=0$. Thus the cross-product sum in S1 is zero, making S1 false. Also $-\\mathbf a\\cdot\\mathbf b=|\\mathbf b|^2+\\mathbf b\\cdot\\mathbf c=24$, so $\\cos\\angle ACB=24/(6\\sqrt2\\cdot2\\sqrt3)=\\sqrt{2/3}$. S2 is true.\n\nStored NTA answer: C"
+      "solution": "The side vectors satisfy $\\mathbf a+\\mathbf b+\\mathbf c=0$. Thus the cross-product sum in S1 is zero, making S1 false. Also $-\\mathbf a\\cdot\\mathbf b=|\\mathbf b|^2+\\mathbf b\\cdot\\mathbf c=24$, so $\\cos\\angle ACB=24/(6\\sqrt2\\cdot2\\sqrt3)=\\sqrt{2/3}$. S2 is true.\n\nStored NTA answer: C"
     },
     "nta-100016": {
-      "solution": "Manually reviewed solution.\n\nMean and variance are 16 and 8 since their sum is 24, product 128 and variance cannot exceed mean. Thus $p=1/2$, $n=32$. The probability is $(\\binom{32}1+\\binom{32}2)/2^{32}=33/2^{28}$.\n\nStored NTA answer: C"
+      "solution": "Mean and variance are 16 and 8 since their sum is 24, product 128 and variance cannot exceed mean. Thus $p=1/2$, $n=32$. The probability is $(\\binom{32}1+\\binom{32}2)/2^{32}=33/2^{28}$.\n\nStored NTA answer: C"
     },
     "nta-100017": {
-      "solution": "Manually reviewed solution.\n\nThe quadratic is positive for every real $x$ iff $\\alpha^2<4\\beta$. For $\\alpha=1,2,3,4,5,6$ the counts of admissible $\\beta$ are 6,5,4,2,0,0. The probability is $17/36$.\n\nStored NTA answer: A"
+      "solution": "The quadratic is positive for every real $x$ iff $\\alpha^2<4\\beta$. For $\\alpha=1,2,3,4,5,6$ the counts of admissible $\\beta$ are 6,5,4,2,0,0. The probability is $17/36$.\n\nStored NTA answer: A"
     },
     "nta-100018": {
-      "solution": "Manually reviewed solution.\n\nThe equality requires $\\sin x\\ge0$ and $\\sin^2x=\\cos^2x$. The solutions are $\\pi/4$ and $3\\pi/4$ modulo $2\\pi$. Four periods give 8 solutions.\n\nStored NTA answer: C"
+      "solution": "The equality requires $\\sin x\\ge0$ and $\\sin^2x=\\cos^2x$. The solutions are $\\pi/4$ and $3\\pi/4$ modulo $2\\pi$. Four periods give 8 solutions.\n\nStored NTA answer: C"
     },
     "nta-100019": {
-      "solution": "Manually reviewed solution.\n\nThe horizontal distance is $15/\\tan60^\\circ=5\\sqrt3$. The top is seen at 75°, so its height is $5\\sqrt3\\tan75^\\circ=5(2\\sqrt3+3)$ m.\n\nStored NTA answer: A"
+      "solution": "The horizontal distance is $15/\\tan60^\\circ=5\\sqrt3$. The top is seen at 75°, so its height is $5\\sqrt3\\tan75^\\circ=5(2\\sqrt3+3)$ m.\n\nStored NTA answer: A"
     },
     "nta-100020": {
-      "solution": "Manually reviewed solution.\n\nIf $q$ is true, then $\\neg p\\lor q$ is true regardless of $p$. If $q$ is false, the implication is true automatically. Thus $q\\Rightarrow(\\neg p\\lor q)$ is a tautology.\n\nStored NTA answer: D"
+      "solution": "If $q$ is true, then $\\neg p\\lor q$ is true regardless of $p$. If $q$ is false, the implication is true automatically. Thus $q\\Rightarrow(\\neg p\\lor q)$ is a tautology.\n\nStored NTA answer: D"
     },
     "nta-100021": {
-      "solution": "Manually reviewed solution.\n\nHere $B=A-I$ satisfies $B^2=-B$ and $A^2=A$. Hence $A^n=A$ and $(\\omega B)^n=\\omega^n(-1)^{n-1}B$. Equality requires $(-\\omega)^n=-1$, or $n\\equiv3\\pmod6$. There are 17 such integers.\n\nStored NTA answer: 17"
+      "solution": "Here $B=A-I$ satisfies $B^2=-B$ and $A^2=A$. Hence $A^n=A$ and $(\\omega B)^n=\\omega^n(-1)^{n-1}B$. Equality requires $(-\\omega)^n=-1$, or $n\\equiv3\\pmod6$. There are 17 such integers.\n\nStored NTA answer: 17"
     },
     "nta-100022": {
-      "solution": "Manually reviewed solution.\n\nCount lexicographically earlier permutations at each position of MANKIND. The counts are $4(6!/2!)=1440$, then $3(4!/2!)=36$, $2(3!)=12$, $2! =2$, and 1. Adding 1 for the word itself gives 1492.\n\nStored NTA answer: 1492"
+      "solution": "Count lexicographically earlier permutations at each position of MANKIND. The counts are $4(6!/2!)=1440$, then $3(4!/2!)=36$, $2(3!)=12$, $2! =2$, and 1. Adding 1 for the word itself gives 1492.\n\nStored NTA answer: 1492"
     },
     "nta-100023": {
-      "solution": "Manually reviewed solution.\n\nThe term with $j$ factors of the second summand has $t$ exponent $30-3j$. At $j=10$ the constant term is $\\binom{15}{10}x(1-x)=3003x(1-x)$. Its real maximum on $[0,1]$ is $3003/4$, so $8K=6006$.\n\nStored NTA answer: 6006"
+      "solution": "The term with $j$ factors of the second summand has $t$ exponent $30-3j$. At $j=10$ the constant term is $\\binom{15}{10}x(1-x)=3003x(1-x)$. Its real maximum on $[0,1]$ is $3003/4$, so $8K=6006$.\n\nStored NTA answer: 6006"
     },
     "nta-100024": {
-      "solution": "Manually reviewed solution.\n\nThe reciprocal roots of the first quadratic sum to 4 and those of the second sum to −2. Write the progression as $u,u+d,u+2d,u+3d$. Then $u+d=2$, $u+2d=-1$, giving $u=5,d=-3$. Products give $1/(2a)=-5$ and $1/(6b)=-8$. Thus $a^{-1}-b^{-1}=38$.\n\nStored NTA answer: 38"
+      "solution": "The reciprocal roots of the first quadratic sum to 4 and those of the second sum to −2. Write the progression as $u,u+d,u+2d,u+3d$. Then $u+d=2$, $u+2d=-1$, giving $u=5,d=-3$. Products give $1/(2a)=-5$ and $1/(6b)=-8$. Thus $a^{-1}-b^{-1}=38$.\n\nStored NTA answer: 38"
     },
     "nta-100025": {
-      "solution": "Manually reviewed solution.\n\nThe sequences give $a_n=2n-1$ and $b_n=n^2$. Hence the sum is $2\\sum_{n=1}^{15}n^3-\\sum_{n=1}^{15}n^2=28800-1240=27560$.\n\nStored NTA answer: 27560"
+      "solution": "The sequences give $a_n=2n-1$ and $b_n=n^2$. Hence the sum is $2\\sum_{n=1}^{15}n^3-\\sum_{n=1}^{15}n^2=28800-1240=27560$.\n\nStored NTA answer: 27560"
     },
     "nta-100026": {
-      "solution": "Manually reviewed solution.\n\nThe floor branch applies on $(1/4,1/2)$. There $4(x-1)^2+1$ crosses the integer 3 at $1-1/\\sqrt2$. The switches at $1/4$ and $1/2$ also fail differentiability, giving three points.\n\nStored NTA answer: 3"
+      "solution": "The floor branch applies on $(1/4,1/2)$. There $4(x-1)^2+1$ crosses the integer 3 at $1-1/\\sqrt2$. The switches at $1/4$ and $1/2$ also fail differentiability, giving three points.\n\nStored NTA answer: 3"
     },
     "nta-100027": {
-      "solution": "Manually reviewed solution.\n\nThe left limit is $k+1/2$ and the power-sum limit on the right is $1/(k+1)$. Thus $(k+1/2)(k+1)=33$, giving the positive integer $k=5$.\n\nStored NTA answer: 5"
+      "solution": "The left limit is $k+1/2$ and the power-sum limit on the right is $1/(k+1)$. Thus $(k+1/2)(k+1)=33$, giving the positive integer $k=5$.\n\nStored NTA answer: 5"
     },
     "nta-100028": {
-      "solution": "Manually reviewed solution.\n\nThe diameter intersection gives the circle center $(1,3)$ after excluding the degenerate circle. A tangent $y=mx+c$ to the hyperbola requires $c^2=m^2-3$. Through the center, $c=3-m$, so $(3-m)^2=m^2-3$ and $m=2$.\n\nStored NTA answer: 2"
+      "solution": "The diameter intersection gives the circle center $(1,3)$ after excluding the degenerate circle. A tangent $y=mx+c$ to the hyperbola requires $c^2=m^2-3$. Through the center, $c=3-m$, so $(3-m)^2=m^2-3$ and $m=2$.\n\nStored NTA answer: 2"
     },
     "nta-100029": {
-      "solution": "Manually reviewed solution.\n\nThe normal at $(8/5,6/5)$ has slope $-4/3$. A center $(h,k)$ on it satisfies $k-6/5=-4(h-8/5)/3$. Tangency to the y-axis gives $(25/9)(h-8/5)^2=h^2$, so $h=1$ or 4. The diameters sum to $2(1+4)=10$.\n\nStored NTA answer: 10"
+      "solution": "The normal at $(8/5,6/5)$ has slope $-4/3$. A center $(h,k)$ on it satisfies $k-6/5=-4(h-8/5)/3$. Tangency to the y-axis gives $(25/9)(h-8/5)^2=h^2$, so $h=1$ or 4. The diameters sum to $2(1+4)=10$.\n\nStored NTA answer: 10"
     },
     "nta-100030": {
       "solution": "Dropped by NTA. Full credit is awarded. Worked solution unavailable."
     },
     "nta-100031": {
-      "solution": "Manually reviewed solution.\n\nDynamic viscosity has dimensions pressure × time, or momentum divided by area. In the given base quantities this is $[PA^{-1}T^0]$.\n\nStored NTA answer: A"
+      "solution": "Dynamic viscosity has dimensions pressure × time, or momentum divided by area. In the given base quantities this is $[PA^{-1}T^0]$.\n\nStored NTA answer: A"
     },
     "nta-100032": {
-      "solution": "Manually reviewed solution.\n\nElectric displacement has units C/m², the same as surface charge density.\n\nStored NTA answer: A"
+      "solution": "Electric displacement has units C/m², the same as surface charge density.\n\nStored NTA answer: A"
     },
     "nta-100033": {
-      "solution": "Manually reviewed solution.\n\nThe arc angle is $3\\pi/4$, so the radius is $60/(3\\pi/4)=80/\\pi$ m. The chord is $\\sqrt{2r^2(1-\\cos135^\\circ)}\\approx47$ m.\n\nStored NTA answer: B"
+      "solution": "The arc angle is $3\\pi/4$, so the radius is $60/(3\\pi/4)=80/\\pi$ m. The chord is $\\sqrt{2r^2(1-\\cos135^\\circ)}\\approx47$ m.\n\nStored NTA answer: B"
     },
     "nta-100034": {
-      "solution": "Manually reviewed solution.\n\nThe work equals the kinetic-energy change. With $v(0)=4$ and $v(2)=16$ m/s, $W=(0.5/2)(16^2-4^2)=60$ J.\n\nStored NTA answer: B"
+      "solution": "The work equals the kinetic-energy change. With $v(0)=4$ and $v(2)=16$ m/s, $W=(0.5/2)(16^2-4^2)=60$ J.\n\nStored NTA answer: B"
     },
     "nta-100035": {
-      "solution": "Manually reviewed solution.\n\nFor rolling without slipping, $v^2=2gh/(1+I/(MR^2))$. The cylinder and sphere have ratios $1/2$ and $2/5$, so $v_c/v_s=\\sqrt{14/15}$.\n\nStored NTA answer: D"
+      "solution": "For rolling without slipping, $v^2=2gh/(1+I/(MR^2))$. The cylinder and sphere have ratios $1/2$ and $2/5$, so $v_c/v_s=\\sqrt{14/15}$.\n\nStored NTA answer: D"
     },
     "nta-100036": {
-      "solution": "Manually reviewed solution.\n\nThe force from B is $10000G/13^2\\approx59.2G$. The perpendicular components from A and C cancel along AC and add toward B, contributing about $41.8G$. The total is approximately $100G$.\n\nStored NTA answer: B"
+      "solution": "The force from B is $10000G/13^2\\approx59.2G$. The perpendicular components from A and C cancel along AC and add toward B, contributing about $41.8G$. The total is approximately $100G$.\n\nStored NTA answer: B"
     },
     "nta-100037": {
-      "solution": "Manually reviewed solution.\n\nThe isothermal step gives $P_2=P_1/2$. In the adiabatic step, $P_3=P_2(1/2)^{1.5}=3.536\\times10^6$ Pa.\n\nStored NTA answer: B"
+      "solution": "The isothermal step gives $P_2=P_1/2$. In the adiabatic step, $P_3=P_2(1/2)^{1.5}=3.536\\times10^6$ Pa.\n\nStored NTA answer: B"
     },
     "nta-100038": {
-      "solution": "Manually reviewed solution.\n\nThe mean translational kinetic energy is 3kT/2, so A is true and B is false at constant temperature. D appears to intend constant volume, where P is proportional to T. Under that correction A and D give option A.\n\nKey discrepancy. Statement D says pressure increases at constant pressure, which is contradictory. The stored option A requires interpreting it as constant volume. Verify the original question before relying on this answer."
+      "solution": "The mean translational kinetic energy is 3kT/2, so A is true and B is false at constant temperature. D appears to intend constant volume, where P is proportional to T. Under that correction A and D give option A.\n\nKey discrepancy. Statement D says pressure increases at constant pressure, which is contradictory. The stored option A requires interpreting it as constant volume. Verify the original question before relying on this answer."
     },
     "nta-100039": {
-      "solution": "Manually reviewed solution.\n\nThe effective spring constants are $2k$ and $3k$, and the masses are $3m$ and $m$. Thus $T_1/T_2=\\sqrt{(3m/2k)/(m/3k)}=3/\\sqrt2$.\n\nStored NTA answer: A"
+      "solution": "The effective spring constants are $2k$ and $3k$, and the masses are $3m$ and $m$. Thus $T_1/T_2=\\sqrt{(3m/2k)/(m/3k)}=3/\\sqrt2$.\n\nStored NTA answer: A"
     },
     "nta-100040": {
-      "solution": "Manually reviewed solution.\n\nThe voltage is $V=Q/C$. For constant capacitance it rises linearly from zero, reaching $5/(2\\times10^{-6})=2.5\\times10^6$ V.\n\nStored NTA answer: A"
+      "solution": "The voltage is $V=Q/C$. For constant capacitance it rises linearly from zero, reaching $5/(2\\times10^{-6})=2.5\\times10^6$ V.\n\nStored NTA answer: A"
     },
     "nta-100041": {
-      "solution": "Manually reviewed solution.\n\nAt equal kinetic energy $r=\\sqrt{2mK}/(|q|B)$. Hence $q_1/q_2=\\sqrt{9/4}/(6/5)=5/4$.\n\nStored NTA answer: B"
+      "solution": "At equal kinetic energy $r=\\sqrt{2mK}/(|q|B)$. Hence $q_1/q_2=\\sqrt{9/4}/(6/5)=5/4$.\n\nStored NTA answer: B"
     },
     "nta-100042": {
-      "solution": "Manually reviewed solution.\n\nThe resonant frequency is $1/(2\\pi\\sqrt{LC})$. A series capacitor reduces the equivalent capacitance and increases the frequency.\n\nStored NTA answer: C"
+      "solution": "The resonant frequency is $1/(2\\pi\\sqrt{LC})$. A series capacitor reduces the equivalent capacitance and increases the frequency.\n\nStored NTA answer: C"
     },
     "nta-100043": {
-      "solution": "Manually reviewed solution.\n\nThe central field of the large square is $B=2\\sqrt2\\mu_0 I/(\\pi L)$. Since $L\\gg l$, it is nearly uniform over the small loop, giving $M=2\\sqrt2\\mu_0 l^2/(\\pi L)$.\n\nStored NTA answer: C"
+      "solution": "The central field of the large square is $B=2\\sqrt2\\mu_0 I/(\\pi L)$. Since $L\\gg l$, it is nearly uniform over the small loop, giving $M=2\\sqrt2\\mu_0 l^2/(\\pi L)$.\n\nStored NTA answer: C"
     },
     "nta-100044": {
-      "solution": "Manually reviewed solution.\n\nFor an ideal capacitor $I_{rms}=\\omega C V_{rms}$. Thus $C=6.9\\times10^{-6}/(600\\cdot230)=50$ pF.\n\nStored NTA answer: B"
+      "solution": "For an ideal capacitor $I_{rms}=\\omega C V_{rms}$. Thus $C=6.9\\times10^{-6}/(600\\cdot230)=50$ pF.\n\nStored NTA answer: B"
     },
     "nta-100045": {
-      "solution": "Manually reviewed solution.\n\nThe primary rainbow has red on the outer, upper edge and violet on the inner, lower edge. It involves one internal reflection.\n\nStored NTA answer: A"
+      "solution": "The primary rainbow has red on the outer, upper edge and violet on the inner, lower edge. It involves one internal reflection.\n\nStored NTA answer: A"
     },
     "nta-100046": {
-      "solution": "Manually reviewed solution.\n\nThe thickness $d$ satisfies $t_2-t_1=d(1/v_B-1/v_A)$. Since $v_A=2v_B$, this equals $d/v_A$, so $d=5\\times10^{-10}v_A$ m.\n\nStored NTA answer: A"
+      "solution": "The thickness $d$ satisfies $t_2-t_1=d(1/v_B-1/v_A)$. Since $v_A=2v_B$, this equals $d/v_A$, so $d=5\\times10^{-10}v_A$ m.\n\nStored NTA answer: A"
     },
     "nta-100047": {
-      "solution": "Manually reviewed solution.\n\nLet the work function be $\\phi$. The condition is $1230/500-\\phi=2(1230/800-\\phi)$, giving $\\phi=0.615$ eV.\n\nStored NTA answer: C"
+      "solution": "Let the work function be $\\phi$. The condition is $1230/500-\\phi=2(1230/800-\\phi)$, giving $\\phi=0.615$ eV.\n\nStored NTA answer: C"
     },
     "nta-100048": {
-      "solution": "Manually reviewed solution.\n\nBohr's angular-momentum condition $pr=nh/(2\\pi)$ gives $p=nh/(2\\pi r)$.\n\nStored NTA answer: A"
+      "solution": "Bohr's angular-momentum condition $pr=nh/(2\\pi)$ gives $p=nh/(2\\pi r)$.\n\nStored NTA answer: A"
     },
     "nta-100049": {
-      "solution": "Manually reviewed solution.\n\nThe electron has charge $-e$, so its orbital magnetic moment is $\\boldsymbol\\mu_L=-e\\mathbf L/(2m)$.\n\nStored NTA answer: B"
+      "solution": "The electron has charge $-e$, so its orbital magnetic moment is $\\boldsymbol\\mu_L=-e\\mathbf L/(2m)$.\n\nStored NTA answer: B"
     },
     "nta-100050": {
-      "solution": "Manually reviewed solution.\n\nThe pull-up resistor drives Y high only when both input diodes are off. Either low input pulls Y low, so the circuit implements AND.\n\nStored NTA answer: A"
+      "solution": "The pull-up resistor drives Y high only when both input diodes are off. Either low input pulls Y low, so the circuit implements AND.\n\nStored NTA answer: A"
     },
     "nta-100051": {
-      "solution": "Manually reviewed solution.\n\nWith the same braking deceleration, stopping distance is proportional to speed squared. At one third the speed, the distance is $27/9=3$ m.\n\nStored NTA answer: 3"
+      "solution": "With the same braking deceleration, stopping distance is proportional to speed squared. At one third the speed, the distance is $27/9=3$ m.\n\nStored NTA answer: 3"
     },
     "nta-100052": {
-      "solution": "Manually reviewed solution.\n\nHorizontal equilibrium gives $F_1=(2-1)/\\sqrt2$ N. Vertical equilibrium gives $F_2=(2+1)/\\sqrt2$ N. Thus $F_1:F_2=1:3$.\n\nStored NTA answer: 3"
+      "solution": "Horizontal equilibrium gives $F_1=(2-1)/\\sqrt2$ N. Vertical equilibrium gives $F_2=(2+1)/\\sqrt2$ N. Thus $F_1:F_2=1:3$.\n\nStored NTA answer: 3"
     },
     "nta-100053": {
-      "solution": "Manually reviewed solution.\n\nExtension is $FL/(\\pi r^2Y)$. The second wire has factor $4\\cdot4/4^2=1$, so its extension is also 5 cm.\n\nStored NTA answer: 5"
+      "solution": "Extension is $FL/(\\pi r^2Y)$. The second wire has factor $4\\cdot4/4^2=1$, so its extension is also 5 cm.\n\nStored NTA answer: 5"
     },
     "nta-100054": {
-      "solution": "Manually reviewed solution.\n\nA constant difference in lengths requires $\\alpha_bL_b=\\alpha_iL_i$. Thus $L_i=(1.8/1.2)(40)=60$ cm.\n\nStored NTA answer: 60"
+      "solution": "A constant difference in lengths requires $\\alpha_bL_b=\\alpha_iL_i$. Thus $L_i=(1.8/1.2)(40)=60$ cm.\n\nStored NTA answer: 60"
     },
     "nta-100055": {
-      "solution": "Manually reviewed solution.\n\nThe observer moves at 5 m/s. The direct sound is $640(315/320)=630$ Hz and the reflected sound is $640(325/320)=650$ Hz. The beat frequency is 20 Hz.\n\nStored NTA answer: 20"
+      "solution": "The observer moves at 5 m/s. The direct sound is $640(315/320)=630$ Hz and the reflected sound is $640(325/320)=650$ Hz. The beat frequency is 20 Hz.\n\nStored NTA answer: 20"
     },
     "nta-100056": {
-      "solution": "Manually reviewed solution.\n\nThe density is $2$ C/m³. Gauss's law gives $E=\\rho R/(3\\epsilon_0)=12/(3\\cdot8.85\\times10^{-12})\\approx45\\times10^{10}$ N/C.\n\nStored NTA answer: 45"
+      "solution": "The density is $2$ C/m³. Gauss's law gives $E=\\rho R/(3\\epsilon_0)=12/(3\\cdot8.85\\times10^{-12})\\approx45\\times10^{10}$ N/C.\n\nStored NTA answer: 45"
     },
     "nta-100057": {
-      "solution": "Manually reviewed solution.\n\nThe three equal resistors connect the output to 2, 4 and 6 V. Kirchhoff's current law gives $(V_o-2)+(V_o-4)+(V_o-6)=0$, so $V_o=4$ V.\n\nStored NTA answer: 4"
+      "solution": "The three equal resistors connect the output to 2, 4 and 6 V. Kirchhoff's current law gives $(V_o-2)+(V_o-4)+(V_o-6)=0$, so $V_o=4$ V.\n\nStored NTA answer: 4"
     },
     "nta-100058": {
-      "solution": "Manually reviewed solution.\n\nEight identical wires in parallel have resistance $\\rho l/(8A)$. Equating this to $\\rho(2l)/A'$ gives $A'=16A$, so the diameter is $4d$.\n\nStored NTA answer: 4"
+      "solution": "Eight identical wires in parallel have resistance $\\rho l/(8A)$. Equating this to $\\rho(2l)/A'$ gives $A'=16A$, so the diameter is $4d$.\n\nStored NTA answer: 4"
     },
     "nta-100059": {
-      "solution": "Manually reviewed solution.\n\nThe photon energy is $hc/\\lambda\\approx1240/400=3.1$ eV, which rounds to 3 eV.\n\nStored NTA answer: 3"
+      "solution": "The photon energy is $hc/\\lambda\\approx1240/400=3.1$ eV, which rounds to 3 eV.\n\nStored NTA answer: 3"
     },
     "nta-100060": {
-      "solution": "Manually reviewed solution.\n\nThe coverage area is $603000/100=6030$ km². With horizon radius $r^2\\approx2Rh$, $h=6030/(2\\pi\\cdot6400)$ km, or about 150 m.\n\nStored NTA answer: 150"
+      "solution": "The coverage area is $603000/100=6030$ km². With horizon radius $r^2\\approx2Rh$, $h=6030/(2\\pi\\cdot6400)$ km, or about 150 m.\n\nStored NTA answer: 150"
     },
     "nta-100061": {
-      "solution": "Manually reviewed solution.\n\nEach mole of SO2Cl2 produces one H2SO4 and two HCl. Complete neutralisation requires 2 + 2 = 4 mol NaOH per mole of SO2Cl2. Thus 16/4 = 4 mol.\n\nStored NTA answer: C"
+      "solution": "Each mole of SO2Cl2 produces one H2SO4 and two HCl. Complete neutralisation requires 2 + 2 = 4 mol NaOH per mole of SO2Cl2. Thus 16/4 = 4 mol.\n\nStored NTA answer: C"
     },
     "nta-100062": {
-      "solution": "Manually reviewed solution.\n\nFor n = 3, the allowed azimuthal quantum numbers are 0, 1 and 2. Option C has l = 3, which is forbidden.\n\nStored NTA answer: C"
+      "solution": "For n = 3, the allowed azimuthal quantum numbers are 0, 1 and 2. Option C has l = 3, which is forbidden.\n\nStored NTA answer: C"
     },
     "nta-100063": {
-      "solution": "Manually reviewed solution.\n\nThe acid mass is 0.5 × 1.05 = 0.525 g per litre. With molar mass 46 g/mol, molality is approximately 0.0114 mol/kg. From ΔTf = i Kf m, i = 0.0405/(1.86 × 0.0114) ≈ 1.9.\n\nStored NTA answer: C"
+      "solution": "The acid mass is 0.5 × 1.05 = 0.525 g per litre. With molar mass 46 g/mol, molality is approximately 0.0114 mol/kg. From ΔTf = i Kf m, i = 0.0405/(1.86 × 0.0114) ≈ 1.9.\n\nStored NTA answer: C"
     },
     "nta-100064": {
-      "solution": "Manually reviewed solution.\n\nBoth reactants contain 0.002 mol, leaving NH4Cl at 0.002/0.060 = 0.0333 M. Ka(NH4+) = 10^-14/10^-5 = 10^-9. Hence [H+] ≈ √(Ka C) = 5.77 × 10^-6 M and pH ≈ 5.24.\n\nStored NTA answer: C"
+      "solution": "Both reactants contain 0.002 mol, leaving NH4Cl at 0.002/0.060 = 0.0333 M. Ka(NH4+) = 10^-14/10^-5 = 10^-9. Hence [H+] ≈ √(Ka C) = 5.77 × 10^-6 M and pH ≈ 5.24.\n\nStored NTA answer: C"
     },
     "nta-100065": {
-      "solution": "Manually reviewed solution.\n\nThe Haber reaction uses promoted iron, methanation uses Ni, formaldehyde formation uses Cu, and methanol synthesis uses Cu/ZnO–Cr2O3. The matching is III, IV, I, II.\n\nStored NTA answer: C"
+      "solution": "The Haber reaction uses promoted iron, methanation uses Ni, formaldehyde formation uses Cu, and methanol synthesis uses Cu/ZnO–Cr2O3. The matching is III, IV, I, II.\n\nStored NTA answer: C"
     },
     "nta-100066": {
-      "solution": "Manually reviewed solution.\n\nThe electron count is 86 + 14 + 1 + 2 = 103. The systematic temporary name for element 103 is unniltrium.\n\nStored NTA answer: D"
+      "solution": "The electron count is 86 + 14 + 1 + 2 = 103. The systematic temporary name for element 103 is unniltrium.\n\nStored NTA answer: D"
     },
     "nta-100067": {
-      "solution": "Manually reviewed solution.\n\nFeO formed during roasting reacts with silica flux to form iron silicate slag, FeSiO3. Of the listed oxides, FeO is the one removed this way.\n\nStored NTA answer: D"
+      "solution": "FeO formed during roasting reacts with silica flux to form iron silicate slag, FeSiO3. Of the listed oxides, FeO is the one removed this way.\n\nStored NTA answer: D"
     },
     "nta-100068": {
-      "solution": "Manually reviewed solution.\n\nIn acidic solution permanganate is reduced from Mn(VII) to Mn2+ while H2O2 is oxidised to O2.\n\nStored NTA answer: A"
+      "solution": "In acidic solution permanganate is reduced from Mn(VII) to Mn2+ while H2O2 is oxidised to O2.\n\nStored NTA answer: A"
     },
     "nta-100069": {
-      "solution": "Manually reviewed solution.\n\nApproximate densities in g/cm3 are Li 0.53, K 0.86, Na 0.97, Rb 1.53 and Cs 1.93. Thus Li < K < Na < Rb < Cs.\n\nStored NTA answer: A"
+      "solution": "Approximate densities in g/cm3 are Li 0.53, K 0.86, Na 0.97, Rb 1.53 and Cs 1.93. Thus Li < K < Na < Rb < Cs.\n\nStored NTA answer: A"
     },
     "nta-100070": {
-      "solution": "Manually reviewed solution.\n\nThe borane formed from BF3 and NaH reacts with NMe3 to give a donor–acceptor borane adduct. Boron has four bonds and tetrahedral geometry.\n\nStored NTA answer: B"
+      "solution": "The borane formed from BF3 and NaH reacts with NMe3 to give a donor–acceptor borane adduct. Boron has four bonds and tetrahedral geometry.\n\nStored NTA answer: B"
     },
     "nta-100071": {
-      "solution": "Manually reviewed solution.\n\nExcess fluorine gives BrF5. Bromine has oxidation state +5, corresponding to the halate oxidation level.\n\nStored NTA answer: B"
+      "solution": "Excess fluorine gives BrF5. Bromine has oxidation state +5, corresponding to the halate oxidation level.\n\nStored NTA answer: B"
     },
     "nta-100072": {
-      "solution": "Manually reviewed solution.\n\nPhotochemical smog typically contains nitrogen oxides, ozone and aldehydes. SO2 is characteristic of classical sulphurous smog.\n\nStored NTA answer: C"
+      "solution": "Photochemical smog typically contains nitrogen oxides, ozone and aldehydes. SO2 is characteristic of classical sulphurous smog.\n\nStored NTA answer: C"
     },
     "nta-100073": {
-      "solution": "Manually reviewed solution.\n\nReductive ozonolysis cleaves the terminal alkene to the ketone and formaldehyde, which oxidises to formic acid. Hot acidic permanganate oxidatively cleaves the terminal carbon to CO2 while giving the same ketone.\n\nStored NTA answer: D"
+      "solution": "Reductive ozonolysis cleaves the terminal alkene to the ketone and formaldehyde, which oxidises to formic acid. Hot acidic permanganate oxidatively cleaves the terminal carbon to CO2 while giving the same ketone.\n\nStored NTA answer: D"
     },
     "nta-100074": {
-      "solution": "Manually reviewed solution.\n\nTosylation occurs at oxygen without changing the stereocentre. Cyanide displaces the tosylate by SN2 in DMF, inverting the alcohol-bearing carbon while retaining the neighbouring stereocentre. Option B depicts this arrangement.\n\nStored NTA answer: B"
+      "solution": "Tosylation occurs at oxygen without changing the stereocentre. Cyanide displaces the tosylate by SN2 in DMF, inverting the alcohol-bearing carbon while retaining the neighbouring stereocentre. Option B depicts this arrangement.\n\nStored NTA answer: B"
     },
     "nta-100075": {
-      "solution": "Manually reviewed solution.\n\nAcidified dichromate oxidises a primary alcohol beyond the aldehyde under these aqueous conditions. The other transformations use selective reductions to give aldehydes.\n\nStored NTA answer: D"
+      "solution": "Acidified dichromate oxidises a primary alcohol beyond the aldehyde under these aqueous conditions. The other transformations use selective reductions to give aldehydes.\n\nStored NTA answer: D"
     },
     "nta-100076": {
-      "solution": "Manually reviewed solution.\n\nPhthalic acid reacts with ammonia and heat to give phthalimide, C8H5NO2. Its potassium salt undergoes N-alkylation and hydrolysis in the Gabriel synthesis to yield a primary amine.\n\nStored NTA answer: C"
+      "solution": "Phthalic acid reacts with ammonia and heat to give phthalimide, C8H5NO2. Its potassium salt undergoes N-alkylation and hydrolysis in the Gabriel synthesis to yield a primary amine.\n\nStored NTA answer: C"
     },
     "nta-100077": {
-      "solution": "Manually reviewed solution.\n\nMelamine is 2,4,6-triamino-1,3,5-triazine. Condensation with formaldehyde produces the melamine-formaldehyde resin.\n\nStored NTA answer: A"
+      "solution": "Melamine is 2,4,6-triamino-1,3,5-triazine. Condensation with formaldehyde produces the melamine-formaldehyde resin.\n\nStored NTA answer: A"
     },
     "nta-100078": {
-      "solution": "Manually reviewed solution.\n\nDenaturation disrupts higher-order folding while generally leaving the peptide bonds and primary amino-acid sequence intact.\n\nStored NTA answer: A"
+      "solution": "Denaturation disrupts higher-order folding while generally leaving the peptide bonds and primary amino-acid sequence intact.\n\nStored NTA answer: A"
     },
     "nta-100079": {
-      "solution": "Manually reviewed solution.\n\nReceptor antagonists bind to receptors and block activation by the natural ligand.\n\nStored NTA answer: B"
+      "solution": "Receptor antagonists bind to receptors and block activation by the natural ligand.\n\nStored NTA answer: B"
     },
     "nta-100080": {
-      "solution": "Manually reviewed solution.\n\nHeating glycerol with KHSO4 dehydrates it to acrolein. Acrolein has a pungent, irritating odour, so statement II is false.\n\nStored NTA answer: C"
+      "solution": "Heating glycerol with KHSO4 dehydrates it to acrolein. Acrolein has a pungent, irritating odour, so statement II is false.\n\nStored NTA answer: C"
     },
     "nta-100081": {
-      "solution": "Manually reviewed solution.\n\nN2 and O2^2− have all electrons paired. Each other listed species has one or more unpaired electrons. The count is 2.\n\nStored NTA answer: 2"
+      "solution": "N2 and O2^2− have all electrons paired. Each other listed species has one or more unpaired electrons. The count is 2.\n\nStored NTA answer: 2"
     },
     "nta-100082": {
-      "solution": "Manually reviewed solution.\n\nBy Hess's law, ΔHf(propane) = 3(−393.5) + 4(−285.8) − (−2220.0) = −103.7 kJ/mol. Its magnitude rounds to 104.\n\nStored NTA answer: 104"
+      "solution": "By Hess's law, ΔHf(propane) = 3(−393.5) + 4(−285.8) − (−2220.0) = −103.7 kJ/mol. Its magnitude rounds to 104.\n\nStored NTA answer: 104"
     },
     "nta-100083": {
-      "solution": "Manually reviewed solution.\n\nThe initial dry-gas pressure is 4 − 0.4 = 3.6 atm. Doubling the volume halves it to 1.8 atm. Saturated water vapour remains at 0.4 atm if liquid water is present, giving 2.2 atm = 22 × 10^-1 atm.\n\nStored NTA answer: 22"
+      "solution": "The initial dry-gas pressure is 4 − 0.4 = 3.6 atm. Doubling the volume halves it to 1.8 atm. Saturated water vapour remains at 0.4 atm if liquid water is present, giving 2.2 atm = 22 × 10^-1 atm.\n\nStored NTA answer: 22"
     },
     "nta-100084": {
-      "solution": "Manually reviewed solution.\n\nE°cell = 0.008 − (−0.763) = 0.771 V. Nernst gives 0.801 = 0.771 − (0.06/n) log(10^-2) = 0.771 + 0.12/n. Thus n = 4.\n\nStored NTA answer: 4"
+      "solution": "E°cell = 0.008 − (−0.763) = 0.771 V. Nernst gives 0.801 = 0.771 − (0.06/n) log(10^-2) = 0.771 + 0.12/n. Thus n = 4.\n\nStored NTA answer: 4"
     },
     "nta-100085": {
-      "solution": "Manually reviewed solution.\n\nThe half-life is 240 s at both initial pressures. For a first-order reaction t1/2 = ln(2)/k is independent of initial concentration.\n\nStored NTA answer: 1"
+      "solution": "The half-life is 240 s at both initial pressures. For a first-order reaction t1/2 = ln(2)/k is independent of initial concentration.\n\nStored NTA answer: 1"
     },
     "nta-100086": {
-      "solution": "Manually reviewed solution.\n\nThe cyanide complex has the strongest ligand field and hence absorbs the highest-energy (shortest-wavelength) light. Co(III) is low-spin d6 with no unpaired electrons, so its spin-only moment is 0 BM.\n\nStored NTA answer: 0"
+      "solution": "The cyanide complex has the strongest ligand field and hence absorbs the highest-energy (shortest-wavelength) light. Co(III) is low-spin d6 with no unpaired electrons, so its spin-only moment is 0 BM.\n\nStored NTA answer: 0"
     },
     "nta-100087": {
-      "solution": "Manually reviewed solution.\n\nCo3+ does not act as a reducing agent to liberate hydrogen from dilute acid. Gaseous Co3+ is d6 with four unpaired electrons, giving μ = √(4×6) ≈ 4.90 BM.\n\nStored NTA answer: 5"
+      "solution": "Co3+ does not act as a reducing agent to liberate hydrogen from dilute acid. Gaseous Co3+ is d6 with four unpaired electrons, giving μ = √(4×6) ≈ 4.90 BM.\n\nStored NTA answer: 5"
     },
     "nta-100088": {
-      "solution": "Manually reviewed solution.\n\nThe acid amount is 0.0025 × 2 = 0.005 mol H2SO4, neutralising 0.010 mol NH3. Nitrogen mass = 0.010 × 14 = 0.14 g. Percentage = 100 × 0.14/0.25 = 56.\n\nStored NTA answer: 56"
+      "solution": "The acid amount is 0.0025 × 2 = 0.005 mol H2SO4, neutralising 0.010 mol NH3. Nitrogen mass = 0.010 × 14 = 0.14 g. Percentage = 100 × 0.14/0.25 = 56.\n\nStored NTA answer: 56"
     },
     "nta-100089": {
-      "solution": "Manually reviewed solution.\n\nThe formula has three degrees of unsaturation. An acyclic arrangement H2C=CH–C≡C–NH2 satisfies C4H5N with all carbon atoms sp or sp2, so zero sp3 carbons is possible. Other isomers can contain sp3 carbon; the formula alone does not specify a unique count.\n\nStored NTA answer: 0"
+      "solution": "The formula has three degrees of unsaturation. An acyclic arrangement H2C=CH–C≡C–NH2 satisfies C4H5N with all carbon atoms sp or sp2, so zero sp3 carbons is possible. Other isomers can contain sp3 carbon; the formula alone does not specify a unique count.\n\nStored NTA answer: 0"
     },
     "nta-100090": {
-      "solution": "Manually reviewed solution.\n\nThe ketone enolate undergoes intramolecular acyl substitution on the ester, forming a cyclic diketone. The two substituted ring-junction carbons remain stereogenic, giving two chiral carbons in the depicted keto form.\n\nStored NTA answer: 2"
+      "solution": "The ketone enolate undergoes intramolecular acyl substitution on the ester, forming a cyclic diketone. The two substituted ring-junction carbons remain stereogenic, giving two chiral carbons in the depicted keto form.\n\nStored NTA answer: 2"
     }
   }
 }

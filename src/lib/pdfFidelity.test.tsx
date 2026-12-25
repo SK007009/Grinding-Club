@@ -1,9 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MathText, prepareMathText } from "./tex";
+import { InlineMathText, MathText, prepareMathText } from "./tex";
 import { buildPaper, draftsFromPaper, normalizeExtraction, reviewWarnings } from "./pdfExtraction";
 
 describe("PDF source fidelity", () => {
+  it("renders extracted blank placeholders in questions, options and saved solutions without KaTeX errors", () => {
+    const text = String.raw`The value of $2a-b+c=\text{___}$.`;
+    for (const html of [
+      renderToStaticMarkup(<MathText text={text} />),
+      renderToStaticMarkup(<InlineMathText text={String.raw`$\text{___}$`} />),
+      renderToStaticMarkup(<MathText text={String.raw`$x=\text{___ units}$`} />),
+    ]) {
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(html).toContain("___");
+    }
+    const normal = renderToStaticMarkup(<MathText text={String.raw`$x_i+\text{value}$`} />);
+    expect(normal).not.toContain("katex-error");
+  });
   it("preserves contradictory options for review", () => {
     const [question] = normalizeExtraction([{
       type: "numerical", statementLatex: "Choose one", options: ["$x$", "$y$"],

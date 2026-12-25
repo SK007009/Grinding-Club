@@ -302,15 +302,15 @@ export default function UploadPdf() {
         draftsFromExtraction(mergeLayoutFragments(normalizeExtraction(collected))),
         collectedKeys,
       );
-      const cropRequests: Array<{ key: string; regions: PdfRegion[] }> = [];
+      const cropRequests: Array<{ key: string; regions: PdfRegion[]; visual?: boolean }> = [];
       const allowedPages = new Set(rangePages.map((page) => page.pageNumber));
-      const addCrop = (key: string, regions: PdfRegion[] | undefined) => {
+      const addCrop = (key: string, regions: PdfRegion[] | undefined, visual = false) => {
         const valid = regions?.filter((region) => allowedPages.has(region.page)) ?? [];
-        if (valid.length) cropRequests.push({ key, regions: valid });
+        if (valid.length) cropRequests.push({ key, regions: valid, visual });
       };
       for (const draft of nextDrafts) {
         addCrop(`${draft.id}:source`, draft.sourceRegions);
-        addCrop(`${draft.id}:figure`, draft.visualRegions);
+        addCrop(`${draft.id}:figure`, draft.visualRegions, true);
         for (const id of OPTION_IDS) {
           const region = draft.optionRegions?.[id];
           if (region) addCrop(`${draft.id}:${id}`, [region]);
@@ -318,7 +318,8 @@ export default function UploadPdf() {
       }
       if (cropRequests.length) {
         try {
-          const crops = await cropPdfRegions(file, cropRequests);
+          const cropsNeedingReview = new Set<string>();
+          const crops = await cropPdfRegions(file, cropRequests, (key) => cropsNeedingReview.add(key));
           nextDrafts = nextDrafts.map((draft) => {
             const figure = crops[`${draft.id}:figure`];
             const optionImages: Partial<Record<OptionId, string>> = {};
@@ -333,7 +334,7 @@ export default function UploadPdf() {
                 src: figure, alt: `Source figure or table for question ${draft.qNum}`,
               } } : {}),
               optionImages,
-              needsReview: Boolean(draft.needsReview ||
+              needsReview: Boolean(draft.needsReview || cropsNeedingReview.has(`${draft.id}:figure`) ||
                 (draft.visualRegions?.length && !figure)),
             };
           });
@@ -580,11 +581,11 @@ export default function UploadPdf() {
       <div className="border-b border-twilight-line bg-twilight-obsidian text-twilight-ink">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-2 px-4 py-2">
           <div className="min-w-0">
-            <h1 className="truncate text-[13.5px] font-semibold">
-              PDF → CBT Extractor
+            <h1 className="text-lg font-semibold">
+              Create a test from a PDF
             </h1>
-            <p className="text-[10.5px] uppercase tracking-[0.14em] text-twilight-faint">
-              Upload · Extract · Review · Launch CBT
+            <p className="text-sm text-twilight-muted">
+              Upload, extract, review, then start your test.
             </p>
           </div>
 
@@ -695,16 +696,19 @@ export default function UploadPdf() {
           </>
         ) : (
           <>
-          <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <section>
             <div className="space-y-3">
               <div className="rounded-sm border border-twilight-line bg-twilight-surface p-4 shadow-cbt">
-                <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-twilight-gold">
+                <h2 className="text-base font-semibold text-twilight-ink">
                   1 · Upload a PDF
                 </h2>
-                <p className="mt-1 text-[11.5px] text-twilight-muted">
-                  Max 15 MB. Pages are rendered in your browser at 1.5× and uploaded
-                  as compressed JPEGs — the server never parses the PDF.
+                <p className="mt-1 text-sm text-twilight-muted">
+                  Choose a question paper in PDF format, up to 15 MB.
                 </p>
+                <details className="mt-2 text-sm text-twilight-muted">
+                  <summary className="cursor-pointer">How your PDF is processed</summary>
+                  <p className="mt-1">Pages are rendered in your browser and uploaded as compressed images for extraction. Review the extracted questions before starting.</p>
+                </details>
 
                 <div
                   onDragOver={(event) => {
@@ -766,10 +770,10 @@ export default function UploadPdf() {
               </div>
 
               <div className="rounded-sm border border-twilight-line bg-twilight-surface p-4 shadow-cbt">
-                <h2 className="text-[12.5px] font-bold uppercase tracking-wide text-twilight-gold">
+                <h2 className="text-base font-semibold text-twilight-ink">
                   2 · Choose pages &amp; extract
                 </h2>
-                <p className="mt-1 text-[11.5px] text-twilight-muted">
+                <p className="mt-1 text-sm text-twilight-muted">
                   Scan up to {MAX_EXTRACT_PAGES} pages per extraction. Each extraction
                   uses one PDF parse from your quota.
                 </p>
@@ -843,30 +847,6 @@ export default function UploadPdf() {
               </div>
             </div>
 
-            <aside className="space-y-3">
-              <div className="rounded-sm border border-twilight-line bg-twilight-surface p-3 shadow-cbt">
-                <h3 className="text-[11px] font-bold uppercase tracking-wide text-twilight-faint">
-                  How it works
-                </h3>
-                <ol className="mt-2 space-y-1.5 text-[11.5px] leading-5 text-twilight-body">
-                  <li>1. PDF pages rasterise locally at 1.5×.</li>
-                  <li>2. The server verifies your JWT and quota.</li>
-                  <li>3. Vision AI extracts questions as strict JSON.</li>
-                  <li>4. Fix LaTeX, crop figures, paste the answer key.</li>
-                  <li>5. Launch the NTA CBT runner.</li>
-                </ol>
-              </div>
-              <div className="rounded-sm border border-twilight-line bg-twilight-surface p-3 shadow-cbt">
-                <h3 className="text-[11px] font-bold uppercase tracking-wide text-twilight-faint">
-                  Storage
-                </h3>
-                <p className="mt-1.5 text-[11.5px] leading-5 text-twilight-body">
-                  Starter: saved to this browser (IndexedDB). Pro trial, Pro Plus
-                  and Ultra: also synced to your Supabase account for cross-device
-                  access.
-                </p>
-              </div>
-            </aside>
           </section>
 
           <section className="mt-3 rounded-sm border border-twilight-line bg-twilight-surface p-4 shadow-cbt">
@@ -1188,7 +1168,11 @@ function ReviewStep({
               warnings={warnings.filter(
                 (warning) => warning.questionNumber === draft.qNum,
               )}
-              onSelect={() => onSelectDraft(draft.id)}
+              onSelect={() => {
+                onSelectDraft(draft.id);
+                const sourcePage = draft.visualRegions?.[0]?.page ?? draft.sourceRegions?.[0]?.page ?? draft.diagramPage;
+                if (sourcePage && pageOptions.includes(sourcePage)) onCropPageChange(sourcePage);
+              }}
               onChange={(patch) => onUpdateDraft(draft.id, patch)}
               onDelete={() => onDeleteDraft(draft.id)}
             />

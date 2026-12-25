@@ -152,10 +152,13 @@ export function DraftEditor({
           </div>
         )}
         {(draft.needsReview || draft.continuesPrevious || draft.continuesOnNextPage) && (
+          <div className="rounded border border-amber-500/50 bg-amber-500/10 p-3">
+          <p className="mb-2 text-sm">Check this question against the source page. If the figure is incomplete or includes nearby content, select the page and draw a replacement crop.</p>
           <button type="button" className="cbt-btn-secondary"
             onClick={() => onChange({ needsReview: false, continuesPrevious: false, continuesOnNextPage: false })}>
             Mark layout reviewed
           </button>
+          </div>
         )}
         <textarea
           value={draft.statementLatex}
@@ -258,7 +261,7 @@ export function DraftEditor({
             <img
               src={draft.diagram.src}
               alt={draft.diagram.alt}
-              className="max-h-24 rounded-sm border border-twilight-line bg-white object-contain"
+              className="max-h-80 max-w-full rounded-sm border border-twilight-line bg-white object-contain"
             />
             <button
               type="button"
