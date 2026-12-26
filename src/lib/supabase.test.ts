@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const clientMocks = vi.hoisted(() => ({
+  signUp: vi.fn(),
   resetPasswordForEmail: vi.fn(),
   updateUser: vi.fn(),
   from: vi.fn(),
@@ -1065,5 +1066,19 @@ describe("Task 7.1 — readOAuthCallbackError", () => {
   it("returns null when no OAuth error is present", () => {
     expect(readOAuthCallbackError("", "")).toBeNull();
     expect(readOAuthCallbackError("?tab=solutions", "#papers")).toBeNull();
+  });
+});
+
+
+describe("signup eligibility declaration", () => {
+  it("rejects a missing declaration and includes a confirmed declaration in signup metadata", async () => {
+    const { signUpWithPassword } = await importConfigured();
+    await expect(signUpWithPassword("user@example.test", "password", "Test User", false)).rejects.toThrow(/eligibility/i);
+    expect(clientMocks.signUp).not.toHaveBeenCalled();
+    clientMocks.signUp.mockResolvedValueOnce({ data: { session: null }, error: null });
+    await signUpWithPassword("user@example.test", "password", "Test User", true);
+    expect(clientMocks.signUp).toHaveBeenCalledWith(expect.objectContaining({
+      options: expect.objectContaining({ data: { full_name: "Test User", age_eligibility_confirmed: true } }),
+    }));
   });
 });

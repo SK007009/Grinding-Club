@@ -450,13 +450,15 @@ export async function signUpWithPassword(
   email: string,
   password: string,
   fullName: string,
+  eligibilityConfirmed: boolean,
 ): Promise<{ needsEmailConfirmation: boolean }> {
   assertAuthConfigured();
+  if (!eligibilityConfirmed) throw new Error("Age eligibility confirmation is required.");
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: { full_name: fullName },
+      data: { full_name: fullName, age_eligibility_confirmed: true },
       emailRedirectTo: typeof window === "undefined" ? undefined : window.location.origin,
     },
   });

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "21-shift-1-reference.pdf",
+    "pages": 14,
+    "placeholderSolutions": 75,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 75
+  },
+  {
+    "file": "21-shift-2-reference.pdf",
+    "pages": 21,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 75
+  },
+  {
+    "file": "22-shift-1-reference.pdf",
+    "pages": 22,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 75
+  },
+  {
+    "file": "22-shift-2-reference.pdf",
+    "pages": 22,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 76
+  },
+  {
+    "file": "23-shift-1-reference.pdf",
+    "pages": 22,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 75
+  },
+  {
+    "file": "23-shift-2-reference.pdf",
+    "pages": 22,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 75
+  },
+  {
+    "file": "24-shift-1-reference.pdf",
+    "pages": 22,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 76
+  },
+  {
+    "file": "24-shift-2-reference.pdf",
+    "pages": 21,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 59,
+    "solutionLabels": 75
+  },
+  {
+    "file": "28-shift-1-reference.pdf",
+    "pages": 21,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 75
+  },
+  {
+    "file": "28-shift-2-reference.pdf",
+    "pages": 20,
+    "placeholderSolutions": 0,
+    "printedCorrectOptions": 60,
+    "solutionLabels": 76
+  }
+]

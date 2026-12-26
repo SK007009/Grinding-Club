@@ -37,8 +37,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Outfit", "Inter", "system-ui", "sans-serif"],
-        display: ["Outfit", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        sans: ["system-ui", "sans-serif"],
+        display: ["system-ui", "sans-serif"],
         mono: ["Consolas", "SFMono-Regular", "ui-monospace", "monospace"],
       },
       boxShadow: {

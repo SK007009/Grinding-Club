@@ -18,6 +18,7 @@ interface FieldErrors {
   email?: string;
   password?: string;
   confirmPassword?: string;
+  eligibility?: string;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,6 +57,7 @@ export function AuthModal({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [eligible, setEligible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -65,11 +67,13 @@ export function AuthModal({
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmPasswordRef = useRef<HTMLInputElement>(null);
+  const eligibilityRef = useRef<HTMLInputElement>(null);
   const dialogRef = useDialogFocus(open, onClose);
 
   useEffect(() => {
     setConfirmationEmail(null);
     setFieldErrors({});
+    setEligible(false);
     if (!open) {
       setBusy(false);
       setError(null);
@@ -104,6 +108,7 @@ export function AuthModal({
       "email",
       "password",
       "confirmPassword",
+      "eligibility",
     ];
     const first = order.find((field) => next[field]);
     const refs = {
@@ -111,6 +116,7 @@ export function AuthModal({
       email: emailRef,
       password: passwordRef,
       confirmPassword: confirmPasswordRef,
+      eligibility: eligibilityRef,
     };
     if (first) refs[first].current?.focus();
   };
@@ -185,6 +191,9 @@ export function AuthModal({
     } else if (password.length === 0) {
       validation.password = "Enter your password.";
     }
+    if (view === "signup" && !eligible) {
+      validation.eligibility = "Confirm that you meet the age and guardian requirements.";
+    }
     if (Object.keys(validation).length > 0) {
       failValidation(validation);
       return;
@@ -198,6 +207,7 @@ export function AuthModal({
           cleanEmail,
           password,
           fullName.trim(),
+          eligible,
         );
         if (result.needsEmailConfirmation) {
           setConfirmationEmail(cleanEmail);
@@ -531,6 +541,19 @@ export function AuthModal({
                   )}
                 </div>
               </>
+            )}
+
+            {isSignup && (
+              <div>
+                <label className="flex items-start gap-2 text-[11.5px] text-twilight-body">
+                  <input ref={eligibilityRef} type="checkbox" checked={eligible}
+                    aria-invalid={fieldErrors.eligibility ? true : undefined}
+                    aria-describedby={fieldErrors.eligibility ? "auth-eligibility-error" : undefined}
+                    onChange={(event) => { setEligible(event.target.checked); clearFieldError("eligibility"); }} />
+                  <span>I am at least 13 years old, and if I am under 18, I have a parent or legal guardian’s consent.</span>
+                </label>
+                {fieldErrors.eligibility && <p id="auth-eligibility-error" className="mt-1 text-[11px] font-medium text-state-not-answered">{fieldErrors.eligibility}</p>}
+              </div>
             )}
 
             {error && (

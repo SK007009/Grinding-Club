@@ -1,0 +1,3807 @@
+{
+  "21-shift-1": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "225",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "17",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1333",
+        "source": "21-shift-1-maths-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "17",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1080",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "280",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "500",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "100",
+        "source": "21-shift-1-physics-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "13",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "70",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "6",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "20",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "8",
+        "source": "21-shift-1-chemistry-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "21-shift-2": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "32",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "9",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "65",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1800",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "14",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "350",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "5",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "10",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "200",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "7",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "100",
+        "source": "21-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "15",
+        "source": "21-shift-2-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "22-shift-1": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "18",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "660",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "49",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "16",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "16",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "100",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "20",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "600",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "43",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1303",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "33",
+        "source": "22-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "66",
+        "source": "22-shift-1-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "22-shift-2": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "20",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1979",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "36",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "9",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "5",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "14",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "7",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1031",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "10",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "57",
+        "source": "22-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "22-shift-2-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "23-shift-1": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "62",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "12",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "311",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1422",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1565",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "8",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "100",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "50",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1825",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "10",
+        "source": "23-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "125",
+        "source": "23-shift-1-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "23-shift-2": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "260",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "16",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "16",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "228",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "109",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "16",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "819",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "10",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "200",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "15",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "23-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "375",
+        "source": "23-shift-2-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "24-shift-1": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "64",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "6",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "42",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "312",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "160",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "210",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "64",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "125",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3730",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "111",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "54",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "15",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "24-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "12",
+        "source": "24-shift-1-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "24-shift-2": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "9",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "5",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "15",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "11304",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "90",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "6",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "162",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "481",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "0.5217",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "6",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "73",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "24-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "102",
+        "source": "24-shift-2-reference.pdf"
+      }
+    ],
+    "issues": [
+      "Position 64: expected option, found answer"
+    ]
+  },
+  "28-shift-1": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "90",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "8",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "1",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "210",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "37",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "21",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "265",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "6",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "3",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "24",
+        "source": "28-shift-1-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "28-shift-1-reference.pdf"
+      }
+    ],
+    "issues": []
+  },
+  "28-shift-2": {
+    "answers": [
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "9",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "210",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "0",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "976",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "170",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "300",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "429",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "384",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "30",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "314",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "A",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "D",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "B",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "2",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "78",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "6",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "5",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "answer",
+        "value": "4",
+        "source": "28-shift-2-reference.pdf"
+      },
+      {
+        "kind": "option",
+        "value": "C",
+        "source": "28-shift-2-reference.pdf"
+      }
+    ],
+    "issues": [
+      "Position 70: expected option, found answer",
+      "Position 75: expected answer, found option"
+    ]
+  }
+}

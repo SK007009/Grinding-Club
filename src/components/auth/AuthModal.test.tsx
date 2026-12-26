@@ -216,6 +216,7 @@ describe("Email authentication errors", () => {
       renderModal(entry.mode ?? "signin");
 
       if (entry.mode === "signup") {
+        fireEvent.click(screen.getByRole("checkbox", { name: /at least 13/i }));
         fireEvent.change(screen.getByLabelText("Full name"), {
           target: { value: "Aspirant One" },
         });
@@ -324,4 +325,19 @@ describe("Task 7.2 — update-password recovery mode", () => {
       screen.getByRole("button", { name: "Update password" }),
     ).not.toHaveProperty("disabled", true);
   });
+});
+
+
+it("requires signup eligibility confirmation before creating an account", async () => {
+  renderModal("signup");
+  fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "Aspirant One" } });
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "aspirant@example.com" } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: "secret123" } });
+  fireEvent.submit(screen.getByRole("form"));
+  expect(auth.signUpWithPassword).not.toHaveBeenCalled();
+  expect(screen.getByText(/confirm that you meet the age/i)).toBeTruthy();
+  auth.signUpWithPassword.mockResolvedValueOnce({ needsEmailConfirmation: true });
+  fireEvent.click(screen.getByRole("checkbox", { name: /at least 13/i }));
+  fireEvent.submit(screen.getByRole("form"));
+  await waitFor(() => expect(auth.signUpWithPassword).toHaveBeenCalledTimes(1));
 });
