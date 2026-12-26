@@ -199,7 +199,7 @@ describe("official 2026 shift matrix — instant verified benchmarks", () => {
     expect(
       getOfficialShiftBenchmark("JEE Main 2026 January 24th Shift 2")?.p99Score,
     ).toBe(178);
-    expect(getOfficialShiftBenchmark("JEE Main 2023 - 4 April Shift 1")).toBeNull();
+    expect(getOfficialShiftBenchmark("JEE Main 2023 - 5 April Shift 1")).toBeNull();
     expect(getOfficialShiftBenchmark("jee-main-2026-04-02-shift-1", 100)).toBeNull();
     expect(getOfficialShiftBands("jee-main-2026-04-02-shift-1", 100)).toBeNull();
   });
@@ -242,7 +242,7 @@ describe("estimateShiftPercentile — exact, monotonic interpolation", () => {
     expect(
       estimateShiftPercentile(240, "jee-main-2026-04-02-shift-1"),
     ).toBe(99.91);
-    expect(estimateShiftPercentile(175, "JEE Main 2023 - 4 April Shift 1")).toBeNull();
+    expect(estimateShiftPercentile(175, "JEE Main 2023 - 5 April Shift 1")).toBeNull();
     expect(estimateShiftPercentile(175, "jee-main-2026-04-02-shift-1", 100)).toBeNull();
     expect(estimateShiftPercentile(Number.NaN, "jee-main-2026-04-02-shift-1")).toBeNull();
   });
@@ -253,31 +253,31 @@ describe("estimateShiftPercentile — JEE Main 2022 June table", () => {
     expect(Object.keys(OFFICIAL_2022_SHIFT_MATRICES)).toHaveLength(12);
     expect(estimateShiftPercentile(248, "jee-main-2022-06-24-shift-1")).toBe(99.9);
     expect(estimateShiftPercentile(194, "jee-main-2022-06-24-shift-1")).toBe(99.5);
-    expect(estimateShiftPercentile(143, "jee-main-2022-06-24-shift-1")).toBe(98);
+    expect(estimateShiftPercentile(145, "jee-main-2022-06-24-shift-1")).toBe(98);
     expect(estimateShiftPercentile(100, "jee-main-2022-06-24-shift-1")).toBe(95);
     expect(estimateShiftPercentile(81, "jee-main-2022-06-24-shift-1")).toBe(92);
   });
 
   it("matches paper titles and interpolates between rows", () => {
     expect(estimateShiftPercentile(105, "JEE Main 2022 - 27 June Shift 2")).toBe(92);
-    expect(estimateShiftPercentile(168.5, "jee-main-2022-06-24-shift-1")).toBe(98.75);
-    expect(estimateShiftPercentile(40.5, "jee-main-2022-06-24-shift-1")).toBe(46);
+    expect(estimateShiftPercentile(163.5, "jee-main-2022-06-24-shift-1")).toBe(98.75);
+    expect(estimateShiftPercentile(33.5, "jee-main-2022-06-24-shift-1")).toBe(45);
     expect(estimateShiftPercentile(300, "jee-main-2022-06-24-shift-1")).toBe(99.99);
   });
 
   it("resolves the 2022 shift benchmark and bands", () => {
     const benchmark = getOfficialShiftBenchmark("JEE Main 2022 - 24 June Shift 1");
-    expect(benchmark?.p99Score).toBe(177);
+    expect(benchmark?.p99Score).toBe(172);
     expect(benchmark?.p95Score).toBe(100);
-    expect(benchmark?.p90Score).toBe(79);
+    expect(benchmark?.p90Score).toBe(67);
     expect(benchmark?.sourceTitle).toBe("JEE Main 2022 June Shift Matrix");
     expect(getOfficialShiftBands("jee-main-2022-06-29-shift-2")?.map((band) => band.marks))
-      .toEqual([255, 205, 158, 117, 93]);
+      .toEqual([255, 205, 190, 174, 160, 151, 143, 138, 128, 121, 117, 109, 99, 92, 87, 81]);
   });
 
   it("returns null for 2022 shifts outside the June table", () => {
     expect(estimateShiftPercentile(150, "JEE Main 2022 - 30 June Shift 1")).toBeNull();
-    expect(estimateShiftPercentile(150, "JEE Main 2022 - 25 July Shift 1")).toBeNull();
+    expect(estimateShiftPercentile(183, "JEE Main 2022 - 25 July Shift 1")).toBe(99);
   });
 });
 
@@ -288,6 +288,21 @@ describe("estimateShiftPercentile — JEE Main 2021 February table", () => {
     expect(estimateShiftPercentile(220, "jee-main-2021-02-24-shift-1")).toBe(99);
     expect(estimateShiftPercentile(109, "jee-main-2021-02-24-shift-1")).toBe(90);
     expect(estimateShiftPercentile(83, "JEE Main 2021 - 26 February Shift 2")).toBe(90);
+  });
+
+  it("uses every supplied February 2021 row for all six shifts", () => {
+    const rows = [
+      [220, 192, 174, 160, 147, 138, 130, 120, 115, 109],
+      [204, 176, 154, 146, 133, 120, 116, 106, 103, 100],
+      [184, 158, 142, 130, 117, 110, 102, 95, 89, 84],
+      [196, 174, 158, 139, 126, 118, 106, 102, 97, 93],
+      [216, 198, 174, 162, 150, 137, 126, 120, 112, 108],
+      [175, 150, 134, 126, 112, 104, 98, 91, 86, 83],
+    ];
+    rows.forEach((marks, index) => {
+      const key = `jee-main-2021-02-${24 + Math.floor(index / 2)}-shift-${index % 2 + 1}`;
+      marks.forEach((score, band) => expect(estimateShiftPercentile(score, key)).toBe(99 - band));
+    });
   });
 
   it("interpolates, extrapolates and resolves the shift benchmark", () => {
@@ -387,7 +402,7 @@ describe("estimateShiftPercentile — JEE Main 2024 January and April tables", (
 describe("benchmark cache — local round-trip", () => {
   const benchmark: ShiftBenchmark = {
     // A key outside every official table, so the cache row is not shadowed.
-    shiftKey: "jee-main-2023-01-24-shift-2",
+    shiftKey: "jee-main-2023-01-26-shift-2",
     p99Score: 189,
     p95Score: null,
     p90Score: null,
@@ -415,5 +430,19 @@ describe("benchmark cache — local round-trip", () => {
     localStorage.setItem(P99_CACHE_KEY, "{not json");
 
     expect(getCachedBenchmark(benchmark.shiftKey)).toBeNull();
+  });
+});
+
+
+describe("supplied 2023 shift tables", () => {
+  it("resolves January and February papers, including the higher percentile bands", () => {
+    expect(estimateShiftPercentile(245, "JEE Main 2023 - 24 January Shift 1")).toBe(99.9);
+    expect(estimateShiftPercentile(192, "JEE Main 2023 - 1 February Shift 1")).toBe(99);
+    expect(estimateShiftPercentile(193, "JEE Main 2023 - 24 January Shift 1")).toBe(99.5);
+  });
+  it("resolves April shift-specific marks and interpolates", () => {
+    expect(estimateShiftPercentile(190, "JEE Main 2023 - 6 April Shift 1")).toBe(99);
+    expect(estimateShiftPercentile(175, "JEE Main 2023 - 6 April Shift 2")).toBe(99);
+    expect(estimateShiftPercentile(183.5, "JEE Main 2023 - 6 April Shift 1")).toBe(98.75);
   });
 });

@@ -1,3 +1,8 @@
+import {
+  BANDS_2022_06, MATRIX_2022_06, BANDS_2022_07, MATRIX_2022_07,
+  BANDS_2023_01, MATRIX_2023_01, BANDS_2023_04, MATRIX_2023_04,
+} from "./suppliedShiftMatrices";
+
 /**
  * Live shift 99%ile benchmark cache.
  *
@@ -217,17 +222,17 @@ const OFFICIAL_2022_SOURCE_TITLE = "JEE Main 2022 June Shift Matrix";
 
 /** JEE Main 2021 February session (24–26 February) percentile bands. */
 export const OFFICIAL_2021_PERCENTILE_BANDS = [
-  99.9, 99.5, 99, 98, 97, 95, 90,
+  99.9, 99.5, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90,
 ] as const;
 
 /** Marks at `OFFICIAL_2021_PERCENTILE_BANDS`, shift by canonical shift key. */
 export const OFFICIAL_2021_SHIFT_MATRICES: Record<string, readonly number[]> = {
-  "jee-main-2021-02-24-shift-1": [264, 237, 220, 192, 174, 147, 109],
-  "jee-main-2021-02-24-shift-2": [261, 224, 204, 176, 154, 133, 100],
-  "jee-main-2021-02-25-shift-1": [249, 208, 184, 158, 142, 117, 84],
-  "jee-main-2021-02-25-shift-2": [260, 220, 196, 174, 158, 126, 93],
-  "jee-main-2021-02-26-shift-1": [268, 241, 216, 198, 174, 150, 108],
-  "jee-main-2021-02-26-shift-2": [245, 203, 175, 150, 134, 112, 83],
+  "jee-main-2021-02-24-shift-1": [264, 237, 220, 192, 174, 160, 147, 138, 130, 120, 115, 109],
+  "jee-main-2021-02-24-shift-2": [261, 224, 204, 176, 154, 146, 133, 120, 116, 106, 103, 100],
+  "jee-main-2021-02-25-shift-1": [249, 208, 184, 158, 142, 130, 117, 110, 102, 95, 89, 84],
+  "jee-main-2021-02-25-shift-2": [260, 220, 196, 174, 158, 139, 126, 118, 106, 102, 97, 93],
+  "jee-main-2021-02-26-shift-1": [268, 241, 216, 198, 174, 162, 150, 137, 126, 120, 112, 108],
+  "jee-main-2021-02-26-shift-2": [245, 203, 175, 150, 134, 126, 112, 104, 98, 91, 86, 83],
 };
 
 const OFFICIAL_2021_SOURCE_TITLE = "JEE Main 2021 February Shift Matrix";
@@ -327,6 +332,18 @@ interface OfficialShiftTable {
 }
 
 const OFFICIAL_SHIFT_TABLES: readonly OfficialShiftTable[] = [
+  // Keep the previously available 99.9/99.5 June 2022 cutoffs, while using
+  // the supplied table for its 99–90 percentile bands.
+  {
+    sourceTitle: "JEE Main 2022 June Shift Matrix",
+    bands: [99.9, 99.5, ...BANDS_2022_06],
+    matrices: Object.fromEntries(Object.entries(MATRIX_2022_06).map(([key, row]) => [
+      key, [...OFFICIAL_2022_SHIFT_MATRICES[key].slice(0, 2), ...row],
+    ])),
+  },
+  { sourceTitle: "JEE Main 2022 July Shift Matrix", bands: BANDS_2022_07, matrices: MATRIX_2022_07 },
+  { sourceTitle: "JEE Main 2023 January Shift Matrix", bands: BANDS_2023_01, matrices: MATRIX_2023_01 },
+  { sourceTitle: "JEE Main 2023 April Shift Matrix", bands: BANDS_2023_04, matrices: MATRIX_2023_04 },
   {
     sourceTitle: OFFICIAL_2026_SOURCE_TITLE,
     bands: OFFICIAL_2026_PERCENTILE_BANDS,
