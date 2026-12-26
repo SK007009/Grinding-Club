@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveStaticPath } from "./api/_lib/staticPath.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "dist");
@@ -28,13 +29,23 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  let pathname = decodeURIComponent(url.pathname);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Content-Security-Policy", "object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  let pathname;
+  try {
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.statusCode = 400;
+    res.end("Bad request");
+    return;
+  }
   if (pathname === "/") pathname = "/index.html";
 
-  const filePath = path.join(DIST, pathname);
-  // prevent path traversal
-  if (!filePath.startsWith(DIST)) {
+  const filePath = resolveStaticPath(DIST, pathname);
+  if (!filePath) {
     res.statusCode = 403;
     res.end("Forbidden");
     return;

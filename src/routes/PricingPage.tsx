@@ -30,7 +30,7 @@ export default function PricingPage() {
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-6xl px-5 py-12">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 py-12">
         <header className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-twilight-gold/40 bg-twilight-gold/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-twilight-gold">
             <span aria-hidden>⚡</span> Early Bird Offer

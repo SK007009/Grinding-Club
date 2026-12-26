@@ -1,11 +1,13 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BrandWordmark } from "../layout/BrandWordmark";
+import { useDialogFocus } from "../../lib/useDialogFocus";
 import {
   AUTH_RETURN_PATH_KEY,
   buildOAuthRedirectUrl,
   isSupabaseConfigured,
   mapAuthErrorMessage,
   requestPasswordReset,
+  resendSignupConfirmation,
   signInWithGoogle,
   signInWithPassword,
   signUpWithPassword,
@@ -13,6 +15,15 @@ import {
 } from "../../lib/supabase";
 
 export type AuthMode = "signin" | "signup" | "reset" | "update-password";
+
+interface FieldErrors {
+  fullName?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface AuthModalProps {
   open: boolean;
@@ -51,8 +62,17 @@ export function AuthModal({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const fullNameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const confirmPasswordRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useDialogFocus(open, onClose);
 
   useEffect(() => {
+    setConfirmationEmail(null);
+    setFieldErrors({});
     if (!open) {
       setBusy(false);
       setError(null);
@@ -66,16 +86,37 @@ export function AuthModal({
     setConfirmPassword("");
   }, [open, mode]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
-
   if (!open) return null;
+
+  const clearFieldError = (field: keyof FieldErrors) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  /** Show field-level messages and move focus to the first invalid field. */
+  const failValidation = (next: FieldErrors) => {
+    setFieldErrors(next);
+    setError(null);
+    setMessage(null);
+    const order: Array<keyof FieldErrors> = [
+      "fullName",
+      "email",
+      "password",
+      "confirmPassword",
+    ];
+    const first = order.find((field) => next[field]);
+    const refs = {
+      fullName: fullNameRef,
+      email: emailRef,
+      password: passwordRef,
+      confirmPassword: confirmPasswordRef,
+    };
+    if (first) refs[first].current?.focus();
+  };
 
   const handleGoogle = async () => {
     setError(null);
@@ -103,11 +144,19 @@ export function AuthModal({
     event.preventDefault();
     setError(null);
     setMessage(null);
+    setConfirmationEmail(null);
+    setFieldErrors({});
+    const cleanEmail = email.trim();
 
     if (view === "reset") {
-      const cleanEmail = email.trim();
       if (!cleanEmail) {
-        setError("Enter your email to receive the reset link.");
+        failValidation({
+          email: "Enter your email to receive the reset link.",
+        });
+        return;
+      }
+      if (!EMAIL_PATTERN.test(cleanEmail)) {
+        failValidation({ email: "Enter a valid email address." });
         return;
       }
       setBusy(true);
@@ -123,16 +172,14 @@ export function AuthModal({
     }
 
     if (view === "update-password") {
-      if (password.trim().length === 0) {
-        setError("Choose a password with at least 6 characters.");
-        return;
-      }
       if (password.length < 6) {
-        setError("Choose a password with at least 6 characters.");
+        failValidation({
+          password: "Choose a password with at least 6 characters.",
+        });
         return;
       }
       if (password !== confirmPassword) {
-        setError("Passwords do not match.");
+        failValidation({ confirmPassword: "Passwords do not match." });
         return;
       }
       setBusy(true);
@@ -147,35 +194,69 @@ export function AuthModal({
       return;
     }
 
+    const validation: FieldErrors = {};
+    if (view === "signup" && fullName.trim().length < 2) {
+      validation.fullName = "Enter your full name.";
+    }
+    if (!cleanEmail) {
+      validation.email = "Enter your email address.";
+    } else if (!EMAIL_PATTERN.test(cleanEmail)) {
+      validation.email = "Enter a valid email address.";
+    }
+    if (view === "signup") {
+      if (password.length < 6) {
+        validation.password = "Choose a password with at least 6 characters.";
+      }
+    } else if (password.length === 0) {
+      validation.password = "Enter your password.";
+    }
+    if (Object.keys(validation).length > 0) {
+      failValidation(validation);
+      return;
+    }
+
     setBusy(true);
 
     try {
       if (view === "signup") {
-        if (fullName.trim().length < 2) {
-          throw new Error("Enter your full name.");
-        }
         const result = await signUpWithPassword(
-          email.trim(),
+          cleanEmail,
           password,
           fullName.trim(),
         );
         if (result.needsEmailConfirmation) {
+          setConfirmationEmail(cleanEmail);
           setMessage(
-            "Account created. Check your email to confirm it, then sign in.",
+            "Check your inbox and spam folder for a confirmation link. If you already confirmed your email, sign in.",
           );
         } else {
           onClose();
         }
       } else {
-        await signInWithPassword(email.trim(), password);
+        await signInWithPassword(cleanEmail, password);
         onClose();
       }
     } catch (err) {
-      setError(
-        err instanceof Error && err.message === "Enter your full name."
-          ? err.message
-          : mapAuthErrorMessage(err),
-      );
+      if (view === "signin" && typeof err === "object" && err !== null &&
+          "code" in err && err.code === "email_not_confirmed") {
+        setConfirmationEmail(cleanEmail);
+      }
+      setError(mapAuthErrorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const resendConfirmation = async () => {
+    if (!confirmationEmail) return;
+    setBusy(true);
+    setMessage(null);
+    setError(null);
+    try {
+      await resendSignupConfirmation(confirmationEmail);
+      setMessage("Check your inbox for a new confirmation link.");
+    } catch (err) {
+      setError(mapAuthErrorMessage(err));
     } finally {
       setBusy(false);
     }
@@ -193,11 +274,13 @@ export function AuthModal({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-title"
+        tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-[400px] overflow-hidden rounded-md border border-twilight-line bg-twilight-surface shadow-2xl"
+        className="max-h-full w-full max-w-[400px] overflow-y-auto rounded-md border border-twilight-line bg-twilight-surface shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-4">
           <div>
@@ -295,90 +378,210 @@ export function AuthModal({
           <form
             onSubmit={handleSubmit}
             aria-label="Authentication form"
+            aria-describedby={error ? "auth-form-error" : undefined}
             className="space-y-2.5"
           >
             {isSignup && (
-              <label className="block text-[11.5px] font-medium text-twilight-body">
-                Full name
-                <input
-                  type="text"
-                  required
-                  minLength={2}
-                  value={fullName}
-                  onChange={(event) => setFullName(event.target.value)}
-                  placeholder="Your full name"
-                  autoComplete="name"
-                  className="mt-1 w-full rounded border border-twilight-edge bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:border-twilight-gold focus:outline-none focus:ring-2 focus:ring-twilight-gold/20"
-                />
-              </label>
+              <div>
+                <label className="block text-[11.5px] font-medium text-twilight-body">
+                  Full name
+                  <input
+                    ref={fullNameRef}
+                    id="auth-full-name"
+                    type="text"
+                    required
+                    minLength={2}
+                    value={fullName}
+                    aria-invalid={fieldErrors.fullName ? true : undefined}
+                    aria-describedby={
+                      fieldErrors.fullName ? "auth-full-name-error" : undefined
+                    }
+                    onChange={(event) => {
+                      setFullName(event.target.value);
+                      clearFieldError("fullName");
+                    }}
+                    placeholder="Your full name"
+                    autoComplete="name"
+                    className={`mt-1 w-full rounded border bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:outline-none focus:ring-2 ${
+                      fieldErrors.fullName
+                        ? "border-state-not-answered focus:border-state-not-answered focus:ring-state-not-answered/20"
+                        : "border-twilight-edge focus:border-twilight-gold focus:ring-twilight-gold/20"
+                    }`}
+                  />
+                </label>
+                {fieldErrors.fullName && (
+                  <p
+                    id="auth-full-name-error"
+                    className="mt-1 text-[11px] font-medium text-state-not-answered"
+                  >
+                    {fieldErrors.fullName}
+                  </p>
+                )}
+              </div>
             )}
 
             {showEmail && (
-              <label className="block text-[11.5px] font-medium text-twilight-body">
-                Email
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  className="mt-1 w-full rounded border border-twilight-edge bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:border-twilight-gold focus:outline-none focus:ring-2 focus:ring-twilight-gold/20"
-                />
-              </label>
+              <div>
+                <label className="block text-[11.5px] font-medium text-twilight-body">
+                  Email
+                  <input
+                    ref={emailRef}
+                    id="auth-email"
+                    type="email"
+                    required
+                    value={email}
+                    aria-invalid={fieldErrors.email ? true : undefined}
+                    aria-describedby={
+                      fieldErrors.email ? "auth-email-error" : undefined
+                    }
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setConfirmationEmail(null);
+                      clearFieldError("email");
+                    }}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    className={`mt-1 w-full rounded border bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:outline-none focus:ring-2 ${
+                      fieldErrors.email
+                        ? "border-state-not-answered focus:border-state-not-answered focus:ring-state-not-answered/20"
+                        : "border-twilight-edge focus:border-twilight-gold focus:ring-twilight-gold/20"
+                    }`}
+                  />
+                </label>
+                {fieldErrors.email && (
+                  <p
+                    id="auth-email-error"
+                    className="mt-1 text-[11px] font-medium text-state-not-answered"
+                  >
+                    {fieldErrors.email}
+                  </p>
+                )}
+              </div>
             )}
 
             {showPassword && (
-              <label className="block text-[11.5px] font-medium text-twilight-body">
-                Password
-                <input
-                  type="password"
-                  required
-                  minLength={6}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder={
-                    isSignup ? "At least 6 characters" : "Your password"
-                  }
-                  autoComplete={isSignup ? "new-password" : "current-password"}
-                  className="mt-1 w-full rounded border border-twilight-edge bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:border-twilight-gold focus:outline-none focus:ring-2 focus:ring-twilight-gold/20"
-                />
-              </label>
-            )}
-
-            {isUpdate && (
-              <>
+              <div>
                 <label className="block text-[11.5px] font-medium text-twilight-body">
-                  New password
+                  Password
                   <input
+                    ref={passwordRef}
+                    id="auth-password"
                     type="password"
                     required
                     minLength={6}
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    placeholder="At least 6 characters"
-                    autoComplete="new-password"
-                    className="mt-1 w-full rounded border border-twilight-edge bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:border-twilight-gold focus:outline-none focus:ring-2 focus:ring-twilight-gold/20"
+                    aria-invalid={fieldErrors.password ? true : undefined}
+                    aria-describedby={
+                      fieldErrors.password ? "auth-password-error" : undefined
+                    }
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      clearFieldError("password");
+                    }}
+                    placeholder={
+                      isSignup ? "At least 6 characters" : "Your password"
+                    }
+                    autoComplete={isSignup ? "new-password" : "current-password"}
+                    className={`mt-1 w-full rounded border bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:outline-none focus:ring-2 ${
+                      fieldErrors.password
+                        ? "border-state-not-answered focus:border-state-not-answered focus:ring-state-not-answered/20"
+                        : "border-twilight-edge focus:border-twilight-gold focus:ring-twilight-gold/20"
+                    }`}
                   />
                 </label>
-                <label className="block text-[11.5px] font-medium text-twilight-body">
-                  Confirm new password
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    value={confirmPassword}
-                    onChange={(event) => setConfirmPassword(event.target.value)}
-                    placeholder="Repeat the new password"
-                    autoComplete="new-password"
-                    className="mt-1 w-full rounded border border-twilight-edge bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:border-twilight-gold focus:outline-none focus:ring-2 focus:ring-twilight-gold/20"
-                  />
-                </label>
+                {fieldErrors.password && (
+                  <p
+                    id="auth-password-error"
+                    className="mt-1 text-[11px] font-medium text-state-not-answered"
+                  >
+                    {fieldErrors.password}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {isUpdate && (
+              <>
+                <div>
+                  <label className="block text-[11.5px] font-medium text-twilight-body">
+                    New password
+                    <input
+                      ref={passwordRef}
+                      id="auth-new-password"
+                      type="password"
+                      required
+                      minLength={6}
+                      value={password}
+                      aria-invalid={fieldErrors.password ? true : undefined}
+                      aria-describedby={
+                        fieldErrors.password ? "auth-password-error" : undefined
+                      }
+                      onChange={(event) => {
+                        setPassword(event.target.value);
+                        clearFieldError("password");
+                      }}
+                      placeholder="At least 6 characters"
+                      autoComplete="new-password"
+                      className={`mt-1 w-full rounded border bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:outline-none focus:ring-2 ${
+                        fieldErrors.password
+                          ? "border-state-not-answered focus:border-state-not-answered focus:ring-state-not-answered/20"
+                          : "border-twilight-edge focus:border-twilight-gold focus:ring-twilight-gold/20"
+                      }`}
+                    />
+                  </label>
+                  {fieldErrors.password && (
+                    <p
+                      id="auth-password-error"
+                      className="mt-1 text-[11px] font-medium text-state-not-answered"
+                    >
+                      {fieldErrors.password}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label className="block text-[11.5px] font-medium text-twilight-body">
+                    Confirm new password
+                    <input
+                      ref={confirmPasswordRef}
+                      id="auth-confirm-password"
+                      type="password"
+                      required
+                      minLength={6}
+                      value={confirmPassword}
+                      aria-invalid={fieldErrors.confirmPassword ? true : undefined}
+                      aria-describedby={
+                        fieldErrors.confirmPassword
+                          ? "auth-confirm-password-error"
+                          : undefined
+                      }
+                      onChange={(event) => {
+                        setConfirmPassword(event.target.value);
+                        clearFieldError("confirmPassword");
+                      }}
+                      placeholder="Repeat the new password"
+                      autoComplete="new-password"
+                      className={`mt-1 w-full rounded border bg-twilight-sunken px-2.5 py-2 text-[13px] text-twilight-ink focus:outline-none focus:ring-2 ${
+                        fieldErrors.confirmPassword
+                          ? "border-state-not-answered focus:border-state-not-answered focus:ring-state-not-answered/20"
+                          : "border-twilight-edge focus:border-twilight-gold focus:ring-twilight-gold/20"
+                      }`}
+                    />
+                  </label>
+                  {fieldErrors.confirmPassword && (
+                    <p
+                      id="auth-confirm-password-error"
+                      className="mt-1 text-[11px] font-medium text-state-not-answered"
+                    >
+                      {fieldErrors.confirmPassword}
+                    </p>
+                  )}
+                </div>
               </>
             )}
 
             {error && (
               <p
+                id="auth-form-error"
                 role="alert"
                 className="rounded-sm border border-state-not-answered/40 bg-state-not-answered/5 px-2.5 py-1.5 text-[11.5px] text-state-not-answered"
               >
@@ -386,9 +589,15 @@ export function AuthModal({
               </p>
             )}
             {message && (
-              <p className="rounded-sm border border-state-answered/40 bg-state-answered/10 px-2.5 py-1.5 text-[11.5px] text-state-answered">
+              <p role="status" className="rounded-sm border border-state-answered/40 bg-state-answered/10 px-2.5 py-1.5 text-[11.5px] text-state-answered">
                 {message}
               </p>
+            )}
+            {confirmationEmail && (view === "signup" || view === "signin") && (
+              <button type="button" disabled={busy} onClick={resendConfirmation}
+                className="text-[12px] font-medium text-twilight-gold hover:underline">
+                Resend confirmation email
+              </button>
             )}
 
             <button

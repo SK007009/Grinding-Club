@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   listMistakes: vi.fn(),
   updateMistake: vi.fn(),
   deleteMistake: vi.fn(),
+  restoreDeletedMistake: vi.fn(),
   syncMistakeEntries: vi.fn(),
   listNotebooks: vi.fn(),
   createCustomNotebook: vi.fn(),
@@ -46,6 +47,7 @@ vi.mock("../lib/mistakesStore", async (importOriginal) => {
     listMistakes: mocks.listMistakes,
     updateMistake: mocks.updateMistake,
     deleteMistake: mocks.deleteMistake,
+    restoreDeletedMistake: mocks.restoreDeletedMistake,
     syncMistakeEntries: mocks.syncMistakeEntries,
     listNotebooks: mocks.listNotebooks,
     createCustomNotebook: mocks.createCustomNotebook,
@@ -138,6 +140,7 @@ beforeEach(() => {
   mocks.listNotebooks.mockReturnValue([]);
   mocks.updateMistake.mockResolvedValue(null);
   mocks.deleteMistake.mockResolvedValue(true);
+  mocks.restoreDeletedMistake.mockImplementation(async (entry) => entry);
   mocks.syncMistakeEntries.mockResolvedValue(undefined);
   mocks.recordReattemptOutcome.mockResolvedValue(null);
   mocks.loadPaperSolutions.mockResolvedValue(null);
@@ -191,15 +194,29 @@ describe("Task 4.7 — /mistakes shell, summary and empty state", () => {
     ).toBe("/upload-pdf");
   });
 
-  it("degrades to the empty state when IndexedDB rejects", async () => {
-    mocks.listMistakes.mockRejectedValue(
-      new Error("IndexedDB is not available in this browser."),
-    );
+  it("reports a storage failure and retries instead of showing an empty workspace", async () => {
+    mocks.listMistakes.mockRejectedValueOnce(new Error("IndexedDB is not available in this browser."))
+      .mockResolvedValueOnce([makeEntry()]);
 
     renderHub();
+    expect(await screen.findByText(/Could not load mistakes from this device/i)).toBeTruthy();
+    expect(screen.queryByText(/No mistakes yet/i)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Retry loading mistakes" }));
+    expect(await screen.findByTestId("mistake-row")).toBeTruthy();
+  });
 
-    expect(await screen.findByText(/No mistakes yet/i)).toBeTruthy();
-    expect(screen.getByTestId("summary-total").textContent).toBe("0");
+  it("restores a deleted mistake, including its saved notes", async () => {
+    const entry = makeEntry({ personalNote: "Review this" });
+    mocks.listMistakes.mockResolvedValue([entry]);
+    renderHub();
+    await screen.findByTestId("mistake-row");
+    fireEvent.click(screen.getByRole("button", { name: "Delete Q1" }));
+    const undo = await screen.findByRole("button", { name: "Undo" });
+    expect(screen.queryByTestId("mistake-row")).toBeNull();
+    fireEvent.click(undo);
+    await waitFor(() => expect(mocks.restoreDeletedMistake).toHaveBeenCalledWith(entry));
+    expect(await screen.findByTestId("mistake-row")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });
 });
 

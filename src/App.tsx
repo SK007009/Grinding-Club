@@ -7,28 +7,44 @@ import {
   useLocation,
   useParams,
 } from "react-router-dom";
+import { Component, lazy, Suspense, type ReactNode } from "react";
 import LandingPage from "./routes/LandingPage";
-import PyqBank from "./routes/PyqBank";
-import Dashboard from "./routes/Dashboard";
-import Analytics from "./routes/Analytics";
-import TestRunner from "./routes/TestRunner";
-import AnalysisDashboard from "./routes/AnalysisDashboard";
-import MistakesHub from "./routes/MistakesHub";
-import ReattemptMode from "./routes/ReattemptMode";
-import UploadPdf from "./routes/UploadPdf";
-import PricingPage from "./routes/PricingPage";
-import AboutPage from "./routes/legal/AboutPage";
-import ContactPage from "./routes/legal/ContactPage";
-import TermsPage from "./routes/legal/TermsPage";
-import PrivacyPage from "./routes/legal/PrivacyPage";
-import RefundPolicyPage from "./routes/legal/RefundPolicyPage";
-import ShippingPolicyPage from "./routes/legal/ShippingPolicyPage";
 import { SiteFooter } from "./components/layout/SiteFooter";
+import { ScrollManager } from "./components/layout/ScrollManager";
+import { PageSkeleton } from "./components/feedback/Skeleton";
 import { latestAttemptForTest } from "./lib/attempts";
+
+const PyqBank = lazy(() => import("./routes/PyqBank"));
+const Dashboard = lazy(() => import("./routes/Dashboard"));
+const Analytics = lazy(() => import("./routes/Analytics"));
+const TestRunner = lazy(() => import("./routes/TestRunner"));
+const AnalysisDashboard = lazy(() => import("./routes/AnalysisDashboard"));
+const MistakesHub = lazy(() => import("./routes/MistakesHub"));
+const ReattemptMode = lazy(() => import("./routes/ReattemptMode"));
+const UploadPdf = lazy(() => import("./routes/UploadPdf"));
+const PricingPage = lazy(() => import("./routes/PricingPage"));
+const AboutPage = lazy(() => import("./routes/legal/AboutPage"));
+const ContactPage = lazy(() => import("./routes/legal/ContactPage"));
+const TermsPage = lazy(() => import("./routes/legal/TermsPage"));
+const PrivacyPage = lazy(() => import("./routes/legal/PrivacyPage"));
+const RefundPolicyPage = lazy(() => import("./routes/legal/RefundPolicyPage"));
+const ShippingPolicyPage = lazy(() => import("./routes/legal/ShippingPolicyPage"));
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollManager />
+      <RouteContent />
+      <AppFooter />
+    </BrowserRouter>
+  );
+}
+
+function RouteContent() {
+  const { pathname } = useLocation();
+  return (
+    <RouteErrorBoundary pathname={pathname}>
+      <Suspense fallback={<PageSkeleton />}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/pyqs" element={<PyqBank />} />
@@ -53,9 +69,21 @@ export default function App() {
         <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <AppFooter />
-    </BrowserRouter>
+      </Suspense>
+    </RouteErrorBoundary>
   );
+}
+
+class RouteErrorBoundary extends Component<{ pathname: string; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidUpdate(previous: Readonly<{ pathname: string; children: ReactNode }>) {
+    if (this.state.failed && previous.pathname !== this.props.pathname) this.setState({ failed: false });
+  }
+  render() {
+    if (this.state.failed) return <main className="min-h-[40vh] bg-twilight-bg p-8 text-twilight-ink"><h1 className="text-xl font-semibold">This page could not be loaded</h1><p className="mt-2">Check your connection and try again.</p><button type="button" className="cbt-btn-primary mt-4" onClick={() => window.location.reload()}>Reload page</button></main>;
+    return this.props.children;
+  }
 }
 
 /**

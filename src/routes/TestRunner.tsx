@@ -52,7 +52,19 @@ function PaperRoute({ testId }: { testId?: string }) {
   if (state === "loading" || (paper && !paperMatchesTestId(paper, testId))) {
     return (
       <div className="nta-exam-scope flex min-h-screen items-center justify-center p-6">
-        <p className="text-[13px] text-[#444]">Loading paper…</p>
+        <div
+          role="status"
+          aria-live="polite"
+          aria-busy="true"
+          className="w-full max-w-3xl"
+        >
+          <span className="sr-only">Loading paper…</span>
+          <div aria-hidden="true" className="animate-pulse space-y-3">
+            <div className="h-10 w-full rounded bg-slate-200" />
+            <div className="h-6 w-2/3 rounded bg-slate-200" />
+            <div className="h-40 w-full rounded bg-slate-100" />
+          </div>
+        </div>
       </div>
     );
   }

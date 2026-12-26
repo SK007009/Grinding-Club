@@ -293,6 +293,7 @@ describe("Task 8.2 — checkout URL and return parsing", () => {
     expect(buildCheckoutUrl("javascript:alert(1)")).toBeNull();
     expect(buildCheckoutUrl("data:text/html,x")).toBeNull();
     expect(buildCheckoutUrl("ftp://example.com/upgrade")).toBeNull();
+    expect(buildCheckoutUrl("http://pay.example.com/upgrade", { userId: "user-1", email: "student@example.com" })).toBeNull();
   });
 
   it("preserves the base query/hash and appends user reference metadata", () => {

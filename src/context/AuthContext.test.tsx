@@ -122,6 +122,17 @@ afterEach(() => {
 });
 
 describe("Task 7.3 — hydration and subscription", () => {
+  it("starts profile reads after the sign-in callback returns", async () => {
+    mocks.getSession.mockResolvedValue({ data: { session: null } });
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId("loading").textContent).toBe("false"));
+    act(() => {
+      mocks.listener?.("SIGNED_IN", session());
+      expect(mocks.getProfile).not.toHaveBeenCalled();
+    });
+    await waitFor(() => expect(mocks.getProfile).toHaveBeenCalledTimes(1));
+  });
+
   it("hydrates session + profile once and dedupes INITIAL_SESSION", async () => {
     renderProvider();
 

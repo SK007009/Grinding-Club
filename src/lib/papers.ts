@@ -28,6 +28,7 @@ export const FEATURED_PAPER = {
 } as const;
 
 const hostedCache = new Map<string, Paper>();
+const hostedInFlight = new Map<string, Promise<Paper>>();
 
 /**
  * Route guard: a cached paper is only valid for the testId it belongs to,
@@ -96,18 +97,23 @@ export async function loadPaperById(
   const cached = hostedCache.get(testId);
   if (cached) return cached;
 
-  const response = await fetch(entry.questionPath, {
-    cache: "no-cache",
-  });
-  if (!response.ok) {
-    throw new Error(`Paper failed to load: ${response.status}`);
+  const existing = hostedInFlight.get(testId);
+  if (existing) return existing;
+  const request = (async () => {
+    const response = await fetch(entry.questionPath, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Paper failed to load: ${response.status}`);
+    const raw = (await response.json()) as HostedPaperJson;
+    const paper = mapHostedPaper(
+      { ...raw, diagramBasePath: raw.diagramBasePath ?? entry.diagramBasePath },
+      testId,
+    );
+    hostedCache.set(testId, paper);
+    return paper;
+  })();
+  hostedInFlight.set(testId, request);
+  try {
+    return await request;
+  } finally {
+    if (hostedInFlight.get(testId) === request) hostedInFlight.delete(testId);
   }
-
-  const raw = (await response.json()) as HostedPaperJson;
-  const paper = mapHostedPaper(
-    { ...raw, diagramBasePath: raw.diagramBasePath ?? entry.diagramBasePath },
-    testId,
-  );
-  hostedCache.set(testId, paper);
-  return paper;
 }

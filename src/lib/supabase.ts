@@ -273,7 +273,7 @@ export function quotaFromApiPayload(
   return { allowed, used, limit, tier, isGuest: false };
 }
 
-/** Builds a hosted checkout link and never passes user data to unsafe schemes. */
+/** Builds a hosted checkout link without sending account details over HTTP. */
 export function buildCheckoutUrl(
   base: string | undefined,
   options?: { userId?: string; email?: string | null },
@@ -285,7 +285,10 @@ export function buildCheckoutUrl(
   } catch {
     return null;
   }
-  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const localDevelopment = import.meta.env.DEV &&
+    url.protocol === "http:" &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (url.protocol !== "https:" && !localDevelopment) return null;
 
   if (options?.userId) {
     url.searchParams.set("client_reference_id", options.userId);
@@ -425,7 +428,10 @@ export async function signUpWithPassword(
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: fullName } },
+    options: {
+      data: { full_name: fullName },
+      emailRedirectTo: typeof window === "undefined" ? undefined : window.location.origin,
+    },
   });
   if (error) throw error;
   return { needsEmailConfirmation: !data.session };
@@ -440,6 +446,16 @@ export async function signInWithGoogle(redirectTo?: string): Promise<void> {
         redirectTo ??
         (typeof window === "undefined" ? undefined : window.location.origin),
     },
+  });
+  if (error) throw error;
+}
+
+export async function resendSignupConfirmation(email: string): Promise<void> {
+  assertAuthConfigured();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: window.location.origin },
   });
   if (error) throw error;
 }
@@ -587,6 +603,12 @@ export function mapAuthErrorMessage(error: unknown): string {
     return RATE_LIMIT_MESSAGE;
   }
   if (code === "access_denied") return OAUTH_DENIED_MESSAGE;
+  if (code === "otp_expired") {
+    return "This email link has expired or was already used. Request a new link.";
+  }
+  if (/error sending (confirmation|recovery) (email|mail)/.test(text)) {
+    return "We couldn’t send the email. Please try again later.";
+  }
   if (
     text.includes("provider is not enabled") ||
     text.includes("provider not enabled") ||
@@ -674,7 +696,8 @@ export function readOAuthCallbackError(
     search.startsWith("?") ? search.slice(1) : search,
   );
   const hashParams = new URLSearchParams(hash.replace(/^#/, ""));
-  const code = hashParams.get("error") ?? query.get("error");
+  const code = hashParams.get("error_code") ?? query.get("error_code") ??
+    hashParams.get("error") ?? query.get("error");
   if (!code) return null;
   const description =
     hashParams.get("error_description") ??
@@ -751,7 +774,7 @@ export async function getProfile(userId: string): Promise<Profile | null> {
   const { data, error } = await supabase
     .from("profiles")
     .select(
-      "id, email, full_name, plan_tier, pdf_parses_used, pdf_parse_limit, created_at",
+      "id, email, full_name, plan_tier, trial_ends_at, plan_expires_at, pdf_parses_used, pdf_parse_limit, created_at",
     )
     .eq("id", userId)
     .maybeSingle();

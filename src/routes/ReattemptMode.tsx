@@ -413,7 +413,7 @@ export default function ReattemptMode() {
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[1240px] space-y-4 px-5 pb-16 pt-5">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1240px] space-y-4 px-5 pb-16 pt-5">
         <section className="glass-card p-5">
           <div className="flex flex-wrap items-start gap-4">
             <div className="min-w-0 flex-1">
@@ -818,7 +818,7 @@ function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1240px] px-5 py-10">{children}</main>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1240px] px-5 py-10">{children}</main>
     </div>
   );
 }

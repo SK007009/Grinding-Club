@@ -54,10 +54,13 @@ import { usePaywall } from "../components/paywall/PaywallProvider";
 import { DiagramCropper } from "../components/upload/DiagramCropper";
 import { DraftEditor } from "../components/upload/DraftEditor";
 import { SiteHeader } from "../components/layout/SiteHeader";
+import { Skeleton } from "../components/feedback/Skeleton";
+import { useToast } from "../components/feedback/ToastProvider";
 
 export default function UploadPdf() {
   const navigate = useNavigate();
   const { showPaywall } = usePaywall();
+  const { notify } = useToast();
   const {
     user,
     profile,
@@ -93,6 +96,7 @@ export default function UploadPdf() {
   const [error, setError] = useState<string | null>(null);
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [savedPapers, setSavedPapers] = useState<PaperSummary[]>([]);
+  const [savedPapersLoading, setSavedPapersLoading] = useState(true);
   const [editingPaperId, setEditingPaperId] = useState<string | null>(null);
 
   const quota = quotaFromProfile(profile);
@@ -121,6 +125,9 @@ export default function UploadPdf() {
       })
       .catch(() => {
         if (active) setSavedPapers([]);
+      })
+      .finally(() => {
+        if (active) setSavedPapersLoading(false);
       });
     return () => {
       active = false;
@@ -400,8 +407,10 @@ export default function UploadPdf() {
       await deletePaper(id);
       setSavedPapers((prev) => prev.filter((paper) => paper.id !== id));
       if (editingPaperId === id) setEditingPaperId(null);
+      notify({ message: "Saved paper deleted.", tone: "success" });
     } catch {
       setError("Could not delete that saved paper from this browser.");
+      notify({ message: "Could not delete that saved paper from this browser.", tone: "error" });
     }
   };
 
@@ -606,9 +615,9 @@ export default function UploadPdf() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[1400px] px-3 py-3">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1400px] px-3 py-3">
         {error && (
-          <p className="mb-3 rounded-sm border border-state-not-answered/40 bg-state-not-answered/5 px-3 py-2 text-[12.5px] text-state-not-answered">
+          <p role="alert" className="mb-3 rounded-sm border border-state-not-answered/40 bg-state-not-answered/5 px-3 py-2 text-[12.5px] text-state-not-answered">
             {error}
           </p>
         )}
@@ -623,12 +632,8 @@ export default function UploadPdf() {
               Sign in required
             </h2>
             <p className="mt-2 text-[12.5px] leading-6 text-twilight-body">
-              The PDF generator runs through a server-side vision pipeline, so it
-              needs a signed-in student to verify your JWT and enforce{" "}
-              <code className="font-mono text-[11.5px]">
-                pdf_parses_used &lt; pdf_parse_limit
-              </code>{" "}
-              for your plan's PDF-to-CBT allowance.
+              Sign in to convert a PDF into a practice test and keep track of
+              your plan's PDF import allowance.
             </p>
             <p className="mt-1 text-[11.5px] text-twilight-muted">
               Free accounts include 3 PDF imports. You can still take every PYQ
@@ -858,7 +863,15 @@ export default function UploadPdf() {
                 {savedPapers.length} saved
               </span>
             </div>
-            {savedPapers.length === 0 ? (
+            {savedPapersLoading ? (
+              <div role="status" aria-live="polite" aria-busy="true" className="mt-2">
+                <span className="sr-only">Loading saved papers…</span>
+                <div aria-hidden="true" className="space-y-2">
+                  <Skeleton className="h-5 w-1/2 max-w-xs" />
+                  <Skeleton className="h-5 w-2/3 max-w-sm" />
+                </div>
+              </div>
+            ) : savedPapers.length === 0 ? (
               <p className="mt-1 text-[11.5px] text-twilight-muted">
                 No saved custom papers yet. Extract a PDF and launch it once to
                 keep it here.

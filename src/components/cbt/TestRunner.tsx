@@ -906,7 +906,7 @@ export function CbtTestRunner({
 
       {/* Body */}
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-3 bg-white p-3 lg:flex-row lg:items-start">
-        <main className="min-w-0 flex-1 bg-white">
+        <main aria-label="Current question" className="min-w-0 flex-1 bg-white">
           <section className="rounded-sm border border-[#D0D7DE] bg-white shadow-sm">
             {/* Question type / marking */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D0D7DE] px-3 py-2 text-[11.5px] text-[#444]">
@@ -1088,7 +1088,7 @@ export function CbtTestRunner({
                     </p>
                   )}
                   {currentQuestion.type === "single" ? (
-                    <fieldset aria-label="Answer options">
+                    <fieldset aria-label={`Answer options for question ${questionNumbers.get(currentQuestion.id) ?? localIndex + 1}`}>
                       {(currentQuestion.options ?? []).map((option) => {
                         const selected =
                           session.answers[currentQuestion.id] === option.id;

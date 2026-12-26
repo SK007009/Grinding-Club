@@ -103,7 +103,7 @@ export function QuestionPalette({
   ).length;
 
   return (
-    <aside className="w-full overflow-hidden rounded-sm border border-[#B3D4E8] bg-[#E6F3FA] shadow-sm lg:w-80">
+    <aside aria-label="Question navigation and status" className="w-full overflow-hidden rounded-sm border border-[#B3D4E8] bg-[#E6F3FA] shadow-sm lg:w-80">
       {/* Candidate */}
       <div className="flex items-center gap-2 border-b border-[#B3D4E8] bg-[#E6F3FA] px-3 py-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#9E9E9E] bg-white">
@@ -179,7 +179,7 @@ export function QuestionPalette({
                   onClick={() => onJump(section.startIndex + index)}
                   aria-label={`Question ${index + 1}: ${STATUS_META[status].label}`}
                   aria-current={isCurrent ? "step" : undefined}
-                  className="flex h-9 w-9 items-center justify-center transition-transform hover:-translate-y-px"
+                  className="flex h-11 w-11 items-center justify-center transition-transform hover:-translate-y-px"
                 >
                   <StatusShape status={status} size="lg" muted={isCurrent}>
                     {index + 1}

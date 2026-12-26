@@ -76,6 +76,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           : "border-transparent bg-transparent"
       }`}
     >
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <div className="mx-auto flex w-full max-w-[1400px] items-center gap-2 px-4 py-3.5 sm:gap-4 sm:px-5">
         <Link to="/" className="flex shrink-0 items-center">
           <BrandWordmark className="text-[12px] uppercase tracking-[0.2em] sm:text-sm md:text-base" />

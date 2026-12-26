@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { FEATURED_PAPER } from "../lib/papers";
 import { HOSTED_BANK, type HostedBankEntry } from "../lib/hostedBank";
-import { latestAttemptForTest } from "../lib/attempts";
+import { listAttemptRecords } from "../lib/attempts";
 import { enterFullscreen } from "../lib/fullscreen";
 import { listTestAttempts, type TestAttempt } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
@@ -16,11 +16,10 @@ function cloudMatches(attempt: TestAttempt, entry: HostedBankEntry): boolean {
     (entry.paperId === FEATURED_PAPER.paperId && attempt.test_title === FEATURED_PAPER.title);
 }
 
-function HostedCard({ entry, cloud }: { entry: HostedBankEntry; cloud: TestAttempt[] }) {
+function HostedCard({ entry, cloud, localAttemptId }: { entry: HostedBankEntry; cloud: TestAttempt[]; localAttemptId?: string }) {
   const navigate = useNavigate();
-  const local = latestAttemptForTest(entry.paperId);
   const remote = cloud.find((attempt) => cloudMatches(attempt, entry));
-  const analysisId = local?.attemptId ?? remote?.id;
+  const analysisId = localAttemptId ?? remote?.id;
   return (
     <article className="glass-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
       <div className="min-w-0">
@@ -52,6 +51,7 @@ function HostedCard({ entry, cloud }: { entry: HostedBankEntry; cloud: TestAttem
 }
 
 const PAGE_SIZE = 24;
+const SORTED_HOSTED_BANK = [...HOSTED_BANK].sort((a, b) => b.year - a.year || b.paperId.localeCompare(a.paperId));
 
 export default function PyqBank() {
   const navigate = useNavigate();
@@ -60,33 +60,46 @@ export default function PyqBank() {
   const [year, setYear] = useState("all");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
+  const [cloudError, setCloudError] = useState(false);
+  const [cloudRetry, setCloudRetry] = useState(0);
   useEffect(() => {
     let active = true;
     setCloud([]);
+    setCloudError(false);
     if (user?.id) {
-      listTestAttempts(user.id).then((rows) => { if (active) setCloud(rows); }).catch(() => {});
+      listTestAttempts(user.id).then((rows) => { if (active) setCloud(rows); }).catch(() => { if (active) setCloudError(true); });
     }
     return () => { active = false; };
-  }, [user?.id]);
+  }, [user?.id, cloudRetry]);
   const years = useMemo(() => [...new Set([
     ...HOSTED_BANK.map((e) => e.year),
   ])].sort((a, b) => b - a), []);
-  const matches = (title: string, entryYear: number) =>
-    (year === "all" || String(entryYear) === year) &&
-    title.toLowerCase().includes(search.trim().toLowerCase());
-  const hosted = HOSTED_BANK.filter((e) => matches(e.title, e.year))
-    .sort((a, b) => b.year - a.year || b.paperId.localeCompare(a.paperId));
+  const hosted = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return SORTED_HOSTED_BANK.filter((entry) =>
+      (year === "all" || String(entry.year) === year) &&
+      entry.title.toLowerCase().includes(query),
+    );
+  }, [search, year]);
   const pages = Math.ceil(hosted.length / PAGE_SIZE);
   const currentPage = Math.min(page, Math.max(0, pages - 1));
+  const latestLocalAttempts = new Map<string, string>();
+  for (const attempt of listAttemptRecords()) {
+    if (!latestLocalAttempts.has(attempt.testId)) latestLocalAttempts.set(attempt.testId, attempt.attemptId);
+  }
   return (
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1200px] px-5 py-8">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-5 py-8">
         <p className="text-sm font-semibold text-twilight-gold">PYQ bank</p>
         <h1 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">JEE Main previous year papers</h1>
         <p className="mt-2 text-sm text-twilight-muted">
           Practice available NTA-pattern computer-based tests.
         </p>
+        {cloudError && <div role="alert" className="mt-4 rounded-lg border border-twilight-edge bg-twilight-surface p-4 text-sm">
+          <p>Cloud attempt history could not be loaded. Some attempted papers may not be marked as attempted.</p>
+          <button type="button" className="cbt-btn-secondary mt-3" onClick={() => setCloudRetry((value) => value + 1)}>Retry loading history</button>
+        </div>}
         <div className="mt-5 flex flex-wrap gap-3">
           <input aria-label="Search papers" placeholder="Search by date or shift"
             value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }}
@@ -104,10 +117,10 @@ export default function PyqBank() {
         <p className="mt-5 text-sm text-twilight-muted" aria-live="polite">{hosted.length} {hosted.length === 1 ? "paper" : "papers"}</p>
         {hosted.length > 0 && <section className="mt-4 space-y-2" aria-label="Runnable papers">
           {hosted.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
-            .map((entry) => <HostedCard key={entry.paperId} entry={entry} cloud={cloud} />)}
+            .map((entry) => <HostedCard key={entry.paperId} entry={entry} cloud={cloud} localAttemptId={latestLocalAttempts.get(entry.paperId)} />)}
         </section>}
         <section className="mt-9" aria-label="Paper pages">
-          {hosted.length === 0 && <p>No runnable papers match your search.</p>}
+          {hosted.length === 0 && <div className="glass-card p-5"><p>No runnable papers match your search.</p><button type="button" className="cbt-btn-secondary mt-3" onClick={() => { setSearch(""); setYear("all"); setPage(0); }}>Clear filters</button></div>}
           {pages > 1 && <div className="mt-5 flex items-center gap-3">
             <button type="button" className="cbt-btn-secondary" disabled={currentPage === 0}
               onClick={() => setPage(currentPage - 1)}>Previous</button>

@@ -112,18 +112,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       };
     }
 
+    let receivedAuthEvent = false;
+    let currentUserId: string | null = null;
+    let pendingProfile: ReturnType<typeof setTimeout>;
+    function applySession(next: Session | null) {
+      setSession(next);
+      const user = next?.user;
+      clearTimeout(pendingProfile);
+      if (currentUserId !== (user?.id ?? null)) {
+        setProfile(null);
+        hydratedUserId.current = null;
+      }
+      currentUserId = user?.id ?? null;
+      if (!user || hydratedUserId.current === user.id) {
+        setLoading(false);
+        return;
+      }
+      // Supabase can hold its auth lock until all event callbacks return.
+      pendingProfile = setTimeout(async () => {
+        const row = await fetchProfile(user);
+        if (!active || currentUserId !== user.id) return;
+        if (row) hydratedUserId.current = user.id;
+        setProfile(row);
+        setLoading(false);
+      }, 0);
+    }
+
     supabase.auth
       .getSession()
-      .then(async ({ data }) => {
-        if (!active) return;
-        setSession(data.session);
-        const nextProfile = await fetchProfile(data.session?.user ?? null);
-        if (!active) return;
-        if (data.session?.user && nextProfile) {
-          hydratedUserId.current = data.session.user.id;
-        }
-        setProfile(nextProfile);
-        setLoading(false);
+      .then(({ data }) => {
+        if (active && !receivedAuthEvent) applySession(data.session);
       })
       .catch(() => {
         if (active) setLoading(false);
@@ -135,32 +153,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: subscription } = supabase.auth.onAuthStateChange(
       (event, nextSession) => {
         if (!active) return;
-        setSession(nextSession);
+        receivedAuthEvent = true;
+        applySession(nextSession);
 
         if (event === "PASSWORD_RECOVERY") {
           setAuthModal({ open: true, mode: "update-password" });
-          return;
         }
-
-        if (!nextSession?.user) {
-          hydratedUserId.current = null;
-          setProfile(null);
-          return;
-        }
-
-        // A token refresh for the already-hydrated user needs no profile read.
-        if (hydratedUserId.current === nextSession.user.id) return;
-
-        void fetchProfile(nextSession.user).then((nextProfile) => {
-          if (!active) return;
-          if (nextProfile) hydratedUserId.current = nextSession.user.id;
-          setProfile(nextProfile);
-        });
       },
     );
 
     return () => {
       active = false;
+      clearTimeout(pendingProfile);
       subscription.subscription.unsubscribe();
     };
   }, [fetchProfile]);

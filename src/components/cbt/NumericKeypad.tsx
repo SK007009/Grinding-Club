@@ -18,26 +18,22 @@ export function NumericKeypad({ value, onChange }: NumericKeypadProps) {
 
   return (
     <div className="mt-4">
-      <p className="text-[12.5px] font-semibold text-slate-600">Your Answer</p>
+      <label className="text-[12.5px] font-semibold text-slate-600" htmlFor="numeric-answer">Your Answer</label>
 
-      <div
-        role="status"
-        aria-live="polite"
+      <input
+        id="numeric-answer"
+        type="text"
+        inputMode="decimal"
         aria-label="Numerical answer"
-        className="mt-1.5 flex h-11 w-full max-w-[330px] items-center rounded-sm border-2 border-nta-accent/40 bg-[#f7fbff] px-3 font-mono text-lg tracking-[0.25em] text-slate-800"
-      >
-        {answer ? (
-          answer
-        ) : (
-          <span className="font-sans text-[13px] tracking-normal text-slate-400">
-            Enter numeric value
-          </span>
-        )}
-        <span
-          aria-hidden
-          className="ml-0.5 inline-block h-5 w-px animate-pulse bg-nta-accent"
-        />
-      </div>
+        aria-describedby="numeric-answer-help"
+        value={answer}
+        placeholder="Enter numeric value"
+        onChange={(event) => {
+          const next = event.target.value;
+          if (/^-?\d*\.?\d*$/.test(next)) onChange(next || null);
+        }}
+        className="mt-1.5 block h-11 w-full max-w-[330px] rounded-sm border-2 border-nta-accent/40 bg-[#f7fbff] px-3 font-mono text-lg tracking-[0.25em] text-slate-800 placeholder:font-sans placeholder:text-[13px] placeholder:tracking-normal placeholder:text-slate-600"
+      />
 
       <div className="mt-3 flex w-full max-w-[330px] gap-2">
         <div className="grid flex-1 grid-cols-3 gap-1.5">
@@ -72,7 +68,7 @@ export function NumericKeypad({ value, onChange }: NumericKeypadProps) {
         </div>
       </div>
 
-      <p className="mt-2 text-[11px] text-slate-500">
+      <p id="numeric-answer-help" className="mt-2 text-[11px] text-slate-600">
         Enter only the numeric value — no units, fractions or symbols.
       </p>
     </div>

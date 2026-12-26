@@ -122,12 +122,13 @@ export function tracksMistake(metric: QuestionMetric): boolean {
   return easy || metric.timeSec > SLOW_UNATTEMPTED_SECONDS;
 }
 
-export async function listMistakes(): Promise<MistakeEntry[]> {
+export async function listMistakes(options?: { throwOnError?: boolean }): Promise<MistakeEntry[]> {
   try {
     const db = await getDb();
     const entries = await db.getAllFromIndex("mistakes", "by-updatedAt");
     return normalizeMistakeEntries(entries).reverse();
-  } catch {
+  } catch (error) {
+    if (options?.throwOnError) throw error;
     return [];
   }
 }
@@ -872,6 +873,17 @@ export async function deleteMistake(id: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** Restore a deleted row without overwriting a newer row created meanwhile. */
+export async function restoreDeletedMistake(entry: MistakeEntry): Promise<MistakeEntry> {
+  const db = await getDb();
+  const tx = db.transaction("mistakes", "readwrite");
+  const store = tx.objectStore("mistakes");
+  const existing = normalizeMistakeEntry(await store.get(entry.id));
+  if (!existing) await store.put(entry);
+  await tx.done;
+  return existing ?? entry;
 }
 
 export async function removeNotebookMembership(

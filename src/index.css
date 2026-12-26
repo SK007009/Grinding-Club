@@ -42,9 +42,9 @@
   /* #355470 muted slate-sky */
   --tw-muted: 53 84 112;
   --tw-faint: 92 122 148;
-  /* #9E6B20 rich burnished gold */
-  --tw-gold: 158 107 32;
-  --tw-gold-hover: 184 129 47;
+  /* Darker gold keeps text readable against the light surfaces. */
+  --tw-gold: 140 88 20;
+  --tw-gold-hover: 120 72 12;
 }
 
 @layer base {
@@ -61,6 +61,33 @@
   body {
     @apply bg-twilight-bg font-sans text-twilight-ink antialiased;
     overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--tw-gold)) !important;
+    outline-offset: 3px;
+  }
+
+  .nta-exam-scope :focus-visible {
+    outline-color: #1d5b96 !important;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    padding: 0.75rem 1rem;
+    border: 2px solid rgb(var(--tw-gold));
+    border-radius: 0.375rem;
+    background: rgb(var(--tw-surface));
+    color: rgb(var(--tw-ink));
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
   }
 
   ::selection {
@@ -95,7 +122,7 @@
 
   /* Buttons — app surfaces only (the exam uses its own NTA styles). */
   .cbt-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-twilight-gold/50 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] focus:outline-none focus-visible:ring-2 focus-visible:ring-twilight-gold/50 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .cbt-btn-primary {
@@ -113,6 +140,58 @@
   .twilight-link {
     @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-twilight-muted transition-colors hover:text-twilight-ink;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: page-appear 220ms ease-out both;
+  }
+  .nta-exam-scope main { animation: none; }
+  /* Button press feedback: a small downward press on every app button. */
+  .cbt-btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+@keyframes page-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toast-enter {
+  animation: toast-enter 180ms ease-out both;
+}
+
+@keyframes report-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.report-slide {
+  animation: report-slide 220ms ease-out both;
 }
 
 /* --------------------------------------------------------------------------
@@ -442,6 +521,12 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
   .scene-mist,
   .scene-star,

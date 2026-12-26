@@ -193,6 +193,7 @@ export function resolveQuestionSolution(
 }
 
 const solutionsCache = new Map<string, Record<string, QuestionSolution>>();
+const solutionsInFlight = new Map<string, Promise<Record<string, QuestionSolution> | null>>();
 
 /**
  * Lazy, cached sidecar load. A paper without a solutions file, a 404 or a
@@ -208,19 +209,29 @@ export async function loadPaperSolutions(
   const cached = solutionsCache.get(paperId);
   if (cached) return cached;
 
-  try {
-    const response = await fetch(entry.solutionsPath, { cache: "no-cache" });
-    if (!response.ok) return null;
+  const existing = solutionsInFlight.get(paperId);
+  if (existing) return existing;
+  const request = (async () => {
+    try {
+      const response = await fetch(entry.solutionsPath, { cache: "no-cache" });
+      if (!response.ok) return null;
 
-    const normalized = normalizePaperSolutions(
-      (await response.json()) as unknown,
-      entry.diagramBasePath,
-    );
-    if (!Object.keys(normalized).length) return null;
-    solutionsCache.set(paperId, normalized);
-    return normalized;
-  } catch {
-    return null;
+      const normalized = normalizePaperSolutions(
+        (await response.json()) as unknown,
+        entry.diagramBasePath,
+      );
+      if (!Object.keys(normalized).length) return null;
+      solutionsCache.set(paperId, normalized);
+      return normalized;
+    } catch {
+      return null;
+    }
+  })();
+  solutionsInFlight.set(paperId, request);
+  try {
+    return await request;
+  } finally {
+    if (solutionsInFlight.get(paperId) === request) solutionsInFlight.delete(paperId);
   }
 }
 

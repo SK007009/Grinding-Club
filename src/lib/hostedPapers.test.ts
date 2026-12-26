@@ -192,6 +192,22 @@ describe("loadPaperSolutions", () => {
     expect(second).toBe(first);
   });
 
+  it("shares concurrent requests and permits retry after failure", async () => {
+    let resolveFetch!: (value: { ok: boolean; json: () => Promise<unknown> }) => void;
+    const fetchMock = vi.fn(() => new Promise<{ ok: boolean; json: () => Promise<unknown> }>((resolve) => { resolveFetch = resolve; }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { loadPaperSolutions } = await loadModule();
+    const first = loadPaperSolutions(paperId);
+    const second = loadPaperSolutions(paperId);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    resolveFetch({ ok: false, json: async () => ({}) });
+    expect(await Promise.all([first, second])).toEqual([null, null]);
+    const retry = loadPaperSolutions(paperId);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    resolveFetch({ ok: true, json: async () => ({ solutions: { jm_q1: { solution: "Loaded" } } }) });
+    expect((await retry)?.jm_q1.solution).toBe("Loaded");
+  });
+
   it("returns null for a 404 and a network failure", async () => {
     vi.stubGlobal(
       "fetch",

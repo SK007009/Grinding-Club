@@ -24,6 +24,7 @@ export default function LandingPage() {
     <div className="landing-shell min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader overlay />
 
+      <main id="main-content" tabIndex={-1}>
       {/* Hero */}
       <section className="relative flex min-h-[calc(100vh-80px)] items-center overflow-hidden">
         {/* Left legibility wash for the editorial column */}
@@ -92,6 +93,7 @@ export default function LandingPage() {
           </p>
         </div>
       </section>
+      </main>
     </div>
   );
 }

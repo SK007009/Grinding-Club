@@ -142,7 +142,7 @@ export function DraftEditor({
         {draft.sourceImage && (
           <div className="space-y-2 rounded border border-twilight-line p-2">
             <p className="text-[11px] text-twilight-muted">Original question</p>
-            <img src={draft.sourceImage} alt={`Original question ${draft.qNum}`}
+            <img src={draft.sourceImage} alt={`Original question ${draft.qNum}`} loading="lazy"
               className="max-h-80 max-w-full bg-white object-contain" />
             <label className="flex items-center gap-2 text-[12px]">
               <input type="checkbox" checked={Boolean(draft.imageStatementOnly)}
@@ -213,7 +213,7 @@ export function DraftEditor({
                   )}
                   {draft.optionImages?.[id] && (
                     <div className="ml-5">
-                      <img src={draft.optionImages[id]} alt={`Source option ${id}`}
+                      <img src={draft.optionImages[id]} alt={`Source option ${id}`} loading="lazy"
                         className="max-h-32 max-w-full bg-white object-contain" />
                       <button type="button" className="text-[11px] text-twilight-muted"
                         onClick={() => {

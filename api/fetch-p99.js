@@ -10,6 +10,7 @@
  *            isEstimated, cached }
  */
 import { createClient } from "@supabase/supabase-js";
+import { readJsonBody } from "./_lib/readJsonBody.js";
 
 export const config = {
   api: { bodyParser: { sizeLimit: "1mb" } },
@@ -23,38 +24,6 @@ class HttpError extends Error {
     super(message);
     this.name = "HttpError";
     this.status = status;
-  }
-}
-
-async function readJsonBody(req) {
-  if (req.body !== undefined && req.body !== null && req.body !== "") {
-    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
-      return req.body;
-    }
-
-    const raw = Buffer.isBuffer(req.body)
-      ? req.body.toString("utf8")
-      : String(req.body);
-
-    try {
-      return JSON.parse(raw || "{}");
-    } catch {
-      throw new HttpError(400, "Request body must be valid JSON.");
-    }
-  }
-
-  const chunks = [];
-  for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-  }
-
-  const raw = Buffer.concat(chunks).toString("utf8");
-  if (!raw) return {};
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new HttpError(400, "Request body must be valid JSON.");
   }
 }
 
@@ -279,7 +248,7 @@ export default async function handler(req, res) {
       return res.status(405).json({ error: "Method not allowed. Use POST." });
     }
 
-    const body = await readJsonBody(req);
+    const body = await readJsonBody(req, 16 * 1024, HttpError);
     const shiftKey =
       typeof body?.shiftKey === "string" ? body.shiftKey.trim() : "";
     const paperTitle =
@@ -291,7 +260,7 @@ export default async function handler(req, res) {
         : 300;
     const forceRefresh = body?.forceRefresh === true;
 
-    if (!shiftKey || shiftKey.length > 200 || !paperTitle) {
+    if (!shiftKey || shiftKey.length > 200 || !paperTitle || paperTitle.length > 500) {
       throw new HttpError(400, "shiftKey and paperTitle are required.");
     }
 

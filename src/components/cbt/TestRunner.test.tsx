@@ -338,6 +338,25 @@ describe("SubmitConfirmModal — per-section 5-state counts", () => {
     );
   }
 
+  it("traps keyboard focus and Escape returns to the test without submitting", () => {
+    const cancel = vi.fn();
+    const confirm = vi.fn();
+    const opener = document.createElement("button");
+    document.body.appendChild(opener);
+    opener.focus();
+    const { unmount } = render(<SubmitConfirmModal paperTitle="Test" sections={sections} session={createSession({ ...PAPER, questions })} statuses={statuses} timeLeftSeconds={3600} onCancel={cancel} onConfirm={confirm} />);
+    const continueButton = screen.getByRole("button", { name: "Continue Test" });
+    expect(document.activeElement).toBe(continueButton);
+    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Yes, Submit Test" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(confirm).not.toHaveBeenCalled();
+    unmount();
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+  });
+
   it("shows per-section Total / Answered / Ans & Marked / Not Answered / Marked / Not Visited", () => {
     renderModal();
 

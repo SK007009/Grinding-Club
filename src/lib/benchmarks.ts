@@ -190,13 +190,197 @@ export const OFFICIAL_2026_SHIFT_MATRICES: Record<string, readonly number[]> = {
 
 const OFFICIAL_2026_SOURCE_TITLE = "JEE Main 2026 Shift Matrix";
 
-function officialShiftKey(value: string): string | null {
+/**
+ * JEE Main 2022 June session (24–29 June) percentile bands. The published
+ * 2022 table stops at 92%ile and has no 90%ile row, so the curve tapers below
+ * 92 linearly to 0, like the 2026 table does below 90.
+ */
+export const OFFICIAL_2022_PERCENTILE_BANDS = [99.9, 99.5, 98, 95, 92] as const;
+
+/** Marks at `OFFICIAL_2022_PERCENTILE_BANDS`, shift by canonical shift key. */
+export const OFFICIAL_2022_SHIFT_MATRICES: Record<string, readonly number[]> = {
+  "jee-main-2022-06-24-shift-1": [248, 194, 143, 100, 81],
+  "jee-main-2022-06-24-shift-2": [247, 205, 155, 115, 93],
+  "jee-main-2022-06-25-shift-1": [255, 210, 160, 121, 100],
+  "jee-main-2022-06-25-shift-2": [250, 206, 156, 115, 92],
+  "jee-main-2022-06-26-shift-1": [230, 184, 140, 105, 86],
+  "jee-main-2022-06-26-shift-2": [265, 218, 167, 122, 96],
+  "jee-main-2022-06-27-shift-1": [276, 235, 177, 132, 105],
+  "jee-main-2022-06-27-shift-2": [245, 210, 165, 127, 105],
+  "jee-main-2022-06-28-shift-1": [246, 201, 150, 111, 90],
+  "jee-main-2022-06-28-shift-2": [242, 199, 150, 114, 94],
+  "jee-main-2022-06-29-shift-1": [265, 216, 161, 119, 94],
+  "jee-main-2022-06-29-shift-2": [255, 205, 158, 117, 93],
+};
+
+const OFFICIAL_2022_SOURCE_TITLE = "JEE Main 2022 June Shift Matrix";
+
+/** JEE Main 2021 February session (24–26 February) percentile bands. */
+export const OFFICIAL_2021_PERCENTILE_BANDS = [
+  99.9, 99.5, 99, 98, 97, 95, 90,
+] as const;
+
+/** Marks at `OFFICIAL_2021_PERCENTILE_BANDS`, shift by canonical shift key. */
+export const OFFICIAL_2021_SHIFT_MATRICES: Record<string, readonly number[]> = {
+  "jee-main-2021-02-24-shift-1": [264, 237, 220, 192, 174, 147, 109],
+  "jee-main-2021-02-24-shift-2": [261, 224, 204, 176, 154, 133, 100],
+  "jee-main-2021-02-25-shift-1": [249, 208, 184, 158, 142, 117, 84],
+  "jee-main-2021-02-25-shift-2": [260, 220, 196, 174, 158, 126, 93],
+  "jee-main-2021-02-26-shift-1": [268, 241, 216, 198, 174, 150, 108],
+  "jee-main-2021-02-26-shift-2": [245, 203, 175, 150, 134, 112, 83],
+};
+
+const OFFICIAL_2021_SOURCE_TITLE = "JEE Main 2021 February Shift Matrix";
+
+/** JEE Main 2025 January session (22–29 January) percentile bands. */
+export const OFFICIAL_2025_JAN_PERCENTILE_BANDS = [
+  99, 98.5, 98, 97.5, 97, 96.5, 96, 95.5, 95, 94, 93, 92, 91, 90,
+] as const;
+
+/** Marks at `OFFICIAL_2025_JAN_PERCENTILE_BANDS`, shift by canonical key. */
+export const OFFICIAL_2025_JAN_SHIFT_MATRICES: Record<string, readonly number[]> = {
+  "jee-main-2025-01-22-shift-1": [158, 143, 133, 128, 120, 115, 110, 105, 101, 94, 88, 85, 78, 74],
+  "jee-main-2025-01-22-shift-2": [186, 173, 163, 155, 149, 143, 138, 134, 129, 122, 115, 108, 102, 98],
+  "jee-main-2025-01-23-shift-1": [178, 167, 154, 145, 140, 134, 129, 124, 120, 112, 106, 101, 95, 89],
+  "jee-main-2025-01-23-shift-2": [188, 175, 165, 158, 152, 147, 140, 136, 132, 124, 120, 111, 104, 101],
+  "jee-main-2025-01-24-shift-1": [183, 168, 158, 150, 144, 137, 131, 126, 121, 111, 104, 97, 91, 85],
+  "jee-main-2025-01-24-shift-2": [200, 186, 177, 166, 162, 156, 151, 148, 142, 133, 127, 121, 115, 112],
+  "jee-main-2025-01-28-shift-1": [148, 136, 126, 120, 114, 110, 105, 100, 96, 90, 85, 85, 76, 70],
+  "jee-main-2025-01-28-shift-2": [170, 158, 149, 142, 136, 131, 127, 121, 118, 111, 105, 104, 99, 90],
+  "jee-main-2025-01-29-shift-1": [174, 162, 153, 145, 140, 135, 130, 126, 123, 116, 110, 109, 95, 94],
+  "jee-main-2025-01-29-shift-2": [176, 165, 154, 149, 144, 140, 136, 129, 127, 120, 115, 113, 109, 101],
+};
+
+const OFFICIAL_2025_JAN_SOURCE_TITLE = "JEE Main 2025 January Shift Matrix";
+
+/** JEE Main 2025 April session percentile bands (includes the 93.1 row). */
+export const OFFICIAL_2025_APR_PERCENTILE_BANDS = [
+  99, 98.5, 98, 97.5, 97, 96.5, 96, 95.5, 95, 94, 93.1, 93, 92,
+] as const;
+
+/** Marks at `OFFICIAL_2025_APR_PERCENTILE_BANDS`, shift by canonical key. */
+export const OFFICIAL_2025_APR_SHIFT_MATRICES: Record<string, readonly number[]> = {
+  "jee-main-2025-04-02-shift-1": [173, 159, 150, 142, 137, 130, 126, 123, 117, 111, 107, 105, 100],
+  "jee-main-2025-04-02-shift-2": [203, 190, 182, 174, 169, 162, 157, 152, 147, 140, 135, 132, 125],
+  "jee-main-2025-04-03-shift-1": [174, 162, 152, 145, 141, 135, 133, 128, 127, 120, 116, 115, 111],
+  "jee-main-2025-04-03-shift-2": [201, 186, 174, 168, 163, 158, 151, 144, 142, 134, 127, 127, 121],
+  "jee-main-2025-04-04-shift-1": [175, 166, 155, 146, 145, 138, 135, 130, 126, 120, 115, 114, 109],
+  "jee-main-2025-04-04-shift-2": [177, 163, 156, 151, 141, 138, 134, 129, 125, 118, 113, 112, 107],
+  "jee-main-2025-04-07-shift-1": [177, 169, 161, 154, 147, 142, 139, 133, 128, 122, 118, 116, 111],
+  "jee-main-2025-04-07-shift-2": [183, 173, 165, 158, 151, 145, 142, 138, 134, 125, 122, 122, 117],
+  "jee-main-2025-04-08-shift-2": [185, 172, 162, 159, 150, 147, 140, 135, 133, 125, 119, 118, 113],
+};
+
+const OFFICIAL_2025_APR_SOURCE_TITLE = "JEE Main 2025 April Shift Matrix";
+
+/** JEE Main 2024 January session (27 January – 1 February) bands. */
+export const OFFICIAL_2024_JAN_PERCENTILE_BANDS = [
+  99, 98.5, 98, 97, 96, 95, 93, 90,
+] as const;
+
+/**
+ * Marks at `OFFICIAL_2024_JAN_PERCENTILE_BANDS`, shift by canonical key.
+ * `null` marks a cell the published table leaves blank (1 February Shift 2
+ * has no 98.5 row); that band is skipped for that shift.
+ */
+export const OFFICIAL_2024_JAN_SHIFT_MATRICES: Record<
+  string,
+  readonly (number | null)[]
+> = {
+  "jee-main-2024-01-27-shift-1": [236, 224, 212, 198, 183, 174, 156, 139],
+  "jee-main-2024-01-27-shift-2": [218, 199, 184, 170, 161, 150, 134, 123],
+  "jee-main-2024-01-29-shift-1": [208, 192, 180, 166, 152, 143, 127, 112],
+  "jee-main-2024-01-29-shift-2": [212, 200, 189, 176, 163, 153, 136, 117],
+  "jee-main-2024-01-30-shift-1": [192, 180, 169, 155, 142, 132, 117, 104],
+  "jee-main-2024-01-30-shift-2": [194, 180, 165, 152, 138, 130, 112, 98],
+  "jee-main-2024-01-31-shift-1": [171, 159, 148, 134, 122, 114, 101, 91],
+  "jee-main-2024-01-31-shift-2": [156, 144, 133, 122, 111, 104, 91, 81],
+  "jee-main-2024-02-01-shift-1": [162, 150, 139, 127, 115, 106, 93, 83],
+  "jee-main-2024-02-01-shift-2": [174, null, 150, 134, 113, 109, 94, 84],
+};
+
+const OFFICIAL_2024_JAN_SOURCE_TITLE = "JEE Main 2024 January Shift Matrix";
+
+/** JEE Main 2024 April session (4–9 April) percentile bands. */
+export const OFFICIAL_2024_APR_PERCENTILE_BANDS = [99, 98, 97, 95, 93, 90] as const;
+
+/** Marks at `OFFICIAL_2024_APR_PERCENTILE_BANDS`, shift by canonical key. */
+export const OFFICIAL_2024_APR_SHIFT_MATRICES: Record<string, readonly number[]> = {
+  "jee-main-2024-04-04-shift-1": [192, 170, 156, 136, 124, 108],
+  "jee-main-2024-04-04-shift-2": [200, 179, 165, 146, 132, 115],
+  "jee-main-2024-04-05-shift-1": [187, 165, 153, 134, 120, 105],
+  "jee-main-2024-04-05-shift-2": [210, 190, 177, 159, 145, 129],
+  "jee-main-2024-04-06-shift-1": [215, 194, 181, 163, 149, 132],
+  "jee-main-2024-04-06-shift-2": [200, 179, 165, 147, 133, 116],
+  "jee-main-2024-04-08-shift-1": [198, 177, 165, 146, 132, 115],
+  "jee-main-2024-04-08-shift-2": [208, 183, 165, 142, 124, 107],
+  "jee-main-2024-04-09-shift-1": [186, 164, 150, 131, 117, 102],
+  "jee-main-2024-04-09-shift-2": [194, 173, 160, 142, 129, 114],
+};
+
+const OFFICIAL_2024_APR_SOURCE_TITLE = "JEE Main 2024 April Shift Matrix";
+
+interface OfficialShiftTable {
+  sourceTitle: string;
+  bands: readonly number[];
+  matrices: Record<string, readonly (number | null)[]>;
+}
+
+const OFFICIAL_SHIFT_TABLES: readonly OfficialShiftTable[] = [
+  {
+    sourceTitle: OFFICIAL_2026_SOURCE_TITLE,
+    bands: OFFICIAL_2026_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2026_SHIFT_MATRICES,
+  },
+  {
+    sourceTitle: OFFICIAL_2022_SOURCE_TITLE,
+    bands: OFFICIAL_2022_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2022_SHIFT_MATRICES,
+  },
+  {
+    sourceTitle: OFFICIAL_2021_SOURCE_TITLE,
+    bands: OFFICIAL_2021_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2021_SHIFT_MATRICES,
+  },
+  {
+    sourceTitle: OFFICIAL_2025_JAN_SOURCE_TITLE,
+    bands: OFFICIAL_2025_JAN_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2025_JAN_SHIFT_MATRICES,
+  },
+  {
+    sourceTitle: OFFICIAL_2025_APR_SOURCE_TITLE,
+    bands: OFFICIAL_2025_APR_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2025_APR_SHIFT_MATRICES,
+  },
+  {
+    sourceTitle: OFFICIAL_2024_JAN_SOURCE_TITLE,
+    bands: OFFICIAL_2024_JAN_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2024_JAN_SHIFT_MATRICES,
+  },
+  {
+    sourceTitle: OFFICIAL_2024_APR_SOURCE_TITLE,
+    bands: OFFICIAL_2024_APR_PERCENTILE_BANDS,
+    matrices: OFFICIAL_2024_APR_SHIFT_MATRICES,
+  },
+];
+
+interface OfficialShiftRow {
+  key: string;
+  row: readonly (number | null)[];
+  table: OfficialShiftTable;
+}
+
+function findOfficialRow(value: string): OfficialShiftRow | null {
   const text = String(value ?? "").trim();
   if (!text) return null;
-  const direct = text.toLowerCase();
-  if (direct in OFFICIAL_2026_SHIFT_MATRICES) return direct;
-  const normalized = normalizeShiftKey(text);
-  return normalized in OFFICIAL_2026_SHIFT_MATRICES ? normalized : null;
+  const candidates = [text.toLowerCase(), normalizeShiftKey(text)];
+  for (const table of OFFICIAL_SHIFT_TABLES) {
+    for (const key of candidates) {
+      const row = table.matrices[key];
+      if (row) return { key, row, table };
+    }
+  }
+  return null;
 }
 
 /**
@@ -208,35 +392,70 @@ export function getOfficialShiftBands(
   maxScore = 300,
 ): Array<{ percentile: number; marks: number }> | null {
   if (maxScore !== 300) return null;
-  const key = officialShiftKey(shiftKeyOrTitle);
-  if (!key) return null;
-  const marks = OFFICIAL_2026_SHIFT_MATRICES[key];
-  return OFFICIAL_2026_PERCENTILE_BANDS.map((percentile, index) => ({
-    percentile,
-    marks: marks[index],
-  }));
+  const found = findOfficialRow(shiftKeyOrTitle);
+  if (!found) return null;
+  const bands: Array<{ percentile: number; marks: number }> = [];
+  found.table.bands.forEach((percentile, index) => {
+    const marks = found.row[index];
+    if (typeof marks === "number") bands.push({ percentile, marks });
+  });
+  return bands.length > 0 ? bands : null;
+}
+
+/** Marks for one percentile, interpolated between table rows. */
+function marksForPercentile(
+  bands: Array<{ percentile: number; marks: number }>,
+  percentile: number,
+): number {
+  for (const band of bands) {
+    if (band.percentile === percentile) return band.marks;
+  }
+
+  const top = bands[0];
+  const last = bands[bands.length - 1];
+
+  if (percentile >= top.percentile) return top.marks;
+  if (percentile <= last.percentile) {
+    return Math.round(
+      (percentile / Math.max(1, last.percentile)) * last.marks,
+    );
+  }
+
+  for (let index = 0; index < bands.length - 1; index += 1) {
+    const high = bands[index];
+    const low = bands[index + 1];
+    if (percentile >= high.percentile || percentile <= low.percentile) {
+      continue;
+    }
+    if (low.marks >= high.marks) return high.marks;
+    const t =
+      (high.percentile - percentile) / (high.percentile - low.percentile);
+    return Math.round(high.marks - t * (high.marks - low.marks));
+  }
+
+  return last.marks;
 }
 
 /**
- * Verified 2026 benchmark, resolved before any cache or network lookup. A
- * non-300-mark paper returns null so the existing estimate path still runs.
+ * Verified benchmark from an official shift table, resolved before any cache
+ * or network lookup. A non-300-mark paper returns null so the existing
+ * estimate path still runs.
  */
 export function getOfficialShiftBenchmark(
   shiftKeyOrTitle: string,
   maxScore = 300,
 ): ShiftBenchmark | null {
+  if (maxScore !== 300) return null;
+  const found = findOfficialRow(shiftKeyOrTitle);
   const bands = getOfficialShiftBands(shiftKeyOrTitle, maxScore);
-  if (!bands) return null;
-
-  const key = officialShiftKey(shiftKeyOrTitle);
-  if (!key) return null;
+  if (!found || !bands) return null;
 
   return {
-    shiftKey: key,
-    p99Score: bands[2].marks,
-    p95Score: bands[10].marks,
-    p90Score: bands[15].marks,
-    sourceTitle: OFFICIAL_2026_SOURCE_TITLE,
+    shiftKey: found.key,
+    p99Score: marksForPercentile(bands, 99),
+    p95Score: marksForPercentile(bands, 95),
+    p90Score: marksForPercentile(bands, 90),
+    sourceTitle: found.table.sourceTitle,
     sourceUrl: null,
     isEstimated: false,
     cached: false,
@@ -244,13 +463,15 @@ export function getOfficialShiftBenchmark(
 }
 
 /**
- * Exact / interpolated percentile for a known 2026 shift. `null` means the
- * shift is unknown, so callers keep the generic score/maxScore curve.
+ * Exact / interpolated percentile for a known shift in the official tables
+ * (2026, 2025, 2024, 2022 June, 2021 February). `null` means the shift is
+ * unknown, so callers keep the generic score/maxScore curve.
  *
  * Non-monotonic official rows (e.g. April 4 Shift 1 reports 96 at 130 and 95.5
  * at 131) never produce a backward jump: the flat/inverted pair keeps the
- * higher percentile. Below the 90%ile row the curve extrapolates linearly to
- * 0, above 99.9 it tapers to 99.99 over the remaining marks.
+ * higher percentile. Below the last row (90%ile, or 92%ile for 2022) the
+ * curve extrapolates linearly to 0. Above the top row it tapers 90% of the
+ * way to 100 over the remaining marks: 99.9 becomes 99.99, 99 becomes 99.9.
  */
 export function estimateShiftPercentile(
   score: number,
@@ -267,7 +488,11 @@ export function estimateShiftPercentile(
 
   if (score >= top.marks) {
     const headroom = Math.max(1, 300 - top.marks);
-    const bump = Math.min(0.09, ((score - top.marks) / headroom) * 0.09);
+    const maxBump = Math.max(0, 100 - top.percentile) * 0.9;
+    const bump = Math.min(
+      maxBump,
+      ((score - top.marks) / headroom) * maxBump,
+    );
     return round2(top.percentile + bump);
   }
   if (score <= last.marks) {
@@ -461,7 +686,7 @@ export function fetchShiftBenchmark({
   maxScore,
   forceRefresh = false,
 }: FetchP99Input): Promise<ShiftBenchmark> {
-  const requestKey = `${shiftKey}:${forceRefresh ? "refresh" : "read"}`;
+  const requestKey = JSON.stringify([shiftKey, paperTitle, maxScore, forceRefresh]);
   const existing = inFlight.get(requestKey);
   if (existing) return existing;
 

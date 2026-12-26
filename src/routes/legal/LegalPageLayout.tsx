@@ -24,7 +24,7 @@ export function LegalPageLayout({
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[1100px] px-5 py-12">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1100px] px-5 py-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
           <nav
             aria-label="On this page"

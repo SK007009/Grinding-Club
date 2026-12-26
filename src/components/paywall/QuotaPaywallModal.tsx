@@ -10,6 +10,7 @@ import {
 } from "../../lib/supabase";
 import type { PdfQuota, PaywallReason, PlanTier, Profile } from "../../lib/supabase";
 import { PricingPlansView } from "./PricingPlansView";
+import { useDialogFocus } from "../../lib/useDialogFocus";
 
 interface QuotaPaywallModalProps {
   open: boolean;
@@ -58,6 +59,7 @@ export function QuotaPaywallModal({
   const [checkoutUnavailable, setCheckoutUnavailable] = useState(false);
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const dialogRef = useDialogFocus(open, onClose);
 
   useEffect(() => {
     if (!open) {
@@ -66,12 +68,7 @@ export function QuotaPaywallModal({
       setBusy(false);
       return;
     }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -142,9 +139,11 @@ export function QuotaPaywallModal({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="paywall-title"
+      tabIndex={-1}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

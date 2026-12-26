@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { MathText, InlineMathText } from "../lib/tex";
 import { AccountQuotaCard } from "../components/account/AccountQuotaCard";
 import { SiteHeader } from "../components/layout/SiteHeader";
+import { PanelSkeleton, Skeleton } from "../components/feedback/Skeleton";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { formatDuration } from "../lib/format";
@@ -198,7 +199,18 @@ export default function AnalysisDashboard() {
   if (view.status === "loading") {
     return (
       <PageShell>
-        <p className="text-[13px] text-twilight-muted">Loading attempt analysis…</p>
+        <div role="status" aria-live="polite" aria-busy="true">
+          <span className="sr-only">Loading attempt analysis…</span>
+          <div aria-hidden="true" className="space-y-3">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-8 w-2/3 max-w-md" />
+            <div className="grid gap-3 sm:grid-cols-3">
+              <PanelSkeleton />
+              <PanelSkeleton />
+              <PanelSkeleton />
+            </div>
+          </div>
+        </div>
       </PageShell>
     );
   }
@@ -380,7 +392,7 @@ function ReadyDashboard({
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[1240px] space-y-4 px-5 pb-16 pt-5">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1240px] space-y-4 px-5 pb-16 pt-5">
         {/* Top Summary Header */}
         <section
           className={`rounded-2xl border p-5 backdrop-blur ${
@@ -547,7 +559,7 @@ function ReadyDashboard({
                     <strong className="text-twilight-gold">
                       {percentile.toFixed(1)}%ile
                     </strong>{" "}
-                    on this shift's verified JEE Main 2026 marks table.
+                    on this shift's verified JEE Main marks table.
                   </p>
                   <table className="mt-3 w-full text-[11px]">
                     <thead>
@@ -559,7 +571,7 @@ function ReadyDashboard({
                     <tbody>
                       {officialBands
                         .filter((band) =>
-                          [99.9, 99.5, 99, 98, 95, 90].includes(band.percentile),
+                          [99.9, 99.5, 99, 98, 95, 92, 90].includes(band.percentile),
                         )
                         .map((band) => (
                           <tr
@@ -1708,7 +1720,7 @@ function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1240px] px-5 py-10">{children}</main>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1240px] px-5 py-10">{children}</main>
     </div>
   );
 }

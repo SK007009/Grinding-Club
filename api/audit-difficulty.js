@@ -16,6 +16,7 @@
  * receive a valid "Easy" | "Medium" | "Hard" tag before the insert happens.
  */
 import { createClient } from "@supabase/supabase-js";
+import { readJsonBody } from "./_lib/readJsonBody.js";
 
 export const config = {
   api: { bodyParser: { sizeLimit: "4mb" } },
@@ -33,38 +34,6 @@ class HttpError extends Error {
     super(message);
     this.name = "HttpError";
     this.status = status;
-  }
-}
-
-async function readJsonBody(req) {
-  if (req.body !== undefined && req.body !== null && req.body !== "") {
-    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
-      return req.body;
-    }
-
-    const raw = Buffer.isBuffer(req.body)
-      ? req.body.toString("utf8")
-      : String(req.body);
-
-    try {
-      return JSON.parse(raw || "{}");
-    } catch {
-      throw new HttpError(400, "Request body must be valid JSON.");
-    }
-  }
-
-  const chunks = [];
-  for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-  }
-
-  const raw = Buffer.concat(chunks).toString("utf8");
-  if (!raw) return {};
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new HttpError(400, "Request body must be valid JSON.");
   }
 }
 
@@ -352,7 +321,7 @@ export default async function handler(req, res) {
       return res.status(200).json(auditResponse(row));
     }
 
-    const body = await readJsonBody(req);
+    const body = await readJsonBody(req, 4 * 1024 * 1024, HttpError);
     const paperId = normalizePaperId(body?.paperId);
 
     if (body?.isPyq !== true) {

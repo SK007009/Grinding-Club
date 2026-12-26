@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { SiteHeader } from "../components/layout/SiteHeader";
+import { CardRowSkeleton } from "../components/feedback/Skeleton";
+import { useToast } from "../components/feedback/ToastProvider";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import { solutionBlocks } from "../lib/analytics";
 import {
   loadPaperSolutions,
@@ -30,6 +33,7 @@ import {
   syncMistakeEntries,
   toggleNotebookMembership,
   updateMistake,
+  restoreDeletedMistake,
   type CustomNotebook,
   type MistakeEntry,
   type MistakeFilters,
@@ -138,23 +142,54 @@ function SolutionView({ solution }: { solution: QuestionSolution }) {
   );
 }
 
+const TILE_TONES = {
+  sky: {
+    light: { card: "border-sky-200 bg-sky-50", text: "text-sky-700" },
+    dark: { card: "border-sky-500/30 bg-sky-500/10", text: "text-sky-300" },
+  },
+  emerald: {
+    light: { card: "border-emerald-200 bg-emerald-50", text: "text-emerald-700" },
+    dark: { card: "border-emerald-500/30 bg-emerald-500/10", text: "text-emerald-300" },
+  },
+  rose: {
+    light: { card: "border-rose-200 bg-rose-50", text: "text-rose-700" },
+    dark: { card: "border-rose-500/30 bg-rose-500/10", text: "text-rose-300" },
+  },
+  violet: {
+    light: { card: "border-violet-200 bg-violet-50", text: "text-violet-700" },
+    dark: { card: "border-violet-500/30 bg-violet-500/10", text: "text-violet-300" },
+  },
+  amber: {
+    light: { card: "border-amber-200 bg-amber-50", text: "text-amber-700" },
+    dark: { card: "border-amber-500/30 bg-amber-500/10", text: "text-amber-300" },
+  },
+} as const;
+
 function SummaryTile({
   label,
   value,
   testId,
+  tone,
 }: {
   label: string;
   value: string | number;
   testId: string;
+  tone: keyof typeof TILE_TONES;
 }) {
+  const { theme } = useTheme();
+  const styles = TILE_TONES[tone][theme === "light" ? "light" : "dark"];
   return (
-    <div className="rounded-sm border border-twilight-line bg-twilight-surface px-3 py-2 shadow-cbt">
-      <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-twilight-faint">
+    <div
+      className={`rounded-xl border px-4 py-3 shadow-sm transition-transform hover:-translate-y-0.5 ${styles.card}`}
+    >
+      <p
+        className={`text-[9.5px] font-semibold uppercase tracking-[0.16em] ${styles.text} opacity-90`}
+      >
         {label}
       </p>
       <p
         data-testid={testId}
-        className="mt-1 truncate font-mono text-[18px] font-bold text-twilight-ink"
+        className={`mt-1 truncate font-mono text-[18px] font-bold ${styles.text}`}
       >
         {value}
       </p>
@@ -196,6 +231,12 @@ export default function MistakesHub() {
   const [notebookMessage, setNotebookMessage] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [warning, setWarning] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loadRetry, setLoadRetry] = useState(0);
+  const [removedEntry, setRemovedEntry] = useState<MistakeEntry | null>(null);
+  const [undoing, setUndoing] = useState(false);
+  const deletingIds = useRef(new Set<string>());
+  const [deleting, setDeleting] = useState<Set<string>>(new Set());
   const [expandedSolutions, setExpandedSolutions] = useState<
     Record<string, boolean>
   >({});
@@ -206,23 +247,26 @@ export default function MistakesHub() {
   const [revision, setRevision] = useState<RevisionState | null>(null);
   const [page, setPage] = useState(1);
   const { profile } = useAuth();
+  const { notify } = useToast();
+  // In-flight deletes, so Undo never restores while the delete still runs.
+  const pendingDeletes = useRef(new Map<string, Promise<boolean>>());
 
   useEffect(() => {
     let active = true;
+    setLoadError(false);
     Promise.resolve()
-      .then(() => listMistakes())
+      .then(() => listMistakes({ throwOnError: true }))
       .then((rows) => {
         if (active) setEntries(rows);
       })
       .catch(() => {
-        // Unavailable/corrupt storage degrades to the empty workspace.
-        if (active) setEntries([]);
+        if (active) setLoadError(true);
       });
     setCustomNotebooks(listNotebooks());
     return () => {
       active = false;
     };
-  }, []);
+  }, [loadRetry]);
 
   const summary = useMemo(() => mistakeSummary(entries ?? []), [entries]);
   const filtered = useMemo(
@@ -273,6 +317,7 @@ export default function MistakesHub() {
     setCustomNotebooks((prev) => [...prev, created]);
     setNewNotebook("");
     setNotebookMessage(null);
+    notify({ message: `Notebook "${created.name}" created.`, tone: "success" });
   };
 
   const handleDeleteNotebook = async (id: string) => {
@@ -303,6 +348,7 @@ export default function MistakesHub() {
         prev.notebook === id ? { ...prev, notebook: "all" } : prev,
       );
       setNotebookMessage(null);
+      notify({ message: "Notebook deleted.", tone: "info" });
     } catch {
       setNotebookMessage("That notebook could not be deleted.");
     }
@@ -416,18 +462,63 @@ export default function MistakesHub() {
     });
 
   const removeEntry = async (entry: MistakeEntry) => {
-    try {
-      const deleted = await deleteMistake(entry.id);
-      if (!deleted) {
+    if (deletingIds.current.has(entry.id)) return;
+    deletingIds.current.add(entry.id);
+    setDeleting(new Set(deletingIds.current));
+
+    // Optimistic UI: hide the row and offer Undo before storage replies.
+    setEntries((prev) =>
+      prev ? prev.filter((row) => row.id !== entry.id) : prev,
+    );
+    setRemovedEntry(entry);
+    setWarning(null);
+
+    const request = deleteMistake(entry.id)
+      .then((deleted) => {
+        if (!deleted) throw new Error("delete failed");
+        return true;
+      })
+      .catch(() => {
+        // Roll back: put the entry back and clear the Undo bar.
+        setEntries((prev) =>
+          prev
+            ? prev.some((row) => row.id === entry.id)
+              ? prev
+              : [entry, ...prev]
+            : prev,
+        );
+        setRemovedEntry((current) =>
+          current?.id === entry.id ? null : current,
+        );
         setWarning("Could not delete that mistake from this device.");
-        return;
-      }
-      setEntries((prev) =>
-        prev ? prev.filter((row) => row.id !== entry.id) : prev,
-      );
+        return false;
+      })
+      .finally(() => {
+        pendingDeletes.current.delete(entry.id);
+        deletingIds.current.delete(entry.id);
+        setDeleting(new Set(deletingIds.current));
+      });
+    pendingDeletes.current.set(entry.id, request);
+    await request;
+  };
+
+  const undoRemove = async () => {
+    if (!removedEntry || undoing) return;
+    setUndoing(true);
+    try {
+      // Wait for the optimistic delete to settle before restoring.
+      const pending = pendingDeletes.current.get(removedEntry.id);
+      if (pending) await pending;
+      const restored = await restoreDeletedMistake(removedEntry);
+      setEntries((prev) => prev ? [restored, ...prev.filter((row) => row.id !== restored.id)] : [restored]);
+      setRemovedEntry(null);
       setWarning(null);
+      notify({ message: "Mistake restored, including its saved notes.", tone: "success" });
     } catch {
-      setWarning("Could not delete that mistake from this device.");
+      setWarning("Could not restore that mistake. Please try again.");
+      notify({ message: "Could not restore that mistake. Please try again.", tone: "error" });
+    } finally {
+      setUndoing(false);
     }
   };
 
@@ -435,7 +526,7 @@ export default function MistakesHub() {
     <div className="min-h-screen bg-twilight-bg text-twilight-ink">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[1240px] px-5 pb-16 pt-5">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1240px] px-5 pb-16 pt-5">
         <header className="flex flex-wrap items-end gap-3">
           <div className="min-w-0">
             <p className="text-[9.5px] font-medium uppercase tracking-[0.32em] text-twilight-gold/80">
@@ -453,30 +544,44 @@ export default function MistakesHub() {
 
         <section
           aria-label="Mistake summary"
+          aria-busy={entries === null && !loadError}
           className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5"
         >
-          <SummaryTile label="Total" value={summary.total} testId="summary-total" />
+          {entries === null ? <div aria-hidden="true" className="col-span-full grid gap-2 sm:grid-cols-2 lg:grid-cols-5">{Array.from({ length: 5 }, (_, index) => <div key={index} className="rounded-sm border border-twilight-line bg-twilight-surface px-3 py-2 shadow-cbt"><div className="h-2.5 w-16 animate-pulse rounded bg-twilight-sunken" /><div className="mt-2 h-5 w-12 animate-pulse rounded bg-twilight-sunken" /></div>)}</div> : <>
+          <SummaryTile label="Total" value={summary.total} testId="summary-total" tone="sky" />
           <SummaryTile
             label="Mastered"
             value={summary.mastered}
             testId="summary-mastered"
+            tone="emerald"
           />
           <SummaryTile
             label="Needs review"
             value={summary.pending}
             testId="summary-pending"
+            tone="rose"
           />
           <SummaryTile
             label="In revision notebook"
             value={summary.inNotebook}
             testId="summary-notebook"
+            tone="violet"
           />
           <SummaryTile
             label="Top error tag"
             value={summary.topTag ?? "—"}
             testId="summary-top-tag"
+            tone="amber"
           />
+          </>}
         </section>
+
+        {removedEntry && <div role="status" className="mt-3 flex flex-wrap items-center gap-3 rounded-sm border border-twilight-edge bg-twilight-surface p-3 text-sm text-twilight-ink">
+          <span>Mistake removed from this device.</span>
+          <button type="button" className="cbt-btn-secondary" disabled={undoing} onClick={() => void undoRemove()}>{undoing ? "Restoring…" : "Undo"}</button>
+          <button type="button" className="underline" onClick={() => setRemovedEntry(null)}>Dismiss</button>
+        </div>}
+        {warning && <p role="alert" className="mt-3 rounded-sm border border-state-wrong/40 bg-state-wrong/10 px-3 py-2 text-[11.5px] text-state-wrong">{warning}</p>}
 
         {entries && entries.length > 0 && !revision && (
           <div className="mt-3 flex justify-end">
@@ -691,10 +796,27 @@ export default function MistakesHub() {
             })()
           ))}
 
-        {entries === null ? (
-          <p className="mt-4 rounded-sm border border-twilight-line bg-twilight-surface px-3 py-2 text-[12px] text-twilight-muted">
-            Loading mistakes…
-          </p>
+        {loadError ? (
+          <section role="alert" className="glass-card mt-4 p-5"><p>Could not load mistakes from this device.</p><button type="button" className="cbt-btn-secondary mt-3" onClick={() => setLoadRetry((value) => value + 1)}>Retry loading mistakes</button></section>
+        ) : entries === null ? (
+          <div role="status" aria-live="polite" aria-busy="true" className="mt-4">
+            <span className="sr-only">Loading mistakes…</span>
+            <div aria-hidden="true" className="space-y-3">
+              <div className="glass-card p-4">
+                <div className="flex flex-wrap gap-3">
+                  <span className="block h-8 w-28 animate-pulse rounded bg-twilight-sunken" />
+                  <span className="block h-8 w-32 animate-pulse rounded bg-twilight-sunken" />
+                  <span className="block h-8 w-28 animate-pulse rounded bg-twilight-sunken" />
+                  <span className="block h-8 min-w-[180px] flex-1 animate-pulse rounded bg-twilight-sunken" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <CardRowSkeleton />
+                <CardRowSkeleton />
+                <CardRowSkeleton />
+              </div>
+            </div>
+          </div>
         ) : entries.length === 0 ? (
           <EmptyState />
         ) : revision ? null : (
@@ -868,15 +990,6 @@ export default function MistakesHub() {
                 )}
               </div>
             </section>
-
-            {warning && (
-              <p
-                role="alert"
-                className="mt-3 rounded-sm border border-state-wrong/40 bg-state-wrong/10 px-3 py-2 text-[11.5px] text-state-wrong"
-              >
-                {warning}
-              </p>
-            )}
 
             {filtered.length === 0 ? (
               <section className="mt-3 rounded-sm border border-twilight-line bg-twilight-surface p-6 text-center">
@@ -1142,10 +1255,11 @@ export default function MistakesHub() {
                         <button
                           type="button"
                           aria-label={`Delete Q${number}`}
+                          disabled={deleting.has(entry.id)}
                           onClick={() => void removeEntry(entry)}
-                          className="rounded-sm border border-state-wrong/40 px-2 py-1 text-[10px] text-state-wrong hover:bg-state-wrong/10"
+                          className="rounded-sm border border-state-wrong/40 px-2 py-1 text-[10px] text-state-wrong hover:bg-state-wrong/10 disabled:opacity-50"
                         >
-                          Delete
+                          {deleting.has(entry.id) ? "Deleting…" : "Delete"}
                         </button>
                       </div>
                     </li>

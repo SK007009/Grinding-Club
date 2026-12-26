@@ -93,6 +93,7 @@ import {
   paginateMistakes,
   recordReattemptOutcome,
   removeNotebookMembership,
+  restoreDeletedMistake,
   toggleNotebookMembership,
   upsertMistakes,
   type MistakeEntry,
@@ -302,6 +303,7 @@ describe("Task 4.1 — questionNumber, solution and safe normalisers", () => {
     db.available = false;
 
     await expect(listMistakes()).resolves.toEqual([]);
+    await expect(listMistakes({ throwOnError: true })).rejects.toThrow();
     await expect(getMistake("paper::q1")).resolves.toBeUndefined();
   });
 
@@ -570,6 +572,16 @@ describe("Task 4.5 — notebook helpers, custom notebooks and deletion", () => {
   it("surfaces storage failures as a false delete instead of throwing", async () => {
     db.available = false;
     await expect(deleteMistake("paper::q1")).resolves.toBe(false);
+  });
+
+  it("restores a deleted row without overwriting newer work", async () => {
+    const deleted = makeEntry({ personalNote: "Original", wrongCount: 2 });
+    await restoreDeletedMistake(deleted);
+    expect((await getMistake(deleted.id))?.personalNote).toBe("Original");
+    db.rows.set(deleted.id, makeEntry({ personalNote: "Newer", wrongCount: 3 }));
+    const restored = await restoreDeletedMistake(deleted);
+    expect(restored.personalNote).toBe("Newer");
+    expect(restored.wrongCount).toBe(3);
   });
 
   it("reads custom notebooks safely and persists trimmed names", () => {

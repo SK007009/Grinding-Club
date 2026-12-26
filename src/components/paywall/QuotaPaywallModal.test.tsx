@@ -73,6 +73,23 @@ afterEach(() => {
 });
 
 describe("Task 8.3 — hero, layout and close behavior", () => {
+  it("traps focus and restores the previously focused control", () => {
+    const opener = document.createElement("button");
+    document.body.appendChild(opener);
+    opener.focus();
+    const { rerender } = renderModal();
+    const close = screen.getByRole("button", { name: "Close upgrade dialog" });
+    expect(document.activeElement).toBe(close);
+    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+    expect(screen.getByRole("dialog").contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(close);
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(document.activeElement).toBe(close);
+    rerender(<QuotaPaywallModal open={false} reason="pricing" onClose={vi.fn()} />);
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+  });
+
   it("renders a full-screen scrollable canvas with a 4-column pricing grid", () => {
     const { container } = renderModal();
     const dialog = screen.getByRole("dialog");

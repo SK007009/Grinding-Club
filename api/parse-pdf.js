@@ -18,6 +18,7 @@
  *   GROQ_API_KEY   / GROQ_VISION_MODEL
  */
 import { createClient } from "@supabase/supabase-js";
+import { readJsonBody } from "./_lib/readJsonBody.js";
 
 // maxDuration is configured for every /api/*.js handler in vercel.json. The
 // body parser limit stays here because page images arrive as JSON payloads.
@@ -28,6 +29,24 @@ export const config = {
 const MAX_PAGES = 30;
 const MAX_TOTAL_BASE64 = 4_000_000; // ~3 MB of JPEG — keep under serverless body limits
 const SUBJECTS = ["Physics", "Chemistry", "Mathematics"];
+
+/** Match the effective tier and limits shown by the client and quota RPC. */
+export function resolvePdfQuota(profile, now = Date.now()) {
+  const timestamp = (value) => {
+    if (typeof value !== "string" || !value.trim()) return null;
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+  const raw = profile?.plan_tier;
+  const trialEnds = timestamp(profile?.trial_ends_at);
+  const paidEnds = timestamp(profile?.plan_expires_at);
+  let tier = "starter";
+  if (raw === "pro" && trialEnds !== null && trialEnds > now) tier = "pro";
+  if ((raw === "pro_plus" || raw === "ultra") && (paidEnds === null || paidEnds > now)) tier = raw;
+  const limits = { starter: 3, pro: 10, pro_plus: 30, ultra: 0 };
+  const used = Number.isFinite(profile?.pdf_parses_used) ? Math.max(0, Math.floor(profile.pdf_parses_used)) : 0;
+  return { tier, used, limit: limits[tier], allowed: tier === "ultra" || used < limits[tier] };
+}
 
 class HttpError extends Error {
   constructor(status, message, code) {
@@ -50,38 +69,6 @@ async function incrementParseQuota(admin, userId, used) {
     return used;
   }
   return nextUsed;
-}
-
-async function readJsonBody(req) {
-  if (req.body !== undefined && req.body !== null && req.body !== "") {
-    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
-      return req.body;
-    }
-
-    const raw = Buffer.isBuffer(req.body)
-      ? req.body.toString("utf8")
-      : String(req.body);
-
-    try {
-      return JSON.parse(raw || "{}");
-    } catch {
-      throw new HttpError(400, "Request body must be valid JSON.");
-    }
-  }
-
-  const chunks = [];
-  for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-  }
-
-  const raw = Buffer.concat(chunks).toString("utf8");
-  if (!raw) return {};
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new HttpError(400, "Request body must be valid JSON.");
-  }
 }
 
 function activeProvider() {
@@ -560,7 +547,7 @@ async function authenticate(req) {
   return { admin, userId: data.user.id };
 }
 
-function readImages(body) {
+export function readImages(body) {
   const images = body?.images;
   if (!Array.isArray(images) || images.length === 0) {
     throw new HttpError(400, "No page images were supplied.");
@@ -579,6 +566,12 @@ function readImages(body) {
     if (!data) throw new HttpError(400, `Page image ${index + 1} is empty.`);
 
     totalLength += data.length;
+    if (totalLength > MAX_TOTAL_BASE64) {
+      throw new HttpError(
+        413,
+        "These page images are too large to upload together. Scan fewer pages at a time.",
+      );
+    }
 
     let bytes;
     try {
@@ -595,13 +588,6 @@ function readImages(body) {
       data,
     };
   });
-
-  if (totalLength > MAX_TOTAL_BASE64) {
-    throw new HttpError(
-      413,
-      "These page images are too large to upload together. Scan fewer pages at a time.",
-    );
-  }
 
   return normalised;
 }
@@ -627,7 +613,7 @@ export default async function handler(req, res) {
     }
 
     const { admin, userId } = await authenticate(req);
-    const body = await readJsonBody(req);
+    const body = await readJsonBody(req, 8 * 1024 * 1024, HttpError);
     // Missing flag means a single/legacy caller, which may increment. Newer
     // clients send isFinalBatch: false for every non-final batch.
     const isFinalBatch = body?.isFinalBatch !== false;
@@ -635,24 +621,20 @@ export default async function handler(req, res) {
 
     const { data: profile, error: profileError } = await admin
       .from("profiles")
-      .select("plan_tier, pdf_parses_used, pdf_parse_limit")
+      .select("plan_tier, pdf_parses_used, pdf_parse_limit, trial_ends_at, plan_expires_at")
       .eq("id", userId)
       .maybeSingle();
 
     if (profileError) throw new HttpError(500, "Could not read your quota.");
     if (!profile) throw new HttpError(403, "No profile exists for this account.");
 
-    const isPro = profile.plan_tier === "pro";
+    const quota = resolvePdfQuota(profile);
     // Every batch of a multi-request paper re-checks the quota.
-    if (!isPro && profile.pdf_parses_used >= profile.pdf_parse_limit) {
+    if (!quota.allowed) {
       return res.status(402).json({
-        error: "Your free PDF extraction limit is used up. Upgrade to Pro for unlimited imports.",
+        error: "Your PDF extraction allowance is used up. Upgrade your plan for more imports.",
         code: "pdf_limit",
-        quota: {
-          used: profile.pdf_parses_used,
-          limit: profile.pdf_parse_limit,
-          tier: profile.plan_tier,
-        },
+        quota: { used: quota.used, limit: quota.limit, tier: quota.tier },
       });
     }
 
@@ -730,8 +712,8 @@ export default async function handler(req, res) {
       },
       quota: {
         used: quotaUsed,
-        limit: profile.pdf_parse_limit,
-        tier: profile.plan_tier,
+        limit: quota.limit,
+        tier: quota.tier,
       },
     });
   } catch (error) {

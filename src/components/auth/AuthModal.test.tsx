@@ -15,6 +15,7 @@ const auth = vi.hoisted(() => ({
   signInWithPassword: vi.fn(),
   signUpWithPassword: vi.fn(),
   requestPasswordReset: vi.fn(),
+  resendSignupConfirmation: vi.fn(),
   updatePassword: vi.fn(),
 }));
 
@@ -27,6 +28,7 @@ vi.mock("../../lib/supabase", async (importOriginal) => {
     signInWithPassword: auth.signInWithPassword,
     signUpWithPassword: auth.signUpWithPassword,
     requestPasswordReset: auth.requestPasswordReset,
+    resendSignupConfirmation: auth.resendSignupConfirmation,
     updatePassword: auth.updatePassword,
   };
 });
@@ -51,7 +53,36 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
+it("resends confirmation after sign-in with an unconfirmed address", async () => {
+  auth.signInWithPassword.mockRejectedValueOnce({ code: "email_not_confirmed" });
+  renderModal("signin");
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "test@example.com" } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: "password" } });
+  fireEvent.submit(screen.getByRole("form"));
+  fireEvent.click(await screen.findByRole("button", { name: "Resend confirmation email" }));
+  expect(auth.resendSignupConfirmation).toHaveBeenCalledWith("test@example.com");
+  expect(await screen.findByText(/new confirmation link/i)).toBeTruthy();
+});
+
 describe("Task 7.9 — brand regression", () => {
+  it("keeps keyboard focus in the dialog and returns it to the opener", () => {
+    const opener = document.createElement("button");
+    document.body.appendChild(opener);
+    opener.focus();
+    const { rerender } = render(<AuthModal open mode="signin" onClose={vi.fn()} />);
+    const dialog = screen.getByRole("dialog");
+    const close = screen.getByRole("button", { name: "Close sign-in dialog" });
+    expect(document.activeElement).toBe(close);
+    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(close);
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(document.activeElement).toBe(close);
+    rerender(<AuthModal open={false} mode="signin" onClose={vi.fn()} />);
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+  });
+
   it("renders one text brand with no legacy scope or svg mark in either theme", () => {
     for (const theme of ["light", "dark"] as const) {
       document.documentElement.dataset.theme = theme;

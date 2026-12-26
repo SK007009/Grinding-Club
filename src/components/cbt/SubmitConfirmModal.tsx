@@ -2,6 +2,7 @@ import type { QuestionStatus } from "../../types";
 import type { TestSession } from "../../lib/session";
 import type { RunnerSection } from "../../lib/sections";
 import { formatCountdown } from "../../lib/format";
+import { useDialogFocus } from "../../lib/useDialogFocus";
 
 interface SubmitConfirmModalProps {
   paperTitle: string;
@@ -65,6 +66,7 @@ export function SubmitConfirmModal({
   onCancel,
   onConfirm,
 }: SubmitConfirmModalProps) {
+  const dialogRef = useDialogFocus(true, onCancel);
   const rows = sections.map((section) => countSection(section, statuses));
 
   // Answered-and-marked is still an attempted answer.
@@ -85,10 +87,12 @@ export function SubmitConfirmModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4">
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="submit-title"
-        className="w-full max-w-2xl overflow-hidden rounded-sm border border-[#D0D7DE] bg-white shadow-2xl"
+        tabIndex={-1}
+        className="max-h-full w-full max-w-2xl overflow-y-auto rounded-sm border border-[#D0D7DE] bg-white shadow-2xl"
       >
         <div className="flex items-center justify-between bg-[#1976D2] px-4 py-2.5 text-white">
           <h2 id="submit-title" className="text-[13.5px] font-semibold">
