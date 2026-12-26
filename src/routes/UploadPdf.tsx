@@ -171,7 +171,9 @@ export default function UploadPdf() {
       setPages(rendered.pages);
       setPageCount(rendered.pageCount);
       setRangeStart(1);
-      setRangeEnd(Math.min(rendered.pageCount, 5));
+      // Default to the whole document; only a PDF longer than one extraction
+      // pass is capped, so longer papers are still scanned in ranges.
+      setRangeEnd(Math.max(1, Math.min(rendered.pageCount, MAX_EXTRACT_PAGES)));
       setCropPage(1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not read this PDF.");
@@ -782,6 +784,16 @@ export default function UploadPdf() {
                   Scan up to {MAX_EXTRACT_PAGES} pages per extraction. Each extraction
                   uses one PDF parse from your quota.
                 </p>
+                {pageCount > MAX_EXTRACT_PAGES && (
+                  <p
+                    role="status"
+                    className="mt-1 text-[11.5px] font-medium text-twilight-gold"
+                  >
+                    This PDF has {pageCount} pages. One extraction scans up to{" "}
+                    {MAX_EXTRACT_PAGES} pages ({rangeStart}–{clampedEnd} now), so scan
+                    the rest in ranges.
+                  </p>
+                )}
 
                 <div className="mt-3 flex flex-wrap items-end gap-2">
                   <label className="text-[11.5px] font-medium text-twilight-body">

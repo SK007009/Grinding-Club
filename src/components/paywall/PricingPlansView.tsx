@@ -66,7 +66,7 @@ const TIERS: TierCard[] = [
     badge: "Early Bird Offer",
     regularPrice: "₹499",
     price: "₹99",
-    cadence: "/ plan",
+    cadence: "/ month",
     caption: "Early Bird price while the offer runs",
     sections: [
       {
@@ -88,7 +88,7 @@ const TIERS: TierCard[] = [
     badge: "Early Bird Offer",
     regularPrice: "₹799",
     price: "₹149",
-    cadence: "/ plan",
+    cadence: "/ month",
     caption: "Everything in Pro Plus, unlocked",
     sections: [
       {

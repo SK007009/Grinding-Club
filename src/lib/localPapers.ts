@@ -1,4 +1,5 @@
 import type { Paper } from "../types";
+import { accountStorageKey } from "./accountScope";
 import { serializeLocalPointer } from "./pdfExtraction";
 
 /**
@@ -13,7 +14,7 @@ export function registerLocalPaper(paper: Paper): boolean {
   if (typeof localStorage === "undefined") return false;
   try {
     localStorage.setItem(
-      `${KEY_PREFIX}${paper.paperId}`,
+      accountStorageKey(`${KEY_PREFIX}${paper.paperId}`),
       serializeLocalPointer(paper),
     );
     return true;
@@ -51,7 +52,7 @@ export function isLocalPaperPointer(raw: string | null): boolean {
 export function getLocalPaper(paperId: string): Paper | null {
   if (typeof localStorage === "undefined") return null;
   try {
-    const raw = localStorage.getItem(`${KEY_PREFIX}${paperId}`);
+    const raw = localStorage.getItem(accountStorageKey(`${KEY_PREFIX}${paperId}`));
     if (!raw) return null;
     if (isLocalPaperPointer(raw)) return null;
 

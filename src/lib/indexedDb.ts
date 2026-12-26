@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Paper, PaperMarking, PaperSection, Question } from "../types";
+import { accountDbName } from "./accountScope";
 
 /**
  * Free-tier storage. Custom PDF tests are parsed in the browser and kept in
@@ -51,22 +52,35 @@ const DB_NAME = "jee-cbt";
 const DB_VERSION = 1;
 
 let dbPromise: Promise<IDBPDatabase<CbtDb>> | null = null;
+let dbName: string | null = null;
 
 function getDb(): Promise<IDBPDatabase<CbtDb>> {
   if (typeof indexedDB === "undefined") {
     return Promise.reject(new Error("IndexedDB is not available in this browser."));
   }
 
-  dbPromise ??= openDB<CbtDb>(DB_NAME, DB_VERSION, {
-    upgrade(db) {
-      const papers = db.createObjectStore("papers", { keyPath: "id" });
-      papers.createIndex("by-createdAt", "createdAt");
+  // One database per account: switching accounts switches the store.
+  const name = accountDbName(DB_NAME);
+  if (!dbPromise || dbName !== name) {
+    dbName = name;
+    const opening = openDB<CbtDb>(name, DB_VERSION, {
+      upgrade(db) {
+        const papers = db.createObjectStore("papers", { keyPath: "id" });
+        papers.createIndex("by-createdAt", "createdAt");
 
-      const attempts = db.createObjectStore("attempts", { keyPath: "id" });
-      attempts.createIndex("by-submittedAt", "submittedAt");
-      attempts.createIndex("by-paperId", "paperId");
-    },
-  });
+        const attempts = db.createObjectStore("attempts", { keyPath: "id" });
+        attempts.createIndex("by-submittedAt", "submittedAt");
+        attempts.createIndex("by-paperId", "paperId");
+      },
+    });
+    dbPromise = opening;
+    void opening.catch(() => {
+      if (dbPromise === opening) {
+        dbPromise = null;
+        dbName = null;
+      }
+    });
+  }
 
   return dbPromise;
 }

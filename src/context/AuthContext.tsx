@@ -16,12 +16,17 @@ import {
   insertMinimalProfile,
   isSupabaseConfigured,
   readOAuthCallbackError,
+  readStoredSession,
   sanitizeAuthReturnPath,
   stripAuthCallbackParams,
   supabase,
   type Profile,
 } from "../lib/supabase";
 import { AuthModal, type AuthMode } from "../components/auth/AuthModal";
+import {
+  notifyAccountScope,
+  setAccountScope,
+} from "../lib/accountScope";
 
 interface AuthContextValue {
   user: User | null;
@@ -46,7 +51,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
  * so we retry the fetch briefly before giving up.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<Session | null>(() => readStoredSession());
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [callbackError, setCallbackError] = useState<string | null>(null);
@@ -57,6 +62,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const inFlightProfile = useRef(new Map<string, Promise<Profile | null>>());
   const hydratedUserId = useRef<string | null>(null);
+
+  // Local browser data belongs to one account: bind it to the signed-in user
+  // before children render, then tell them to re-read after the change lands.
+  const accountId = session?.user?.id ?? null;
+  setAccountScope(accountId);
+  useEffect(() => {
+    notifyAccountScope();
+  }, [accountId]);
 
   /** Single in-flight request per user so mount + INITIAL_SESSION never double-read. */
   const fetchProfile = useCallback(

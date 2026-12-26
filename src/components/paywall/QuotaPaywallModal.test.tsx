@@ -9,6 +9,14 @@ import {
 import type { Profile } from "../../lib/supabase";
 import { QuotaPaywallModal } from "./QuotaPaywallModal";
 
+// The payment window is closed by the calendar today; the plan-card tests pin
+// it open and the notice test pins it closed.
+const paymentWindow = vi.hoisted(() => ({ closed: false }));
+vi.mock("../../lib/paymentWindow", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../lib/paymentWindow")>();
+  return { ...actual, isPaymentWindowClosed: () => paymentWindow.closed };
+});
+
 const PRO_PLUS = "https://pay.example.com/pro-plus";
 const ULTRA = "https://pay.example.com/ultra";
 const DAY = 86_400_000;
@@ -60,6 +68,7 @@ function card(container: HTMLElement, tier: string): HTMLElement {
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
+  paymentWindow.closed = false;
   vi.stubEnv("VITE_PRO_PLUS_CHECKOUT_URL", PRO_PLUS);
   vi.stubEnv("VITE_ULTRA_CHECKOUT_URL", ULTRA);
 });
@@ -193,7 +202,7 @@ describe("Task 8.11 — Early Bird four-tier cards", () => {
 
     expect(screen.getByText("/ forever")).toBeTruthy();
     expect(screen.getByText("/ 14 days")).toBeTruthy();
-    expect(screen.getAllByText("/ plan")).toHaveLength(2);
+    expect(screen.getAllByText("/ month")).toHaveLength(2);
     expect(card(container, "starter").textContent).not.toContain(
       "Early Bird Offer",
     );
@@ -498,5 +507,18 @@ describe("Task 8.3 — checkout and popup safety", () => {
     await waitFor(() =>
       expect(screen.queryByText(/temporarily unavailable/i)).toBeNull(),
     );
+  });
+
+  it("hides the plan cards and shows the payment-window notice while it is closed", () => {
+    paymentWindow.closed = true;
+    const { container } = renderModal();
+
+    expect(container.querySelectorAll("[data-tier]")).toHaveLength(0);
+    expect(screen.queryByText("Choose your plan")).toBeNull();
+    expect(screen.queryByText("Early Bird Offer")).toBeNull();
+    expect(
+      screen.getByText(/payment window is under work/i),
+    ).toBeTruthy();
+    expect(screen.getByText(/free Pro tier until 16 February 2027/i)).toBeTruthy();
   });
 });

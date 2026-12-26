@@ -7,12 +7,19 @@ import {
   useLocation,
   useParams,
 } from "react-router-dom";
-import { Component, lazy, Suspense, type ReactNode } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import LandingPage from "./routes/LandingPage";
 import { SiteFooter } from "./components/layout/SiteFooter";
 import { ScrollManager } from "./components/layout/ScrollManager";
 import { PageSkeleton } from "./components/feedback/Skeleton";
 import { latestAttemptForTest } from "./lib/attempts";
+import { getAccountScope, subscribeAccountScope } from "./lib/accountScope";
 
 const PyqBank = lazy(() => import("./routes/PyqBank"));
 const Dashboard = lazy(() => import("./routes/Dashboard"));
@@ -42,10 +49,17 @@ export default function App() {
 
 function RouteContent() {
   const { pathname } = useLocation();
+  // Remount every page when the signed-in account changes, so no screen keeps
+  // the previous account's attempt, mistake or paper state in memory.
+  const scope = useSyncExternalStore(
+    subscribeAccountScope,
+    getAccountScope,
+    getAccountScope,
+  );
   return (
     <RouteErrorBoundary pathname={pathname}>
       <Suspense fallback={<PageSkeleton />}>
-      <Routes>
+      <Routes key={scope ?? "guest"}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/pyqs" element={<PyqBank />} />
         <Route path="/dashboard" element={<Dashboard />} />

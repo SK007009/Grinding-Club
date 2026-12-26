@@ -1,5 +1,6 @@
 import type { Paper, QuestionType, Subject } from "../types";
 import type { NewTestAttempt } from "./supabase";
+import { accountStorageKey } from "./accountScope";
 import {
   INTERVAL_COUNT,
   deriveStatus,
@@ -304,7 +305,7 @@ export function findAttemptRecord(
 
 export function listAttemptRecords(): AttemptRecord[] {
   if (typeof localStorage === "undefined") return [];
-  return parseAttemptHistory(localStorage.getItem(ATTEMPTS_HISTORY_KEY));
+  return parseAttemptHistory(localStorage.getItem(accountStorageKey(ATTEMPTS_HISTORY_KEY)));
 }
 
 export function getAttemptRecord(attemptId: string | undefined): AttemptRecord | null {
@@ -341,7 +342,7 @@ export function updateAttemptRecord(
   history[index] = next;
   try {
     localStorage.setItem(
-      ATTEMPTS_HISTORY_KEY,
+      accountStorageKey(ATTEMPTS_HISTORY_KEY),
       JSON.stringify(history.slice(0, MAX_HISTORY)),
     );
   } catch {
@@ -358,7 +359,7 @@ export function saveAttemptRecord(record: AttemptRecord): void {
   history.unshift(record);
   try {
     localStorage.setItem(
-      ATTEMPTS_HISTORY_KEY,
+      accountStorageKey(ATTEMPTS_HISTORY_KEY),
       JSON.stringify(history.slice(0, MAX_HISTORY)),
     );
   } catch {

@@ -10,6 +10,8 @@ import {
 } from "../../lib/supabase";
 import type { PdfQuota, PaywallReason, PlanTier, Profile } from "../../lib/supabase";
 import { PricingPlansView } from "./PricingPlansView";
+import { PaymentWindowNotice } from "./PaymentWindowNotice";
+import { isPaymentWindowClosed } from "../../lib/paymentWindow";
 import { useDialogFocus } from "../../lib/useDialogFocus";
 
 interface QuotaPaywallModalProps {
@@ -73,6 +75,7 @@ export function QuotaPaywallModal({
   if (!open) return null;
 
   const copy = COPY[reason];
+  const paymentWindowClosed = isPaymentWindowClosed();
   const tier = resolveEffectiveTier(profile);
   const trialDays = trialDaysRemaining(profile);
   const isProPlus = tier === "pro_plus";
@@ -162,9 +165,10 @@ export function QuotaPaywallModal({
       </button>
 
       <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pt-16">
+        {!paymentWindowClosed && (
         <header className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-twilight-gold/40 bg-twilight-gold/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-twilight-gold">
-            <span aria-hidden>⚡</span> {copy.pill}
+            {copy.pill}
           </span>
           <h2
             id="paywall-title"
@@ -222,18 +226,26 @@ export function QuotaPaywallModal({
             </p>
           )}
         </header>
+        )}
 
-        <div className="mt-10 border-t border-twilight-line/70" />
-
-        <div className="mx-auto mt-10 max-w-6xl">
-          <PricingPlansView
-            tier={tier}
-            highlightTier={highlightTier}
-            trialDays={trialDays}
-            busy={busy}
-            onSelect={runAction}
-          />
-        </div>
+        {paymentWindowClosed ? (
+          <div className="mx-auto mt-2 max-w-6xl">
+            <PaymentWindowNotice />
+          </div>
+        ) : (
+          <>
+            <div className="mt-10 border-t border-twilight-line/70" />
+            <div className="mx-auto mt-10 max-w-6xl">
+              <PricingPlansView
+                tier={tier}
+                highlightTier={highlightTier}
+                trialDays={trialDays}
+                busy={busy}
+                onSelect={runAction}
+              />
+            </div>
+          </>
+        )}
 
         <div className="mt-10 flex justify-center">
           <button type="button" onClick={onClose} className="cbt-btn-secondary">

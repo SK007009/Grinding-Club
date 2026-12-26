@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Paper, QuestionOption, Subject } from "../types";
 import type { AttemptRecord, QuestionMetric } from "./attempts";
 import { SUBJECT_SECTION_ORDER } from "./sections";
+import { accountDbName, accountStorageKey } from "./accountScope";
 import {
   canUseCloudSync,
   deleteRevisionNotebookFromCloud,
@@ -82,6 +83,7 @@ const DB_VERSION = 1;
 const TABLE = "mistake_entries";
 
 let dbPromise: Promise<IDBPDatabase<MistakesDb>> | null = null;
+let dbName: string | null = null;
 
 function getDb(): Promise<IDBPDatabase<MistakesDb>> {
   if (typeof indexedDB === "undefined") {
@@ -90,16 +92,25 @@ function getDb(): Promise<IDBPDatabase<MistakesDb>> {
     );
   }
 
-  dbPromise ??= openDB<MistakesDb>(DB_NAME, DB_VERSION, {
-    upgrade(db) {
-      const store = db.createObjectStore("mistakes", { keyPath: "id" });
-      store.createIndex("by-updatedAt", "updatedAt");
-    },
-  }).catch((error) => {
-    // A failed open must not poison every later call.
-    dbPromise = null;
-    throw error;
-  });
+  // One database per account: switching accounts switches the store.
+  const name = accountDbName(DB_NAME);
+  if (!dbPromise || dbName !== name) {
+    dbName = name;
+    const opening = openDB<MistakesDb>(name, DB_VERSION, {
+      upgrade(db) {
+        const store = db.createObjectStore("mistakes", { keyPath: "id" });
+        store.createIndex("by-updatedAt", "updatedAt");
+      },
+    }).catch((error) => {
+      // A failed open must not poison every later call.
+      if (dbPromise === opening) {
+        dbPromise = null;
+        dbName = null;
+      }
+      throw error;
+    });
+    dbPromise = opening;
+  }
 
   return dbPromise;
 }
@@ -759,7 +770,7 @@ export interface CustomNotebook {
 function readCustomNotebooks(): CustomNotebook[] {
   try {
     if (typeof localStorage === "undefined") return [];
-    const raw = localStorage.getItem(CUSTOM_NOTEBOOKS_KEY);
+    const raw = localStorage.getItem(accountStorageKey(CUSTOM_NOTEBOOKS_KEY));
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -787,7 +798,10 @@ function readCustomNotebooks(): CustomNotebook[] {
 function writeCustomNotebooks(notebooks: CustomNotebook[]): boolean {
   try {
     if (typeof localStorage === "undefined") return false;
-    localStorage.setItem(CUSTOM_NOTEBOOKS_KEY, JSON.stringify(notebooks));
+    localStorage.setItem(
+      accountStorageKey(CUSTOM_NOTEBOOKS_KEY),
+      JSON.stringify(notebooks),
+    );
     return true;
   } catch {
     return false;

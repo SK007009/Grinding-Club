@@ -596,7 +596,7 @@ export default function Dashboard() {
               />
               <StatCard
                 tone="amber"
-                icon="⌚"
+                icon="◷"
                 label="Average time"
                 value={
                   overview.averageTime === null

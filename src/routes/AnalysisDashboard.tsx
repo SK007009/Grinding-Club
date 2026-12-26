@@ -533,7 +533,7 @@ function ReadyDashboard({
           />
           <StatCard
             tone="violet"
-            icon="⌚"
+            icon="◷"
             label="TIME TAKEN"
             value={formatMinutes(attempt.timeSeconds)}
             pill={`Avg ${Math.round(
@@ -1402,7 +1402,7 @@ function SolutionCard({
           {question.type === "single" ? "Single Correct" : "Numerical"}
         </span>
         {row.timeSec !== undefined && <span className="ml-auto font-mono text-[10px] text-twilight-faint">
-          ⏱ {formatDuration(row.timeSec)}
+          ◷ {formatDuration(row.timeSec)}
         </span>}
       </div>
 

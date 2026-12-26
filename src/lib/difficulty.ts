@@ -1,4 +1,5 @@
 import type { Paper, Question } from "../types";
+import { accountStorageKey } from "./accountScope";
 
 /**
  * Authored papers don't always carry a difficulty tag. When a student tags a
@@ -16,7 +17,7 @@ type Overrides = Record<string, Record<string, Difficulty>>;
 function readAll(): Overrides {
   if (typeof localStorage === "undefined") return {};
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(accountStorageKey(STORAGE_KEY));
     const parsed: unknown = raw ? JSON.parse(raw) : null;
     return parsed && typeof parsed === "object" ? (parsed as Overrides) : {};
   } catch {
@@ -40,7 +41,7 @@ export function setDifficultyOverride(
   else paper[questionId] = difficulty;
   all[testId] = paper;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    localStorage.setItem(accountStorageKey(STORAGE_KEY), JSON.stringify(all));
   } catch {
     // Private mode: the tag lasts for this session only.
   }

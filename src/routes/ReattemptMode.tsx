@@ -527,7 +527,7 @@ export default function ReattemptMode() {
               </span>
               <span className="ml-auto flex items-center gap-3 font-mono text-twilight-body">
                 <span title="Fresh stopwatch for this question">
-                  ⏱ {formatDuration(elapsed[current.qId] ?? 0)}
+                  ◷ {formatDuration(elapsed[current.qId] ?? 0)}
                 </span>
                 <span className="text-twilight-faint">
                   {index + 1} / {queue.length}

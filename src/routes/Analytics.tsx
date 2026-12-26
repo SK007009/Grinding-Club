@@ -388,7 +388,7 @@ export default function Analytics() {
                 />
                 <StatCard
                   tone="violet"
-                  icon="⌚"
+                  icon="◷"
                   label="Time taken"
                   value={current.time === null ? "Unavailable" : formatDuration(current.time)}
                   pill={timePill}

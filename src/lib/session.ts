@@ -1,4 +1,5 @@
 import type { Paper, Question, QuestionStatus, Subject } from "../types";
+import { accountStorageKey } from "./accountScope";
 
 /**
  * The active test lives in localStorage so an accidental refresh (or a crash)
@@ -84,7 +85,7 @@ export interface TestSession {
 }
 
 export function sessionKey(paperId: string): string {
-  return `${STORAGE_PREFIX}${paperId}`;
+  return accountStorageKey(`${STORAGE_PREFIX}${paperId}`);
 }
 
 export function createSession(paper: Paper, now = Date.now()): TestSession {

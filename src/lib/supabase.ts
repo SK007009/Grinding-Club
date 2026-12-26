@@ -386,6 +386,33 @@ export class PaywallError extends Error {
 // Auth
 // ---------------------------------------------------------------------------
 
+/**
+ * Reads the persisted session synchronously, so the first render already knows
+ * which account owns the local browser data. Expired or malformed tokens are
+ * ignored; supabase-js refreshes or clears them on its own.
+ */
+export function readStoredSession(): Session | null {
+  if (!isSupabaseConfigured || !supabaseUrl || typeof localStorage === "undefined") {
+    return null;
+  }
+  try {
+    const projectRef = new URL(supabaseUrl).hostname.split(".")[0];
+    const raw = localStorage.getItem(`sb-${projectRef}-auth-token`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as {
+      user?: { id?: unknown };
+      expires_at?: unknown;
+    } | null;
+    if (!parsed || typeof parsed !== "object") return null;
+    if (typeof parsed.expires_at !== "number" || parsed.expires_at * 1000 <= Date.now()) {
+      return null;
+    }
+    return typeof parsed.user?.id === "string" ? (parsed as Session) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getSession(): Promise<Session | null> {
   if (!isSupabaseConfigured) return null;
   const { data, error } = await supabase.auth.getSession();

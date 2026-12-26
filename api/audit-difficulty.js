@@ -22,7 +22,14 @@ export const config = {
   api: { bodyParser: { sizeLimit: "4mb" } },
 };
 
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen",
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
+];
+/** 404 and capacity/rate failures cascade to the next model; 400 fails fast. */
+const RETRYABLE_UPSTREAM_STATUS = new Set([404, 429, 500, 502, 503, 504]);
 const TABLE = "pyq_difficulty_audits";
 const BATCH_SIZE = 25;
 const MAX_QUESTIONS = 400;
@@ -169,11 +176,14 @@ QUESTIONS:
 ${questions.join("\n\n")}`;
 }
 
-async function auditBatch(batch) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new HttpError(503, "GEMINI_API_KEY is not configured.");
+/** Ordered, deduplicated chain: configured model first, then defaults. */
+function geminiModelChain() {
+  const primary = String(process.env.GEMINI_MODEL || "").trim();
+  const configured = primary ? [primary, ...DEFAULT_MODELS] : DEFAULT_MODELS;
+  return [...new Set(configured)];
+}
 
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+async function auditBatch(batch, apiKey, model) {
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       model,
@@ -202,12 +212,16 @@ async function auditBatch(batch) {
   }
 
   if (!response.ok) {
-    throw new HttpError(
-      502,
+    const failure = new HttpError(
+      response.status === 404 || response.status === 429
+        ? response.status
+        : 502,
       payload?.error?.message ||
         raw.trim() ||
         `Gemini request failed (HTTP ${response.status}).`,
     );
+    failure.model = model;
+    throw failure;
   }
 
   const text = (payload?.candidates?.[0]?.content?.parts || [])
@@ -227,12 +241,36 @@ async function auditBatch(batch) {
   return tags;
 }
 
+/** Tries each model in the chain; only capacity/rate failures cascade. */
+async function auditBatchWithFallback(batch, apiKey) {
+  let lastError = null;
+  for (const model of geminiModelChain()) {
+    try {
+      const tags = await auditBatch(batch, apiKey, model);
+      return { tags, model };
+    } catch (error) {
+      lastError = error;
+      const retryable =
+        error?.name === "TimeoutError" ||
+        error?.name === "AbortError" ||
+        RETRYABLE_UPSTREAM_STATUS.has(Number(error?.status));
+      if (!retryable) throw error;
+    }
+  }
+  throw lastError ?? new HttpError(502, "No difficulty audit model is available.");
+}
+
 async function runAudit(questions) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) throw new HttpError(503, "GEMINI_API_KEY is not configured.");
+
   const allTags = {};
+  let usedModel = "";
 
   for (let index = 0; index < questions.length; index += BATCH_SIZE) {
     const batch = questions.slice(index, index + BATCH_SIZE);
-    const tags = await auditBatch(batch);
+    const { tags, model } = await auditBatchWithFallback(batch, apiKey);
+    usedModel = model;
     Object.assign(allTags, tags);
   }
 
@@ -246,7 +284,7 @@ async function runAudit(questions) {
     }
   }
 
-  return allTags;
+  return { tags: allTags, model: usedModel };
 }
 
 function normalizeQuestions(value) {
@@ -356,12 +394,19 @@ export default async function handler(req, res) {
       });
     }
 
-    const tags = await runAudit(questions);
+    const { tags, model } = await runAudit(questions);
 
     // Insert once and never overwrite: a concurrent request that won this race
-    // is re-read so both callers see the same frozen tags.
+    // is re-read so both callers see the same frozen tags. `model` and
+    // `question_count` are NOT NULL columns in the production table.
     const { error } = await admin.from(TABLE).upsert(
-      { paper_id: paperId, tags_json: tags, audited_at: new Date().toISOString() },
+      {
+        paper_id: paperId,
+        tags_json: tags,
+        model,
+        question_count: questions.length,
+        audited_at: new Date().toISOString(),
+      },
       { onConflict: "paper_id", ignoreDuplicates: true },
     );
     if (error) throw error;
