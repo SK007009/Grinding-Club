@@ -109,13 +109,13 @@ function TestPhase({
           )}
         </div>
 
-        <div className="w-[30%] shrink-0 border border-[#B3D4E8] bg-[#E6F3FA]">
+        <div className="w-[25%] shrink-0 border border-[#B3D4E8] bg-[#E6F3FA]">
           <div className="border-b border-[#B3D4E8] p-2 text-[7px] font-semibold">Candidate</div>
           <div className="grid grid-cols-2 gap-1 p-2 text-[6px]"><span>Answered (0)</span><span>Not Answered (1)</span><span>Not Visited (74)</span><span>Marked (0)</span><span className="col-span-2">Answered &amp; Marked (0)</span></div>
           <div className="bg-[#1D5B96] px-2 py-1.5 text-[7px] font-semibold text-white">Physics Single Correct<br /><span className="font-normal">Choose a Question</span></div>
-          <div className="grid grid-cols-[repeat(4,20px)] gap-1 p-2">
+          <div className="grid grid-cols-5 gap-0.5 p-1.5">
             {Array.from({ length: 20 }, (_, index) => (
-              <span key={index} className={`flex h-5 w-5 items-center justify-center rounded-sm border text-[7px] font-bold ${index === 0 ? `border-[#E53935] bg-[#E53935] text-white ${reduced ? "" : "nta-q1"}` : "border-[#9E9E9E] bg-white text-[#444]"}`}>{index + 1}</span>
+              <span key={index} className={`flex aspect-square w-full max-w-5 items-center justify-center rounded-sm border text-[7px] font-bold ${index === 0 ? `border-[#E53935] bg-[#E53935] text-white ${reduced ? "" : "nta-q1"}` : "border-[#9E9E9E] bg-white text-[#444]"}`}>{index + 1}</span>
             ))}
           </div>
           <div className="mx-2 flex justify-between border-t border-[#B3D4E8] py-1 text-[6px] text-[#1D5B96]"><span>Answered 0/20</span><span>Max Marks 80</span></div>
