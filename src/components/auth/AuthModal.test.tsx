@@ -8,7 +8,6 @@ import {
   within,
 } from "@testing-library/react";
 import { AuthModal } from "./AuthModal";
-import { AUTH_RETURN_PATH_KEY } from "../../lib/supabase";
 
 const auth = vi.hoisted(() => ({
   signInWithGoogle: vi.fn(),
@@ -167,58 +166,10 @@ describe("Task 7.2 — reset mode", () => {
   });
 });
 
-describe("Task 7.5 — Google redirect, loading and mapped errors", () => {
-  it("uses the stored return path for the Google redirect", async () => {
-    sessionStorage.setItem(AUTH_RETURN_PATH_KEY, "/mistakes");
+describe("Email authentication errors", () => {
+  it("does not offer Google sign-in", () => {
     renderModal("signin");
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Continue with Google" }),
-    );
-
-    await waitFor(() =>
-      expect(auth.signInWithGoogle).toHaveBeenCalledWith(
-        "http://localhost:3000/mistakes",
-      ),
-    );
-  });
-
-  it("falls back to the sanitized current path when no key is stored", async () => {
-    window.history.replaceState({}, "", "/upload-pdf?tab=draft");
-    renderModal("signin");
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Continue with Google" }),
-    );
-
-    await waitFor(() =>
-      expect(auth.signInWithGoogle).toHaveBeenCalledWith(
-        "http://localhost:3000/upload-pdf?tab=draft",
-      ),
-    );
-    window.history.replaceState({}, "", "/");
-  });
-
-  it("disables Google while busy and re-enables after failure", async () => {
-    let reject: (error: unknown) => void = () => {};
-    auth.signInWithGoogle.mockReturnValue(
-      new Promise((_resolve, rejectPromise) => {
-        reject = rejectPromise;
-      }),
-    );
-    renderModal("signin");
-
-    const button = screen.getByRole("button", {
-      name: "Continue with Google",
-    });
-    fireEvent.click(button);
-    expect(button).toHaveProperty("disabled", true);
-
-    reject(new TypeError("Failed to fetch"));
-    expect(
-      await screen.findByText(/Network error — check your connection/),
-    ).toBeTruthy();
-    await waitFor(() => expect(button).toHaveProperty("disabled", false));
+    expect(screen.queryByRole("button", { name: /continue with google/i })).toBeNull();
   });
 
   it("maps duplicate, unconfirmed, weak, rate-limit and network sign-in errors", async () => {

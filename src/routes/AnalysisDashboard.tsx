@@ -939,6 +939,7 @@ function DifficultyTab({
               </span>
               {officialPyq && (
                 <>
+                  {!locked && <span className="text-[10px] text-twilight-faint">New difficulty audits are temporarily unavailable.</span>}
                   <button
                     type="button"
                     onClick={() => void startAudit()}

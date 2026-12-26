@@ -36,6 +36,7 @@ export default function PricingPage() {
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 py-12">
         {paymentWindowClosed ? (
           <div className="mt-2">
+            <h1 className="sr-only">Plans &amp; Pricing</h1>
             <PaymentWindowNotice />
           </div>
         ) : (

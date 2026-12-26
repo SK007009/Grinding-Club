@@ -1,5 +1,6 @@
 import type { Paper, Question } from "../types";
 import { accountStorageKey } from "./accountScope";
+import { getSession } from "./supabase";
 
 /**
  * Authored papers don't always carry a difficulty tag. When a student tags a
@@ -264,22 +265,15 @@ export async function runPyqDifficultyAudit(
     throw new Error("A paper id is required to audit difficulty.");
   }
 
-  const questions = paper.questions.map((question) => ({
-    id: question.id,
-    questionNumber: question.questionNumber,
-    subject: question.subject,
-    type: question.type,
-    prompt: question.question,
-    solution: solutionsMap?.[question.id]?.solution ?? question.solution ?? "",
-  }));
+  void solutionsMap;
+  const session = await getSession();
+  if (!session?.access_token) throw new Error("Sign in to request a difficulty audit.");
 
   const response = await fetch("/api/audit-difficulty", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
     body: JSON.stringify({
       paperId: paper.paperId,
-      isPyq: isOfficialPyqPaper(paper),
-      questions,
     }),
   });
 

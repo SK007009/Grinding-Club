@@ -574,7 +574,7 @@ describe("UploadPdf review workspace", () => {
     expect(paper.questions[0].solution).toBe("Use $v = u + at$.");
   });
 
-  it("sends isFinalBatch/hasPriorQuestions and never refreshes quota when the final batch fails", async () => {
+  it("sends batch metadata and refreshes quota when the final batch fails", async () => {
     mocks.renderPdfToJpeg.mockResolvedValue({
       pages: [1, 2, 3].map((pageNumber) => ({
         pageNumber,
@@ -645,7 +645,7 @@ describe("UploadPdf review workspace", () => {
       isFinalBatch: true,
       hasPriorQuestions: true,
     });
-    expect(mocks.refreshProfile).not.toHaveBeenCalled();
+    expect(mocks.refreshProfile).toHaveBeenCalledTimes(1);
     expect(mocks.savePaperFromQuestions).not.toHaveBeenCalled();
   });
 

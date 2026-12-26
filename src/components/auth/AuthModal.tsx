@@ -2,13 +2,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BrandWordmark } from "../layout/BrandWordmark";
 import { useDialogFocus } from "../../lib/useDialogFocus";
 import {
-  AUTH_RETURN_PATH_KEY,
-  buildOAuthRedirectUrl,
   isSupabaseConfigured,
   mapAuthErrorMessage,
   requestPasswordReset,
   resendSignupConfirmation,
-  signInWithGoogle,
   signInWithPassword,
   signUpWithPassword,
   updatePassword,
@@ -116,28 +113,6 @@ export function AuthModal({
       confirmPassword: confirmPasswordRef,
     };
     if (first) refs[first].current?.focus();
-  };
-
-  const handleGoogle = async () => {
-    setError(null);
-    setMessage(null);
-    setBusy(true);
-    try {
-      let stored: string | null = null;
-      try {
-        stored = sessionStorage.getItem(AUTH_RETURN_PATH_KEY);
-      } catch {
-        stored = null;
-      }
-      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-      await signInWithGoogle(
-        buildOAuthRedirectUrl(window.location.origin, stored ?? current),
-      );
-    } catch (err) {
-      setError(mapAuthErrorMessage(err));
-    } finally {
-      setBusy(false);
-    }
   };
 
   const handleSubmit = async (event: FormEvent) => {
@@ -330,27 +305,6 @@ export function AuthModal({
 
           {!isReset && !isUpdate && (
             <>
-              <button
-                type="button"
-                onClick={handleGoogle}
-                disabled={busy || !isSupabaseConfigured}
-                className="flex w-full items-center justify-center gap-2 rounded border border-twilight-edge bg-twilight-surface px-3 py-2 text-[12.5px] font-semibold text-twilight-ink hover:bg-twilight-sunken disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <span
-                  aria-hidden
-                  className="flex h-4 w-4 items-center justify-center rounded-full bg-[#4285F4] text-[10px] font-bold text-twilight-ink"
-                >
-                  G
-                </span>
-                Continue with Google
-              </button>
-
-              <div className="my-3 flex items-center gap-2 text-[10.5px] uppercase tracking-wide text-twilight-faint">
-                <span className="h-px flex-1 bg-twilight-surface" />
-                or
-                <span className="h-px flex-1 bg-twilight-surface" />
-              </div>
-
               <div className="mb-3 grid grid-cols-2 overflow-hidden rounded border border-twilight-line text-[12px] font-semibold">
                 {(["signin", "signup"] as const).map((value) => (
                   <button

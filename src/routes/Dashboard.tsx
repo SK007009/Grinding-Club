@@ -9,7 +9,7 @@ import {
   type SubjectSplit,
   type SubjectSplitEntry,
 } from "../lib/attempts";
-import { listTestAttempts, type TestAttempt } from "../lib/supabase";
+import { canUseCloudSync, listTestAttempts, type TestAttempt } from "../lib/supabase";
 import { estimateShiftPercentile } from "../lib/benchmarks";
 import { formatDuration } from "../lib/format";
 import { SUBJECTS } from "../lib/scoring";
@@ -420,7 +420,7 @@ export default function Dashboard() {
 
   const displayName =
     profile?.full_name?.trim() || user?.email?.split("@")[0] || "Guest Aspirant";
-  const isPro = profile?.plan_tier === "pro";
+  const isPro = canUseCloudSync(profile);
 
   const attempts = useMemo(() => {
     const merged = new Map(cloud.map((item) => [item.id, item]));

@@ -130,6 +130,7 @@ describe("Task 7.6 — one-time return-path restore", () => {
 
 describe("Task 8.11 — four-tier chip and pricing trigger", () => {
   it("renders PRO TRIAL for an active Pro trial", () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2028-01-01T00:00:00Z"));
     mocks.profile = {
       full_name: "Aspirant One",
       plan_tier: "pro",
@@ -151,6 +152,7 @@ describe("Task 8.11 — four-tier chip and pricing trigger", () => {
   });
 
   it("shows no paid chip for Starter or an expired Pro trial", () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2028-01-01T00:00:00Z"));
     const first = renderHeader("/dashboard");
     expect(screen.queryByText("PRO TRIAL")).toBeNull();
     expect(screen.queryByText("PRO+")).toBeNull();
@@ -165,6 +167,12 @@ describe("Task 8.11 — four-tier chip and pricing trigger", () => {
     };
     renderHeader("/dashboard");
     expect(screen.queryByText("PRO TRIAL")).toBeNull();
+  });
+
+  it("shows Pro during the free access window", () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2027-02-16T18:29:00Z"));
+    renderHeader("/dashboard");
+    expect(screen.getByText("PRO")).toBeTruthy();
   });
 
   it("shows no chip for guests", () => {

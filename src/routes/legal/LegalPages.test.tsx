@@ -142,19 +142,11 @@ describe("public compliance pages", () => {
     expect(text).toContain("within 24 hours");
   });
 
-  it("Pricing shows all four INR tiers without login", () => {
+  it("Pricing shows the current payment notice without login", () => {
     renderPage(<PricingPage />);
     const text = document.body.textContent ?? "";
-    expect(text).toContain("Starter");
-    expect(text).toContain("Pro Plus");
-    expect(text).toContain("Ultra");
-    expect(screen.getAllByText("₹0")).toHaveLength(2);
-    expect(screen.getByText("₹99")).toBeTruthy();
-    expect(screen.getByText("₹149")).toBeTruthy();
-    for (const regular of ["₹299", "₹499", "₹799"]) {
-      expect(screen.getByText(regular).className).toContain("line-through");
-    }
-    expect(screen.getAllByText("Early Bird Offer").length).toBeGreaterThan(3);
+    expect(text).toContain("Payments coming soon");
+    expect(text).toContain("No payment or card is needed");
   });
 
   it("keeps every new page on theme tokens with no legacy branding", () => {

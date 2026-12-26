@@ -8,10 +8,10 @@ export const FREE_PRO_UNTIL_LABEL = "16 February 2027";
 
 /**
  * First moment the payment window is treated as open: 00:00 local time on
- * 17 February 2027 (after the end of 16 February 2027).
+ * 17 February 2027 in India (after the end of 16 February 2027 IST).
  */
 export function paymentWindowOpensAt(): Date {
-  return new Date(2027, 1, 17, 0, 0, 0, 0);
+  return new Date("2027-02-16T18:30:00.000Z");
 }
 
 /** True while the payment window is still under work. */

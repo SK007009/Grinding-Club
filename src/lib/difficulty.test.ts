@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Paper } from "../types";
+vi.mock("./supabase", () => ({ getSession: async () => ({ access_token: "test-token" }) }));
 import {
   MIN_AUDIT_SOLUTION_COVERAGE,
   checkAuditSolutionCoverage,
@@ -296,7 +297,7 @@ describe("runPyqDifficultyAudit", () => {
     vi.unstubAllGlobals();
   });
 
-  it("posts every question with its resolved solution and locks the result", async () => {
+  it("posts only the paper id and authentication, and locks the result", async () => {
     fetchMock.mockResolvedValue(
       jsonResponse({
         locked: true,
@@ -324,21 +325,8 @@ describe("runPyqDifficultyAudit", () => {
     expect(init.method).toBe("POST");
     const body = JSON.parse(String(init.body));
     expect(body.paperId).toBe("jee-main-2026-04-02-shift-1");
-    expect(body.isPyq).toBe(true);
-    expect(body.questions).toEqual([
-      expect.objectContaining({
-        id: "q1",
-        subject: "Physics",
-        type: "single",
-        prompt: "Statement q1",
-        solution: "external solution 1",
-      }),
-      expect.objectContaining({
-        id: "q2",
-        prompt: "Statement q2",
-        solution: "",
-      }),
-    ]);
+    expect(body).toEqual({ paperId: "jee-main-2026-04-02-shift-1" });
+    expect(init.headers).toMatchObject({ Authorization: "Bearer test-token" });
   });
 
   it("accepts an idempotent alreadyAudited response and caches it", async () => {

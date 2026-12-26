@@ -21,7 +21,13 @@ const mocks = vi.hoisted(() => ({
   signOut: vi.fn(),
   listener: null as null | ((event: string, session: unknown) => void),
   unsubscribe: vi.fn(),
+  listLocal: vi.fn(),
+  listCloud: vi.fn(),
+  saveAttempt: vi.fn(),
+  convertAttempt: vi.fn(),
 }));
+
+vi.mock("../lib/attempts", () => ({ listAttemptRecords: mocks.listLocal, toNewTestAttempt: mocks.convertAttempt }));
 
 vi.mock("../lib/supabase", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../lib/supabase")>();
@@ -32,6 +38,8 @@ vi.mock("../lib/supabase", async (importOriginal) => {
     },
     getProfile: mocks.getProfile,
     insertMinimalProfile: mocks.insertMinimalProfile,
+    listTestAttempts: mocks.listCloud,
+    saveTestAttempt: mocks.saveAttempt,
     supabase: {
       auth: {
         getSession: mocks.getSession,
@@ -83,6 +91,7 @@ function Probe() {
       <button type="button" onClick={() => auth.openAuthModal("signin")}>
         open-auth
       </button>
+      <button type="button" onClick={() => void auth.refreshProfile()}>refresh</button>
     </div>
   );
 }
@@ -112,6 +121,10 @@ beforeEach(() => {
   mocks.getProfile.mockResolvedValue(profile);
   mocks.insertMinimalProfile.mockResolvedValue(undefined);
   mocks.signOut.mockResolvedValue({ error: null });
+  mocks.listLocal.mockReturnValue([]);
+  mocks.listCloud.mockResolvedValue([]);
+  mocks.saveAttempt.mockResolvedValue({});
+  mocks.convertAttempt.mockReturnValue({ id: "attempt-1" });
 });
 
 afterEach(() => {
@@ -122,6 +135,36 @@ afterEach(() => {
 });
 
 describe("Task 7.3 — hydration and subscription", () => {
+  it("does not upload a previous account's pending attempts after switching", async () => {
+    let finishCloud!: (rows: unknown[]) => void;
+    mocks.getProfile.mockResolvedValue({ ...profile, plan_tier: "ultra" });
+    mocks.listLocal.mockReturnValue([{ attemptId: "attempt-1" }]);
+    mocks.listCloud.mockImplementationOnce(() => new Promise((resolve) => { finishCloud = resolve; }));
+    renderProvider();
+    await waitFor(() => expect(mocks.listCloud).toHaveBeenCalledWith("user-1"));
+    mocks.listLocal.mockReturnValue([]);
+    const next = session("second@example.com");
+    next.user.id = "user-2";
+    mocks.getProfile.mockResolvedValue({ ...profile, id: "user-2", full_name: "Second User" });
+    await act(async () => { mocks.listener?.("SIGNED_IN", next); });
+    await screen.findByText("Second User");
+    await act(async () => { finishCloud([]); });
+    expect(mocks.saveAttempt).not.toHaveBeenCalled();
+  });
+  it("does not apply an old account's profile after switching accounts", async () => {
+    renderProvider();
+    await screen.findByText("Aspirant One");
+    let finishOld!: (value: typeof profile) => void;
+    mocks.getProfile.mockImplementationOnce(() => new Promise((resolve) => { finishOld = resolve; }));
+    fireEvent.click(screen.getByText("refresh"));
+    const next = session("second@example.com");
+    next.user.id = "user-2";
+    mocks.getProfile.mockResolvedValue({ ...profile, id: "user-2", full_name: "Second User" });
+    await act(async () => { mocks.listener?.("SIGNED_IN", next); });
+    await screen.findByText("Second User");
+    await act(async () => { finishOld(profile); });
+    expect(screen.getByTestId("profile").textContent).toBe("Second User");
+  });
   it("starts profile reads after the sign-in callback returns", async () => {
     mocks.getSession.mockResolvedValue({ data: { session: null } });
     renderProvider();

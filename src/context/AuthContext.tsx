@@ -15,6 +15,9 @@ import {
   getProfile,
   insertMinimalProfile,
   isSupabaseConfigured,
+  canUseCloudSync,
+  listTestAttempts,
+  saveTestAttempt,
   readOAuthCallbackError,
   readStoredSession,
   sanitizeAuthReturnPath,
@@ -25,8 +28,10 @@ import {
 import { AuthModal, type AuthMode } from "../components/auth/AuthModal";
 import {
   notifyAccountScope,
+  getAccountScope,
   setAccountScope,
 } from "../lib/accountScope";
+import { listAttemptRecords, toNewTestAttempt } from "../lib/attempts";
 
 interface AuthContextValue {
   user: User | null;
@@ -62,6 +67,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const inFlightProfile = useRef(new Map<string, Promise<Profile | null>>());
   const hydratedUserId = useRef<string | null>(null);
+  const accountGeneration = useRef(0);
+  const activeUserId = useRef<string | null>(session?.user?.id ?? null);
 
   // Local browser data belongs to one account: bind it to the signed-in user
   // before children render, then tell them to re-read after the change lands.
@@ -70,6 +77,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     notifyAccountScope();
   }, [accountId]);
+
+  // Retry this account's local attempts after login. Never move guest data or
+  // another account's records into the current account.
+  useEffect(() => {
+    if (!accountId || !profile || profile.id !== accountId || !canUseCloudSync(profile)) return;
+    let active = true;
+    const local = listAttemptRecords();
+    if (local.length) {
+      void (async () => {
+        try {
+          const existing = new Set((await listTestAttempts(accountId)).map((row) => row.id));
+          for (const attempt of local) {
+            if (!active || getAccountScope() !== accountId) return;
+            if (!existing.has(attempt.attemptId)) await saveTestAttempt(toNewTestAttempt(attempt), profile);
+          }
+        } catch {
+          // Keep local history intact; another login can retry.
+        }
+      })();
+    }
+    return () => { active = false; };
+  }, [accountId, profile]);
 
   /** Single in-flight request per user so mount + INITIAL_SESSION never double-read. */
   const fetchProfile = useCallback(
@@ -129,6 +158,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let currentUserId: string | null = null;
     let pendingProfile: ReturnType<typeof setTimeout>;
     function applySession(next: Session | null) {
+      const nextUserId = next?.user?.id ?? null;
+      if (activeUserId.current !== nextUserId) {
+        activeUserId.current = nextUserId;
+        accountGeneration.current += 1;
+      }
       setSession(next);
       const user = next?.user;
       clearTimeout(pendingProfile);
@@ -142,9 +176,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       // Supabase can hold its auth lock until all event callbacks return.
+      const generation = accountGeneration.current;
       pendingProfile = setTimeout(async () => {
         const row = await fetchProfile(user);
-        if (!active || currentUserId !== user.id) return;
+        if (!active || currentUserId !== user.id || accountGeneration.current !== generation) return;
         if (row) hydratedUserId.current = user.id;
         setProfile(row);
         setLoading(false);
@@ -189,6 +224,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (error) throw error;
       }
     } finally {
+      activeUserId.current = null;
+      accountGeneration.current += 1;
       hydratedUserId.current = null;
       inFlightProfile.current.clear();
       setSession(null);
@@ -201,7 +238,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setProfile(null);
       return;
     }
-    setProfile(await fetchProfile(session.user));
+    const generation = accountGeneration.current;
+    const userId = session.user.id;
+    const row = await fetchProfile(session.user);
+    if (accountGeneration.current === generation && activeUserId.current === userId) {
+      setProfile(row);
+    }
   }, [fetchProfile, session]);
 
   const openAuthModal = useCallback((mode: AuthMode = "signin") => {

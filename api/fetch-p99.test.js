@@ -29,3 +29,15 @@ it("continues to provide an estimate for a normal custom paper", async () => {
   expect(res.statusCode).toBe(200);
   expect(res.body).toMatchObject({ isEstimated: true, p99Score: 63 });
 });
+
+it("does not trigger a paid lookup even when a public caller forces a refresh", async () => {
+  vi.stubEnv("SUPABASE_URL", "");
+  vi.stubEnv("VITE_SUPABASE_URL", "");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+  const fetchMock = vi.spyOn(globalThis, "fetch");
+  const res = response();
+  await handler({ method: "POST", headers: {}, body: { paperTitle: "JEE Main 2025 2 April Shift 1", shiftKey: "shift", forceRefresh: true } }, res);
+  expect(res.statusCode).toBe(200);
+  expect(res.body.isEstimated).toBe(true);
+  expect(fetchMock).not.toHaveBeenCalled();
+});

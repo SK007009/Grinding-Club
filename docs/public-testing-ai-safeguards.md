@@ -1,0 +1,11 @@
+# AI safeguards: deployment status
+
+PDF extraction remains disabled by default. The matching migration must be applied and tested in a separate Supabase project before setting `PDF_EXTRACTION_ENABLED=true` on the server and `VITE_PDF_EXTRACTION_ENABLED=true` at frontend build time. Without the migration, reservation failures return 503 before provider work. The standalone static server does not run these API functions.
+
+Each started import consumes one parse even if its provider request fails or its response is lost. Jobs expire after 30 minutes and accept at most 30 pages in ordered batches of at most two pages; a batch cannot be replayed. There is a rolling 24-hour cap of five started jobs per account and 100 across the deployment. These conservative hard-coded values must be checked against the actual provider budget and hosting limits. Usage records contain user IDs and need a retention policy; retain at least 24 hours to preserve the cap.
+
+Before enabling, test the migration's grants and row security, quota exhaustion, concurrent reservations, batch replay, expired jobs, cross-user access, limits and provider failure using a non-production database. Verify that the service-role key is server-only and monitor provider usage. The automated JavaScript tests mock the database and do not prove these database properties.
+
+Difficulty generation remains disabled unless `DIFFICULTY_AUDITS_ENABLED=true` is set. Its implementation authenticates the caller, loads registered server-side assets and claims a distributed reservation before generating tags. It rejects image-only or diagram-dependent papers because the existing model request cannot interpret their images. The claim migration limits each paper to one attempt per 24 hours, each user to three attempts and the deployment to 20 attempts. These limits include failed attempts.
+
+Before enabling difficulty generation, apply and test the audit migration, ensure the Vercel function packages the registered paper, solution and manifest files, test concurrent claims and authenticated requests, verify provider budget and review existing shared audit data. The SQL and deployment asset packaging have not been verified in this environment. The public UI currently announces that audits are unavailable.

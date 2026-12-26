@@ -62,7 +62,7 @@ function profileWith(overrides: Record<string, unknown> = {}) {
 }
 
 describe("Task 8.8 — 4-tier entitlement helpers", () => {
-  const NOW = 1_700_000_000_000;
+  const NOW = 1_900_000_000_000;
   const DAY = 86_400_000;
   const ISO = (ms: number) => new Date(ms).toISOString();
 
@@ -144,6 +144,16 @@ describe("Task 8.8 — 4-tier entitlement helpers", () => {
       "starter",
     );
     expect(resolveEffectiveTier(profileWith(), NOW)).toBe("starter");
+  });
+
+  it("grants signed-in accounts Pro through 16 February 2027 IST", () => {
+    const before = Date.parse("2027-02-16T18:29:59.999Z");
+    const after = Date.parse("2027-02-16T18:30:00.000Z");
+    expect(resolveEffectiveTier(profileWith(), before)).toBe("pro");
+    expect(canUseCloudSync(profileWith(), before)).toBe(true);
+    expect(resolveEffectiveTier(profileWith(), after)).toBe("starter");
+    expect(resolveEffectiveTier(null, before)).toBe("starter");
+    expect(resolveEffectiveTier(profileWith({ plan_tier: "ultra" }), before)).toBe("ultra");
   });
 
   it("gates cloud sync and PDF-to-CBT by effective tier", () => {
@@ -363,6 +373,8 @@ describe("Task 8.2 — checkout URL and return parsing", () => {
 });
 
 describe("Task 8.1 — entitlement and quota helpers", () => {
+  beforeEach(() => { vi.spyOn(Date, "now").mockReturnValue(Date.parse("2028-01-01T00:00:00Z")); });
+  afterEach(() => { vi.restoreAllMocks(); });
   it("detects Pro only for an active trial", () => {
     const future = new Date(Date.now() + 86_400_000).toISOString();
     expect(
@@ -615,6 +627,8 @@ describe("Task 7.1 — stripAuthCallbackParams", () => {
 });
 
 describe("Task 8.6 — cloud sync entitlement", () => {
+  beforeEach(() => { vi.spyOn(Date, "now").mockReturnValue(Date.parse("2028-01-01T00:00:00Z")); });
+  afterEach(() => { vi.restoreAllMocks(); });
   const attempt = {
     id: "attempt-1",
     test_source: "custom_pdf" as const,
@@ -625,11 +639,11 @@ describe("Task 8.6 — cloud sync entitlement", () => {
     responses_json: [],
   };
 
-  it("syncs an attempt for Pro and writes only through the inserted row", async () => {
+  it("syncs an attempt for Pro and makes retries idempotent", async () => {
     const single = vi.fn().mockResolvedValue({ data: { id: "attempt-1" }, error: null });
     const select = vi.fn(() => ({ single }));
-    const insert = vi.fn(() => ({ select }));
-    clientMocks.from.mockReturnValue({ insert });
+    const upsert = vi.fn(() => ({ select }));
+    clientMocks.from.mockReturnValue({ upsert });
     const mod = await importConfigured();
 
     await expect(
@@ -642,8 +656,9 @@ describe("Task 8.6 — cloud sync entitlement", () => {
       ),
     ).resolves.toMatchObject({ id: "attempt-1" });
     expect(clientMocks.from).toHaveBeenCalledWith("test_attempts");
-    expect(insert).toHaveBeenCalledWith(
+    expect(upsert).toHaveBeenCalledWith(
       expect.objectContaining({ id: "attempt-1", user_id: "user-1" }),
+      { onConflict: "id" },
     );
   });
 
@@ -663,6 +678,8 @@ describe("Task 8.6 — cloud sync entitlement", () => {
 });
 
 describe("Task 8.12 — revision notebook cloud mirror", () => {
+  beforeEach(() => { vi.spyOn(Date, "now").mockReturnValue(Date.parse("2028-01-01T00:00:00Z")); });
+  afterEach(() => { vi.restoreAllMocks(); });
   const notebooks = [
     { id: "notebook-1", name: "Physics", createdAt: Date.UTC(2026, 0, 2) },
   ];

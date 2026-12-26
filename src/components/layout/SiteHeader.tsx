@@ -10,6 +10,7 @@ import {
 import { usePaywall } from "../paywall/PaywallProvider";
 import { BrandWordmark } from "./BrandWordmark";
 import { ThemeToggle } from "./ThemeToggle";
+import { isPaymentWindowClosed } from "../../lib/paymentWindow";
 
 const TIER_CHIP: Record<PlanTier, string | null> = {
   starter: null,
@@ -66,7 +67,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
   const name =
     profile?.full_name?.trim() || user?.email?.split("@")[0] || "Student";
-  const tierChip = user ? TIER_CHIP[resolveEffectiveTier(profile)] : null;
+  const tier = user ? resolveEffectiveTier(profile) : "starter";
+  const tierChip = user ? (tier === "pro" && isPaymentWindowClosed() ? "PRO" : TIER_CHIP[tier]) : null;
 
   return (
     <header

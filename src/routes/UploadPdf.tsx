@@ -227,6 +227,7 @@ export default function UploadPdf() {
     setExtracting(true);
     setScanProgress(null);
     let consumedQuota = false;
+    let requestWasStarted = false;
 
     try {
       const collected: ExtractedQuestion[] = [];
@@ -236,6 +237,7 @@ export default function UploadPdf() {
       // serverless body limit while still halving the number of round trips.
       // The batcher also enforces the base64 budget before any POST.
       const requestBatches = batchPageImages(rangePages);
+      const jobId = crypto.randomUUID();
       for (let index = 0; index < requestBatches.length; index += 1) {
         const batch = requestBatches[index];
         const isFinalBatch = index === requestBatches.length - 1;
@@ -247,6 +249,7 @@ export default function UploadPdf() {
             : `pages ${firstPage}–${lastPage}`;
         setScanProgress(`Scanning ${pagesLabel} of ${clampedEnd}...`);
 
+        requestWasStarted = true;
         const response = await fetch("/api/parse-pdf", {
           method: "POST",
           headers: {
@@ -257,6 +260,9 @@ export default function UploadPdf() {
             fileName: file.name,
             pages: batch.map((image) => image.page),
             images: batch,
+            jobId,
+            batchIndex: index,
+            totalBatches: requestBatches.length,
             isFinalBatch,
             hasPriorQuestions: collected.length > 0,
           }),
@@ -298,9 +304,8 @@ export default function UploadPdf() {
         // Tail answer-key pages return `questions: []` plus this map; keep
         // accumulating it so standalone keys merge after the last batch.
         Object.assign(collectedKeys, payload.answerKey ?? {});
-        // The server only burns one credit on the final successful batch; the
-        // badge must refresh under exactly the same condition.
-        if (isFinalBatch) consumedQuota = true;
+        // The first request reserves the import before calling the provider.
+        if (index === 0) consumedQuota = true;
       }
 
       if (collected.length === 0) {
@@ -363,9 +368,8 @@ export default function UploadPdf() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Extraction failed.");
     } finally {
-      // One PDF consumes one parse; the server increments only after the
-      // final batch succeeds, so a failed batch never refreshes the badge.
-      if (consumedQuota) {
+      // A request may have reserved quota even if its response was lost.
+      if (consumedQuota || requestWasStarted) {
         try {
           await refreshProfile();
         } catch {
@@ -781,8 +785,8 @@ export default function UploadPdf() {
                   2 · Choose pages &amp; extract
                 </h2>
                 <p className="mt-1 text-sm text-twilight-muted">
-                  Scan up to {MAX_EXTRACT_PAGES} pages per extraction. Each extraction
-                  uses one PDF parse from your quota.
+                  {import.meta.env.VITE_PDF_EXTRACTION_ENABLED !== "true" && "PDF extraction is temporarily unavailable while safeguards are being verified. "}
+                  Scan up to {MAX_EXTRACT_PAGES} pages per extraction. Starting a scan uses one PDF parse, including if it fails. Daily limits also apply.
                 </p>
                 {pageCount > MAX_EXTRACT_PAGES && (
                   <p

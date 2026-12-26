@@ -13,6 +13,7 @@ import {
 } from "../../lib/supabase";
 import { useAuth } from "../../context/AuthContext";
 import { usePaywall } from "../paywall/PaywallProvider";
+import { FREE_PRO_UNTIL_LABEL, isPaymentWindowClosed } from "../../lib/paymentWindow";
 
 interface AccountQuotaCardProps {
   attempt: NewTestAttempt;
@@ -32,6 +33,7 @@ function tierSummary(
 ): string {
   if (!hasUser) return "Guest · attempts stay in this browser";
   if (tier === "pro") {
+    if (isPaymentWindowClosed()) return `Pro · free until ${FREE_PRO_UNTIL_LABEL}`;
     return `Pro Trial · ${trialDays} day${trialDays === 1 ? "" : "s"} left`;
   }
   if (tier === "pro_plus") return "Pro Plus · 30 PDF imports";
@@ -109,7 +111,7 @@ export function AccountQuotaCard({ attempt }: AccountQuotaCardProps) {
     : tier === "ultra"
       ? "Unlimited imports · saved in the cloud"
       : tier === "pro"
-        ? "Saved in the cloud · reverts to Starter after the trial"
+        ? isPaymentWindowClosed() ? `Cloud sync on · free until ${FREE_PRO_UNTIL_LABEL}` : "Saved in the cloud · reverts to Starter after the trial"
         : tier === "pro_plus"
           ? "Saved in the cloud · 30 imports a cycle"
           : quota?.allowed
@@ -129,7 +131,7 @@ export function AccountQuotaCard({ attempt }: AccountQuotaCardProps) {
               : "bg-twilight-sunken text-twilight-muted"
           }`}
         >
-          {TIER_LABEL[tier]}
+          {tier === "pro" && isPaymentWindowClosed() ? "Pro" : TIER_LABEL[tier]}
         </span>
       </div>
 

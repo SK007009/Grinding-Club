@@ -11,7 +11,8 @@ import {
   saveAttemptRecord,
   toNewTestAttempt,
 } from "../../lib/attempts";
-import { saveAttempt } from "../../lib/indexedDb";
+import { markAttemptSynced, saveAttempt } from "../../lib/indexedDb";
+import { getAccountScope } from "../../lib/accountScope";
 import { evaluate } from "../../lib/scoring";
 import { saveTestAttempt } from "../../lib/supabase";
 import {
@@ -544,7 +545,7 @@ export function CbtTestRunner({
       // Local history FIRST (synchronously), then the IndexedDB copy is
       // best-effort: an IDB rejection resolves `false` and never blocks the
       // analysis navigation (REQ-8.1).
-      persistAttemptRecord(record, {
+      const persisted = persistAttemptRecord(record, {
         local: saveAttemptRecord,
         indexedDb: (entry) =>
           saveAttempt({
@@ -555,7 +556,7 @@ export function CbtTestRunner({
             score: entry.score,
             maxScore: entry.maxScore,
             submittedAt: entry.submittedAt,
-            synced: Boolean(profile?.plan_tier === "pro"),
+            synced: false,
           }),
       });
 
@@ -564,7 +565,11 @@ export function CbtTestRunner({
       void saveMistakesFromAttempt(paper, record, profile).catch(() => {});
 
       // Best-effort cloud copy; paywall/RLS/network failures never block.
-      void saveTestAttempt(toNewTestAttempt(record), profile).catch(() => {});
+      void saveTestAttempt(toNewTestAttempt(record), profile).then(async () => {
+        if (await persisted.indexedDb && profile?.id && getAccountScope() === profile.id) {
+          await markAttemptSynced(record.attemptId);
+        }
+      }).catch(() => {});
 
       setSession(finalSession);
       setTimeLeft(finalSession.remainingSeconds);

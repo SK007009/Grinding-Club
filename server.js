@@ -42,6 +42,12 @@ const server = http.createServer((req, res) => {
     res.end("Bad request");
     return;
   }
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    res.statusCode = 503;
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.end(JSON.stringify({ error: "API services are not available on this server." }));
+    return;
+  }
   if (pathname === "/") pathname = "/index.html";
 
   const filePath = resolveStaticPath(DIST, pathname);

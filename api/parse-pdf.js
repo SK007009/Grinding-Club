@@ -43,6 +43,7 @@ export function resolvePdfQuota(profile, now = Date.now()) {
   let tier = "starter";
   if (raw === "pro" && trialEnds !== null && trialEnds > now) tier = "pro";
   if ((raw === "pro_plus" || raw === "ultra") && (paidEnds === null || paidEnds > now)) tier = raw;
+  if (tier === "starter" && now < Date.parse("2027-02-16T18:30:00Z")) tier = "pro";
   const limits = { starter: 3, pro: 10, pro_plus: 30, ultra: 0 };
   const used = Number.isFinite(profile?.pdf_parses_used) ? Math.max(0, Math.floor(profile.pdf_parses_used)) : 0;
   return { tier, used, limit: limits[tier], allowed: tier === "ultra" || used < limits[tier] };
@@ -55,20 +56,6 @@ class HttpError extends Error {
     this.status = status;
     this.code = code;
   }
-}
-
-/** One PDF costs one parse; only the final request of the paper bumps it. */
-async function incrementParseQuota(admin, userId, used) {
-  const nextUsed = used + 1;
-  const { error } = await admin
-    .from("profiles")
-    .update({ pdf_parses_used: nextUsed })
-    .eq("id", userId);
-  if (error) {
-    console.error("parse-pdf: quota increment failed:", error.message);
-    return used;
-  }
-  return nextUsed;
 }
 
 function activeProvider() {
@@ -144,7 +131,7 @@ function summariseUpstreamFailure(failures) {
 /**
  * Runs one page batch through the ordered Gemini chain, then Groq when a key
  * is configured. Returns parsed JSON plus the model that produced it; it never
- * touches the quota counter, so a failed chain never burns a credit.
+ * touches the quota counter; the handler reserves the import before calling it.
  */
 async function extractBatch({ images, prompt, provider, geminiModels, groqModel }) {
   if (provider === "groq") {
@@ -612,33 +599,36 @@ export default async function handler(req, res) {
       return res.status(405).json({ error: "Method not allowed. Use POST." });
     }
 
+    if (process.env.PDF_EXTRACTION_ENABLED !== "true") {
+      throw new HttpError(503, "PDF extraction is temporarily unavailable. Please try again later.");
+    }
+
     const { admin, userId } = await authenticate(req);
     const body = await readJsonBody(req, 8 * 1024 * 1024, HttpError);
-    // Missing flag means a single/legacy caller, which may increment. Newer
-    // clients send isFinalBatch: false for every non-final batch.
+    // The final flag must agree with the server-validated batch position.
     const isFinalBatch = body?.isFinalBatch !== false;
     const hasPriorQuestions = body?.hasPriorQuestions === true;
 
-    const { data: profile, error: profileError } = await admin
-      .from("profiles")
-      .select("plan_tier, pdf_parses_used, pdf_parse_limit, trial_ends_at, plan_expires_at")
-      .eq("id", userId)
-      .maybeSingle();
-
-    if (profileError) throw new HttpError(500, "Could not read your quota.");
-    if (!profile) throw new HttpError(403, "No profile exists for this account.");
-
-    const quota = resolvePdfQuota(profile);
-    // Every batch of a multi-request paper re-checks the quota.
-    if (!quota.allowed) {
-      return res.status(402).json({
-        error: "Your PDF extraction allowance is used up. Upgrade your plan for more imports.",
-        code: "pdf_limit",
-        quota: { used: quota.used, limit: quota.limit, tier: quota.tier },
-      });
-    }
-
     const images = readImages(body);
+    const jobId = body?.jobId;
+    const batchIndex = body?.batchIndex;
+    const totalBatches = body?.totalBatches;
+    if (typeof jobId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(jobId) ||
+        !Number.isInteger(batchIndex) || !Number.isInteger(totalBatches) || images.length > 2 ||
+        isFinalBatch !== (batchIndex === totalBatches - 1)) {
+      throw new HttpError(400, "Invalid extraction job. Start the import again.");
+    }
+    const { data: claim, error: claimError } = await admin.rpc("claim_pdf_import_batch", {
+      p_user_id: userId, p_job_id: jobId, p_batch: batchIndex,
+      p_total: totalBatches, p_pages: images.length,
+    });
+    if (claimError || !claim || typeof claim.status !== "string") {
+      console.error("parse-pdf: reservation unavailable", claimError?.message);
+      throw new HttpError(503, "PDF extraction is temporarily unavailable. Please try again later.");
+    }
+    if (claim.status === "quota") return res.status(402).json({ error: "Your PDF extraction allowance is used up.", code: "pdf_limit", quota: { used: claim.used, limit: claim.limit, tier: claim.tier } });
+    if (claim.status === "rate_limited") throw new HttpError(429, "The daily PDF extraction limit has been reached. Please try again later.");
+    if (claim.status !== "ok") throw new HttpError(409, "This extraction job has expired or its batch was already processed. Start again.");
     const provider = activeProvider();
     const geminiModels = geminiModelChain();
     const groqModel =
@@ -659,8 +649,7 @@ export default async function handler(req, res) {
         startNumber: questions.length + 1,
       });
 
-      // Gemini chain → Groq fallback; a thrown error here skips the quota
-      // increment below, so a failed paper never burns a credit.
+      // Gemini chain → Groq fallback. The reservation was already consumed.
       const result = await extractBatch({
         images: batch,
         prompt,
@@ -686,16 +675,7 @@ export default async function handler(req, res) {
       );
     }
 
-    // Stateless atomic quota: never increment a non-final batch, and only
-    // increment after the extraction above succeeded.
-    let quotaUsed = profile.pdf_parses_used;
-    if (isFinalBatch) {
-      quotaUsed = await incrementParseQuota(
-        admin,
-        userId,
-        profile.pdf_parses_used,
-      );
-    }
+    const quotaUsed = claim.used;
 
     return res.status(200).json({
       questions,
@@ -712,8 +692,8 @@ export default async function handler(req, res) {
       },
       quota: {
         used: quotaUsed,
-        limit: quota.limit,
-        tier: quota.tier,
+        limit: claim.limit,
+        tier: claim.tier,
       },
     });
   } catch (error) {

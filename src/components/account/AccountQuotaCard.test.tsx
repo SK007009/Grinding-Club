@@ -72,6 +72,7 @@ function renderCard() {
 }
 
 beforeEach(() => {
+  vi.spyOn(Date, "now").mockReturnValue(Date.parse("2028-01-01T00:00:00Z"));
   localStorage.clear();
   sessionStorage.clear();
   vi.clearAllMocks();
@@ -91,6 +92,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   cleanup();
   localStorage.clear();
   sessionStorage.clear();
@@ -98,6 +100,12 @@ afterEach(() => {
 });
 
 describe("Task 7.8 — themed account card and display name", () => {
+  it("shows the free Pro deadline and cloud sync", () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2027-02-16T18:00:00Z"));
+    renderCard();
+    expect(screen.getByText(/Pro · free until 16 February 2027/)).toBeTruthy();
+    expect(screen.getByText(/Cloud sync on · free until/)).toBeTruthy();
+  });
   it("falls back to the email local-part instead of a generic label", () => {
     renderCard();
     expect(screen.getByText("aspirant")).toBeTruthy();

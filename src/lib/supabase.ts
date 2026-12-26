@@ -4,6 +4,7 @@ import {
   type SupabaseClient,
   type User,
 } from "@supabase/supabase-js";
+import { isPaymentWindowClosed } from "./paymentWindow";
 
 /**
  * ONE Supabase project serves every user (multi-tenant). Never create a
@@ -186,12 +187,11 @@ export function resolveEffectiveTier(
   if (!profile) return "starter";
   const raw = normalizePlanTier(profile.plan_tier);
 
-  if (raw === "pro") return isTrialActive(profile, nowMs) ? "pro" : "starter";
   if (raw === "pro_plus" || raw === "ultra") {
     const expires = timestampMs(profile.plan_expires_at);
-    if (expires !== null && expires <= nowMs) return "starter";
-    return raw;
+    if (expires === null || expires > nowMs) return raw;
   }
+  if (isPaymentWindowClosed(nowMs) || (raw === "pro" && isTrialActive(profile, nowMs))) return "pro";
   return "starter";
 }
 
@@ -832,7 +832,7 @@ export async function saveTestAttempt(
 
   const { data, error } = await supabase
     .from("test_attempts")
-    .insert({ ...attempt, user_id: profile.id })
+    .upsert({ ...attempt, user_id: profile.id }, { onConflict: "id" })
     .select("*")
     .single();
 

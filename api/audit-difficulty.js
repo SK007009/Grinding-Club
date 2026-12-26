@@ -17,6 +17,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { readJsonBody } from "./_lib/readJsonBody.js";
+import { loadTrustedAuditPaper } from "./_lib/trustedAuditPaper.js";
 
 export const config = {
   api: { bodyParser: { sizeLimit: "4mb" } },
@@ -331,7 +332,7 @@ export default async function handler(req, res) {
     if (req.method === "OPTIONS") {
       res.setHeader("Allow", "GET, POST, OPTIONS");
       res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+      res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
       return res.status(204).end();
     }
 
@@ -359,15 +360,20 @@ export default async function handler(req, res) {
       return res.status(200).json(auditResponse(row));
     }
 
+    // Public callers cannot yet prove the supplied paper is authentic. Do not
+    // spend provider credits or permanently write shared tags on their behalf.
+    if (process.env.DIFFICULTY_AUDITS_ENABLED !== "true") {
+      return res.status(503).json({ error: "New difficulty audits are temporarily unavailable." });
+    }
+
     const body = await readJsonBody(req, 4 * 1024 * 1024, HttpError);
     const paperId = normalizePaperId(body?.paperId);
-
-    if (body?.isPyq !== true) {
-      throw new HttpError(400, "Only official PYQ papers can be audited.");
-    }
     if (!paperId) throw new HttpError(400, "paperId is required.");
-
-    const questions = normalizeQuestions(body?.questions);
+    const auth = req.headers?.authorization || req.headers?.Authorization || "";
+    const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+    if (!token) throw new HttpError(401, "Sign in to request a difficulty audit.");
+    const { data: authData, error: authError } = await admin.auth.getUser(token);
+    if (authError || !authData?.user) throw new HttpError(401, "Your session has expired. Sign in again.");
 
     // Idempotency first: an existing audit is returned without calling Gemini.
     const existing = await readAudit(admin, paperId);
@@ -377,6 +383,10 @@ export default async function handler(req, res) {
         alreadyAudited: true,
       });
     }
+
+    const trusted = await loadTrustedAuditPaper(paperId);
+    if (!trusted) throw new HttpError(422, "This paper cannot be audited from the available text and solutions.");
+    const questions = normalizeQuestions(trusted);
 
     // A permanent lock must never come from prompt-only guesses: the same 80%
     // solution gate the dashboard shows is enforced here, before Gemini runs.
@@ -393,6 +403,14 @@ export default async function handler(req, res) {
         totalCount: questions.length,
       });
     }
+
+    const { data: claim, error: claimError } = await admin.rpc("claim_difficulty_audit", { p_user_id: authData.user.id, p_paper_id: paperId });
+    if (claimError || !claim) throw new HttpError(503, "Difficulty audits are temporarily unavailable.");
+    if (claim === "exists") {
+      const row = await readAudit(admin, paperId);
+      if (row) return res.status(200).json({ ...auditResponse(row), alreadyAudited: true });
+    }
+    if (claim !== "ok") throw new HttpError(429, "An audit has recently been requested or the daily limit has been reached. Try again later.");
 
     const { tags, model } = await runAudit(questions);
 

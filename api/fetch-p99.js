@@ -17,6 +17,7 @@ export const config = {
 };
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const PUBLIC_LIVE_LOOKUP_ENABLED = false;
 const TRUSTED_SOURCE = /(?:shiksha|vedantu|collegedunia)\.com/i;
 
 class HttpError extends Error {
@@ -258,7 +259,6 @@ export default async function handler(req, res) {
       Number.isFinite(parsedMaxScore) && parsedMaxScore > 0
         ? Math.round(parsedMaxScore)
         : 300;
-    const forceRefresh = body?.forceRefresh === true;
 
     if (!shiftKey || shiftKey.length > 200 || !paperTitle || paperTitle.length > 500) {
       throw new HttpError(400, "shiftKey and paperTitle are required.");
@@ -266,7 +266,7 @@ export default async function handler(req, res) {
 
     const admin = getSupabaseAdmin();
 
-    if (admin && !forceRefresh) {
+    if (admin) {
       try {
         const { data, error } = await admin
           .from("shift_benchmarks")
@@ -284,9 +284,9 @@ export default async function handler(req, res) {
       }
     }
 
-    if (!isOfficialJeeShift(paperTitle)) {
-      return res.status(200).json(estimateResponse(maxScore));
-    }
+    // Public requests may read cached benchmarks, but must not trigger paid
+    // searches or write shared cache entries until limits are enforced.
+    if (!PUBLIC_LIVE_LOOKUP_ENABLED) return res.status(200).json(estimateResponse(maxScore));
 
     let result = null;
     try {
