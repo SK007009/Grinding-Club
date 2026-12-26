@@ -329,9 +329,35 @@ interface OfficialShiftTable {
   sourceTitle: string;
   bands: readonly number[];
   matrices: Record<string, readonly (number | null)[]>;
+  isEstimated?: boolean;
+}
+
+/** Arithmetic mean at each band, retaining hundredths of a mark. */
+function averageShiftMarks(matrices: Record<string, readonly number[]>): number[] {
+  const rows = Object.values(matrices);
+  return rows[0].map((_, index) =>
+    Math.round((rows.reduce((sum, row) => sum + row[index], 0) / rows.length) * 100) / 100,
+  );
 }
 
 const OFFICIAL_SHIFT_TABLES: readonly OfficialShiftTable[] = [
+  {
+    sourceTitle: "JEE Main 2026 April 8 Shift 2 marks table",
+    bands: [99.9, 99.8, 99.7, 99.6, 99.5, 99.4, 99.3, 99.2, 99.1, 99, 98.5, 98, 97.5, 97, 96.5, 96, 95.5, 95, 94, 93, 92, 91, 90],
+    matrices: { "jee-main-2026-04-08-shift-2": [225, 210, 197, 190, 185, 180, 174, 172, 168, 165, 154, 145, 138, 133, 127, 124, 119, 116, 109, 103, 99, 95, 91] },
+  },
+  {
+    sourceTitle: "JEE Main 2022 June previous-shift average",
+    bands: BANDS_2022_06,
+    matrices: { "jee-main-2022-06-30-shift-1": averageShiftMarks(MATRIX_2022_06) },
+    isEstimated: true,
+  },
+  {
+    sourceTitle: "JEE Main 2022 July previous-shift average",
+    bands: BANDS_2022_07,
+    matrices: { "jee-main-2022-07-30-shift-2": averageShiftMarks(MATRIX_2022_07) },
+    isEstimated: true,
+  },
   // Keep the previously available 99.9/99.5 June 2022 cutoffs, while using
   // the supplied table for its 99–90 percentile bands.
   {
@@ -474,7 +500,7 @@ export function getOfficialShiftBenchmark(
     p90Score: marksForPercentile(bands, 90),
     sourceTitle: found.table.sourceTitle,
     sourceUrl: null,
-    isEstimated: false,
+    isEstimated: Boolean(found.table.isEstimated),
     cached: false,
   };
 }

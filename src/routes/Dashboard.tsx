@@ -668,8 +668,8 @@ export default function Dashboard() {
                 <PercentileTrendChart points={percentilePoints} />
               </div>
               <p className="mt-2 text-[10px] text-twilight-faint">
-                Uses official JEE Main shift tables (2026, 2025, 2024, 2022 June, 2021 February) where available; other
-                papers use score percentage as an estimate.
+                Uses available JEE Main shift tables. Two 2022 papers use averages from earlier shifts in the same session;
+                other papers without data use score percentage as an estimate.
               </p>
             </section>
           </div>

@@ -30,10 +30,6 @@ describe("hosted JEE Main percentile coverage", () => {
         previous = percentile!;
       }
     }
-    expect(missing.sort()).toEqual([
-      "jee-main-2022-06-30-shift-1",
-      "jee-main-2022-07-30-shift-2",
-      "jee-main-2026-04-08-shift-2",
-    ]);
+    expect(missing).toEqual([]);
   });
 });

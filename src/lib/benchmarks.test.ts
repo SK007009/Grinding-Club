@@ -276,7 +276,7 @@ describe("estimateShiftPercentile — JEE Main 2022 June table", () => {
   });
 
   it("returns null for 2022 shifts outside the June table", () => {
-    expect(estimateShiftPercentile(150, "JEE Main 2022 - 30 June Shift 1")).toBeNull();
+    expect(estimateShiftPercentile(150, "JEE Main 2022 - 1 July Shift 1")).toBeNull();
     expect(estimateShiftPercentile(183, "JEE Main 2022 - 25 July Shift 1")).toBe(99);
   });
 });
@@ -444,5 +444,31 @@ describe("supplied 2023 shift tables", () => {
     expect(estimateShiftPercentile(190, "JEE Main 2023 - 6 April Shift 1")).toBe(99);
     expect(estimateShiftPercentile(175, "JEE Main 2023 - 6 April Shift 2")).toBe(99);
     expect(estimateShiftPercentile(183.5, "JEE Main 2023 - 6 April Shift 1")).toBe(98.75);
+  });
+});
+
+
+describe("new shift and session-average percentile data", () => {
+  it("uses both supplied April 8, 2026 tables", () => {
+    const title = "JEE Main 2026 - 8 April Shift 2";
+    expect(estimateShiftPercentile(225, title)).toBe(99.9);
+    expect(estimateShiftPercentile(210, title)).toBe(99.8);
+    expect(estimateShiftPercentile(165, title)).toBe(99);
+    expect(estimateShiftPercentile(154, title)).toBe(98.5);
+    expect(estimateShiftPercentile(91, title)).toBe(90);
+    expect(getOfficialShiftBenchmark(title)?.isEstimated).toBe(false);
+  });
+
+  it("averages earlier shifts within each 2022 session and labels them estimated", () => {
+    const june = "JEE Main 2022 - 30 June Shift 1";
+    const july = "JEE Main 2022 - 30 July Shift 2";
+    expect(getOfficialShiftBands(june)?.find((row) => row.percentile === 99)?.marks).toBe(184.17);
+    expect(getOfficialShiftBands(june)?.find((row) => row.percentile === 95)?.marks).toBe(116.42);
+    expect(getOfficialShiftBands(july)?.find((row) => row.percentile === 99)?.marks).toBe(193.3);
+    expect(getOfficialShiftBands(july)?.find((row) => row.percentile === 90)?.marks).toBe(105.5);
+    expect(estimateShiftPercentile(184.17, june)).toBe(99);
+    expect(estimateShiftPercentile(193.3, july)).toBe(99);
+    expect(getOfficialShiftBenchmark(june)?.isEstimated).toBe(true);
+    expect(getOfficialShiftBenchmark(july)?.isEstimated).toBe(true);
   });
 });

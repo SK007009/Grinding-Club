@@ -68,6 +68,7 @@ import {
 import {
   estimateShiftPercentile,
   getOfficialShiftBands,
+  getOfficialShiftBenchmark,
 } from "../lib/benchmarks";
 import {
   loadPaperSolutions,
@@ -365,6 +366,7 @@ function ReadyDashboard({
     analysis.maxScore,
   );
   const officialBands = getOfficialShiftBands(paper.title, analysis.maxScore);
+  const averageBenchmark = getOfficialShiftBenchmark(paper.title, analysis.maxScore)?.isEstimated === true;
   const percentile = Math.max(
     1,
     Math.min(
@@ -560,7 +562,9 @@ function ReadyDashboard({
                     <strong className="text-twilight-gold">
                       {percentile.toFixed(1)}%ile
                     </strong>{" "}
-                    on this shift's verified JEE Main marks table.
+                    {averageBenchmark
+                      ? " using the average marks from earlier shifts in the same session."
+                      : " using the available marks table for this shift."}
                   </p>
                   <table className="mt-3 w-full text-[11px]">
                     <thead>
@@ -588,8 +592,7 @@ function ReadyDashboard({
                     </tbody>
                   </table>
                   <p className="mt-2 text-[10px] text-twilight-faint">
-                    Official-style shift matrix, not an NTA percentile
-                    certificate.
+                    This is an estimate, not an official NTA percentile.
                   </p>
                 </>
               ) : (
