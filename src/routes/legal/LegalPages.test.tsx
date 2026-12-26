@@ -83,7 +83,8 @@ describe("public compliance pages", () => {
     expect(text).toContain(LEGAL_CONFIG.legalEntityName);
     expect(text).toContain(LEGAL_CONFIG.registeredAddress);
     expect(text).toContain(LEGAL_CONFIG.supportEmail);
-    expect(text).toContain(LEGAL_CONFIG.supportPhone);
+    expect(text).not.toMatch(/phone|telephone/i);
+    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
     expect(text).toContain(LEGAL_CONFIG.supportHours);
     expect(text).toContain(LEGAL_CONFIG.grievanceOfficerName);
     expect(text).toContain("do not pay again");

@@ -49,6 +49,12 @@ export default function PrivacyPage() {
               the page images used for extraction.
             </>,
             <>
+              <strong className="text-twilight-ink">Support reports</strong>:
+              the message and optional reply email you submit, the page path,
+              and any paper and question reference shown in the report form.
+              If signed in, your account ID and plan are also recorded.
+            </>,
+            <>
               <strong className="text-twilight-ink">
                 Device preferences
               </strong>

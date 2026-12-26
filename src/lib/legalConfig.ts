@@ -14,7 +14,6 @@ export interface LegalConfig {
   supportEmail: string;
   grievanceOfficerName: string;
   grievanceEmail: string;
-  supportPhone: string;
   supportHours: string;
   registeredAddress: string;
   governingJurisdiction: string;
@@ -31,7 +30,6 @@ export const LEGAL_CONFIG: LegalConfig = {
   supportEmail: "support@protests.in",
   grievanceOfficerName: "Satyam Kumar",
   grievanceEmail: "support@protests.in",
-  supportPhone: "+91-9117590976",
   supportHours: "Monday to Saturday, 10:00 AM – 6:00 PM IST",
   registeredAddress:
     "C/o Anil Kumar, Near Patna Central School, New Jaganpura, East Jaganpura, Patna",

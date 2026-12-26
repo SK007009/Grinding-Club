@@ -10,6 +10,7 @@ import { formatDuration } from "../lib/format";
 import { getPaperById, loadPaperById } from "../lib/papers";
 import { HOSTED_BANK, hostedBankEntry } from "../lib/hostedBank";
 import { QuestionImage } from "../components/QuestionImage";
+import { ReportIssueButton } from "../components/feedback/ReportIssueButton";
 import { getPaper as getStoredPaper } from "../lib/indexedDb";
 import {
   getAttemptRecord,
@@ -1328,6 +1329,7 @@ function SolutionsTab({
             key={row.qId}
             row={row}
             attempt={attempt}
+            paperId={paperId}
             solutions={solutions}
           />
         ))}
@@ -1368,10 +1370,12 @@ function SolutionsTab({
 function SolutionCard({
   row,
   attempt,
+  paperId,
   solutions,
 }: {
   row: Pick<AnalysisQuestion, "question" | "number" | "chapter"> & Partial<AnalysisQuestion>;
   attempt?: AttemptRecord;
+  paperId: string;
   solutions: Record<string, QuestionSolution> | null;
 }) {
   const question = row.question;
@@ -1394,6 +1398,7 @@ function SolutionCard({
         <h3 className="text-[11.5px] font-bold text-twilight-gold">
           Question {row.number}
         </h3>
+        <ReportIssueButton category="question_error" context={{ paperId, questionNumber: row.number, source: attempt?.testSource === "custom_pdf" ? "custom_pdf" : "pyq" }} label={`Report question ${row.number}`} />
         {row.status && <VerdictBadge status={row.status} />}
         {row.marks !== undefined && <span className="rounded border border-twilight-line px-1.5 py-0.5 font-mono text-[10px] text-twilight-muted">
           {row.marks > 0 ? `+${row.marks}` : row.marks}
@@ -1814,7 +1819,7 @@ function CloudPaperSolutions({ paperId }: { paperId: string }) {
       <label>Review question{" "}<select value={index} onChange={event => setIndex(Number(event.target.value))}>
         {paper.questions.map((q, i) => <option key={q.id} value={i}>Q{q.questionNumber ?? i + 1} · {q.subject}</option>)}
       </select></label>
-      <SolutionCard row={{ question, number: question.questionNumber ?? index + 1, chapter: question.chapter }} solutions={solutions} />
+      <SolutionCard paperId={paperId} row={{ question, number: question.questionNumber ?? index + 1, chapter: question.chapter }} solutions={solutions} />
     </>}
   </section>;
 }

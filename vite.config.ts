@@ -22,6 +22,7 @@ const API_ROUTES: Record<string, string> = {
   "/api/fetch-p99": "fetch-p99.js",
   "/api/audit-difficulty": "audit-difficulty.js",
   "/api/pro-webhook": "pro-webhook.js",
+  "/api/report-issue": "report-issue.js",
 };
 
 /**

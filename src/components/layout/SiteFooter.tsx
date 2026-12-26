@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { LEGAL_CONFIG } from "../../lib/legalConfig";
 import { BrandWordmark } from "./BrandWordmark";
+import { ReportIssueButton } from "../feedback/ReportIssueButton";
 
 const PLATFORM_LINKS = [
   { label: "Pricing", to: "/pricing" },
@@ -62,6 +63,7 @@ export function SiteFooter() {
           <div>
             <p className={HEADING}>Support</p>
             <ul className="mt-3 space-y-1 text-[11.5px] leading-5 text-twilight-muted">
+              <li><ReportIssueButton className={LINK} /></li>
               <li>
                 <a href={`mailto:${LEGAL_CONFIG.supportEmail}`} className={LINK}>
                   {LEGAL_CONFIG.supportEmail}

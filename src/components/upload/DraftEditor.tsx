@@ -1,4 +1,5 @@
 import type { Subject } from "../../types";
+import { ReportIssueButton } from "../feedback/ReportIssueButton";
 import { MathText } from "../../lib/tex";
 import {
   OPTION_IDS,
@@ -10,6 +11,7 @@ interface DraftEditorProps {
   draft: DraftQuestion;
   selected: boolean;
   warnings?: ReviewWarning[];
+  paperId?: string | null;
   onSelect: () => void;
   onChange: (patch: Partial<DraftQuestion>) => void;
   onDelete?: () => void;
@@ -29,6 +31,7 @@ export function DraftEditor({
   draft,
   selected,
   warnings = [],
+  paperId,
   onSelect,
   onChange,
   onDelete,
@@ -54,6 +57,7 @@ export function DraftEditor({
         <span className="rounded-[2px] bg-twilight-gold/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-twilight-gold">
           Q{draft.qNum}
         </span>
+        <ReportIssueButton category="pdf_parse" context={{ paperId: paperId ?? undefined, questionNumber: draft.qNum, source: "custom_pdf" }} label={`Report question ${draft.qNum}`} />
 
         {warnings.map((warning) => (
           <span

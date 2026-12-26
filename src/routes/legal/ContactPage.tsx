@@ -1,4 +1,5 @@
 import { LEGAL_CONFIG } from "../../lib/legalConfig";
+import { ReportIssueButton } from "../../components/feedback/ReportIssueButton";
 import {
   LegalNote,
   LegalPageLayout,
@@ -50,6 +51,7 @@ export default function ContactPage() {
       </LegalSection>
 
       <LegalSection id="support" title="Student support">
+        <p><ReportIssueButton className="font-semibold text-twilight-gold hover:underline" /></p>
         <ul className="space-y-1.5">
           <li>
             <strong className="text-twilight-ink">Email</strong>:{" "}
@@ -58,15 +60,6 @@ export default function ContactPage() {
               className="text-twilight-gold hover:underline"
             >
               {LEGAL_CONFIG.supportEmail}
-            </a>
-          </li>
-          <li>
-            <strong className="text-twilight-ink">Phone</strong>:{" "}
-            <a
-              href={`tel:${LEGAL_CONFIG.supportPhone.replace(/[^+\d]/g, "")}`}
-              className="text-twilight-gold hover:underline"
-            >
-              {LEGAL_CONFIG.supportPhone}
             </a>
           </li>
           <li>
@@ -99,10 +92,6 @@ export default function ContactPage() {
             >
               {LEGAL_CONFIG.grievanceEmail}
             </a>
-          </li>
-          <li>
-            <strong className="text-twilight-ink">Phone</strong>:{" "}
-            {LEGAL_CONFIG.supportPhone}
           </li>
           <li>
             <strong className="text-twilight-ink">Address</strong>:{" "}

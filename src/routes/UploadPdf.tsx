@@ -669,6 +669,7 @@ export default function UploadPdf() {
               </p>
             )}
             <ReviewStep
+            paperId={editingPaperId}
             drafts={drafts}
             selectedDraft={selectedDraft}
             rangePages={rangePages.length ? rangePages : pages}
@@ -948,6 +949,7 @@ export default function UploadPdf() {
 }
 
 interface ReviewStepProps {
+  paperId: string | null;
   drafts: DraftQuestion[];
   selectedDraft: DraftQuestion | null;
   rangePages: RenderedPage[];
@@ -977,6 +979,7 @@ interface ReviewStepProps {
 }
 
 function ReviewStep({
+  paperId,
   drafts,
   selectedDraft,
   rangePages,
@@ -1192,6 +1195,7 @@ function ReviewStep({
           {visibleDrafts.map((draft) => (
             <DraftEditor
               key={draft.id}
+              paperId={paperId}
               draft={draft}
               selected={draft.id === selectedDraft?.id}
               warnings={warnings.filter(
